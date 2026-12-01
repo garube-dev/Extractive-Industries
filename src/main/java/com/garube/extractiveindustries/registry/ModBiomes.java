@@ -112,6 +112,10 @@ public final class ModBiomes {
                 GenerationStep.Decoration.SURFACE_STRUCTURES,
                 placedFeatures.getOrThrow(ModWorldGenProvider.CHLORINE_VENT_PF)
         );
+        generation.addFeature(
+                GenerationStep.Decoration.SURFACE_STRUCTURES,
+                placedFeatures.getOrThrow(ModWorldGenProvider.CHLORINE_FLOATING_ISLAND_PF)
+        );
 
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(false)

@@ -93,6 +93,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_BRINE_POOL_CF = configuredKey("nether_brine_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SALT_STALAGMITE_CF = configuredKey("salt_stalagmite");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHLORINE_VENT_CF = configuredKey("chlorine_vent");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> CHLORINE_FLOATING_ISLAND_CF = configuredKey("chlorine_floating_island");
 
     public static final ResourceKey<PlacedFeature> NATURAL_GAS_OVERWORLD_PF = placedKey("natural_gas_pocket_overworld");
     public static final ResourceKey<PlacedFeature> LIGHT_OIL_OVERWORLD_PF = placedKey("light_crude_oil_pocket_overworld");
@@ -142,6 +143,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<PlacedFeature> NETHER_BRINE_POOL_PF = placedKey("nether_brine_pool");
     public static final ResourceKey<PlacedFeature> SALT_STALAGMITE_PF = placedKey("salt_stalagmite");
     public static final ResourceKey<PlacedFeature> CHLORINE_VENT_PF = placedKey("chlorine_vent");
+    public static final ResourceKey<PlacedFeature> CHLORINE_FLOATING_ISLAND_PF = placedKey("chlorine_floating_island");
 
     public static final ResourceKey<BiomeModifier> ADD_HYDROCARBONS_OVERWORLD = biomeModifierKey("add_hydrocarbons_overworld");
     public static final ResourceKey<BiomeModifier> ADD_HYDROCARBONS_PREFERRED = biomeModifierKey("add_hydrocarbons_preferred");
@@ -327,6 +329,10 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         context.register(
                 CHLORINE_VENT_CF,
                 new ConfiguredFeature<>(ModFeatures.CHLORINE_VENT.get(), NoneFeatureConfiguration.INSTANCE)
+        );
+        context.register(
+                CHLORINE_FLOATING_ISLAND_CF,
+                new ConfiguredFeature<>(ModFeatures.CHLORINE_FLOATING_ISLAND.get(), NoneFeatureConfiguration.INSTANCE)
         );
     }
 
@@ -532,6 +538,18 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                                 RarityFilter.onAverageOnceEvery(12),
                                 InSquarePlacement.spread(),
                                 HeightRangePlacement.uniform(VerticalAnchor.absolute(34), VerticalAnchor.absolute(36)),
+                                BiomeFilter.biome()
+                        )
+                )
+        );
+        context.register(
+                CHLORINE_FLOATING_ISLAND_PF,
+                new PlacedFeature(
+                        configured.getOrThrow(CHLORINE_FLOATING_ISLAND_CF),
+                        List.of(
+                                RarityFilter.onAverageOnceEvery(6),
+                                InSquarePlacement.spread(),
+                                HeightRangePlacement.uniform(VerticalAnchor.absolute(48), VerticalAnchor.absolute(66)),
                                 BiomeFilter.biome()
                         )
                 )

@@ -46,7 +46,7 @@
 
 ## Biomes
 - **Salt Flat** (`salt_flat`)
-- **Nether Salt Flat** (`nether_salt_flat`) — Flat-floored cavernous salt canyons in the Nether with Salt Block terrain, small Brine pools rimmed by Alkali Salt, Potash/Soda Ash stalagmites, and rare Chlorine gas vents
+- **Nether Salt Flat** (`nether_salt_flat`) — Flat-floored cavernous salt canyons in the Nether with Salt Block terrain, Brine pools rimmed by Alkali Salt, Potash/Soda Ash stalagmites, small floating salt islands leaking Chlorine pools, and rare Chlorine gas vents
 - **Oil Sands** (`oil_sands`) — Cold microbiome near tundra with windswept hills of Tar Sand Blocks
 
 ## Materials

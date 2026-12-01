@@ -247,14 +247,30 @@ public final class WorldGenGameTests {
             }
         }
 
-        // 1. Small Brine pool at (3, 4, 3) with Alkali Salt / Salt rim
+        // 1. Larger Brine pool at (6, 4, 6) with Alkali Salt / Salt rim
         boolean poolPlaced = ModFeatures.NETHER_BRINE_POOL.get().place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
-                helper.absolutePos(new BlockPos(3, 4, 3)), NoneFeatureConfiguration.INSTANCE
+                helper.absolutePos(new BlockPos(6, 4, 6)), NoneFeatureConfiguration.INSTANCE
         ));
         helper.assertTrue(poolPlaced, "Expected NetherBrinePoolFeature to place pool");
-        helper.assertTrue(helper.getBlockState(new BlockPos(3, 3, 3)).is(ModBlocks.BRINE_BLOCK.get()),
-                "Expected brine block at nether brine pool center");
+        int brineCount = 0;
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                if (helper.getBlockState(new BlockPos(x, 3, z)).is(ModBlocks.BRINE_BLOCK.get())) {
+                    brineCount++;
+                }
+            }
+        }
+        helper.assertTrue(brineCount >= 20, "Expected larger Nether Brine pool (count=" + brineCount + ")");
+
+        // Restore clean salt floor before stalagmite & vent placement
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                for (int y = 0; y <= 3; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), ModBlocks.SALT.get());
+                }
+            }
+        }
 
         // 2. Potash & Soda Ash stalagmite at (9, 4, 3)
         boolean stalagmitePlaced = ModFeatures.SALT_STALAGMITE.get().place(new FeaturePlaceContext<>(
@@ -281,24 +297,48 @@ public final class WorldGenGameTests {
         helper.assertTrue(helper.getBlockState(new BlockPos(6, 5, 9)).is(ModBlocks.CHLORINE_BLOCK.get()),
                 "Expected Chlorine gas coming out of vent");
 
-        // 4. Verify Nether Salt Flat canyon shaper creates flat Salt floor at NETHER_FLOOR_Y (34)
+        // 4. Verify Nether Salt Flat canyon shaper creates flat Salt floor with canyon air above
         BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 0, 6));
         var chunk = level.getChunk(absOrigin);
-        int floorCount = 0;
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
                 int wx = (chunk.getPos().x << 4) + dx;
                 int wz = (chunk.getPos().z << 4) + dz;
                 com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.shapeNetherSaltFlatColumn(chunk, wx, wz);
-                if (chunk.getBlockState(new BlockPos(wx, com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.NETHER_FLOOR_Y, wz))
-                        .is(ModBlocks.SALT.get())
-                        && chunk.getBlockState(new BlockPos(wx, com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.NETHER_FLOOR_Y + 1, wz))
-                        .isAir()) {
-                    floorCount++;
+                int expectedY = com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.computeNetherSaltFloorY(wx, wz);
+                helper.assertTrue(
+                        chunk.getBlockState(new BlockPos(wx, expectedY, wz)).is(ModBlocks.SALT.get())
+                                && chunk.getBlockState(new BlockPos(wx, expectedY + 1, wz)).isAir(),
+                        "Expected Salt floor at Y=" + expectedY + " with air above at (" + wx + "," + wz + ")"
+                );
+            }
+        }
+        int flatCols = 0;
+        for (int sx = 0; sx < 128; sx += 4) {
+            for (int sz = 0; sz < 128; sz += 4) {
+                if (com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.computeNetherSaltFloorY(sx, sz)
+                        == com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.NETHER_FLOOR_Y) {
+                    flatCols++;
                 }
             }
         }
-        helper.assertTrue(floorCount > 0, "Expected flat Salt floor at Y=34 with canyon air above");
+        helper.assertTrue(flatCols > 400, "Expected extensive flat canyon floor across Nether Salt Flat (" + flatCols + ")");
+
+        // 5. Floating salt island suspended above floor at (6, 20, 6) with chlorine gas pool
+        boolean islandPlaced = ModFeatures.CHLORINE_FLOATING_ISLAND.get().place(new FeaturePlaceContext<>(
+                Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
+                helper.absolutePos(new BlockPos(6, 20, 6)), NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(islandPlaced, "Expected ChlorineFloatingIslandFeature to place floating island");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, 20, 6)).is(ModBlocks.SALT.get())
+                        || helper.getBlockState(new BlockPos(6, 20, 6)).is(ModBlocks.ALKALI_SALT.get()),
+                "Expected Salt/Alkali Salt body on floating island"
+        );
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, 21, 6)).is(ModBlocks.CHLORINE_BLOCK.get()),
+                "Expected Chlorine gas pool on floating island"
+        );
         helper.succeed();
     }
 

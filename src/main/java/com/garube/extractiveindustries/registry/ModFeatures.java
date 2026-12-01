@@ -4,6 +4,7 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.worldgen.BrineLakeFeature;
 import com.garube.extractiveindustries.worldgen.CarbonMonoxideCaveFeature;
 import com.garube.extractiveindustries.worldgen.CarbonMonoxideMineshaftFeature;
+import com.garube.extractiveindustries.worldgen.ChlorineFloatingIslandFeature;
 import com.garube.extractiveindustries.worldgen.ChlorineVentFeature;
 import com.garube.extractiveindustries.worldgen.FluidPocketConfiguration;
 import com.garube.extractiveindustries.worldgen.FluidPocketFeature;
@@ -69,6 +70,11 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, ChlorineVentFeature> CHLORINE_VENT = FEATURES.register(
             "chlorine_vent",
             () -> new ChlorineVentFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, ChlorineFloatingIslandFeature> CHLORINE_FLOATING_ISLAND = FEATURES.register(
+            "chlorine_floating_island",
+            () -> new ChlorineFloatingIslandFeature(NoneFeatureConfiguration.CODEC)
     );
 
     public static final DeferredHolder<Feature<?>, PairedOreVeinFeature> PAIRED_ORE_VEIN = FEATURES.register(

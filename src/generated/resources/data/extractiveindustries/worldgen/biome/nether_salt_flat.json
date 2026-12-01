@@ -37,7 +37,8 @@
     [],
     [
       "extractiveindustries:salt_stalagmite",
-      "extractiveindustries:chlorine_vent"
+      "extractiveindustries:chlorine_vent",
+      "extractiveindustries:chlorine_floating_island"
     ]
   ],
   "has_precipitation": false,

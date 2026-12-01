@@ -206,19 +206,23 @@ public final class SaltFlatWorldGen {
 
     public static final int NETHER_FLOOR_Y = 34;
 
+    public static int computeNetherSaltFloorY(int x, int z) {
+        double wave = Math.sin(x * 0.025D + Math.cos(z * 0.022D) * 1.4D)
+                + 0.45D * Math.cos(z * 0.028D - Math.sin(x * 0.018D));
+        double ridge = Math.abs(wave);
+        if (ridge >= 0.92D) {
+            double wallFactor = Math.min(1.0D, (ridge - 0.92D) / 0.35D);
+            return NETHER_FLOOR_Y + (int) Math.round(wallFactor * 44.0D);
+        }
+        return NETHER_FLOOR_Y;
+    }
+
     /**
      * Carves cavernous salt canyons with an extremely flat Salt Block floor at {@link #NETHER_FLOOR_Y}
      * and steep salt-faced canyon walls and ceiling inside {@link ModBiomes#NETHER_SALT_FLAT}.
      */
     public static void shapeNetherSaltFlatColumn(ChunkAccess chunk, int x, int z) {
-        double wave = Math.sin(x * 0.025D + Math.cos(z * 0.022D) * 1.4D)
-                + 0.45D * Math.cos(z * 0.028D - Math.sin(x * 0.018D));
-        double ridge = Math.abs(wave);
-        int floorTopY = NETHER_FLOOR_Y;
-        if (ridge >= 0.92D) {
-            double wallFactor = Math.min(1.0D, (ridge - 0.92D) / 0.35D);
-            floorTopY = NETHER_FLOOR_Y + (int) Math.round(wallFactor * 44.0D);
-        }
+        int floorTopY = computeNetherSaltFloorY(x, z);
         int ceilingY = 82 + (int) Math.round(6.0D * Math.sin(x * 0.03D + z * 0.03D));
 
         BlockState saltState = ModBlocks.SALT.get().defaultBlockState();

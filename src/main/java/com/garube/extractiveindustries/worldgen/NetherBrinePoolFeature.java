@@ -29,8 +29,9 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         RandomSource random = context.random();
-        int rx = 1 + random.nextInt(2);
-        int rz = 1 + random.nextInt(2);
+        int rx = 3 + random.nextInt(3);
+        int rz = 3 + random.nextInt(3);
+        int depth = 1 + random.nextInt(2);
         ChunkPos originChunk = new ChunkPos(surface);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
@@ -48,7 +49,8 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                 if (ground.isAir() || !ground.getFluidState().isEmpty()) {
                     return false;
                 }
-                if (!level.getBlockState(cursor.below()).blocksMotion()) {
+                cursor.set(surface.getX() + dx, surface.getY() - depth - 1, surface.getZ() + dz);
+                if (!level.getBlockState(cursor).blocksMotion()) {
                     return false;
                 }
             }
@@ -66,17 +68,22 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                 }
 
                 if (norm <= 1.0D) {
+                    int localDepth = norm <= 0.55D ? depth : 1;
                     cursor.set(surface.getX() + dx, surface.getY(), surface.getZ() + dz);
                     level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
-                    cursor.set(surface.getX() + dx, surface.getY() - 1, surface.getZ() + dz);
-                    level.setBlock(cursor, brineState, 2);
-                    cursor.set(surface.getX() + dx, surface.getY() - 2, surface.getZ() + dz);
+                    for (int dy = -1; dy >= -localDepth; dy--) {
+                        cursor.set(surface.getX() + dx, surface.getY() + dy, surface.getZ() + dz);
+                        level.setBlock(cursor, brineState, 2);
+                    }
+                    cursor.set(surface.getX() + dx, surface.getY() - localDepth - 1, surface.getZ() + dz);
                     level.setBlock(cursor, random.nextInt(4) == 0 ? alkaliSaltState : saltState, 2);
                 } else {
-                    cursor.set(surface.getX() + dx, surface.getY() - 1, surface.getZ() + dz);
-                    if (!level.getBlockState(cursor).is(ModBlocks.BRINE_BLOCK.get())) {
-                        BlockState rim = random.nextInt(5) < 2 ? alkaliSaltState : saltState;
-                        level.setBlock(cursor, rim, 2);
+                    for (int dy = -1; dy >= -depth; dy--) {
+                        cursor.set(surface.getX() + dx, surface.getY() + dy, surface.getZ() + dz);
+                        if (!level.getBlockState(cursor).is(ModBlocks.BRINE_BLOCK.get())) {
+                            BlockState rim = (dy == -1 && random.nextInt(5) < 2) ? alkaliSaltState : saltState;
+                            level.setBlock(cursor, rim, 2);
+                        }
                     }
                 }
             }
