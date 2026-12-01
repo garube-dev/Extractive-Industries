@@ -1,0 +1,948 @@
+package com.garube.extractiveindustries.gametest;
+
+import aztech.modern_industrialization.api.energy.CableTier;
+import aztech.modern_industrialization.api.energy.EnergyApi;
+import aztech.modern_industrialization.api.energy.MIEnergyStorage;
+import com.garube.extractiveindustries.Config;
+import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
+import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
+import com.garube.extractiveindustries.fluid.GasTooltips;
+import com.garube.extractiveindustries.menu.FluidPumpMenu;
+import com.garube.extractiveindustries.network.UpdateMachineConfigPayload;
+import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModMenus;
+import com.mojang.authlib.GameProfile;
+import io.netty.buffer.Unpooled;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.locale.Language;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.server.level.ClientInformation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.animal.Pig;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.neoforged.neoforge.network.connection.ConnectionType;
+import net.neoforged.neoforge.capabilities.Capabilities;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(ExtractiveIndustries.MODID)
+@PrefixGameTestTemplate(false)
+public final class FluidGameTests {
+    private FluidGameTests() {
+    }
+
+    public static void registerGameTests(RegisterGameTestsEvent event) {
+        event.register(FluidGameTests.class);
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 160)
+    public static void risingGasesFlowUpwards(GameTestHelper helper) {
+        for (int x = 0; x < 5; x++) {
+            for (int z = 0; z < 5; z++) {
+                helper.setBlock(new BlockPos(x, 5, z), Blocks.STONE);
+            }
+        }
+
+        BlockPos[] positions = {
+                new BlockPos(0, 2, 0),
+                new BlockPos(2, 2, 0),
+                new BlockPos(4, 2, 0),
+                new BlockPos(0, 2, 4),
+                new BlockPos(4, 2, 4)
+        };
+        LiquidBlock[] gasBlocks = {
+                ModBlocks.NATURAL_GAS_BLOCK.get(),
+                ModBlocks.HYDROGEN_BLOCK.get(),
+                ModBlocks.HELIUM_BLOCK.get(),
+                ModBlocks.NITROGEN_BLOCK.get(),
+                ModBlocks.AMMONIA_BLOCK.get()
+        };
+
+        for (int i = 0; i < gasBlocks.length; i++) {
+            helper.assertTrue(
+                    gasBlocks[i].fluid.getFluidType().isLighterThanAir(),
+                    "Expected rising gas " + gasBlocks[i] + " to be lighter than air"
+            );
+            helper.setBlock(positions[i], gasBlocks[i]);
+        }
+
+        helper.succeedWhen(() -> {
+            for (int i = 0; i < gasBlocks.length; i++) {
+                BlockPos above = positions[i].above(2);
+                BlockPos below = positions[i].below();
+                helper.assertTrue(
+                        helper.getBlockState(above).is(gasBlocks[i]),
+                        "Expected " + gasBlocks[i] + " to rise upwards to " + above
+                );
+                helper.assertTrue(
+                        helper.getBlockState(below).isAir(),
+                        "Expected " + gasBlocks[i] + " not to flow downwards into " + below
+                );
+            }
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 160)
+    public static void sinkingGasesFlowDownwards(GameTestHelper helper) {
+        BlockPos[] positions = {
+                new BlockPos(2, 4, 2)
+        };
+        LiquidBlock[] gasBlocks = {
+                ModBlocks.CARBON_MONOXIDE_BLOCK.get()
+        };
+
+        for (int i = 0; i < gasBlocks.length; i++) {
+            helper.assertTrue(
+                    !gasBlocks[i].fluid.getFluidType().isLighterThanAir(),
+                    "Expected sinking gas " + gasBlocks[i] + " to be heavier than air"
+            );
+            helper.setBlock(positions[i], gasBlocks[i]);
+        }
+
+        helper.succeedWhen(() -> {
+            for (int i = 0; i < gasBlocks.length; i++) {
+                BlockPos below = positions[i].below(2);
+                BlockPos above = positions[i].above();
+                helper.assertTrue(
+                        helper.getBlockState(below).is(gasBlocks[i]),
+                        "Expected " + gasBlocks[i] + " to sink downwards to " + below
+                );
+                helper.assertTrue(
+                        helper.getBlockState(above).isAir(),
+                        "Expected " + gasBlocks[i] + " not to rise upwards into " + above
+                );
+            }
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 200)
+    public static void crudeOilsFlowDownwards(GameTestHelper helper) {
+        BlockPos[] positions = {
+                new BlockPos(0, 4, 2),
+                new BlockPos(2, 4, 2),
+                new BlockPos(4, 4, 2)
+        };
+        LiquidBlock[] oilBlocks = {
+                ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get(),
+                ModBlocks.HEAVY_CRUDE_OIL_BLOCK.get(),
+                ModBlocks.SOUR_CRUDE_OIL_BLOCK.get()
+        };
+
+        for (int i = 0; i < oilBlocks.length; i++) {
+            helper.setBlock(positions[i], oilBlocks[i]);
+        }
+
+        helper.succeedWhen(() -> {
+            for (int i = 0; i < oilBlocks.length; i++) {
+                BlockPos below = positions[i].below(2);
+                BlockPos above = positions[i].above();
+                helper.assertTrue(
+                        helper.getBlockState(below).is(oilBlocks[i]),
+                        "Expected " + oilBlocks[i] + " to flow downwards to " + below
+                );
+                helper.assertTrue(
+                        helper.getBlockState(above).isAir(),
+                        "Expected " + oilBlocks[i] + " not to flow upwards into " + above
+                );
+            }
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 60)
+    public static void entitiesCannotSwimUpGases(GameTestHelper helper) {
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 5, z), Blocks.STONE);
+            }
+        }
+        for (int y = 2; y <= 4; y++) {
+            helper.setBlock(new BlockPos(2, y, 2), ModBlocks.HYDROGEN_BLOCK.get());
+        }
+
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 2.5F, 3.5F, 2.5F);
+        double spawnY = pig.getY();
+        helper.onEachTick(() -> {
+            pig.getJumpControl().jump();
+            helper.assertTrue(
+                    pig.getY() <= spawnY + 0.05D,
+                    "Entity should not swim upward in gas (spawnY=" + spawnY + ", y=" + pig.getY() + ")"
+            );
+        });
+
+        helper.succeedWhen(() -> helper.assertTrue(
+                pig.onGround() && pig.getY() < spawnY - 1.0D,
+                "Expected entity to fall to the floor inside gas instead of swimming up, y=" + pig.getY()
+        ));
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void carbonMonoxideAppliesMildNausea(GameTestHelper helper) {
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.CARBON_MONOXIDE_BLOCK.get());
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 2.5F, 2.0F, 2.5F);
+
+        helper.succeedWhen(() -> {
+            MobEffectInstance nausea = pig.getEffect(MobEffects.CONFUSION);
+            helper.assertTrue(nausea != null, "Expected entity inside carbon monoxide to receive nausea");
+            helper.assertTrue(nausea.getAmplifier() == 0, "Expected mild nausea (amplifier 0), got " + nausea.getAmplifier());
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 120)
+    public static void hydrogenSulfideSinksBurnsAndAppliesNauseaAndWither(GameTestHelper helper) {
+        LiquidBlock h2sBlock = ModBlocks.HYDROGEN_SULFIDE_BLOCK.get();
+        helper.assertTrue(
+                !h2sBlock.fluid.getFluidType().isLighterThanAir(),
+                "Expected hydrogen sulfide to be heavier than air"
+        );
+
+        // Floor for toxic effects + burn test
+        for (int x = 0; x <= 3; x++) {
+            for (int z = 0; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(2, 2, 2), h2sBlock);
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 2.5F, 2.0F, 2.5F);
+
+        // Flammability check with lava adjacent
+        BlockPos burnPos = new BlockPos(0, 2, 0);
+        helper.setBlock(burnPos, h2sBlock);
+        helper.setBlock(burnPos.east(), Blocks.LAVA);
+        boolean[] sawFire = {false};
+        helper.onEachTick(() -> {
+            if (helper.getBlockState(burnPos.above()).is(BlockTags.FIRE)) {
+                sawFire[0] = true;
+            }
+        });
+
+        // Sinking check
+        BlockPos sinkOrigin = new BlockPos(4, 4, 4);
+        helper.setBlock(sinkOrigin, h2sBlock);
+
+        helper.succeedWhen(() -> {
+            helper.assertTrue(pig.getEffect(MobEffects.CONFUSION) != null, "Expected hydrogen sulfide to inflict nausea");
+            helper.assertTrue(pig.getEffect(MobEffects.WITHER) != null, "Expected hydrogen sulfide to inflict wither");
+            helper.assertTrue(sawFire[0], "Expected hydrogen sulfide to catch fire when ignited");
+            helper.assertTrue(
+                    helper.getBlockState(burnPos).isAir(),
+                    "Expected ignited hydrogen sulfide block to burn up quickly"
+            );
+            helper.assertTrue(
+                    helper.getBlockState(sinkOrigin.below(2)).is(h2sBlock) && helper.getBlockState(sinkOrigin.above()).isAir(),
+                    "Expected hydrogen sulfide to sink downwards"
+            );
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 60)
+    public static void hydrogenSulfideCloudBurnsUpQuickly(GameTestHelper helper) {
+        CombustibleLiquidBlock h2sBlock = (CombustibleLiquidBlock) ModBlocks.HYDROGEN_SULFIDE_BLOCK.get();
+        // Enclosed stone basin so sinking gas stays contained while burning across layers
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                if (x == 0 || x == 4 || z == 0 || z == 4) {
+                    helper.setBlock(new BlockPos(x, 2, z), Blocks.STONE);
+                    helper.setBlock(new BlockPos(x, 3, z), Blocks.STONE);
+                }
+            }
+        }
+        for (int x = 1; x <= 3; x++) {
+            for (int y = 2; y <= 3; y++) {
+                for (int z = 1; z <= 3; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), h2sBlock);
+                }
+            }
+        }
+
+        BlockPos ignitionPos = new BlockPos(1, 3, 1);
+        helper.assertTrue(
+                h2sBlock.ignite(helper.getLevel(), helper.absolutePos(ignitionPos), null, true),
+                "Expected hydrogen sulfide cloud corner to ignite"
+        );
+        boolean[] sawFire = {false};
+        helper.onEachTick(() -> {
+            for (int x = 1; x <= 3 && !sawFire[0]; x++) {
+                for (int z = 1; z <= 3 && !sawFire[0]; z++) {
+                    if (helper.getBlockState(new BlockPos(x, 4, z)).is(BlockTags.FIRE)) {
+                        sawFire[0] = true;
+                    }
+                }
+            }
+        });
+
+        helper.runAfterDelay(40, () -> {
+            helper.assertTrue(sawFire[0], "Expected spreading fire above burning hydrogen sulfide cloud");
+            for (int x = 1; x <= 3; x++) {
+                for (int y = 2; y <= 4; y++) {
+                    for (int z = 1; z <= 3; z++) {
+                        BlockState state = helper.getBlockState(new BlockPos(x, y, z));
+                        helper.assertTrue(
+                                !state.is(h2sBlock) && !state.is(BlockTags.FIRE),
+                                "Expected hydrogen sulfide cloud and fire to burn up cleanly at " + x + "," + y + "," + z
+                                        + ", found " + state
+                        );
+                    }
+                }
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void oilsBurnWhenIgnited(GameTestHelper helper) {
+        BlockPos[] oilPositions = {
+                new BlockPos(0, 2, 2),
+                new BlockPos(2, 2, 2),
+                new BlockPos(4, 2, 2)
+        };
+        LiquidBlock[] oilBlocks = {
+                ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get(),
+                ModBlocks.HEAVY_CRUDE_OIL_BLOCK.get(),
+                ModBlocks.SOUR_CRUDE_OIL_BLOCK.get()
+        };
+
+        for (int i = 0; i < oilBlocks.length; i++) {
+            BlockPos pos = oilPositions[i];
+            helper.setBlock(pos.below(), Blocks.STONE);
+            helper.setBlock(pos, oilBlocks[i]);
+            BlockState oilState = helper.getBlockState(pos);
+            helper.assertTrue(
+                    oilState.isFlammable(helper.getLevel(), helper.absolutePos(pos), Direction.UP),
+                    "Expected oil block to be flammable: " + oilBlocks[i]
+            );
+            // Place lava next to each oil block to trigger ignition on top of the oil
+            helper.setBlock(pos.north(), Blocks.STONE);
+            helper.setBlock(pos.south(), Blocks.LAVA);
+        }
+
+        helper.succeedWhen(() -> {
+            for (BlockPos pos : oilPositions) {
+                helper.assertTrue(
+                        helper.getBlockState(pos.above()).is(BlockTags.FIRE),
+                        "Expected fire above burning oil at " + pos.above()
+                );
+            }
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void naturalGasExplodesWhenIgnited(GameTestHelper helper) {
+        assertGasExplodes(helper, ModBlocks.NATURAL_GAS_BLOCK.get());
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void hydrogenExplodesWhenIgnited(GameTestHelper helper) {
+        assertGasExplodes(helper, ModBlocks.HYDROGEN_BLOCK.get());
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void inertGasDoesNotExplode(GameTestHelper helper) {
+        BlockPos gasPos = new BlockPos(2, 3, 2);
+        BlockPos glassPos = new BlockPos(3, 3, 2);
+        helper.setBlock(new BlockPos(2, 4, 2), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 2, 2), Blocks.STONE);
+        helper.setBlock(glassPos, Blocks.GLASS);
+        helper.setBlock(gasPos, ModBlocks.HELIUM_BLOCK.get());
+        helper.setBlock(new BlockPos(1, 3, 2), Blocks.FIRE);
+
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(
+                    helper.getBlockState(glassPos).is(Blocks.GLASS),
+                    "Expected inert helium gas not to explode nearby glass"
+            );
+            helper.succeed();
+        });
+    }
+
+    private static void assertGasExplodes(GameTestHelper helper, LiquidBlock gasBlock) {
+        BlockPos[] cloudPositions = {
+                new BlockPos(2, 2, 2),
+                new BlockPos(2, 3, 2),
+                new BlockPos(2, 4, 2),
+                new BlockPos(3, 4, 2),
+                new BlockPos(4, 4, 2)
+        };
+        BlockPos glassPos = new BlockPos(3, 3, 2);
+        helper.setBlock(new BlockPos(1, 2, 2), Blocks.STONE);
+        helper.setBlock(glassPos, Blocks.GLASS);
+        for (BlockPos pos : cloudPositions) {
+            helper.setBlock(pos, gasBlock);
+        }
+        helper.setBlock(new BlockPos(1, 3, 2), Blocks.FIRE);
+
+        helper.runAfterDelay(5, () -> {
+            for (BlockPos pos : cloudPositions) {
+                helper.assertTrue(
+                        !helper.getBlockState(pos).is(gasBlock),
+                        "Expected explosive gas " + gasBlock + " at " + pos + " to disappear on detonation"
+                );
+            }
+            helper.assertTrue(
+                    !helper.getBlockState(glassPos).is(Blocks.GLASS),
+                    "Expected explosion from " + gasBlock + " to break adjacent glass"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void fluidPumpRequiresPower(GameTestHelper helper) {
+        BlockPos pumpPos = new BlockPos(2, 4, 2);
+        BlockPos oilPos = new BlockPos(2, 3, 2);
+        helper.setBlock(new BlockPos(2, 2, 2), Blocks.STONE);
+        helper.setBlock(oilPos, ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        helper.setBlock(pumpPos, ModBlocks.FLUID_PUMP.get());
+
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(
+                    helper.getBlockState(oilPos).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get()),
+                    "Expected unpowered pump not to drain oil"
+            );
+            FluidPumpBlockEntity pump = helper.getBlockEntity(pumpPos);
+            helper.assertTrue(pump.getCurrentPipeDepth() == 0, "Expected unpowered pump not to burrow");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 180)
+    public static void fluidPumpBurrowsDrainsAndStopsAtSolid(GameTestHelper helper) {
+        // Build a sealed 1-block-wide / 2-block-top basin over a solid stone floor at y=1
+        for (int x = 1; x <= 4; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        // Walls around basin so oil doesn't escape sideways
+        for (int y = 2; y <= 3; y++) {
+            helper.setBlock(new BlockPos(1, y, 2), Blocks.STONE);
+            helper.setBlock(new BlockPos(4, y, 2), Blocks.STONE);
+            helper.setBlock(new BlockPos(2, y, 1), Blocks.STONE);
+            helper.setBlock(new BlockPos(2, y, 3), Blocks.STONE);
+            helper.setBlock(new BlockPos(3, y, 1), Blocks.STONE);
+            helper.setBlock(new BlockPos(3, y, 3), Blocks.STONE);
+        }
+
+        // Oil at y=3 (2 sources) and y=2 (1 source), air gap at y=4, pump at y=5
+        helper.setBlock(new BlockPos(2, 3, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        helper.setBlock(new BlockPos(3, 3, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        helper.setBlock(new BlockPos(3, 2, 2), Blocks.STONE);
+
+        BlockPos pumpPos = new BlockPos(2, 5, 2);
+        helper.setBlock(pumpPos, ModBlocks.FLUID_PUMP.get());
+
+        // Power via Modern Industrialization's EnergyApi.SIDED capability (continuous cable feed)
+        BlockPos absPumpPos = helper.absolutePos(pumpPos);
+        MIEnergyStorage miEnergy = helper.getLevel().getCapability(EnergyApi.SIDED, absPumpPos, Direction.NORTH);
+        helper.assertTrue(miEnergy != null, "Expected Fluid Pump to expose MI EnergyApi.SIDED");
+        helper.assertTrue(miEnergy.canConnect(CableTier.LV), "Expected Fluid Pump to accept LV MI cables");
+        long accepted = miEnergy.receive(3_200L, false);
+        helper.assertTrue(accepted == FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU, "Expected max receive rate of 128 EU");
+        helper.onEachTick(() -> miEnergy.receive(FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU, false));
+
+        helper.succeedWhen(() -> {
+            // Pump should have extended pipe down to y=2 (depth=3: y=4, y=3, y=2) and stopped above stone at y=1
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(2, 4, 2)).is(ModBlocks.PUMP_PIPE.get())
+                            && helper.getBlockState(new BlockPos(2, 3, 2)).is(ModBlocks.PUMP_PIPE.get())
+                            && helper.getBlockState(new BlockPos(2, 2, 2)).is(ModBlocks.PUMP_PIPE.get()),
+                    "Expected pump pipe to burrow down through air and drained oil to y=2"
+            );
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(2, 1, 2)).is(Blocks.STONE),
+                    "Expected pump not to mine through solid stone at y=1"
+            );
+
+            IFluidHandler topHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absPumpPos, Direction.UP);
+            helper.assertTrue(topHandler != null, "Expected top face to expose FluidHandler capability");
+            FluidStack stored = topHandler.getFluidInTank(0);
+            helper.assertTrue(
+                    stored.getFluid().isSame(ModFluids.LIGHT_CRUDE_OIL.get()) && stored.getAmount() == 3_000,
+                    "Expected 3000mB of light crude oil in pump tank, got " + stored
+            );
+
+            // Top face should allow pipes to extract fluid and block filling from top
+            helper.assertTrue(
+                    topHandler.fill(new FluidStack(ModFluids.LIGHT_CRUDE_OIL.get(), 1000), IFluidHandler.FluidAction.SIMULATE) == 0,
+                    "Expected top face not to accept incoming fluid"
+            );
+            FluidStack extracted = topHandler.drain(1_000, IFluidHandler.FluidAction.EXECUTE);
+            helper.assertTrue(extracted.getAmount() == 1_000, "Expected pipe extraction of 1000mB from top face");
+
+            // Breaking pump should clean up the pipe column underneath
+            helper.setBlock(pumpPos, Blocks.AIR);
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(2, 4, 2)).isAir()
+                            && helper.getBlockState(new BlockPos(2, 3, 2)).isAir()
+                            && helper.getBlockState(new BlockPos(2, 2, 2)).isAir(),
+                    "Expected breaking pump to remove its pump pipe column"
+            );
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void bucketsExposeFluidCapability(GameTestHelper helper) {
+        for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+            assertBucketContains(helper, entry.bucket().get(), entry.source().get());
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 100)
+    public static void fluidsDoNotReplenishAndMatchLavaProperties(GameTestHelper helper) {
+        BlockPos probePos = helper.absolutePos(new BlockPos(2, 2, 2));
+        for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+            FluidType fluidType = entry.fluidType().get();
+            FluidState sourceState = entry.source().get().defaultFluidState();
+            helper.assertTrue(
+                    !fluidType.canConvertToSource(sourceState, helper.getLevel(), probePos)
+                            && !sourceState.canConvertToSource(helper.getLevel(), probePos),
+                    "Expected fluid not to convert to source: " + entry.name()
+            );
+            helper.assertTrue(
+                    !fluidType.canSwim(null),
+                    "Expected fluid not to allow water swimming: " + entry.name()
+            );
+            helper.assertTrue(
+                    fluidType.getBlockPathType(sourceState, helper.getLevel(), probePos, null, false) == PathType.LAVA,
+                    "Expected lava PathType for fluid: " + entry.name()
+            );
+        }
+
+        // Verify two adjacent sources with a 1-block gap never create a new middle source block
+        for (int x = 0; x < 5; x++) {
+            helper.setBlock(new BlockPos(x, 1, 1), Blocks.STONE);
+            helper.setBlock(new BlockPos(x, 1, 3), Blocks.STONE);
+            helper.setBlock(new BlockPos(x, 3, 3), Blocks.STONE);
+        }
+        // Light crude oil sources at (1,2,1) and (3,2,1)
+        helper.setBlock(new BlockPos(1, 2, 1), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        helper.setBlock(new BlockPos(3, 2, 1), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        // Hydrogen rising gas sources trapped under ceiling at (1,2,3) and (3,2,3)
+        helper.setBlock(new BlockPos(1, 2, 3), ModBlocks.HYDROGEN_BLOCK.get());
+        helper.setBlock(new BlockPos(3, 2, 3), ModBlocks.HYDROGEN_BLOCK.get());
+
+        helper.runAfterDelay(50, () -> {
+            FluidState oilMid = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(2, 2, 1)));
+            FluidState gasMid = helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(2, 2, 3)));
+            helper.assertTrue(!oilMid.isSource(), "Expected light crude oil gap not to become a source block");
+            helper.assertTrue(!gasMid.isSource(), "Expected hydrogen gap not to become a source block");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 140)
+    public static void oilsSpreadShortDistanceLikeLava(GameTestHelper helper) {
+        for (int x = 0; x < 5; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        for (int x = 0; x < 5; x++) {
+            helper.setBlock(new BlockPos(x, 2, 1), Blocks.STONE);
+            helper.setBlock(new BlockPos(x, 2, 3), Blocks.STONE);
+        }
+        helper.setBlock(new BlockPos(0, 2, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+
+        helper.runAfterDelay(90, () -> {
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(3, 2, 2)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get()),
+                    "Expected light crude oil to reach 3 blocks like lava"
+            );
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(4, 2, 2)).isAir(),
+                    "Expected light crude oil not to spread 4+ blocks like water"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40, batch = "configSpeed")
+    public static void pumpSpeedCanBeConfigured(GameTestHelper helper) {
+        int previousTicks = Config.PUMP_WORK_TICKS.getAsInt();
+        Config.PUMP_WORK_TICKS.set(2);
+
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        BlockPos pumpPos = new BlockPos(2, 4, 2);
+        helper.setBlock(pumpPos, ModBlocks.FLUID_PUMP.get());
+
+        BlockPos absPumpPos = helper.absolutePos(pumpPos);
+        MIEnergyStorage miEnergy = helper.getLevel().getCapability(EnergyApi.SIDED, absPumpPos, Direction.NORTH);
+        helper.assertTrue(miEnergy != null, "Expected Fluid Pump to expose MI EnergyApi.SIDED");
+        helper.onEachTick(() -> miEnergy.receive(FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU, false));
+
+        // With 2 ticks per action, extending to y=3 (2t), extending to y=2 (2t), and draining (2t) finishes within 10 ticks
+        helper.runAfterDelay(12, () -> {
+            try {
+                IFluidHandler topHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absPumpPos, Direction.UP);
+                helper.assertTrue(topHandler != null, "Expected FluidHandler on top of pump");
+                helper.assertTrue(
+                        topHandler.getFluidInTank(0).getAmount() == FluidType.BUCKET_VOLUME,
+                        "Expected configured faster pump (2 ticks/action) to drain 1000mB within 12 ticks, got "
+                                + topHandler.getFluidInTank(0)
+                );
+                helper.succeed();
+            } finally {
+                Config.PUMP_WORK_TICKS.set(previousTicks);
+            }
+        });
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 240)
+    public static void allGasesDoNotReplenishAndDrainLikeLava(GameTestHelper helper) {
+        // Test 2x2 infinite-source prevention across every gas (both sinking and ceiling-trapped rising gases)
+        var gases = ModFluids.entries().stream().filter(ModFluids.FluidEntry::gas).toList();
+        BlockPos[] gapCheckPositions = new BlockPos[gases.size()];
+        for (int i = 0; i < gases.size(); i++) {
+            ModFluids.FluidEntry entry = gases.get(i);
+            int baseX = (i % 4) * 3;
+            int baseZ = (i / 4) * 4;
+            int y = 2;
+            boolean lighter = entry.fluidType().get().isLighterThanAir();
+            for (int dx = 0; dx < 2; dx++) {
+                for (int dz = 0; dz < 2; dz++) {
+                    helper.setBlock(new BlockPos(baseX + dx, y - 1, baseZ + dz), Blocks.STONE);
+                    if (lighter) {
+                        helper.setBlock(new BlockPos(baseX + dx, y + 1, baseZ + dz), Blocks.STONE);
+                    }
+                }
+            }
+            // Border walls so gas stays inside its 2x2 chamber
+            for (int dx = -1; dx <= 2; dx++) {
+                for (int dz = -1; dz <= 2; dz++) {
+                    if (dx == -1 || dx == 2 || dz == -1 || dz == 2) {
+                        BlockPos wallPos = new BlockPos(baseX + dx, y, baseZ + dz);
+                        if (wallPos.getX() >= 0 && wallPos.getX() <= 12 && wallPos.getZ() >= 0 && wallPos.getZ() <= 12) {
+                            helper.setBlock(wallPos, Blocks.STONE);
+                        }
+                    }
+                }
+            }
+
+            Block gasBlock = entry.block().get();
+            helper.setBlock(new BlockPos(baseX, y, baseZ), gasBlock);
+            helper.setBlock(new BlockPos(baseX + 1, y, baseZ), gasBlock);
+            helper.setBlock(new BlockPos(baseX, y, baseZ + 1), gasBlock);
+            gapCheckPositions[i] = new BlockPos(baseX + 1, y, baseZ + 1);
+        }
+
+        // Also place a 2x2 source column of rising natural gas in an enclosed chamber (z=9..12, x=9..12)
+        for (int x = 8; x <= 12; x++) {
+            for (int z = 8; z <= 12; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
+                if (x == 8 || x == 12 || z == 8 || z == 12) {
+                    for (int y = 2; y <= 5; y++) {
+                        helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                    }
+                }
+            }
+        }
+        BlockPos[] plumeSources = {
+                new BlockPos(10, 2, 10),
+                new BlockPos(11, 2, 10),
+                new BlockPos(10, 2, 11),
+                new BlockPos(11, 2, 11)
+        };
+        for (BlockPos pos : plumeSources) {
+            helper.setBlock(pos, ModBlocks.NATURAL_GAS_BLOCK.get());
+        }
+
+        // Phase 1: verify 2x2 corners never convert to sources and plume reached y=5; then remove plume sources
+        helper.runAfterDelay(50, () -> {
+            for (int i = 0; i < gases.size(); i++) {
+                FluidState gapState = helper.getLevel().getFluidState(helper.absolutePos(gapCheckPositions[i]));
+                helper.assertTrue(
+                        !gapState.isSource(),
+                        "Expected 2x2 gas pool not to replenish source for " + gases.get(i).name()
+                );
+            }
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(10, 5, 10)).is(ModBlocks.NATURAL_GAS_BLOCK.get())
+                            && !helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(10, 5, 10))).isSource(),
+                    "Expected rising natural gas plume at y=5 to be flowing gas, not a replenished source"
+            );
+            for (BlockPos pos : plumeSources) {
+                helper.setBlock(pos, Blocks.AIR);
+            }
+        });
+
+        // Phase 2: after removing all source blocks, confirm flowing plume drains away without self-sustaining
+        helper.runAfterDelay(200, () -> {
+            for (int x = 9; x <= 11; x++) {
+                for (int y = 2; y <= 5; y++) {
+                    for (int z = 9; z <= 11; z++) {
+                        helper.assertTrue(
+                                helper.getBlockState(new BlockPos(x, y, z)).isAir(),
+                                "Expected rising gas plume to drain completely at " + x + "," + y + "," + z
+                                        + ", found " + helper.getBlockState(new BlockPos(x, y, z))
+                        );
+                    }
+                }
+            }
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void pumpGuiOpensSyncsEuAndAdjustsSpeed(GameTestHelper helper) {
+        for (int x = 1; x <= 3; x++) {
+            for (int z = 1; z <= 3; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+        helper.setBlock(new BlockPos(2, 2, 2), ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get());
+        BlockPos pumpPos = new BlockPos(2, 4, 2);
+        helper.setBlock(pumpPos, ModBlocks.FLUID_PUMP.get());
+
+        BlockPos absPumpPos = helper.absolutePos(pumpPos);
+        MIEnergyStorage miEnergy = helper.getLevel().getCapability(EnergyApi.SIDED, absPumpPos, Direction.NORTH);
+        helper.assertTrue(miEnergy != null, "Expected Fluid Pump to expose MI EnergyApi.SIDED");
+        long receivedEu = miEnergy.receive(1_024L, false);
+        helper.assertTrue(
+                receivedEu == FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU,
+                "Expected pump energy insert capped to " + FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU + ", got " + receivedEu
+        );
+
+        helper.useBlock(pumpPos, helper.makeMockPlayer(GameType.SURVIVAL));
+
+        FluidPumpBlockEntity pump = helper.getBlockEntity(pumpPos);
+        ServerPlayer player = new ServerPlayer(
+                helper.getLevel().getServer(),
+                helper.getLevel(),
+                new GameProfile(UUID.randomUUID(), "pump-gui-test"),
+                ClientInformation.createDefault()
+        );
+        player.setPos(absPumpPos.getX() + 0.5, absPumpPos.getY(), absPumpPos.getZ() + 0.5);
+
+        FluidPumpMenu pumpMenu = (FluidPumpMenu) pump.createMenu(1, player.getInventory(), player);
+        helper.assertTrue(pumpMenu != null && pumpMenu.stillValid(player), "Expected valid FluidPumpMenu");
+        player.containerMenu = pumpMenu;
+
+        RegistryFriendlyByteBuf buf = new RegistryFriendlyByteBuf(
+                Unpooled.buffer(), helper.getLevel().registryAccess(), ConnectionType.NEOFORGE
+        );
+        try {
+            pump.writeMenuData(buf);
+            FluidPumpMenu clientMenu = ModMenus.FLUID_PUMP.get().create(1, player.getInventory(), buf);
+            helper.assertTrue(
+                    clientMenu.getEuStored() == receivedEu
+                            && clientMenu.getMaxEuStored() == FluidPumpBlockEntity.ENERGY_CAPACITY_EU
+                            && clientMenu.getSpeedPercent() == 100,
+                    "Expected initial extra-data sync of EU buffer and speed on FluidPumpMenu, got "
+                            + clientMenu.getEuStored() + "/" + clientMenu.getMaxEuStored()
+                            + " speed=" + clientMenu.getSpeedPercent()
+            );
+        } finally {
+            buf.release();
+        }
+
+        helper.assertTrue(
+                pumpMenu.getEuStored() == receivedEu && pumpMenu.getMaxEuStored() == FluidPumpBlockEntity.ENERGY_CAPACITY_EU,
+                "Expected FluidPumpMenu to expose EU buffer values, got " + pumpMenu.getEuStored() + "/" + pumpMenu.getMaxEuStored()
+        );
+        helper.assertTrue(
+                UpdateMachineConfigPayload.applySettings(player, new UpdateMachineConfigPayload(absPumpPos, 1000, -1)),
+                "Expected server payload handler to apply Fluid Pump speed update"
+        );
+        helper.assertTrue(
+                pumpMenu.getSpeedPercent() == 1000 && pumpMenu.getEffectiveTicks() == 2,
+                "Expected pump speed update to set 1000% (2t/op), got "
+                        + pumpMenu.getSpeedPercent() + "% (" + pumpMenu.getEffectiveTicks() + "t)"
+        );
+
+        helper.onEachTick(() -> miEnergy.receive(FluidPumpBlockEntity.MAX_ENERGY_RECEIVE_EU, false));
+        helper.runAfterDelay(12, () -> {
+            helper.assertTrue(
+                    pumpMenu.getFluidAmount() == FluidType.BUCKET_VOLUME
+                            && pumpMenu.getStoredFluid() != null
+                            && pumpMenu.getStoredFluid().isSame(ModFluids.LIGHT_CRUDE_OIL.get()),
+                    "Expected 1000%-speed pump to drain 1000mB Light Crude Oil within 12 ticks, got "
+                            + pumpMenu.getFluidAmount() + "mB " + pumpMenu.getStoredFluid()
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 400)
+    public static void allGasesCauseDrowningLikeLiquids(GameTestHelper helper) {
+        // Enclosed chamber for lighter-than-air Natural Gas
+        buildSealedFluidBox(helper, 0, 5, 0, 5, ModBlocks.NATURAL_GAS_BLOCK.get());
+        // Enclosed chamber for heavier-than-air Carbon Monoxide
+        buildSealedFluidBox(helper, 7, 12, 7, 12, ModBlocks.CARBON_MONOXIDE_BLOCK.get());
+
+        Pig risingGasPig = helper.spawnWithNoFreeWill(EntityType.PIG, 2.5F, 2.0F, 2.5F);
+        Pig sinkingGasPig = helper.spawnWithNoFreeWill(EntityType.PIG, 9.5F, 2.0F, 9.5F);
+
+        for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+            if (entry.gas()) {
+                helper.assertTrue(
+                        entry.fluidType().get().canDrownIn(risingGasPig),
+                        "Expected gas fluid type " + entry.name() + " to allow drowning"
+                );
+            }
+        }
+
+        boolean[] sawRisingAirDrop = {false};
+        boolean[] sawSinkingAirDrop = {false};
+        helper.onEachTick(() -> {
+            if (risingGasPig.getAirSupply() < 285) {
+                sawRisingAirDrop[0] = true;
+            }
+            if (sinkingGasPig.getAirSupply() < 285) {
+                sawSinkingAirDrop[0] = true;
+            }
+        });
+
+        helper.succeedWhen(() -> {
+            helper.assertTrue(sawRisingAirDrop[0], "Expected air supply to drop in rising gas (natural_gas)");
+            helper.assertTrue(sawSinkingAirDrop[0], "Expected air supply to drop in sinking gas (carbon_monoxide)");
+            helper.assertTrue(
+                    risingGasPig.getHealth() < risingGasPig.getMaxHealth()
+                            && risingGasPig.getLastDamageSource() != null
+                            && risingGasPig.getLastDamageSource().is(DamageTypes.DROWN),
+                    "Expected entity submerged in gas to take drowning damage (health="
+                            + risingGasPig.getHealth() + "/" + risingGasPig.getMaxHealth() + ")"
+            );
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void gasTooltipsIncludeFlammableAndExplosiveTags(GameTestHelper helper) {
+        Language lang = Language.getInstance();
+        helper.assertTrue(
+                "Flammable".equals(lang.getOrDefault("tooltip.extractiveindustries.flammable")),
+                "Expected flammable tooltip translation"
+        );
+        helper.assertTrue(
+                "Explosive!".equals(lang.getOrDefault("tooltip.extractiveindustries.explosive")),
+                "Expected explosive tooltip translation"
+        );
+
+        for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+            List<Component> lines = new ArrayList<>();
+            GasTooltips.appendGasTooltips(new FluidStack(entry.source().get(), FluidType.BUCKET_VOLUME), lines);
+
+            if (!entry.gas()) {
+                helper.assertTrue(lines.isEmpty(), "Expected no gas tooltips for liquid " + entry.name());
+                continue;
+            }
+
+            Block block = entry.block().get();
+            boolean explosive = block instanceof CombustibleLiquidBlock comb && comb.getCombustion().isExplosive();
+            boolean flammableOnly = block instanceof CombustibleLiquidBlock comb
+                    && comb.getCombustion().isFlammable() && !explosive;
+
+            Component flammableLine = findTooltipKey(lines, "tooltip.extractiveindustries.flammable");
+            Component explosiveLine = findTooltipKey(lines, "tooltip.extractiveindustries.explosive");
+
+            if (explosive) {
+                helper.assertTrue(
+                        explosiveLine != null
+                                && explosiveLine.getStyle().isBold()
+                                && ChatFormatting.RED.getColor().equals(explosiveLine.getStyle().getColor() != null
+                                        ? explosiveLine.getStyle().getColor().getValue() : null),
+                        "Expected bold red Explosive! tooltip on " + entry.name()
+                );
+                helper.assertTrue(flammableLine == null, "Expected Explosive! rather than Flammable on " + entry.name());
+            } else if (flammableOnly) {
+                helper.assertTrue(
+                        flammableLine != null
+                                && flammableLine.getStyle().isBold()
+                                && flammableLine.getStyle().getColor() != null
+                                && flammableLine.getStyle().getColor().getValue() == GasTooltips.FLAMMABLE_ORANGE_RGB,
+                        "Expected bold orange Flammable tooltip on " + entry.name()
+                );
+                helper.assertTrue(explosiveLine == null, "Unexpected Explosive! tooltip on non-explosive " + entry.name());
+            } else {
+                helper.assertTrue(
+                        flammableLine == null && explosiveLine == null,
+                        "Expected no combustion tooltip on non-combustible gas " + entry.name()
+                );
+            }
+        }
+        helper.succeed();
+    }
+
+    private static void buildSealedFluidBox(
+            GameTestHelper helper,
+            int minX,
+            int maxX,
+            int minZ,
+            int maxZ,
+            Block fluidBlock
+    ) {
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = minZ; z <= maxZ; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+                helper.setBlock(new BlockPos(x, 5, z), Blocks.STONE);
+                boolean wall = x == minX || x == maxX || z == minZ || z == maxZ;
+                for (int y = 2; y <= 4; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), wall ? Blocks.STONE : fluidBlock);
+                }
+            }
+        }
+    }
+
+    private static Component findTooltipKey(List<Component> lines, String key) {
+        for (Component line : lines) {
+            if (line.getContents() instanceof TranslatableContents tc && key.equals(tc.getKey())) {
+                return line;
+            }
+        }
+        return null;
+    }
+
+    private static void assertBucketContains(GameTestHelper helper, Item bucket, Fluid expectedFluid) {
+        ItemStack stack = new ItemStack(bucket);
+        IFluidHandlerItem handler = stack.getCapability(Capabilities.FluidHandler.ITEM);
+        helper.assertTrue(handler != null, "Missing FluidHandler capability on " + bucket);
+        FluidStack fluidInTank = handler.getFluidInTank(0);
+        helper.assertTrue(
+                fluidInTank.getFluid().isSame(expectedFluid) && fluidInTank.getAmount() == FluidType.BUCKET_VOLUME,
+                "Expected 1000mB of " + expectedFluid + " in " + bucket + ", got " + fluidInTank
+        );
+    }
+}

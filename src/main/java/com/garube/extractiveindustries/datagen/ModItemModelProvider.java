@@ -1,0 +1,32 @@
+package com.garube.extractiveindustries.datagen;
+
+import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.registry.ModFluids;
+import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
+import net.neoforged.neoforge.client.model.generators.ModelFile;
+import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
+import net.neoforged.neoforge.common.data.ExistingFileHelper;
+
+public class ModItemModelProvider extends ItemModelProvider {
+    private static final ModelFile BUCKET_PARENT = new ModelFile.UncheckedModelFile("neoforge:item/bucket_drip");
+
+    public ModItemModelProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
+        super(output, ExtractiveIndustries.MODID, existingFileHelper);
+    }
+
+    @Override
+    protected void registerModels() {
+        for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+            withExistingParent(entry.name() + "_bucket", BUCKET_PARENT.getLocation())
+                    .customLoader(DynamicFluidContainerModelBuilder::begin)
+                    .fluid(entry.source().get())
+                    .coverIsMask(true)
+                    .flipGas(entry.gas())
+                    .applyTint(true);
+        }
+
+        withExistingParent("rubber_sapling", mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/rubber_sapling"));
+    }
+}

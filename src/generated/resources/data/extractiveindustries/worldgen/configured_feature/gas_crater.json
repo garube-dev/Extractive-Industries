@@ -1,0 +1,15 @@
+{
+  "type": "extractiveindustries:gas_crater",
+  "config": {
+    "fluid_block": {
+      "Name": "extractiveindustries:natural_gas",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "max_radius_xz": 19,
+    "max_radius_y": 11,
+    "min_radius_xz": 13,
+    "min_radius_y": 7
+  }
+}

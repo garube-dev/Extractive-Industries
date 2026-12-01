@@ -1,0 +1,15 @@
+{
+  "values": [
+    "extractiveindustries:spodumene",
+    "extractiveindustries:phosphorate",
+    "extractiveindustries:gypsum",
+    "extractiveindustries:salt",
+    "extractiveindustries:alkali_salt",
+    "extractiveindustries:fluid_pump",
+    "extractiveindustries:well_driller",
+    "extractiveindustries:pump_pipe",
+    "extractiveindustries:quarry",
+    "extractiveindustries:tunnel_borer",
+    "extractiveindustries:quarry_frame"
+  ]
+}

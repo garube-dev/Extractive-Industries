@@ -1,0 +1,15 @@
+{
+  "type": "extractiveindustries:fluid_pocket",
+  "config": {
+    "fluid_block": {
+      "Name": "extractiveindustries:hydrogen_sulfide",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "max_radius_xz": 12,
+    "max_radius_y": 7,
+    "min_radius_xz": 7,
+    "min_radius_y": 4
+  }
+}

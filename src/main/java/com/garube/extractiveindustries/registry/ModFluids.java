@@ -1,0 +1,245 @@
+package com.garube.extractiveindustries.registry;
+
+import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.fluid.CustomFluidType;
+import com.garube.extractiveindustries.fluid.FiniteLavaFlowingFluid;
+import com.garube.extractiveindustries.fluid.GasFlowingFluid;
+import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.item.BucketItem;
+import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.material.FlowingFluid;
+import net.minecraft.world.level.material.Fluid;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.fluids.BaseFlowingFluid;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public final class ModFluids {
+    public static final DeferredRegister<Fluid> FLUIDS =
+            DeferredRegister.create(Registries.FLUID, ExtractiveIndustries.MODID);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> LIGHT_CRUDE_OIL =
+            registerLiquidSource("light_crude_oil", ModFluids::lightCrudeOilProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_LIGHT_CRUDE_OIL =
+            registerLiquidFlowing("flowing_light_crude_oil", ModFluids::lightCrudeOilProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HEAVY_CRUDE_OIL =
+            registerLiquidSource("heavy_crude_oil", ModFluids::heavyCrudeOilProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HEAVY_CRUDE_OIL =
+            registerLiquidFlowing("flowing_heavy_crude_oil", ModFluids::heavyCrudeOilProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> SOUR_CRUDE_OIL =
+            registerLiquidSource("sour_crude_oil", ModFluids::sourCrudeOilProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_SOUR_CRUDE_OIL =
+            registerLiquidFlowing("flowing_sour_crude_oil", ModFluids::sourCrudeOilProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> BRINE =
+            registerLiquidSource("brine", ModFluids::brineProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_BRINE =
+            registerLiquidFlowing("flowing_brine", ModFluids::brineProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> ETHANOL =
+            registerLiquidSource("ethanol", ModFluids::ethanolProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ETHANOL =
+            registerLiquidFlowing("flowing_ethanol", ModFluids::ethanolProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> NATURAL_GAS =
+            registerGasSource("natural_gas", ModFluids::naturalGasProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NATURAL_GAS =
+            registerGasFlowing("flowing_natural_gas", ModFluids::naturalGasProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HYDROGEN =
+            registerGasSource("hydrogen", ModFluids::hydrogenProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HYDROGEN =
+            registerGasFlowing("flowing_hydrogen", ModFluids::hydrogenProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HELIUM =
+            registerGasSource("helium", ModFluids::heliumProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HELIUM =
+            registerGasFlowing("flowing_helium", ModFluids::heliumProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> NITROGEN =
+            registerGasSource("nitrogen", ModFluids::nitrogenProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NITROGEN =
+            registerGasFlowing("flowing_nitrogen", ModFluids::nitrogenProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> CARBON_MONOXIDE =
+            registerLiquidSource("carbon_monoxide", ModFluids::carbonMonoxideProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_CARBON_MONOXIDE =
+            registerLiquidFlowing("flowing_carbon_monoxide", ModFluids::carbonMonoxideProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> AMMONIA =
+            registerGasSource("ammonia", ModFluids::ammoniaProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_AMMONIA =
+            registerGasFlowing("flowing_ammonia", ModFluids::ammoniaProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HYDROGEN_SULFIDE =
+            registerLiquidSource("hydrogen_sulfide", ModFluids::hydrogenSulfideProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HYDROGEN_SULFIDE =
+            registerLiquidFlowing("flowing_hydrogen_sulfide", ModFluids::hydrogenSulfideProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> STEAM =
+            registerGasSource("steam", ModFluids::steamProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_STEAM =
+            registerGasFlowing("flowing_steam", ModFluids::steamProperties);
+
+    public record FluidEntry(
+            String name,
+            DeferredHolder<Fluid, FlowingFluid> source,
+            DeferredHolder<Fluid, FlowingFluid> flowing,
+            Supplier<CustomFluidType> fluidType,
+            Supplier<LiquidBlock> block,
+            Supplier<BucketItem> bucket,
+            boolean gas
+    ) {
+    }
+
+    public static List<FluidEntry> entries() {
+        return List.of(
+                new FluidEntry("light_crude_oil", LIGHT_CRUDE_OIL, FLOWING_LIGHT_CRUDE_OIL,
+                        ModFluidTypes.LIGHT_CRUDE_OIL, ModBlocks.LIGHT_CRUDE_OIL_BLOCK, ModItems.LIGHT_CRUDE_OIL_BUCKET, false),
+                new FluidEntry("heavy_crude_oil", HEAVY_CRUDE_OIL, FLOWING_HEAVY_CRUDE_OIL,
+                        ModFluidTypes.HEAVY_CRUDE_OIL, ModBlocks.HEAVY_CRUDE_OIL_BLOCK, ModItems.HEAVY_CRUDE_OIL_BUCKET, false),
+                new FluidEntry("sour_crude_oil", SOUR_CRUDE_OIL, FLOWING_SOUR_CRUDE_OIL,
+                        ModFluidTypes.SOUR_CRUDE_OIL, ModBlocks.SOUR_CRUDE_OIL_BLOCK, ModItems.SOUR_CRUDE_OIL_BUCKET, false),
+                new FluidEntry("brine", BRINE, FLOWING_BRINE,
+                        ModFluidTypes.BRINE, ModBlocks.BRINE_BLOCK, ModItems.BRINE_BUCKET, false),
+                new FluidEntry("ethanol", ETHANOL, FLOWING_ETHANOL,
+                        ModFluidTypes.ETHANOL, ModBlocks.ETHANOL_BLOCK, ModItems.ETHANOL_BUCKET, false),
+                new FluidEntry("natural_gas", NATURAL_GAS, FLOWING_NATURAL_GAS,
+                        ModFluidTypes.NATURAL_GAS, ModBlocks.NATURAL_GAS_BLOCK, ModItems.NATURAL_GAS_BUCKET, true),
+                new FluidEntry("hydrogen", HYDROGEN, FLOWING_HYDROGEN,
+                        ModFluidTypes.HYDROGEN, ModBlocks.HYDROGEN_BLOCK, ModItems.HYDROGEN_BUCKET, true),
+                new FluidEntry("helium", HELIUM, FLOWING_HELIUM,
+                        ModFluidTypes.HELIUM, ModBlocks.HELIUM_BLOCK, ModItems.HELIUM_BUCKET, true),
+                new FluidEntry("nitrogen", NITROGEN, FLOWING_NITROGEN,
+                        ModFluidTypes.NITROGEN, ModBlocks.NITROGEN_BLOCK, ModItems.NITROGEN_BUCKET, true),
+                new FluidEntry("carbon_monoxide", CARBON_MONOXIDE, FLOWING_CARBON_MONOXIDE,
+                        ModFluidTypes.CARBON_MONOXIDE, ModBlocks.CARBON_MONOXIDE_BLOCK, ModItems.CARBON_MONOXIDE_BUCKET, true),
+                new FluidEntry("ammonia", AMMONIA, FLOWING_AMMONIA,
+                        ModFluidTypes.AMMONIA, ModBlocks.AMMONIA_BLOCK, ModItems.AMMONIA_BUCKET, true),
+                new FluidEntry("hydrogen_sulfide", HYDROGEN_SULFIDE, FLOWING_HYDROGEN_SULFIDE,
+                        ModFluidTypes.HYDROGEN_SULFIDE, ModBlocks.HYDROGEN_SULFIDE_BLOCK, ModItems.HYDROGEN_SULFIDE_BUCKET, true),
+                new FluidEntry("steam", STEAM, FLOWING_STEAM,
+                        ModFluidTypes.STEAM, ModBlocks.STEAM_BLOCK, ModItems.STEAM_BUCKET, true)
+        );
+    }
+
+    private static DeferredHolder<Fluid, FlowingFluid> registerLiquidSource(
+            String name, Supplier<BaseFlowingFluid.Properties> props
+    ) {
+        return FLUIDS.register(name, () -> new FiniteLavaFlowingFluid.Source(props.get()));
+    }
+
+    private static DeferredHolder<Fluid, FlowingFluid> registerLiquidFlowing(
+            String name, Supplier<BaseFlowingFluid.Properties> props
+    ) {
+        return FLUIDS.register(name, () -> new FiniteLavaFlowingFluid.Flowing(props.get()));
+    }
+
+    private static DeferredHolder<Fluid, FlowingFluid> registerGasSource(
+            String name, Supplier<BaseFlowingFluid.Properties> props
+    ) {
+        return FLUIDS.register(name, () -> new GasFlowingFluid.Source(props.get()));
+    }
+
+    private static DeferredHolder<Fluid, FlowingFluid> registerGasFlowing(
+            String name, Supplier<BaseFlowingFluid.Properties> props
+    ) {
+        return FLUIDS.register(name, () -> new GasFlowingFluid.Flowing(props.get()));
+    }
+
+    private static BaseFlowingFluid.Properties fluidProperties(
+            Supplier<? extends net.neoforged.neoforge.fluids.FluidType> fluidType,
+            Supplier<? extends Fluid> source,
+            Supplier<? extends Fluid> flowing,
+            Supplier<? extends LiquidBlock> block,
+            Supplier<? extends BucketItem> bucket,
+            int slopeFindDistance,
+            int levelDecreasePerBlock,
+            int tickRate,
+            float explosionResistance
+    ) {
+        return new BaseFlowingFluid.Properties(fluidType, source, flowing)
+                .slopeFindDistance(slopeFindDistance)
+                .levelDecreasePerBlock(levelDecreasePerBlock)
+                .tickRate(tickRate)
+                .explosionResistance(explosionResistance)
+                .block(block)
+                .bucket(bucket);
+    }
+
+    private static BaseFlowingFluid.Properties lightCrudeOilProperties() {
+        return fluidProperties(ModFluidTypes.LIGHT_CRUDE_OIL, LIGHT_CRUDE_OIL, FLOWING_LIGHT_CRUDE_OIL,
+                ModBlocks.LIGHT_CRUDE_OIL_BLOCK, ModItems.LIGHT_CRUDE_OIL_BUCKET, 2, 2, 20, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties heavyCrudeOilProperties() {
+        return fluidProperties(ModFluidTypes.HEAVY_CRUDE_OIL, HEAVY_CRUDE_OIL, FLOWING_HEAVY_CRUDE_OIL,
+                ModBlocks.HEAVY_CRUDE_OIL_BLOCK, ModItems.HEAVY_CRUDE_OIL_BUCKET, 2, 2, 30, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties sourCrudeOilProperties() {
+        return fluidProperties(ModFluidTypes.SOUR_CRUDE_OIL, SOUR_CRUDE_OIL, FLOWING_SOUR_CRUDE_OIL,
+                ModBlocks.SOUR_CRUDE_OIL_BLOCK, ModItems.SOUR_CRUDE_OIL_BUCKET, 2, 2, 25, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties brineProperties() {
+        return fluidProperties(ModFluidTypes.BRINE, BRINE, FLOWING_BRINE,
+                ModBlocks.BRINE_BLOCK, ModItems.BRINE_BUCKET, 2, 2, 20, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties naturalGasProperties() {
+        return fluidProperties(ModFluidTypes.NATURAL_GAS, NATURAL_GAS, FLOWING_NATURAL_GAS,
+                ModBlocks.NATURAL_GAS_BLOCK, ModItems.NATURAL_GAS_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties hydrogenProperties() {
+        return fluidProperties(ModFluidTypes.HYDROGEN, HYDROGEN, FLOWING_HYDROGEN,
+                ModBlocks.HYDROGEN_BLOCK, ModItems.HYDROGEN_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties heliumProperties() {
+        return fluidProperties(ModFluidTypes.HELIUM, HELIUM, FLOWING_HELIUM,
+                ModBlocks.HELIUM_BLOCK, ModItems.HELIUM_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties nitrogenProperties() {
+        return fluidProperties(ModFluidTypes.NITROGEN, NITROGEN, FLOWING_NITROGEN,
+                ModBlocks.NITROGEN_BLOCK, ModItems.NITROGEN_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties carbonMonoxideProperties() {
+        return fluidProperties(ModFluidTypes.CARBON_MONOXIDE, CARBON_MONOXIDE, FLOWING_CARBON_MONOXIDE,
+                ModBlocks.CARBON_MONOXIDE_BLOCK, ModItems.CARBON_MONOXIDE_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties ammoniaProperties() {
+        return fluidProperties(ModFluidTypes.AMMONIA, AMMONIA, FLOWING_AMMONIA,
+                ModBlocks.AMMONIA_BLOCK, ModItems.AMMONIA_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties hydrogenSulfideProperties() {
+        return fluidProperties(ModFluidTypes.HYDROGEN_SULFIDE, HYDROGEN_SULFIDE, FLOWING_HYDROGEN_SULFIDE,
+                ModBlocks.HYDROGEN_SULFIDE_BLOCK, ModItems.HYDROGEN_SULFIDE_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties ethanolProperties() {
+        return fluidProperties(ModFluidTypes.ETHANOL, ETHANOL, FLOWING_ETHANOL,
+                ModBlocks.ETHANOL_BLOCK, ModItems.ETHANOL_BUCKET, 3, 2, 12, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties steamProperties() {
+        return fluidProperties(ModFluidTypes.STEAM, STEAM, FLOWING_STEAM,
+                ModBlocks.STEAM_BLOCK, ModItems.STEAM_BUCKET, 2, 2, 8, 0.0F);
+    }
+
+    private ModFluids() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        FLUIDS.register(modEventBus);
+    }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "extractiveindustries:block/well_driller_bottom",
+    "side": "extractiveindustries:block/well_driller_side",
+    "top": "extractiveindustries:block/well_driller_top"
+  }
+}

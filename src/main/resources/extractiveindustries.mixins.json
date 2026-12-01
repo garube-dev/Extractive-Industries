@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "com.garube.extractiveindustries.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "LivingEntityMixin",
+    "MultiNoiseBiomeSourceParameterListMixin",
+    "SurfaceSystemMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

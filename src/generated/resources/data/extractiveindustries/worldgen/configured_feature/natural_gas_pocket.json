@@ -1,0 +1,30 @@
+{
+  "type": "extractiveindustries:fluid_pocket",
+  "config": {
+    "fluid_block": {
+      "Name": "extractiveindustries:natural_gas",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "max_radius_xz": 22,
+    "max_radius_y": 15,
+    "min_radius_xz": 15,
+    "min_radius_y": 10,
+    "satellite": {
+      "chance": 0.2,
+      "fluid_block": {
+        "Name": "extractiveindustries:helium",
+        "Properties": {
+          "level": "0"
+        }
+      },
+      "max_gap": 6,
+      "max_radius_xz": 5,
+      "max_radius_y": 4,
+      "min_gap": 2,
+      "min_radius_xz": 3,
+      "min_radius_y": 2
+    }
+  }
+}

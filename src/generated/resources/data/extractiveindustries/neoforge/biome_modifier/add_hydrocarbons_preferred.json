@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#extractiveindustries:preferred_hydrocarbon_biomes",
+  "features": [
+    "extractiveindustries:natural_gas_pocket_preferred",
+    "extractiveindustries:light_crude_oil_pocket_preferred",
+    "extractiveindustries:sour_crude_oil_pocket_preferred",
+    "extractiveindustries:heavy_crude_oil_pocket_preferred",
+    "extractiveindustries:deep_light_oil_gas_preferred",
+    "extractiveindustries:deep_sour_oil_gas_preferred",
+    "extractiveindustries:deep_heavy_oil_gas_preferred"
+  ],
+  "step": "underground_ores"
+}

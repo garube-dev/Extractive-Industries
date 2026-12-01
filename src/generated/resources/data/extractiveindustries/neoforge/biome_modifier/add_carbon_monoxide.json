@@ -1,0 +1,9 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "extractiveindustries:carbon_monoxide_cave",
+    "extractiveindustries:carbon_monoxide_mineshaft"
+  ],
+  "step": "underground_decoration"
+}

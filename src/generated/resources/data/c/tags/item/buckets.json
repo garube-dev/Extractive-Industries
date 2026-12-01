@@ -1,0 +1,15 @@
+{
+  "values": [
+    "extractiveindustries:light_crude_oil_bucket",
+    "extractiveindustries:heavy_crude_oil_bucket",
+    "extractiveindustries:sour_crude_oil_bucket",
+    "extractiveindustries:brine_bucket",
+    "extractiveindustries:natural_gas_bucket",
+    "extractiveindustries:hydrogen_bucket",
+    "extractiveindustries:helium_bucket",
+    "extractiveindustries:nitrogen_bucket",
+    "extractiveindustries:carbon_monoxide_bucket",
+    "extractiveindustries:ammonia_bucket",
+    "extractiveindustries:hydrogen_sulfide_bucket"
+  ]
+}

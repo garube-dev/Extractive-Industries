@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "extractiveindustries:light_crude_oil_spring",
+    "extractiveindustries:sour_crude_oil_spring",
+    "extractiveindustries:heavy_crude_oil_spring",
+    "extractiveindustries:gas_crater"
+  ],
+  "step": "lakes"
+}
