@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "extractiveindustries:block/tunnel_borer",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "extractiveindustries:block/tunnel_borer"
+    },
+    "facing=south": {
+      "model": "extractiveindustries:block/tunnel_borer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "extractiveindustries:block/tunnel_borer",
+      "y": 270
+    }
+  }
+}

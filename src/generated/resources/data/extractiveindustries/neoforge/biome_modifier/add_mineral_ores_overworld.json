@@ -1,0 +1,11 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "extractiveindustries:tar_sand_overworld",
+    "extractiveindustries:spodumene_overworld",
+    "extractiveindustries:phosphorate_overworld",
+    "extractiveindustries:gypsum_overworld"
+  ],
+  "step": "underground_ores"
+}

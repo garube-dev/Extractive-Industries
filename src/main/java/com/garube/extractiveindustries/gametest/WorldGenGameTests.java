@@ -1,0 +1,733 @@
+package com.garube.extractiveindustries.gametest;
+
+import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.datagen.ModBiomeTagsProvider;
+import com.garube.extractiveindustries.datagen.ModWorldGenProvider;
+import com.garube.extractiveindustries.registry.ModBiomes;
+import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModFeatures;
+import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.worldgen.FluidPocketConfiguration;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterLists;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.neoforged.neoforge.common.Tags;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+
+import java.util.Optional;
+
+@GameTestHolder(ExtractiveIndustries.MODID)
+@PrefixGameTestTemplate(false)
+public final class WorldGenGameTests {
+    private WorldGenGameTests() {
+    }
+
+    public static void registerGameTests(RegisterGameTestsEvent event) {
+        event.register(WorldGenGameTests.class);
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void worldgenRegistriesAndBiomesLoaded(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+
+        Registry<ConfiguredFeature<?, ?>> configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.NATURAL_GAS_POCKET_CF), "Missing natural gas pocket configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.LIGHT_CRUDE_OIL_POCKET_CF), "Missing light oil pocket configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.SOUR_CRUDE_OIL_POCKET_CF), "Missing sour oil pocket configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.HEAVY_CRUDE_OIL_POCKET_CF), "Missing heavy oil pocket configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.CARBON_MONOXIDE_CAVE_CF), "Missing CO cave configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.CARBON_MONOXIDE_MINESHAFT_CF), "Missing CO mineshaft configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.LIGHT_OIL_SPRING_CF), "Missing light oil spring configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.SOUR_OIL_SPRING_CF), "Missing sour oil spring configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.HEAVY_OIL_SPRING_CF), "Missing heavy oil spring configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.GAS_CRATER_CF), "Missing gas crater configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.HYDROGEN_SULFIDE_NETHER_CF), "Missing Nether H2S configured feature");
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.DEEP_LIGHT_OIL_GAS_RESERVOIR_CF), "Missing deep oil+gas reservoir configured feature");
+
+        var placed = access.registryOrThrow(Registries.PLACED_FEATURE);
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.NATURAL_GAS_PREFERRED_PF), "Missing preferred natural gas placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.CARBON_MONOXIDE_CAVE_PF), "Missing CO cave placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.CARBON_MONOXIDE_MINESHAFT_PF), "Missing CO mineshaft placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.LIGHT_OIL_SPRING_PF), "Missing light oil spring placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.GAS_CRATER_PF), "Missing gas crater placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.HYDROGEN_SULFIDE_NETHER_PF), "Missing Nether H2S placed feature");
+        helper.assertTrue(placed.containsKey(ModWorldGenProvider.DEEP_LIGHT_OIL_GAS_OVERWORLD_PF), "Missing deep oil+gas placed feature");
+
+        var biomeModifiers = access.registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROCARBONS_OVERWORLD), "Missing overworld biome modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROCARBONS_PREFERRED), "Missing preferred desert/tundra biome modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_CARBON_MONOXIDE_CAVES_AND_MINESHAFTS), "Missing CO cave/mineshaft biome modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_SURFACE_HYDROCARBONS_OVERWORLD), "Missing surface oil spring / gas crater biome modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROGEN_SULFIDE_NETHER), "Missing Nether H2S biome modifier");
+
+        Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        var preferredTag = biomes.getTag(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES).orElse(null);
+        helper.assertTrue(preferredTag != null, "Missing preferred_hydrocarbon_biomes tag");
+        helper.assertTrue(
+                biomes.getHolderOrThrow(Biomes.DESERT).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
+                "Expected desert in preferred_hydrocarbon_biomes"
+        );
+        helper.assertTrue(
+                biomes.getHolderOrThrow(Biomes.SNOWY_PLAINS).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.SNOWY_TAIGA).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.ICE_SPIKES).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
+                "Expected tundra biomes in preferred_hydrocarbon_biomes"
+        );
+        helper.assertTrue(
+                !biomes.getHolderOrThrow(Biomes.SNOWY_SLOPES).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES)
+                        && !biomes.getHolderOrThrow(Biomes.GROVE).is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
+                "Expected mountain snow slopes/groves not to force preferred natural gas pockets"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void fluidPocketFeaturePlacesSealedPocketAvoidingLava(GameTestHelper helper) {
+        for (int x = 0; x <= 12; x++) {
+            for (int y = 0; y <= 7; y++) {
+                for (int z = 0; z <= 12; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                }
+            }
+        }
+        // Place lava near edge to confirm pocket seals against hazards without exploding
+        BlockPos lavaPos = new BlockPos(9, 4, 6);
+        helper.setBlock(lavaPos, Blocks.LAVA);
+
+        ServerLevel level = helper.getLevel();
+        BlockPos absCenter = helper.absolutePos(new BlockPos(6, 4, 6));
+        FluidPocketConfiguration config = new FluidPocketConfiguration(
+                ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState(),
+                4, 4, 2, 2
+        );
+        boolean placed = ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                absCenter,
+                config
+        ));
+        helper.assertTrue(placed, "Expected FluidPocketFeature to place natural gas pocket in stone");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, 4, 6)).is(ModBlocks.NATURAL_GAS_BLOCK.get()),
+                "Expected natural gas at pocket center"
+        );
+        helper.assertTrue(helper.getBlockState(lavaPos).is(Blocks.LAVA), "Expected lava block to remain intact");
+        helper.assertTrue(
+                !helper.getBlockState(lavaPos.west()).is(ModBlocks.NATURAL_GAS_BLOCK.get()),
+                "Expected stone seal between natural gas pocket and lava"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void carbonMonoxideCaveFeaturePlacesOnCaveFloor(GameTestHelper helper) {
+        for (int x = 0; x <= 4; x++) {
+            for (int z = 0; z <= 4; z++) {
+                helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
+            }
+        }
+
+        ServerLevel level = helper.getLevel();
+        boolean placed = ModFeatures.CARBON_MONOXIDE_CAVE.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(2, 2, 2)),
+                NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(placed, "Expected CarbonMonoxideCaveFeature to place CO on cave floor");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(2, 2, 2)).is(ModBlocks.CARBON_MONOXIDE_BLOCK.get()),
+                "Expected carbon monoxide on cave floor"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void saltFlatBiomeAndBrineLakePlace(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+
+        // Confirm all 6 new mineral/terrain blocks and items are registered
+        helper.assertTrue(ModItems.TAR_SAND.get() != null && ModBlocks.TAR_SAND.get() != null, "Missing tar_sand");
+        helper.assertTrue(ModItems.SPODUMENE.get() != null && ModBlocks.SPODUMENE.get() != null, "Missing spodumene");
+        helper.assertTrue(ModItems.PHOSPHORATE.get() != null && ModBlocks.PHOSPHORATE.get() != null, "Missing phosphorate");
+        helper.assertTrue(ModItems.GYPSUM.get() != null && ModBlocks.GYPSUM.get() != null, "Missing gypsum");
+        helper.assertTrue(ModItems.SALT.get() != null && ModBlocks.SALT.get() != null, "Missing salt");
+        helper.assertTrue(ModItems.ALKALI_SALT.get() != null && ModBlocks.ALKALI_SALT.get() != null, "Missing alkali_salt");
+
+        Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        helper.assertTrue(biomes.containsKey(ModBiomes.SALT_FLAT), "Missing salt_flat biome");
+        var saltFlatHolder = biomes.getHolderOrThrow(ModBiomes.SALT_FLAT);
+        helper.assertTrue(saltFlatHolder.is(BiomeTags.IS_OVERWORLD), "Expected salt_flat in is_overworld");
+        helper.assertTrue(saltFlatHolder.is(Tags.Biomes.IS_HOT_OVERWORLD), "Expected salt_flat in is_hot/overworld");
+        helper.assertTrue(saltFlatHolder.is(Tags.Biomes.IS_DRY_OVERWORLD), "Expected salt_flat in is_dry/overworld");
+        helper.assertTrue(
+                saltFlatHolder.is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
+                "Expected salt_flat in preferred_hydrocarbon_biomes"
+        );
+
+        Registry<MultiNoiseBiomeSourceParameterList> paramLists =
+                access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST);
+        MultiNoiseBiomeSourceParameterList overworldParams =
+                paramLists.getOrThrow(MultiNoiseBiomeSourceParameterLists.OVERWORLD);
+        boolean injectedIntoOverworld = overworldParams.parameters().values().stream()
+                .anyMatch(pair -> pair.getSecond().is(ModBiomes.SALT_FLAT));
+        helper.assertTrue(injectedIntoOverworld, "Expected salt_flat biome injected into Overworld multi-noise parameters");
+
+        // Build a flat salt crust basin and place a brine lake on top
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                for (int y = 0; y <= 3; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), ModBlocks.SALT.get());
+                }
+            }
+        }
+
+        boolean placed = ModFeatures.BRINE_LAKE.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 4, 6)),
+                NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(placed, "Expected BrineLakeFeature to place a brine lake on flat salt crust");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, 3, 6)).is(ModBlocks.BRINE_BLOCK.get()),
+                "Expected brine block at lake center"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void oilSpringPlacesSurfaceSpringConduitAndPocket(GameTestHelper helper) {
+        int surfaceY = 45;
+        fillStoneMonolith(helper, surfaceY - 1);
+
+        ServerLevel level = helper.getLevel();
+        FluidPocketConfiguration config = new FluidPocketConfiguration(
+                ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get().defaultBlockState(),
+                4, 4, 2, 2
+        );
+        boolean placed = ModFeatures.OIL_SPRING.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, surfaceY, 6)),
+                config
+        ));
+        helper.assertTrue(placed, "Expected OilSpringFeature to place oil spring and pocket");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, surfaceY, 6)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get())
+                        && helper.getBlockState(new BlockPos(6, surfaceY - 1, 6)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get()),
+                "Expected oil spring pool/spout at surface origin"
+        );
+
+        int conduitDepth = 0;
+        for (int y = surfaceY - 1; y >= 1; y--) {
+            if (helper.getBlockState(new BlockPos(6, y, 6)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get())) {
+                conduitDepth++;
+            }
+        }
+        helper.assertTrue(conduitDepth >= 16, "Expected vertical oil conduit reaching deep oil pocket, depth=" + conduitDepth);
+
+        int undergroundOilCount = 0;
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 1; y <= surfaceY - 10; y++) {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get())) {
+                        undergroundOilCount++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(
+                undergroundOilCount >= 25,
+                "Expected oil spring conduit to feed underground oil pocket, count=" + undergroundOilCount
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void gasCraterPlacesCraterAndShaftToBottomOfGasVein(GameTestHelper helper) {
+        int surfaceY = 45;
+        fillStoneMonolith(helper, surfaceY - 1);
+
+        ServerLevel level = helper.getLevel();
+        FluidPocketConfiguration config = new FluidPocketConfiguration(
+                ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState(),
+                4, 4, 2, 2
+        );
+        boolean placed = ModFeatures.GAS_CRATER.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, surfaceY, 6)),
+                config
+        ));
+        helper.assertTrue(placed, "Expected GasCraterFeature to place crater, shaft, and gas vein");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, surfaceY - 1, 6)).isAir()
+                        && helper.getBlockState(new BlockPos(5, surfaceY - 1, 6)).isAir(),
+                "Expected carved crater bowl around surface origin"
+        );
+
+        int lowestGasY = Integer.MAX_VALUE;
+        int undergroundGasCount = 0;
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 1; y <= surfaceY - 10; y++) {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.NATURAL_GAS_BLOCK.get())) {
+                        undergroundGasCount++;
+                        if (y < lowestGasY) {
+                            lowestGasY = y;
+                        }
+                    }
+                }
+            }
+        }
+        helper.assertTrue(
+                undergroundGasCount >= 20,
+                "Expected underground natural gas vein around crater shaft, count=" + undergroundGasCount
+        );
+
+        for (int y = surfaceY - 1; y >= lowestGasY; y--) {
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(6, y, 6)).isAir(),
+                    "Expected open shaft down to bottom of gas vein (lowestGasY=" + lowestGasY + "), blocked at y=" + y
+            );
+        }
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                for (int y = surfaceY - 3; y <= surfaceY + 2; y++) {
+                    BlockState surfaceState = helper.getBlockState(new BlockPos(x, y, z));
+                    helper.assertTrue(
+                            !surfaceState.is(Blocks.SNOW)
+                                    && !surfaceState.is(Blocks.SNOW_BLOCK)
+                                    && !surfaceState.is(Blocks.POWDER_SNOW),
+                            "Expected gas crater surface to contain no snow at " + x + "," + y + "," + z
+                    );
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void netherHydrogenSulfideAndDeepOilGasReservoirPlace(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        // 1) Hydrogen sulfide pocket inside Netherrack
+        fillMonolith(helper, 8, Blocks.NETHERRACK);
+        FluidPocketConfiguration netherConfig = new FluidPocketConfiguration(
+                ModBlocks.HYDROGEN_SULFIDE_BLOCK.get().defaultBlockState(),
+                4, 4, 2, 2
+        );
+        boolean h2sPlaced = ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 4, 6)),
+                netherConfig
+        ));
+        helper.assertTrue(h2sPlaced, "Expected FluidPocketFeature to place hydrogen sulfide pocket in netherrack");
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(6, 4, 6)).is(ModBlocks.HYDROGEN_SULFIDE_BLOCK.get()),
+                "Expected hydrogen sulfide at Nether pocket center"
+        );
+
+        // 2) Deep cave-sized oil reservoir covered in a natural gas cap inside Deepslate
+        fillMonolith(helper, 12, Blocks.DEEPSLATE);
+        FluidPocketConfiguration deepConfig = new FluidPocketConfiguration(
+                ModBlocks.HEAVY_CRUDE_OIL_BLOCK.get().defaultBlockState(),
+                Optional.of(ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState()),
+                4, 4, 4, 4
+        );
+        boolean deepPlaced = ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 6, 6)),
+                deepConfig
+        ));
+        helper.assertTrue(deepPlaced, "Expected FluidPocketFeature to place deep gas-capped oil reservoir in deepslate");
+
+        int oilCount = 0;
+        int gasCapCount = 0;
+        int maxOilY = Integer.MIN_VALUE;
+        int minGasY = Integer.MAX_VALUE;
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 1; y <= 11; y++) {
+                    var state = helper.getBlockState(new BlockPos(x, y, z));
+                    if (state.is(ModBlocks.HEAVY_CRUDE_OIL_BLOCK.get())) {
+                        oilCount++;
+                        maxOilY = Math.max(maxOilY, y);
+                    } else if (state.is(ModBlocks.NATURAL_GAS_BLOCK.get())) {
+                        gasCapCount++;
+                        minGasY = Math.min(minGasY, y);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(oilCount >= 40, "Expected large oil body in deep reservoir, count=" + oilCount);
+        helper.assertTrue(gasCapCount >= 15, "Expected natural gas cap above deep oil reservoir, count=" + gasCapCount);
+        helper.assertTrue(minGasY > maxOilY, "Expected natural gas cap strictly above oil (minGasY=" + minGasY + ", maxOilY=" + maxOilY + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void enormousVeinsAndRareSurfaceVentsConfigured(GameTestHelper helper) {
+        var access = helper.getLevel().registryAccess();
+        Registry<ConfiguredFeature<?, ?>> configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var placedRegistry = access.registryOrThrow(Registries.PLACED_FEATURE);
+
+        FluidPocketConfiguration gasPocket = (FluidPocketConfiguration) configured
+                .getOrThrow(ModWorldGenProvider.NATURAL_GAS_POCKET_CF).config();
+        helper.assertTrue(gasPocket.minRadiusXZ() >= 15 && gasPocket.maxRadiusXZ() >= 20,
+                "Expected enormous natural gas XZ radii, got " + gasPocket.minRadiusXZ() + ".." + gasPocket.maxRadiusXZ());
+        helper.assertTrue(gasPocket.minRadiusY() >= 10 && gasPocket.maxRadiusY() >= 14,
+                "Expected enormous natural gas Y radii, got " + gasPocket.minRadiusY() + ".." + gasPocket.maxRadiusY());
+
+        for (var oilKey : new net.minecraft.resources.ResourceKey[]{
+                ModWorldGenProvider.LIGHT_CRUDE_OIL_POCKET_CF,
+                ModWorldGenProvider.SOUR_CRUDE_OIL_POCKET_CF,
+                ModWorldGenProvider.HEAVY_CRUDE_OIL_POCKET_CF
+        }) {
+            @SuppressWarnings("unchecked")
+            FluidPocketConfiguration oilPocket = (FluidPocketConfiguration) configured
+                    .getOrThrow((net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>>) oilKey).config();
+            helper.assertTrue(oilPocket.minRadiusXZ() >= 14 && oilPocket.maxRadiusXZ() >= 20,
+                    "Expected enormous crude oil XZ radii for " + oilKey.location() + ": " + oilPocket.minRadiusXZ() + ".." + oilPocket.maxRadiusXZ());
+            helper.assertTrue(oilPocket.minRadiusY() >= 8 && oilPocket.maxRadiusY() >= 12,
+                    "Expected enormous crude oil Y radii for " + oilKey.location() + ": " + oilPocket.minRadiusY() + ".." + oilPocket.maxRadiusY());
+        }
+
+        for (var deepKey : new net.minecraft.resources.ResourceKey[]{
+                ModWorldGenProvider.DEEP_LIGHT_OIL_GAS_RESERVOIR_CF,
+                ModWorldGenProvider.DEEP_SOUR_OIL_GAS_RESERVOIR_CF,
+                ModWorldGenProvider.DEEP_HEAVY_OIL_GAS_RESERVOIR_CF
+        }) {
+            @SuppressWarnings("unchecked")
+            FluidPocketConfiguration deepPocket = (FluidPocketConfiguration) configured
+                    .getOrThrow((net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>>) deepKey).config();
+            helper.assertTrue(deepPocket.minRadiusXZ() >= 17 && deepPocket.maxRadiusXZ() >= 20,
+                    "Expected enormous deep reservoir XZ radii for " + deepKey.location());
+            helper.assertTrue(deepPocket.minRadiusY() >= 11 && deepPocket.maxRadiusY() >= 14,
+                    "Expected enormous deep reservoir Y radii for " + deepKey.location());
+            helper.assertTrue(
+                    deepPocket.gasCapBlock().isPresent() && deepPocket.gasCapBlock().get().is(ModBlocks.NATURAL_GAS_BLOCK.get()),
+                    "Expected natural gas cap on mixed reservoir " + deepKey.location()
+            );
+        }
+
+        int naturalGasOverworldChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.NATURAL_GAS_OVERWORLD_PF));
+        int lightOilOverworldChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.LIGHT_OIL_OVERWORLD_PF));
+        int sourOilOverworldChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.SOUR_OIL_OVERWORLD_PF));
+        int heavyOilOverworldChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.HEAVY_OIL_OVERWORLD_PF));
+
+        int gasCraterChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.GAS_CRATER_PF));
+        int lightSpringChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.LIGHT_OIL_SPRING_PF));
+        int sourSpringChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.SOUR_OIL_SPRING_PF));
+        int heavySpringChance = extractRarityChance(placedRegistry.getOrThrow(ModWorldGenProvider.HEAVY_OIL_SPRING_PF));
+
+        helper.assertTrue(gasCraterChance >= 500 && gasCraterChance >= naturalGasOverworldChance * 10,
+                "Expected gas craters to be far rarer than gas pockets (crater=" + gasCraterChance + ", pocket=" + naturalGasOverworldChance + ")");
+        helper.assertTrue(lightSpringChance >= 700 && lightSpringChance >= lightOilOverworldChance * 10,
+                "Expected light oil springs far rarer than pockets (" + lightSpringChance + " vs " + lightOilOverworldChance + ")");
+        helper.assertTrue(sourSpringChance >= 800 && sourSpringChance >= sourOilOverworldChance * 10,
+                "Expected sour oil springs far rarer than pockets (" + sourSpringChance + " vs " + sourOilOverworldChance + ")");
+        helper.assertTrue(heavySpringChance >= 800 && heavySpringChance >= heavyOilOverworldChance * 10,
+                "Expected heavy oil springs far rarer than pockets (" + heavySpringChance + " vs " + heavyOilOverworldChance + ")");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void mixedAndOverlappingVeinsKeepOilBelowNaturalGas(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        fillMonolith(helper, 24, Blocks.DEEPSLATE);
+
+        FluidPocketConfiguration mixedConfig = new FluidPocketConfiguration(
+                ModBlocks.SOUR_CRUDE_OIL_BLOCK.get().defaultBlockState(),
+                Optional.of(ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState()),
+                5, 5, 6, 6
+        );
+        boolean mixedPlaced = ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 12, 6)),
+                mixedConfig
+        ));
+        helper.assertTrue(mixedPlaced, "Expected mixed oil+gas vein to place in deepslate");
+
+        int mixedOilCount = 0;
+        int mixedGasCount = 0;
+        int maxMixedOilY = Integer.MIN_VALUE;
+        int minMixedGasY = Integer.MAX_VALUE;
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 1; y <= 23; y++) {
+                    var state = helper.getBlockState(new BlockPos(x, y, z));
+                    if (state.is(ModBlocks.SOUR_CRUDE_OIL_BLOCK.get())) {
+                        mixedOilCount++;
+                        maxMixedOilY = Math.max(maxMixedOilY, y);
+                    } else if (state.is(ModBlocks.NATURAL_GAS_BLOCK.get())) {
+                        mixedGasCount++;
+                        minMixedGasY = Math.min(minMixedGasY, y);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(mixedOilCount > 100 && mixedGasCount > 100,
+                "Expected substantial lower oil (" + mixedOilCount + ") and upper gas (" + mixedGasCount + ")");
+        helper.assertTrue(maxMixedOilY < minMixedGasY,
+                "Expected all mixed-vein oil strictly below natural gas (maxOilY=" + maxMixedOilY + ", minGasY=" + minMixedGasY + ")");
+
+        // Ensure a later standalone oil pocket cannot spawn directly on top of an existing natural gas pocket
+        fillMonolith(helper, 24, Blocks.STONE);
+        ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 8, 6)),
+                new FluidPocketConfiguration(ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState(), 4, 4, 4, 4)
+        ));
+        ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 12, 6)),
+                new FluidPocketConfiguration(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get().defaultBlockState(), 4, 4, 4, 4)
+        ));
+
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 2; y <= 23; y++) {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.LIGHT_CRUDE_OIL_BLOCK.get())) {
+                        for (int dy = 1; dy <= 6 && y - dy >= 1; dy++) {
+                            helper.assertTrue(
+                                    !helper.getBlockState(new BlockPos(x, y - dy, z)).is(ModBlocks.NATURAL_GAS_BLOCK.get()),
+                                    "Expected crude oil not to spawn above natural gas at " + x + "," + y + "," + z
+                            );
+                        }
+                    }
+                }
+            }
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void heliumSatellitesConfiguredAndPlaceNearNaturalGas(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        Registry<ConfiguredFeature<?, ?>> configured = level.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE);
+
+        FluidPocketConfiguration gasPocket = (FluidPocketConfiguration) configured
+                .getOrThrow(ModWorldGenProvider.NATURAL_GAS_POCKET_CF).config();
+        helper.assertTrue(gasPocket.satellite().isPresent(), "Expected natural_gas_pocket to configure a helium satellite");
+        FluidPocketConfiguration.SatelliteConfig gasSat = gasPocket.satellite().get();
+        helper.assertTrue(gasSat.fluidBlock().is(ModBlocks.HELIUM_BLOCK.get()), "Expected helium satellite fluid on natural gas");
+        helper.assertTrue(gasSat.chance() >= 0.10F && gasSat.chance() <= 0.30F,
+                "Expected uncommon helium chance on natural gas, got " + gasSat.chance());
+        helper.assertTrue(gasSat.maxRadiusXZ() <= 6 && gasSat.maxRadiusY() <= 4,
+                "Expected small helium pocket bounds, got XZ<=" + gasSat.maxRadiusXZ() + ", Y<=" + gasSat.maxRadiusY());
+
+        for (var deepKey : new net.minecraft.resources.ResourceKey[]{
+                ModWorldGenProvider.DEEP_LIGHT_OIL_GAS_RESERVOIR_CF,
+                ModWorldGenProvider.DEEP_SOUR_OIL_GAS_RESERVOIR_CF,
+                ModWorldGenProvider.DEEP_HEAVY_OIL_GAS_RESERVOIR_CF
+        }) {
+            @SuppressWarnings("unchecked")
+            FluidPocketConfiguration deepPocket = (FluidPocketConfiguration) configured
+                    .getOrThrow((net.minecraft.resources.ResourceKey<ConfiguredFeature<?, ?>>) deepKey).config();
+            helper.assertTrue(
+                    deepPocket.satellite().isPresent()
+                            && deepPocket.satellite().get().fluidBlock().is(ModBlocks.HELIUM_BLOCK.get())
+                            && deepPocket.satellite().get().chance() <= 0.30F,
+                    "Expected uncommon small helium satellite on deep reservoir " + deepKey.location()
+            );
+        }
+
+        fillMonolith(helper, 26, Blocks.STONE);
+        FluidPocketConfiguration testConfig = new FluidPocketConfiguration(
+                ModBlocks.NATURAL_GAS_BLOCK.get().defaultBlockState(),
+                Optional.empty(),
+                2, 2, 2, 2,
+                Optional.of(new FluidPocketConfiguration.SatelliteConfig(
+                        ModBlocks.HELIUM_BLOCK.get().defaultBlockState(),
+                        1.0F, 2, 2, 2, 2, 1, 1
+                ))
+        );
+        boolean placed = ModFeatures.FLUID_POCKET.get().place(new FeaturePlaceContext<>(
+                Optional.empty(),
+                level,
+                level.getChunkSource().getGenerator(),
+                level.random,
+                helper.absolutePos(new BlockPos(6, 6, 6)),
+                testConfig
+        ));
+        helper.assertTrue(placed, "Expected natural gas pocket with helium satellite to place");
+
+        java.util.List<BlockPos> gasPositions = new java.util.ArrayList<>();
+        java.util.List<BlockPos> heliumPositions = new java.util.ArrayList<>();
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 1; y <= 25; y++) {
+                    BlockPos pos = new BlockPos(x, y, z);
+                    var state = helper.getBlockState(pos);
+                    if (state.is(ModBlocks.NATURAL_GAS_BLOCK.get())) {
+                        gasPositions.add(pos);
+                    } else if (state.is(ModBlocks.HELIUM_BLOCK.get())) {
+                        heliumPositions.add(pos);
+                    }
+                }
+            }
+        }
+        helper.assertTrue(!gasPositions.isEmpty(), "Expected natural gas pocket blocks");
+        helper.assertTrue(!heliumPositions.isEmpty(), "Expected helium satellite blocks near natural gas pocket");
+
+        double minDistSqr = Double.MAX_VALUE;
+        for (BlockPos hePos : heliumPositions) {
+            for (BlockPos gasPos : gasPositions) {
+                minDistSqr = Math.min(minDistSqr, hePos.distSqr(gasPos));
+            }
+        }
+        helper.assertTrue(
+                minDistSqr <= 64.0D,
+                "Expected helium vein to spawn right near the natural gas vein, minDistSqr=" + minDistSqr
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void rubberTreesAndChemicalBlocksRegisteredAndGrow(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+        Registry<ConfiguredFeature<?, ?>> configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var placedRegistry = access.registryOrThrow(Registries.PLACED_FEATURE);
+
+        helper.assertTrue(configured.containsKey(ModWorldGenProvider.RUBBER_TREE_CF), "Missing rubber_tree configured feature");
+        var junglePlaced = placedRegistry.getOrThrow(ModWorldGenProvider.RUBBER_TREE_JUNGLE_PF);
+        var forestPlaced = placedRegistry.getOrThrow(ModWorldGenProvider.RUBBER_TREE_FOREST_PF);
+        helper.assertTrue(extractRarityChance(junglePlaced) == -1, "Expected rubber trees in jungles to use count placement, not rarity filter");
+        helper.assertTrue(extractRarityChance(forestPlaced) >= 10, "Expected rubber trees in forests to be rare");
+
+        // Grow a rubber sapling on dirt inside the 13x8x13 test area
+        helper.setBlock(new BlockPos(6, 1, 6), Blocks.DIRT);
+        BlockPos saplingRel = new BlockPos(6, 2, 6);
+        helper.setBlock(saplingRel, ModBlocks.RUBBER_SAPLING.get());
+        BlockPos saplingAbs = helper.absolutePos(saplingRel);
+        var saplingBlock = (net.minecraft.world.level.block.SaplingBlock) ModBlocks.RUBBER_SAPLING.get();
+        for (int i = 0; i < 4 && level.getBlockState(saplingAbs).is(ModBlocks.RUBBER_SAPLING.get()); i++) {
+            saplingBlock.advanceTree(level, saplingAbs, level.getBlockState(saplingAbs), level.random);
+        }
+
+        int logCount = 0;
+        int leafCount = 0;
+        for (int x = 1; x <= 11; x++) {
+            for (int z = 1; z <= 11; z++) {
+                for (int y = 2; y <= 14; y++) {
+                    var state = helper.getBlockState(new BlockPos(x, y, z));
+                    if (state.is(ModBlocks.RUBBER_LOG.get())) {
+                        logCount++;
+                    } else if (state.is(ModBlocks.RUBBER_LEAVES.get())) {
+                        leafCount++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(logCount >= 4 && leafCount >= 10,
+                "Expected rubber sapling to grow into rubber tree (logs=" + logCount + ", leaves=" + leafCount + ")");
+
+        // Verify all 10 chemical blocks and their dark grey italic tooltips
+        java.util.Map<net.minecraft.world.item.Item, String> expectedTooltips = java.util.Map.ofEntries(
+                java.util.Map.entry(ModItems.LIMESTONE.get(), "Calcium Carbonate"),
+                java.util.Map.entry(ModItems.QUICKLIME.get(), "Calcium Oxide"),
+                java.util.Map.entry(ModItems.SLACKED_LIME.get(), "Calcium Hydroxide"),
+                java.util.Map.entry(ModItems.POTASH.get(), "Potassium Carbonate"),
+                java.util.Map.entry(ModItems.SODA_ASH.get(), "Sodium Carbonate"),
+                java.util.Map.entry(ModItems.FLUORITE.get(), "Calcium Fluoride"),
+                java.util.Map.entry(ModItems.LITHIUM_CARBONATE.get(), "Li2CO3"),
+                java.util.Map.entry(ModItems.POTASSIUM_HYDROXIDE.get(), "KOH"),
+                java.util.Map.entry(ModItems.SODIUM_HYDROXIDE.get(), "NaOH"),
+                java.util.Map.entry(ModItems.LITHIUM_HYDROXIDE.get(), "LiOH")
+        );
+        for (var entry : expectedTooltips.entrySet()) {
+            java.util.List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
+            com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(
+                    new net.minecraft.world.item.ItemStack(entry.getKey()),
+                    lines
+            );
+            helper.assertTrue(lines.size() == 1, "Expected 1 chemical tooltip on " + entry.getKey());
+            var line = lines.get(0);
+            helper.assertTrue(entry.getValue().equals(line.getString()),
+                    "Expected tooltip '" + entry.getValue() + "', got '" + line.getString() + "'");
+            helper.assertTrue(
+                    line.getStyle().isItalic()
+                            && net.minecraft.ChatFormatting.DARK_GRAY.getColor().equals(
+                                    line.getStyle().getColor() != null ? line.getStyle().getColor().getValue() : null
+                            ),
+                    "Expected dark grey italic style on " + entry.getKey()
+            );
+        }
+        helper.succeed();
+    }
+
+    private static int extractRarityChance(net.minecraft.world.level.levelgen.placement.PlacedFeature placedFeature) {
+        for (var modifier : placedFeature.placement()) {
+            var encoded = net.minecraft.world.level.levelgen.placement.PlacementModifier.CODEC
+                    .encodeStart(com.mojang.serialization.JsonOps.INSTANCE, modifier)
+                    .result();
+            if (encoded.isPresent() && encoded.get().isJsonObject()) {
+                var obj = encoded.get().getAsJsonObject();
+                if (obj.has("type") && "minecraft:rarity_filter".equals(obj.get("type").getAsString()) && obj.has("chance")) {
+                    return obj.get("chance").getAsInt();
+                }
+            }
+        }
+        return -1;
+    }
+
+    private static void fillStoneMonolith(GameTestHelper helper, int topY) {
+        fillMonolith(helper, topY, Blocks.STONE);
+    }
+
+    private static void fillMonolith(GameTestHelper helper, int topY, net.minecraft.world.level.block.Block block) {
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                for (int y = 0; y <= topY; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), block);
+                }
+            }
+        }
+    }
+}

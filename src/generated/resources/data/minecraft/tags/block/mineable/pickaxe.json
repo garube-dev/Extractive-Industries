@@ -1,0 +1,22 @@
+{
+  "values": [
+    "extractiveindustries:spodumene",
+    "extractiveindustries:phosphorate",
+    "extractiveindustries:gypsum",
+    "extractiveindustries:salt",
+    "extractiveindustries:alkali_salt",
+    "extractiveindustries:limestone",
+    "extractiveindustries:fluorite",
+    "extractiveindustries:potash",
+    "extractiveindustries:lithium_carbonate",
+    "extractiveindustries:potassium_hydroxide",
+    "extractiveindustries:sodium_hydroxide",
+    "extractiveindustries:lithium_hydroxide",
+    "extractiveindustries:fluid_pump",
+    "extractiveindustries:well_driller",
+    "extractiveindustries:pump_pipe",
+    "extractiveindustries:quarry",
+    "extractiveindustries:tunnel_borer",
+    "extractiveindustries:quarry_frame"
+  ]
+}

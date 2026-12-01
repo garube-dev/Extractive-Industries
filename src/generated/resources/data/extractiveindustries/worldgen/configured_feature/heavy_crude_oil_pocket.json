@@ -1,0 +1,15 @@
+{
+  "type": "extractiveindustries:fluid_pocket",
+  "config": {
+    "fluid_block": {
+      "Name": "extractiveindustries:heavy_crude_oil",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "max_radius_xz": 22,
+    "max_radius_y": 15,
+    "min_radius_xz": 15,
+    "min_radius_y": 9
+  }
+}

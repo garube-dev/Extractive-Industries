@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "extractiveindustries:natural_gas_pocket_overworld",
+    "extractiveindustries:light_crude_oil_pocket_overworld",
+    "extractiveindustries:sour_crude_oil_pocket_overworld",
+    "extractiveindustries:heavy_crude_oil_pocket_overworld",
+    "extractiveindustries:deep_light_oil_gas_overworld",
+    "extractiveindustries:deep_sour_oil_gas_overworld",
+    "extractiveindustries:deep_heavy_oil_gas_overworld"
+  ],
+  "step": "underground_ores"
+}

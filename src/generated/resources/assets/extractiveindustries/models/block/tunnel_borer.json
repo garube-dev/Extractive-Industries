@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "extractiveindustries:block/tunnel_borer_bottom",
+    "front": "extractiveindustries:block/tunnel_borer_front",
+    "side": "extractiveindustries:block/tunnel_borer_side",
+    "top": "extractiveindustries:block/tunnel_borer_top"
+  }
+}

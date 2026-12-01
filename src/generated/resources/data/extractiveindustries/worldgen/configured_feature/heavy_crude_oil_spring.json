@@ -1,0 +1,15 @@
+{
+  "type": "extractiveindustries:oil_spring",
+  "config": {
+    "fluid_block": {
+      "Name": "extractiveindustries:heavy_crude_oil",
+      "Properties": {
+        "level": "0"
+      }
+    },
+    "max_radius_xz": 17,
+    "max_radius_y": 10,
+    "min_radius_xz": 12,
+    "min_radius_y": 6
+  }
+}

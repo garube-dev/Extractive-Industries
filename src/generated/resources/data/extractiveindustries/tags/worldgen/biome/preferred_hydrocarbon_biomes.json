@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:is_desert",
+      "required": false
+    },
+    {
+      "id": "extractiveindustries:salt_flat",
+      "required": false
+    },
+    "minecraft:desert",
+    "minecraft:snowy_plains",
+    "minecraft:snowy_taiga",
+    "minecraft:ice_spikes"
+  ]
+}

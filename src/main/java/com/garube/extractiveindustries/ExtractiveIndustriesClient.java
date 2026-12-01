@@ -1,0 +1,135 @@
+package com.garube.extractiveindustries;
+
+import com.garube.extractiveindustries.block.ChemicalTooltips;
+import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
+import com.garube.extractiveindustries.client.renderer.TunnelBorerRenderer;
+import com.garube.extractiveindustries.client.screen.FluidPumpScreen;
+import com.garube.extractiveindustries.client.screen.QuarryScreen;
+import com.garube.extractiveindustries.client.screen.TunnelBorerScreen;
+import com.garube.extractiveindustries.client.screen.WellDrillerScreen;
+import com.garube.extractiveindustries.fluid.CustomFluidType;
+import com.garube.extractiveindustries.fluid.GasTooltips;
+import com.garube.extractiveindustries.registry.ModBlockEntities;
+import com.garube.extractiveindustries.registry.ModFluidTypes;
+import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModMenus;
+import net.minecraft.client.Camera;
+import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.ItemBlockRenderTypes;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
+import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.neoforged.neoforge.client.gui.ConfigurationScreen;
+import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.fluids.FluidUtil;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import org.joml.Vector3f;
+
+@Mod(value = ExtractiveIndustries.MODID, dist = Dist.CLIENT)
+public class ExtractiveIndustriesClient {
+    public ExtractiveIndustriesClient(IEventBus modEventBus, ModContainer container) {
+        container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+
+        modEventBus.addListener(ExtractiveIndustriesClient::onClientSetup);
+        modEventBus.addListener(ExtractiveIndustriesClient::onRegisterClientExtensions);
+        modEventBus.addListener(ExtractiveIndustriesClient::onRegisterItemColors);
+        modEventBus.addListener(ExtractiveIndustriesClient::onRegisterRenderers);
+        modEventBus.addListener(ExtractiveIndustriesClient::onRegisterMenuScreens);
+        NeoForge.EVENT_BUS.addListener(ExtractiveIndustriesClient::onItemTooltip);
+    }
+
+    private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenus.FLUID_PUMP.get(), FluidPumpScreen::new);
+        event.register(ModMenus.QUARRY.get(), QuarryScreen::new);
+        event.register(ModMenus.WELL_DRILLER.get(), WellDrillerScreen::new);
+        event.register(ModMenus.TUNNEL_BORER.get(), TunnelBorerScreen::new);
+    }
+
+    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
+        event.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TUNNEL_BORER.get(), TunnelBorerRenderer::new);
+    }
+
+    private static void onItemTooltip(ItemTooltipEvent event) {
+        ChemicalTooltips.appendChemicalTooltips(event.getItemStack(), event.getToolTip());
+        FluidUtil.getFluidContained(event.getItemStack())
+                .ifPresent(fluidStack -> GasTooltips.appendGasTooltips(fluidStack, event.getToolTip()));
+    }
+
+    private static void onClientSetup(FMLClientSetupEvent event) {
+        event.enqueueWork(() -> {
+            for (ModFluids.FluidEntry entry : ModFluids.entries()) {
+                if (entry.gas() || entry.source() == ModFluids.ETHANOL) {
+                    ItemBlockRenderTypes.setRenderLayer(entry.source().get(), RenderType.translucent());
+                    ItemBlockRenderTypes.setRenderLayer(entry.flowing().get(), RenderType.translucent());
+                }
+            }
+        });
+    }
+
+    private static void onRegisterClientExtensions(RegisterClientExtensionsEvent event) {
+        for (DeferredHolder<net.neoforged.neoforge.fluids.FluidType, CustomFluidType> fluidType : ModFluidTypes.ALL) {
+            registerFluidExtensions(event, fluidType.get());
+        }
+    }
+
+    private static void registerFluidExtensions(RegisterClientExtensionsEvent event, CustomFluidType fluidType) {
+        event.registerFluidType(
+                new IClientFluidTypeExtensions() {
+                    @Override
+                    public ResourceLocation getStillTexture() {
+                        return fluidType.getStillTexture();
+                    }
+
+                    @Override
+                    public ResourceLocation getFlowingTexture() {
+                        return fluidType.getFlowingTexture();
+                    }
+
+                    @Override
+                    public ResourceLocation getOverlayTexture() {
+                        return fluidType.getOverlayTexture();
+                    }
+
+                    @Override
+                    public int getTintColor() {
+                        return fluidType.getTintColor();
+                    }
+
+                    @Override
+                    public Vector3f modifyFogColor(
+                            Camera camera,
+                            float partialTick,
+                            ClientLevel level,
+                            int renderDistance,
+                            float darkenWorldAmount,
+                            Vector3f fluidFogColor
+                    ) {
+                        return fluidType.getFogColor();
+                    }
+                },
+                fluidType
+        );
+    }
+
+    private static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
+        Item[] bucketItems = ModItems.BUCKETS.stream()
+                .map(DeferredHolder::get)
+                .toArray(Item[]::new);
+        event.register(new DynamicFluidContainerModel.Colors(), bucketItems);
+    }
+}

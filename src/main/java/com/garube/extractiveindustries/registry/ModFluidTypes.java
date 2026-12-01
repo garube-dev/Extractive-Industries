@@ -1,0 +1,203 @@
+package com.garube.extractiveindustries.registry;
+
+import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.fluid.CustomFluidType;
+import java.util.List;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.level.pathfinder.PathType;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.SoundActions;
+import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import org.joml.Vector3f;
+
+public final class ModFluidTypes {
+    public static final DeferredRegister<FluidType> FLUID_TYPES =
+            DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, ExtractiveIndustries.MODID);
+
+    private static final ResourceLocation OIL_STILL = ExtractiveIndustries.id("block/fluid/crude_oil_still");
+    private static final ResourceLocation OIL_FLOW = ExtractiveIndustries.id("block/fluid/crude_oil_flow");
+    private static final ResourceLocation GAS_STILL = ExtractiveIndustries.id("block/fluid/natural_gas_still");
+    private static final ResourceLocation GAS_FLOW = ExtractiveIndustries.id("block/fluid/natural_gas_flow");
+    private static final ResourceLocation WATER_STILL = ResourceLocation.withDefaultNamespace("block/water_still");
+    private static final ResourceLocation WATER_FLOW = ResourceLocation.withDefaultNamespace("block/water_flow");
+    private static final ResourceLocation WATER_OVERLAY = ResourceLocation.withDefaultNamespace("block/water_overlay");
+
+    private static final double LAVA_MOTION_SCALE = 0.0023333333333333335D;
+
+    public static final DeferredHolder<FluidType, CustomFluidType> LIGHT_CRUDE_OIL = registerOil(
+            "light_crude_oil", 850, 1800, 0xFF3E2914
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HEAVY_CRUDE_OIL = registerOil(
+            "heavy_crude_oil", 960, 4500, 0xFF1A1412
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> SOUR_CRUDE_OIL = registerOil(
+            "sour_crude_oil", 910, 2600, 0xFF352F14
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> BRINE = registerOil(
+            "brine", 1200, 2200, 0xFF9AD4CB
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> ETHANOL = registerLiquid(
+            "ethanol", 789, 1200, 295, 0xCCE6F4FA,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
+
+    public static final DeferredHolder<FluidType, CustomFluidType> NATURAL_GAS = registerGas(
+            "natural_gas", -350, 150, 0x99BFE6DC
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HYDROGEN = registerGas(
+            "hydrogen", -900, 100, 0x998EB8FF
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HELIUM = registerGas(
+            "helium", -800, 120, 0x99FFF0A8
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> NITROGEN = registerGas(
+            "nitrogen", -50, 180, 0x99C7D8E8
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> CARBON_MONOXIDE = registerGas(
+            "carbon_monoxide", 50, 180, 0x99B4B8BC
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> AMMONIA = registerGas(
+            "ammonia", -400, 160, 0x99B8F0A8
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HYDROGEN_SULFIDE = registerGas(
+            "hydrogen_sulfide", 120, 180, 0x99CBD168
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> STEAM = registerGas(
+            "steam", -600, 100, 373, 0x99F0F4F8
+    );
+
+    public static final List<DeferredHolder<FluidType, CustomFluidType>> ALL = List.of(
+            LIGHT_CRUDE_OIL,
+            HEAVY_CRUDE_OIL,
+            SOUR_CRUDE_OIL,
+            BRINE,
+            ETHANOL,
+            NATURAL_GAS,
+            HYDROGEN,
+            HELIUM,
+            NITROGEN,
+            CARBON_MONOXIDE,
+            AMMONIA,
+            HYDROGEN_SULFIDE,
+            STEAM
+    );
+
+    private static DeferredHolder<FluidType, CustomFluidType> registerOil(
+            String name,
+            int density,
+            int viscosity,
+            int tintColor
+    ) {
+        return registerLiquid(
+                name, density, viscosity, 300, tintColor,
+                OIL_STILL, OIL_FLOW, SoundEvents.BUCKET_FILL_LAVA, SoundEvents.BUCKET_EMPTY_LAVA
+        );
+    }
+
+    private static DeferredHolder<FluidType, CustomFluidType> registerLiquid(
+            String name,
+            int density,
+            int viscosity,
+            int temperature,
+            int tintColor,
+            ResourceLocation stillTexture,
+            ResourceLocation flowTexture,
+            SoundEvent fillSound,
+            SoundEvent emptySound
+    ) {
+        return FLUID_TYPES.register(
+                name,
+                () -> new CustomFluidType(
+                        FluidType.Properties.create()
+                                .descriptionId("fluid." + ExtractiveIndustries.MODID + "." + name)
+                                .density(density)
+                                .viscosity(viscosity)
+                                .temperature(temperature)
+                                .motionScale(LAVA_MOTION_SCALE)
+                                .fallDistanceModifier(0.5F)
+                                .canSwim(false)
+                                .canDrown(false)
+                                .canExtinguish(false)
+                                .canHydrate(false)
+                                .canConvertToSource(false)
+                                .supportsBoating(false)
+                                .pathType(PathType.LAVA)
+                                .adjacentPathType(null)
+                                .sound(SoundActions.BUCKET_FILL, fillSound)
+                                .sound(SoundActions.BUCKET_EMPTY, emptySound),
+                        stillTexture,
+                        flowTexture,
+                        WATER_OVERLAY,
+                        tintColor,
+                        argbToFogColor(tintColor),
+                        false
+                )
+        );
+    }
+
+    private static DeferredHolder<FluidType, CustomFluidType> registerGas(
+            String name,
+            int density,
+            int viscosity,
+            int tintColor
+    ) {
+        return registerGas(name, density, viscosity, 295, tintColor);
+    }
+
+    private static DeferredHolder<FluidType, CustomFluidType> registerGas(
+            String name,
+            int density,
+            int viscosity,
+            int temperature,
+            int tintColor
+    ) {
+        return FLUID_TYPES.register(
+                name,
+                () -> new CustomFluidType(
+                        FluidType.Properties.create()
+                                .descriptionId("fluid." + ExtractiveIndustries.MODID + "." + name)
+                                .density(density)
+                                .viscosity(viscosity)
+                                .temperature(temperature)
+                                .motionScale(0.01D)
+                                .fallDistanceModifier(1.0F)
+                                .canSwim(false)
+                                .canDrown(true)
+                                .canExtinguish(false)
+                                .canHydrate(false)
+                                .canConvertToSource(false)
+                                .canPushEntity(false)
+                                .supportsBoating(false)
+                                .pathType(PathType.LAVA)
+                                .adjacentPathType(null)
+                                .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                                .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY),
+                        GAS_STILL,
+                        GAS_FLOW,
+                        WATER_OVERLAY,
+                        tintColor,
+                        argbToFogColor(tintColor),
+                        true
+                )
+        );
+    }
+
+    private static Vector3f argbToFogColor(int argb) {
+        float r = ((argb >> 16) & 0xFF) / 255.0F;
+        float g = ((argb >> 8) & 0xFF) / 255.0F;
+        float b = (argb & 0xFF) / 255.0F;
+        return new Vector3f(r, g, b);
+    }
+
+    private ModFluidTypes() {
+    }
+
+    public static void register(IEventBus modEventBus) {
+        FLUID_TYPES.register(modEventBus);
+    }
+}

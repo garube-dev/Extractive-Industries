@@ -1,0 +1,8 @@
+{
+  "parent": "neoforge:item/bucket_drip",
+  "apply_tint": true,
+  "cover_is_mask": true,
+  "flip_gas": true,
+  "fluid": "extractiveindustries:carbon_monoxide",
+  "loader": "neoforge:fluid_container"
+}

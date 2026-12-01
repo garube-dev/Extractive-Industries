@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "extractiveindustries:block/quarry_bottom",
+    "front": "extractiveindustries:block/quarry_front",
+    "side": "extractiveindustries:block/quarry_side",
+    "top": "extractiveindustries:block/quarry_top"
+  }
+}

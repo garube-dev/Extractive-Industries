@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_core"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_north"
+      },
+      "when": {
+        "north": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_south"
+      },
+      "when": {
+        "south": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_west"
+      },
+      "when": {
+        "west": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_east"
+      },
+      "when": {
+        "east": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_down"
+      },
+      "when": {
+        "down": "true"
+      }
+    },
+    {
+      "apply": {
+        "model": "extractiveindustries:block/quarry_frame_up"
+      },
+      "when": {
+        "up": "true"
+      }
+    }
+  ]
+}
