@@ -1,25 +1,30 @@
 
-Installation information
+Extractive Industries
 =======
+Extractive Industries is a WIP mod that aims to add interesting resource extraction to Minecraft 1.21.1. The mod takes heavy inspiration from chemical engineering, but there are plans to take creative liberties with the more fantastical elements of Minecraft. The mod is being made to be light on machinery, and to integrate well with other tech mods such as Modern Industrialization or Electrodynamics.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
-
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
-
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
-
-Mapping Names:
+Features (Planned and Implemented):
 ============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+Resource Extraction
+  - [ ] Crude Oil, Natural Gas, and Helium Drilling
+  - [ ] Lime, Soda Ash, Potash Mining
+  - [ ] Alkali Brine Extraction
+  - [ ] Ethanol Production
 
-Additional Resources: 
+New Worldgen
+  - [ ] Oil and Gas Veins
+  - [ ] Carbon Monoxide in Caves and Mineshafts
+  - [ ] Tar Sand Biomes
+  - [ ] Nether Salt Flats and Caustic Lakes
+  - [ ] Rubber Trees
+
+Production and Industries
+  - [ ] Hydroxide production via calcination
+  - [ ] Fractional distilling of petroleum
+  - [ ] Ammonia production via Haber-Bosch
+  - [ ] Chlorine production via chloralkali
+  - [ ] Fluorine production from fluorite
+
+AI Policy: 
 ==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+I am a hobbyist Java programmer and a Chemistry student with very little time. AI development has been extensively used, but I plan to refactor and organize some of the code when I have the time. Textures are AI generated and considered placeholders. If you see code or artwork that you think is plagiarized, contact me and I will remove it.
