@@ -15,6 +15,12 @@
     "extractiveindustries:hydrogen_sulfide",
     "extractiveindustries:flowing_hydrogen_sulfide",
     "extractiveindustries:steam",
-    "extractiveindustries:flowing_steam"
+    "extractiveindustries:flowing_steam",
+    "extractiveindustries:fluorine",
+    "extractiveindustries:flowing_fluorine",
+    "extractiveindustries:chlorine",
+    "extractiveindustries:flowing_chlorine",
+    "extractiveindustries:phosgene",
+    "extractiveindustries:flowing_phosgene"
   ]
 }

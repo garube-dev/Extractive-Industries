@@ -5,6 +5,10 @@
     "extractiveindustries:sour_crude_oil_bucket",
     "extractiveindustries:brine_bucket",
     "extractiveindustries:ethanol_bucket",
+    "extractiveindustries:nitric_acid_bucket",
+    "extractiveindustries:sulfuric_acid_bucket",
+    "extractiveindustries:hydrofluoric_acid_bucket",
+    "extractiveindustries:hydrochloric_acid_bucket",
     "extractiveindustries:natural_gas_bucket",
     "extractiveindustries:hydrogen_bucket",
     "extractiveindustries:helium_bucket",
@@ -12,6 +16,9 @@
     "extractiveindustries:carbon_monoxide_bucket",
     "extractiveindustries:ammonia_bucket",
     "extractiveindustries:hydrogen_sulfide_bucket",
-    "extractiveindustries:steam_bucket"
+    "extractiveindustries:steam_bucket",
+    "extractiveindustries:fluorine_bucket",
+    "extractiveindustries:chlorine_bucket",
+    "extractiveindustries:phosgene_bucket"
   ]
 }

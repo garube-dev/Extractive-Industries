@@ -1,0 +1,22 @@
+{
+  "values": [
+    "extractiveindustries:light_crude_oil",
+    "extractiveindustries:flowing_light_crude_oil",
+    "extractiveindustries:heavy_crude_oil",
+    "extractiveindustries:flowing_heavy_crude_oil",
+    "extractiveindustries:sour_crude_oil",
+    "extractiveindustries:flowing_sour_crude_oil",
+    "extractiveindustries:brine",
+    "extractiveindustries:flowing_brine",
+    "extractiveindustries:ethanol",
+    "extractiveindustries:flowing_ethanol",
+    "extractiveindustries:nitric_acid",
+    "extractiveindustries:flowing_nitric_acid",
+    "extractiveindustries:sulfuric_acid",
+    "extractiveindustries:flowing_sulfuric_acid",
+    "extractiveindustries:hydrofluoric_acid",
+    "extractiveindustries:flowing_hydrofluoric_acid",
+    "extractiveindustries:hydrochloric_acid",
+    "extractiveindustries:flowing_hydrochloric_acid"
+  ]
+}

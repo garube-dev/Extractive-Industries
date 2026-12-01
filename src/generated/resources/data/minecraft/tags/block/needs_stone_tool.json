@@ -1,5 +1,16 @@
 {
   "values": [
-    "extractiveindustries:spodumene"
+    "extractiveindustries:spodumene",
+    "extractiveindustries:chromite_ore",
+    "extractiveindustries:corundum_ruby_ore",
+    "extractiveindustries:corundum_sapphire_ore",
+    "extractiveindustries:bauxite_ore",
+    "extractiveindustries:quartz_ore",
+    "extractiveindustries:bastnasite_ore",
+    "extractiveindustries:monazite_ore",
+    "extractiveindustries:wolframite_ore",
+    "extractiveindustries:galena_ore",
+    "extractiveindustries:sphalerite_ore",
+    "extractiveindustries:pitchblende_ore"
   ]
 }

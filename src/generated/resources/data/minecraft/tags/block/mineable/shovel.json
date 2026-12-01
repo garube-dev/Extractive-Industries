@@ -10,6 +10,7 @@
     "extractiveindustries:lithium_carbonate",
     "extractiveindustries:potassium_hydroxide",
     "extractiveindustries:sodium_hydroxide",
-    "extractiveindustries:lithium_hydroxide"
+    "extractiveindustries:lithium_hydroxide",
+    "extractiveindustries:kaolinite"
   ]
 }

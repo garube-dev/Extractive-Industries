@@ -73,7 +73,7 @@ public class ExtractiveIndustriesClient {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
             for (ModFluids.FluidEntry entry : ModFluids.entries()) {
-                if (entry.gas() || entry.source() == ModFluids.ETHANOL) {
+                if (entry.gas() || (entry.fluidType().get().getTintColor() >>> 24) < 0xFF) {
                     ItemBlockRenderTypes.setRenderLayer(entry.source().get(), RenderType.translucent());
                     ItemBlockRenderTypes.setRenderLayer(entry.flowing().get(), RenderType.translucent());
                 }

@@ -1,7 +1,9 @@
 package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
@@ -27,6 +29,14 @@ public final class ModItems {
             registerBucket("brine_bucket", ModFluids.BRINE);
     public static final DeferredItem<BucketItem> ETHANOL_BUCKET =
             registerBucket("ethanol_bucket", ModFluids.ETHANOL);
+    public static final DeferredItem<BucketItem> NITRIC_ACID_BUCKET =
+            registerBucket("nitric_acid_bucket", ModFluids.NITRIC_ACID);
+    public static final DeferredItem<BucketItem> SULFURIC_ACID_BUCKET =
+            registerBucket("sulfuric_acid_bucket", ModFluids.SULFURIC_ACID);
+    public static final DeferredItem<BucketItem> HYDROFLUORIC_ACID_BUCKET =
+            registerBucket("hydrofluoric_acid_bucket", ModFluids.HYDROFLUORIC_ACID);
+    public static final DeferredItem<BucketItem> HYDROCHLORIC_ACID_BUCKET =
+            registerBucket("hydrochloric_acid_bucket", ModFluids.HYDROCHLORIC_ACID);
     public static final DeferredItem<BucketItem> NATURAL_GAS_BUCKET =
             registerBucket("natural_gas_bucket", ModFluids.NATURAL_GAS);
     public static final DeferredItem<BucketItem> HYDROGEN_BUCKET =
@@ -43,40 +53,106 @@ public final class ModItems {
             registerBucket("hydrogen_sulfide_bucket", ModFluids.HYDROGEN_SULFIDE);
     public static final DeferredItem<BucketItem> STEAM_BUCKET =
             registerBucket("steam_bucket", ModFluids.STEAM);
+    public static final DeferredItem<BucketItem> FLUORINE_BUCKET =
+            registerBucket("fluorine_bucket", ModFluids.FLUORINE);
+    public static final DeferredItem<BucketItem> CHLORINE_BUCKET =
+            registerBucket("chlorine_bucket", ModFluids.CHLORINE);
+    public static final DeferredItem<BucketItem> PHOSGENE_BUCKET =
+            registerBucket("phosgene_bucket", ModFluids.PHOSGENE);
 
-    public static final DeferredItem<BlockItem> TAR_SAND =
-            ITEMS.registerSimpleBlockItem("tar_sand", ModBlocks.TAR_SAND);
-    public static final DeferredItem<BlockItem> SPODUMENE =
-            ITEMS.registerSimpleBlockItem("spodumene", ModBlocks.SPODUMENE);
-    public static final DeferredItem<BlockItem> PHOSPHORATE =
-            ITEMS.registerSimpleBlockItem("phosphorate", ModBlocks.PHOSPHORATE);
-    public static final DeferredItem<BlockItem> GYPSUM =
-            ITEMS.registerSimpleBlockItem("gypsum", ModBlocks.GYPSUM);
-    public static final DeferredItem<BlockItem> SALT =
-            ITEMS.registerSimpleBlockItem("salt", ModBlocks.SALT);
-    public static final DeferredItem<BlockItem> ALKALI_SALT =
-            ITEMS.registerSimpleBlockItem("alkali_salt", ModBlocks.ALKALI_SALT);
+    private static final Map<ModMineralBlocks, DeferredItem<BlockItem>> MINERAL_ITEMS = registerMineralItems();
 
-    public static final DeferredItem<BlockItem> LIMESTONE =
-            ITEMS.registerSimpleBlockItem("limestone", ModBlocks.LIMESTONE);
-    public static final DeferredItem<BlockItem> QUICKLIME =
-            ITEMS.registerSimpleBlockItem("quicklime", ModBlocks.QUICKLIME);
-    public static final DeferredItem<BlockItem> SLACKED_LIME =
-            ITEMS.registerSimpleBlockItem("slacked_lime", ModBlocks.SLACKED_LIME);
-    public static final DeferredItem<BlockItem> POTASH =
-            ITEMS.registerSimpleBlockItem("potash", ModBlocks.POTASH);
-    public static final DeferredItem<BlockItem> SODA_ASH =
-            ITEMS.registerSimpleBlockItem("soda_ash", ModBlocks.SODA_ASH);
-    public static final DeferredItem<BlockItem> FLUORITE =
-            ITEMS.registerSimpleBlockItem("fluorite", ModBlocks.FLUORITE);
-    public static final DeferredItem<BlockItem> LITHIUM_CARBONATE =
-            ITEMS.registerSimpleBlockItem("lithium_carbonate", ModBlocks.LITHIUM_CARBONATE);
-    public static final DeferredItem<BlockItem> POTASSIUM_HYDROXIDE =
-            ITEMS.registerSimpleBlockItem("potassium_hydroxide", ModBlocks.POTASSIUM_HYDROXIDE);
-    public static final DeferredItem<BlockItem> SODIUM_HYDROXIDE =
-            ITEMS.registerSimpleBlockItem("sodium_hydroxide", ModBlocks.SODIUM_HYDROXIDE);
-    public static final DeferredItem<BlockItem> LITHIUM_HYDROXIDE =
-            ITEMS.registerSimpleBlockItem("lithium_hydroxide", ModBlocks.LITHIUM_HYDROXIDE);
+    public static final DeferredItem<BlockItem> TAR_SAND = mineralItem(ModMineralBlocks.TAR_SAND);
+    public static final DeferredItem<BlockItem> SPODUMENE = mineralItem(ModMineralBlocks.SPODUMENE);
+    public static final DeferredItem<BlockItem> PHOSPHORATE = mineralItem(ModMineralBlocks.PHOSPHORATE);
+    public static final DeferredItem<BlockItem> GYPSUM = mineralItem(ModMineralBlocks.GYPSUM);
+    public static final DeferredItem<BlockItem> SALT = mineralItem(ModMineralBlocks.SALT);
+    public static final DeferredItem<BlockItem> ALKALI_SALT = mineralItem(ModMineralBlocks.ALKALI_SALT);
+    public static final DeferredItem<BlockItem> LIMESTONE = mineralItem(ModMineralBlocks.LIMESTONE);
+    public static final DeferredItem<BlockItem> QUICKLIME = mineralItem(ModMineralBlocks.QUICKLIME);
+    public static final DeferredItem<BlockItem> SLACKED_LIME = mineralItem(ModMineralBlocks.SLACKED_LIME);
+    public static final DeferredItem<BlockItem> POTASH = mineralItem(ModMineralBlocks.POTASH);
+    public static final DeferredItem<BlockItem> SODA_ASH = mineralItem(ModMineralBlocks.SODA_ASH);
+    public static final DeferredItem<BlockItem> FLUORITE = mineralItem(ModMineralBlocks.FLUORITE);
+    public static final DeferredItem<BlockItem> LITHIUM_CARBONATE = mineralItem(ModMineralBlocks.LITHIUM_CARBONATE);
+    public static final DeferredItem<BlockItem> POTASSIUM_HYDROXIDE = mineralItem(ModMineralBlocks.POTASSIUM_HYDROXIDE);
+    public static final DeferredItem<BlockItem> SODIUM_HYDROXIDE = mineralItem(ModMineralBlocks.SODIUM_HYDROXIDE);
+    public static final DeferredItem<BlockItem> LITHIUM_HYDROXIDE = mineralItem(ModMineralBlocks.LITHIUM_HYDROXIDE);
+    public static final DeferredItem<BlockItem> CHROMITE_ORE = mineralItem(ModMineralBlocks.CHROMITE_ORE);
+    public static final DeferredItem<BlockItem> CORUNDUM_RUBY_ORE = mineralItem(ModMineralBlocks.CORUNDUM_RUBY_ORE);
+    public static final DeferredItem<BlockItem> CORUNDUM_SAPPHIRE_ORE = mineralItem(ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredItem<BlockItem> BAUXITE_ORE = mineralItem(ModMineralBlocks.BAUXITE_ORE);
+    public static final DeferredItem<BlockItem> QUARTZ_ORE = mineralItem(ModMineralBlocks.QUARTZ_ORE);
+    public static final DeferredItem<BlockItem> QUARTZITE = mineralItem(ModMineralBlocks.QUARTZITE);
+    public static final DeferredItem<BlockItem> BASTNASITE_ORE = mineralItem(ModMineralBlocks.BASTNASITE_ORE);
+    public static final DeferredItem<BlockItem> MONAZITE_ORE = mineralItem(ModMineralBlocks.MONAZITE_ORE);
+    public static final DeferredItem<BlockItem> WOLFRAMITE_ORE = mineralItem(ModMineralBlocks.WOLFRAMITE_ORE);
+    public static final DeferredItem<BlockItem> GALENA_ORE = mineralItem(ModMineralBlocks.GALENA_ORE);
+    public static final DeferredItem<BlockItem> SPHALERITE_ORE = mineralItem(ModMineralBlocks.SPHALERITE_ORE);
+    public static final DeferredItem<BlockItem> PITCHBLENDE_ORE = mineralItem(ModMineralBlocks.PITCHBLENDE_ORE);
+    public static final DeferredItem<BlockItem> KAOLINITE = mineralItem(ModMineralBlocks.KAOLINITE);
+    public static final DeferredItem<BlockItem> FIREBRICK = mineralItem(ModMineralBlocks.FIREBRICK);
+    public static final DeferredItem<BlockItem> CERAMIC_FIBER = mineralItem(ModMineralBlocks.CERAMIC_FIBER);
+
+    public static final DeferredItem<Item> RAW_WOLFRAMITE = registerSimpleItem("raw_wolframite");
+    public static final DeferredItem<Item> RAW_BAUXITE = registerSimpleItem("raw_bauxite");
+    public static final DeferredItem<Item> RAW_CHROMITE = registerSimpleItem("raw_chromite");
+    public static final DeferredItem<Item> RAW_GALENA = registerSimpleItem("raw_galena");
+    public static final DeferredItem<Item> RAW_BASNASITE = registerSimpleItem("raw_basnasite");
+
+    public static final DeferredItem<Item> APATITE = registerSimpleItem("apatite");
+    public static final DeferredItem<Item> SPODUMENE_GEM = registerSimpleItem("spodumene_gem");
+    public static final DeferredItem<Item> SAPPHIRE = registerSimpleItem("sapphire");
+    public static final DeferredItem<Item> RUBY = registerSimpleItem("ruby");
+    public static final DeferredItem<Item> FLUORITE_GEM = registerSimpleItem("fluorite_gem");
+    public static final DeferredItem<Item> MONAZITE = registerSimpleItem("monazite");
+
+    public static final DeferredItem<Item> LIMESTONE_DUST = registerSimpleItem("limestone_dust");
+    public static final DeferredItem<Item> QUICKLIME_DUST = registerSimpleItem("quicklime_dust");
+    public static final DeferredItem<Item> SLACKED_LIME_DUST = registerSimpleItem("slacked_lime_dust");
+    public static final DeferredItem<Item> POTASH_DUST = registerSimpleItem("potash_dust");
+    public static final DeferredItem<Item> SODA_ASH_DUST = registerSimpleItem("soda_ash_dust");
+    public static final DeferredItem<Item> SALT_DUST = registerSimpleItem("salt_dust");
+    public static final DeferredItem<Item> GYPSUM_DUST = registerSimpleItem("gypsum_dust");
+    public static final DeferredItem<Item> ALKALI_SALT_DUST = registerSimpleItem("alkali_salt_dust");
+    public static final DeferredItem<Item> LITHIUM_CARBONATE_DUST = registerSimpleItem("lithium_carbonate_dust");
+    public static final DeferredItem<Item> LITHIUM_HYDROXIDE_DUST = registerSimpleItem("lithium_hydroxide_dust");
+    public static final DeferredItem<Item> POTASSIUM_HYDROXIDE_DUST = registerSimpleItem("potassium_hydroxide_dust");
+    public static final DeferredItem<Item> SODIUM_HYDROXIDE_DUST = registerSimpleItem("sodium_hydroxide_dust");
+    public static final DeferredItem<Item> KAOLIN_DUST = registerSimpleItem("kaolin_dust");
+
+    public static final List<DeferredItem<Item>> RAW_MATERIALS = List.of(
+            RAW_WOLFRAMITE,
+            RAW_BAUXITE,
+            RAW_CHROMITE,
+            RAW_GALENA,
+            RAW_BASNASITE
+    );
+
+    public static final List<DeferredItem<Item>> GEMSTONES = List.of(
+            APATITE,
+            SPODUMENE_GEM,
+            SAPPHIRE,
+            RUBY,
+            FLUORITE_GEM,
+            MONAZITE
+    );
+
+    public static final List<DeferredItem<Item>> DUSTS = List.of(
+            LIMESTONE_DUST,
+            QUICKLIME_DUST,
+            SLACKED_LIME_DUST,
+            POTASH_DUST,
+            SODA_ASH_DUST,
+            SALT_DUST,
+            GYPSUM_DUST,
+            ALKALI_SALT_DUST,
+            LITHIUM_CARBONATE_DUST,
+            LITHIUM_HYDROXIDE_DUST,
+            POTASSIUM_HYDROXIDE_DUST,
+            SODIUM_HYDROXIDE_DUST,
+            KAOLIN_DUST
+    );
 
     public static final DeferredItem<BlockItem> RUBBER_LOG =
             ITEMS.registerSimpleBlockItem("rubber_log", ModBlocks.RUBBER_LOG);
@@ -100,6 +176,10 @@ public final class ModItems {
             SOUR_CRUDE_OIL_BUCKET,
             BRINE_BUCKET,
             ETHANOL_BUCKET,
+            NITRIC_ACID_BUCKET,
+            SULFURIC_ACID_BUCKET,
+            HYDROFLUORIC_ACID_BUCKET,
+            HYDROCHLORIC_ACID_BUCKET,
             NATURAL_GAS_BUCKET,
             HYDROGEN_BUCKET,
             HELIUM_BUCKET,
@@ -107,8 +187,15 @@ public final class ModItems {
             CARBON_MONOXIDE_BUCKET,
             AMMONIA_BUCKET,
             HYDROGEN_SULFIDE_BUCKET,
-            STEAM_BUCKET
+            STEAM_BUCKET,
+            FLUORINE_BUCKET,
+            CHLORINE_BUCKET,
+            PHOSGENE_BUCKET
     );
+
+    private static DeferredItem<Item> registerSimpleItem(String name) {
+        return ITEMS.registerSimpleItem(name, new Item.Properties());
+    }
 
     private static DeferredItem<BucketItem> registerBucket(String name, DeferredHolder<Fluid, FlowingFluid> fluid) {
         return ITEMS.register(
@@ -118,6 +205,18 @@ public final class ModItems {
                         new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1)
                 )
         );
+    }
+
+    public static DeferredItem<BlockItem> mineralItem(ModMineralBlocks def) {
+        return MINERAL_ITEMS.get(def);
+    }
+
+    private static Map<ModMineralBlocks, DeferredItem<BlockItem>> registerMineralItems() {
+        EnumMap<ModMineralBlocks, DeferredItem<BlockItem>> map = new EnumMap<>(ModMineralBlocks.class);
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            map.put(def, ITEMS.registerSimpleBlockItem(def.id(), ModBlocks.mineralBlock(def)));
+        }
+        return map;
     }
 
     private ModItems() {

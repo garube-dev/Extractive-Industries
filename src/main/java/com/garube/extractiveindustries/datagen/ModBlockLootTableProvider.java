@@ -1,6 +1,8 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import net.minecraft.core.HolderLookup;
@@ -15,22 +17,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected void generate() {
-        dropSelf(ModBlocks.TAR_SAND.get());
-        dropSelf(ModBlocks.SPODUMENE.get());
-        dropSelf(ModBlocks.PHOSPHORATE.get());
-        dropSelf(ModBlocks.GYPSUM.get());
-        dropSelf(ModBlocks.SALT.get());
-        dropSelf(ModBlocks.ALKALI_SALT.get());
-        dropSelf(ModBlocks.LIMESTONE.get());
-        dropSelf(ModBlocks.QUICKLIME.get());
-        dropSelf(ModBlocks.SLACKED_LIME.get());
-        dropSelf(ModBlocks.POTASH.get());
-        dropSelf(ModBlocks.SODA_ASH.get());
-        dropSelf(ModBlocks.FLUORITE.get());
-        dropSelf(ModBlocks.LITHIUM_CARBONATE.get());
-        dropSelf(ModBlocks.POTASSIUM_HYDROXIDE.get());
-        dropSelf(ModBlocks.SODIUM_HYDROXIDE.get());
-        dropSelf(ModBlocks.LITHIUM_HYDROXIDE.get());
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            dropSelf(ModBlocks.mineralBlock(def).get());
+        }
         dropSelf(ModBlocks.RUBBER_LOG.get());
         dropSelf(ModBlocks.RUBBER_SAPLING.get());
         add(
@@ -45,30 +34,17 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
 
     @Override
     protected Iterable<Block> getKnownBlocks() {
-        return List.of(
-                ModBlocks.TAR_SAND.get(),
-                ModBlocks.SPODUMENE.get(),
-                ModBlocks.PHOSPHORATE.get(),
-                ModBlocks.GYPSUM.get(),
-                ModBlocks.SALT.get(),
-                ModBlocks.ALKALI_SALT.get(),
-                ModBlocks.LIMESTONE.get(),
-                ModBlocks.QUICKLIME.get(),
-                ModBlocks.SLACKED_LIME.get(),
-                ModBlocks.POTASH.get(),
-                ModBlocks.SODA_ASH.get(),
-                ModBlocks.FLUORITE.get(),
-                ModBlocks.LITHIUM_CARBONATE.get(),
-                ModBlocks.POTASSIUM_HYDROXIDE.get(),
-                ModBlocks.SODIUM_HYDROXIDE.get(),
-                ModBlocks.LITHIUM_HYDROXIDE.get(),
-                ModBlocks.RUBBER_LOG.get(),
-                ModBlocks.RUBBER_LEAVES.get(),
-                ModBlocks.RUBBER_SAPLING.get(),
-                ModBlocks.FLUID_PUMP.get(),
-                ModBlocks.WELL_DRILLER.get(),
-                ModBlocks.QUARRY.get(),
-                ModBlocks.TUNNEL_BORER.get()
-        );
+        List<Block> blocks = new ArrayList<>();
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            blocks.add(ModBlocks.mineralBlock(def).get());
+        }
+        blocks.add(ModBlocks.RUBBER_LOG.get());
+        blocks.add(ModBlocks.RUBBER_LEAVES.get());
+        blocks.add(ModBlocks.RUBBER_SAPLING.get());
+        blocks.add(ModBlocks.FLUID_PUMP.get());
+        blocks.add(ModBlocks.WELL_DRILLER.get());
+        blocks.add(ModBlocks.QUARRY.get());
+        blocks.add(ModBlocks.TUNNEL_BORER.get());
+        return blocks;
     }
 }

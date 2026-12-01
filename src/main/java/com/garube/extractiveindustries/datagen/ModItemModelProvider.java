@@ -2,6 +2,7 @@ package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModItems;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
@@ -25,6 +26,10 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .flipGas(entry.gas())
                     .applyTint(true);
         }
+
+        ModItems.RAW_MATERIALS.forEach(item -> basicItem(item.get()));
+        ModItems.GEMSTONES.forEach(item -> basicItem(item.get()));
+        ModItems.DUSTS.forEach(item -> basicItem(item.get()));
 
         withExistingParent("rubber_sapling", mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/rubber_sapling"));

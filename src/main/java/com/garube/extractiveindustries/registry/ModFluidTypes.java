@@ -45,6 +45,22 @@ public final class ModFluidTypes {
             "ethanol", 789, 1200, 295, 0xCCE6F4FA,
             WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
     );
+    public static final DeferredHolder<FluidType, CustomFluidType> NITRIC_ACID = registerLiquid(
+            "nitric_acid", 1510, 1100, 295, 0xCCE8E29A,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> SULFURIC_ACID = registerLiquid(
+            "sulfuric_acid", 1840, 2600, 295, 0xCCE6E8B8,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HYDROFLUORIC_ACID = registerLiquid(
+            "hydrofluoric_acid", 1150, 1000, 295, 0xCCD8F0EE,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> HYDROCHLORIC_ACID = registerLiquid(
+            "hydrochloric_acid", 1180, 1050, 295, 0xCCE2F0C8,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
 
     public static final DeferredHolder<FluidType, CustomFluidType> NATURAL_GAS = registerGas(
             "natural_gas", -350, 150, 0x99BFE6DC
@@ -70,6 +86,15 @@ public final class ModFluidTypes {
     public static final DeferredHolder<FluidType, CustomFluidType> STEAM = registerGas(
             "steam", -600, 100, 373, 0x99F0F4F8
     );
+    public static final DeferredHolder<FluidType, CustomFluidType> FLUORINE = registerGas(
+            "fluorine", 120, 160, 0x99E8EE8A
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> CHLORINE = registerGas(
+            "chlorine", 220, 170, 0x99A6D668
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> PHOSGENE = registerGas(
+            "phosgene", 300, 180, 0x99CED6C4
+    );
 
     public static final List<DeferredHolder<FluidType, CustomFluidType>> ALL = List.of(
             LIGHT_CRUDE_OIL,
@@ -77,6 +102,10 @@ public final class ModFluidTypes {
             SOUR_CRUDE_OIL,
             BRINE,
             ETHANOL,
+            NITRIC_ACID,
+            SULFURIC_ACID,
+            HYDROFLUORIC_ACID,
+            HYDROCHLORIC_ACID,
             NATURAL_GAS,
             HYDROGEN,
             HELIUM,
@@ -84,7 +113,10 @@ public final class ModFluidTypes {
             CARBON_MONOXIDE,
             AMMONIA,
             HYDROGEN_SULFIDE,
-            STEAM
+            STEAM,
+            FLUORINE,
+            CHLORINE,
+            PHOSGENE
     );
 
     private static DeferredHolder<FluidType, CustomFluidType> registerOil(

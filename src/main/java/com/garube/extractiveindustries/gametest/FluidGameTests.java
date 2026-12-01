@@ -931,8 +931,10 @@ public final class FluidGameTests {
         helper.assertTrue(
                 helper.getBlockState(new BlockPos(0, 2, 0)).isFlammable(
                         helper.getLevel(), helper.absolutePos(new BlockPos(0, 2, 0)), Direction.UP
-                ),
-                "Expected ethanol to be flammable"
+                ) && helper.getBlockState(new BlockPos(0, 2, 0)).getFlammability(
+                        helper.getLevel(), helper.absolutePos(new BlockPos(0, 2, 0)), Direction.UP
+                ) >= 300,
+                "Expected ethanol to be very flammable (flammability >= 300)"
         );
 
         // Steam rises upwards inside open air
@@ -946,6 +948,81 @@ public final class FluidGameTests {
                     helper.getBlockState(steamOrigin.above(2)).is(ModBlocks.STEAM_BLOCK.get())
                             && helper.getBlockState(steamOrigin.below()).isAir(),
                     "Expected steam gas to rise upwards"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 100)
+    public static void corrosiveFluidsDamageAndPoisonAndEthanolDoesNot(GameTestHelper helper) {
+        List<Block> corrosiveBlocks = List.of(
+                ModBlocks.NITRIC_ACID_BLOCK.get(),
+                ModBlocks.SULFURIC_ACID_BLOCK.get(),
+                ModBlocks.HYDROFLUORIC_ACID_BLOCK.get(),
+                ModBlocks.HYDROCHLORIC_ACID_BLOCK.get(),
+                ModBlocks.FLUORINE_BLOCK.get(),
+                ModBlocks.CHLORINE_BLOCK.get(),
+                ModBlocks.PHOSGENE_BLOCK.get()
+        );
+
+        List<net.minecraft.world.entity.animal.Pig> corrosivePigs = new ArrayList<>();
+        for (int i = 0; i < corrosiveBlocks.size(); i++) {
+            int x = 1 + (i % 4) * 3;
+            int z = 1 + (i / 4) * 3;
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    helper.setBlock(new BlockPos(x + dx, 1, z + dz), Blocks.STONE);
+                    boolean wall = dx != 0 || dz != 0;
+                    helper.setBlock(new BlockPos(x + dx, 2, z + dz), wall ? Blocks.STONE : corrosiveBlocks.get(i));
+                    helper.setBlock(new BlockPos(x + dx, 3, z + dz), wall ? Blocks.STONE : corrosiveBlocks.get(i));
+                }
+            }
+            helper.setBlock(new BlockPos(x, 4, z), Blocks.STONE);
+            net.minecraft.world.entity.animal.Pig pig =
+                    helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, x + 0.5F, 2.0F, z + 0.5F);
+            corrosivePigs.add(pig);
+        }
+
+        // Ethanol pool at (10, 2, 10) must not poison or damage the entity inside (before ignition),
+        // and must spread fire across adjacent ethanol when ignited.
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                helper.setBlock(new BlockPos(10 + dx, 1, 10 + dz), Blocks.STONE);
+                boolean wall = dx != 0 || dz != 0;
+                helper.setBlock(new BlockPos(10 + dx, 2, 10 + dz), wall ? Blocks.STONE : ModBlocks.ETHANOL_BLOCK.get());
+            }
+        }
+        net.minecraft.world.entity.animal.Pig ethanolPig =
+                helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, 10.5F, 2.0F, 10.5F);
+
+        helper.setBlock(new BlockPos(1, 1, 10), Blocks.STONE);
+        helper.setBlock(new BlockPos(2, 1, 10), Blocks.STONE);
+        helper.setBlock(new BlockPos(1, 2, 10), ModBlocks.ETHANOL_BLOCK.get());
+        helper.setBlock(new BlockPos(2, 2, 10), ModBlocks.ETHANOL_BLOCK.get());
+        ((CombustibleLiquidBlock) ModBlocks.ETHANOL_BLOCK.get())
+                .ignite(helper.getLevel(), helper.absolutePos(new BlockPos(1, 2, 10)), null, true);
+        helper.assertTrue(
+                helper.getBlockState(new BlockPos(1, 3, 10)).is(net.minecraft.tags.BlockTags.FIRE)
+                        && helper.getBlockState(new BlockPos(2, 3, 10)).is(net.minecraft.tags.BlockTags.FIRE),
+                "Expected ethanol to ignite quickly across adjacent ethanol"
+        );
+
+        helper.runAfterDelay(25, () -> {
+            for (int i = 0; i < corrosivePigs.size(); i++) {
+                net.minecraft.world.entity.animal.Pig pig = corrosivePigs.get(i);
+                helper.assertTrue(
+                        pig.getHealth() < pig.getMaxHealth(),
+                        "Expected corrosive fluid " + corrosiveBlocks.get(i) + " to damage entity"
+                );
+                helper.assertTrue(
+                        pig.hasEffect(net.minecraft.world.effect.MobEffects.POISON),
+                        "Expected corrosive fluid " + corrosiveBlocks.get(i) + " to poison entity"
+                );
+            }
+            helper.assertTrue(
+                    ethanolPig.getHealth() == ethanolPig.getMaxHealth()
+                            && !ethanolPig.hasEffect(net.minecraft.world.effect.MobEffects.POISON),
+                    "Expected unignited ethanol not to damage or poison entity"
             );
             helper.succeed();
         });

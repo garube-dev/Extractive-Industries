@@ -1,0 +1,13 @@
+{
+  "values": [
+    "extractiveindustries:light_crude_oil_bucket",
+    "extractiveindustries:heavy_crude_oil_bucket",
+    "extractiveindustries:sour_crude_oil_bucket",
+    "extractiveindustries:brine_bucket",
+    "extractiveindustries:ethanol_bucket",
+    "extractiveindustries:nitric_acid_bucket",
+    "extractiveindustries:sulfuric_acid_bucket",
+    "extractiveindustries:hydrofluoric_acid_bucket",
+    "extractiveindustries:hydrochloric_acid_bucket"
+  ]
+}

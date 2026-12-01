@@ -56,13 +56,14 @@ public class CombustibleLiquidBlock extends LiquidBlock {
 
     private final CombustionProperties combustion;
     private final List<Supplier<MobEffectInstance>> insideEffects;
+    private final float insideDamage;
 
     public CombustibleLiquidBlock(
             FlowingFluid fluid,
             Properties properties,
             CombustionProperties combustion
     ) {
-        this(fluid, properties, combustion, List.of());
+        this(fluid, properties, combustion, List.of(), 0.0F);
     }
 
     public CombustibleLiquidBlock(
@@ -71,9 +72,20 @@ public class CombustibleLiquidBlock extends LiquidBlock {
             CombustionProperties combustion,
             List<Supplier<MobEffectInstance>> insideEffects
     ) {
+        this(fluid, properties, combustion, insideEffects, 0.0F);
+    }
+
+    public CombustibleLiquidBlock(
+            FlowingFluid fluid,
+            Properties properties,
+            CombustionProperties combustion,
+            List<Supplier<MobEffectInstance>> insideEffects,
+            float insideDamage
+    ) {
         super(fluid, properties);
         this.combustion = combustion;
         this.insideEffects = List.copyOf(insideEffects);
+        this.insideDamage = insideDamage;
     }
 
     public CombustionProperties getCombustion() {
@@ -148,12 +160,17 @@ public class CombustibleLiquidBlock extends LiquidBlock {
         if (level.isClientSide) {
             return;
         }
-        if (!insideEffects.isEmpty() && entity instanceof LivingEntity living) {
-            for (Supplier<MobEffectInstance> effectSupplier : insideEffects) {
-                MobEffectInstance effect = effectSupplier.get();
-                MobEffectInstance existing = living.getEffect(effect.getEffect());
-                if (existing == null || existing.getDuration() <= 50) {
-                    living.addEffect(effect);
+        if (entity instanceof LivingEntity living) {
+            if (insideDamage > 0.0F) {
+                living.hurt(level.damageSources().generic(), insideDamage);
+            }
+            if (!insideEffects.isEmpty()) {
+                for (Supplier<MobEffectInstance> effectSupplier : insideEffects) {
+                    MobEffectInstance effect = effectSupplier.get();
+                    MobEffectInstance existing = living.getEffect(effect.getEffect());
+                    if (existing == null || existing.getDuration() <= 50) {
+                        living.addEffect(effect);
+                    }
                 }
             }
         }
@@ -227,6 +244,16 @@ public class CombustibleLiquidBlock extends LiquidBlock {
             return true;
         }
         if (tryIgniteSurface(level, pos)) {
+            if (combustion.flammability() >= 300) {
+                for (Direction horizontal : Direction.Plane.HORIZONTAL) {
+                    BlockPos neighborPos = pos.relative(horizontal);
+                    if (level.getBlockState(neighborPos).getBlock() instanceof CombustibleLiquidBlock neighbor
+                            && neighbor.getCombustion().isFlammable()
+                            && !neighbor.isFlammableGas()) {
+                        tryIgniteSurface(level, neighborPos);
+                    }
+                }
+            }
             return true;
         }
         if (replaceIfEnclosed && !level.isRainingAt(pos)) {

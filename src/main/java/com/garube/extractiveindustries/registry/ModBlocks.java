@@ -10,7 +10,9 @@ import com.garube.extractiveindustries.block.QuarryFrameBlock;
 import com.garube.extractiveindustries.block.TunnelBorerBlock;
 import com.garube.extractiveindustries.block.WellDrillerBlock;
 import com.garube.extractiveindustries.datagen.ModWorldGenProvider;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -55,7 +57,19 @@ public final class ModBlocks {
     );
     public static final DeferredBlock<LiquidBlock> ETHANOL_BLOCK = registerFluidBlock(
             "ethanol", ModFluids.ETHANOL, MapColor.NONE, false,
-            new CombustionProperties(150, 90, 0.0F)
+            new CombustionProperties(300, 300, 0.0F)
+    );
+    public static final DeferredBlock<LiquidBlock> NITRIC_ACID_BLOCK = registerCorrosiveFluidBlock(
+            "nitric_acid", ModFluids.NITRIC_ACID, MapColor.COLOR_YELLOW, false
+    );
+    public static final DeferredBlock<LiquidBlock> SULFURIC_ACID_BLOCK = registerCorrosiveFluidBlock(
+            "sulfuric_acid", ModFluids.SULFURIC_ACID, MapColor.COLOR_YELLOW, false
+    );
+    public static final DeferredBlock<LiquidBlock> HYDROFLUORIC_ACID_BLOCK = registerCorrosiveFluidBlock(
+            "hydrofluoric_acid", ModFluids.HYDROFLUORIC_ACID, MapColor.COLOR_LIGHT_BLUE, false
+    );
+    public static final DeferredBlock<LiquidBlock> HYDROCHLORIC_ACID_BLOCK = registerCorrosiveFluidBlock(
+            "hydrochloric_acid", ModFluids.HYDROCHLORIC_ACID, MapColor.COLOR_LIGHT_GREEN, false
     );
     public static final DeferredBlock<LiquidBlock> NATURAL_GAS_BLOCK = registerFluidBlock(
             "natural_gas", ModFluids.NATURAL_GAS, MapColor.NONE, true,
@@ -86,139 +100,49 @@ public final class ModBlocks {
     );
     public static final DeferredBlock<LiquidBlock> STEAM_BLOCK =
             registerFluidBlock("steam", ModFluids.STEAM, MapColor.NONE, true, null);
-
-    public static final DeferredBlock<Block> TAR_SAND = BLOCKS.registerSimpleBlock(
-            "tar_sand",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK)
-                    .strength(0.75F)
-                    .sound(SoundType.SAND)
+    public static final DeferredBlock<LiquidBlock> FLUORINE_BLOCK = registerCorrosiveFluidBlock(
+            "fluorine", ModFluids.FLUORINE, MapColor.NONE, true
+    );
+    public static final DeferredBlock<LiquidBlock> CHLORINE_BLOCK = registerCorrosiveFluidBlock(
+            "chlorine", ModFluids.CHLORINE, MapColor.NONE, true
+    );
+    public static final DeferredBlock<LiquidBlock> PHOSGENE_BLOCK = registerCorrosiveFluidBlock(
+            "phosgene", ModFluids.PHOSGENE, MapColor.NONE, true
     );
 
-    public static final DeferredBlock<Block> SPODUMENE = BLOCKS.registerSimpleBlock(
-            "spodumene",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PINK)
-                    .strength(2.5F, 4.0F)
-                    .sound(SoundType.STONE)
-                    .requiresCorrectToolForDrops()
-    );
+    private static final Map<ModMineralBlocks, DeferredBlock<Block>> MINERAL_BLOCKS = registerMineralBlocks();
 
-    public static final DeferredBlock<Block> PHOSPHORATE = BLOCKS.registerSimpleBlock(
-            "phosphorate",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .strength(2.0F, 3.5F)
-                    .sound(SoundType.STONE)
-                    .requiresCorrectToolForDrops()
-    );
-
-    public static final DeferredBlock<Block> GYPSUM = BLOCKS.registerSimpleBlock(
-            "gypsum",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.QUARTZ)
-                    .strength(1.5F, 3.0F)
-                    .sound(SoundType.CALCITE)
-                    .requiresCorrectToolForDrops()
-    );
-
-    public static final DeferredBlock<Block> SALT = BLOCKS.registerSimpleBlock(
-            "salt",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.8F, 1.5F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> ALKALI_SALT = BLOCKS.registerSimpleBlock(
-            "alkali_salt",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_WHITE)
-                    .strength(1.0F, 2.0F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> LIMESTONE = BLOCKS.registerSimpleBlock(
-            "limestone",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SAND)
-                    .strength(1.5F, 6.0F)
-                    .sound(SoundType.STONE)
-                    .requiresCorrectToolForDrops()
-    );
-
-    public static final DeferredBlock<Block> QUICKLIME = BLOCKS.registerSimpleBlock(
-            "quicklime",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_WHITE)
-                    .strength(0.8F, 1.5F)
-                    .sound(SoundType.SAND)
-    );
-
-    public static final DeferredBlock<Block> SLACKED_LIME = BLOCKS.registerSimpleBlock(
-            "slacked_lime",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.7F, 1.5F)
-                    .sound(SoundType.SAND)
-    );
-
-    public static final DeferredBlock<Block> POTASH = BLOCKS.registerSimpleBlock(
-            "potash",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_PINK)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> SODA_ASH = BLOCKS.registerSimpleBlock(
-            "soda_ash",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.QUARTZ)
-                    .strength(0.8F, 1.5F)
-                    .sound(SoundType.SAND)
-    );
-
-    public static final DeferredBlock<Block> FLUORITE = BLOCKS.registerSimpleBlock(
-            "fluorite",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(2.0F, 4.0F)
-                    .sound(SoundType.CALCITE)
-                    .requiresCorrectToolForDrops()
-    );
-
-    public static final DeferredBlock<Block> LITHIUM_CARBONATE = BLOCKS.registerSimpleBlock(
-            "lithium_carbonate",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> POTASSIUM_HYDROXIDE = BLOCKS.registerSimpleBlock(
-            "potassium_hydroxide",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.TERRACOTTA_WHITE)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> SODIUM_HYDROXIDE = BLOCKS.registerSimpleBlock(
-            "sodium_hydroxide",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.CALCITE)
-    );
-
-    public static final DeferredBlock<Block> LITHIUM_HYDROXIDE = BLOCKS.registerSimpleBlock(
-            "lithium_hydroxide",
-            BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.SNOW)
-                    .strength(0.9F, 1.8F)
-                    .sound(SoundType.CALCITE)
-    );
+    public static final DeferredBlock<Block> TAR_SAND = mineralBlock(ModMineralBlocks.TAR_SAND);
+    public static final DeferredBlock<Block> SPODUMENE = mineralBlock(ModMineralBlocks.SPODUMENE);
+    public static final DeferredBlock<Block> PHOSPHORATE = mineralBlock(ModMineralBlocks.PHOSPHORATE);
+    public static final DeferredBlock<Block> GYPSUM = mineralBlock(ModMineralBlocks.GYPSUM);
+    public static final DeferredBlock<Block> SALT = mineralBlock(ModMineralBlocks.SALT);
+    public static final DeferredBlock<Block> ALKALI_SALT = mineralBlock(ModMineralBlocks.ALKALI_SALT);
+    public static final DeferredBlock<Block> LIMESTONE = mineralBlock(ModMineralBlocks.LIMESTONE);
+    public static final DeferredBlock<Block> QUICKLIME = mineralBlock(ModMineralBlocks.QUICKLIME);
+    public static final DeferredBlock<Block> SLACKED_LIME = mineralBlock(ModMineralBlocks.SLACKED_LIME);
+    public static final DeferredBlock<Block> POTASH = mineralBlock(ModMineralBlocks.POTASH);
+    public static final DeferredBlock<Block> SODA_ASH = mineralBlock(ModMineralBlocks.SODA_ASH);
+    public static final DeferredBlock<Block> FLUORITE = mineralBlock(ModMineralBlocks.FLUORITE);
+    public static final DeferredBlock<Block> LITHIUM_CARBONATE = mineralBlock(ModMineralBlocks.LITHIUM_CARBONATE);
+    public static final DeferredBlock<Block> POTASSIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.POTASSIUM_HYDROXIDE);
+    public static final DeferredBlock<Block> SODIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.SODIUM_HYDROXIDE);
+    public static final DeferredBlock<Block> LITHIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.LITHIUM_HYDROXIDE);
+    public static final DeferredBlock<Block> CHROMITE_ORE = mineralBlock(ModMineralBlocks.CHROMITE_ORE);
+    public static final DeferredBlock<Block> CORUNDUM_RUBY_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_RUBY_ORE);
+    public static final DeferredBlock<Block> CORUNDUM_SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredBlock<Block> BAUXITE_ORE = mineralBlock(ModMineralBlocks.BAUXITE_ORE);
+    public static final DeferredBlock<Block> QUARTZ_ORE = mineralBlock(ModMineralBlocks.QUARTZ_ORE);
+    public static final DeferredBlock<Block> QUARTZITE = mineralBlock(ModMineralBlocks.QUARTZITE);
+    public static final DeferredBlock<Block> BASTNASITE_ORE = mineralBlock(ModMineralBlocks.BASTNASITE_ORE);
+    public static final DeferredBlock<Block> MONAZITE_ORE = mineralBlock(ModMineralBlocks.MONAZITE_ORE);
+    public static final DeferredBlock<Block> WOLFRAMITE_ORE = mineralBlock(ModMineralBlocks.WOLFRAMITE_ORE);
+    public static final DeferredBlock<Block> GALENA_ORE = mineralBlock(ModMineralBlocks.GALENA_ORE);
+    public static final DeferredBlock<Block> SPHALERITE_ORE = mineralBlock(ModMineralBlocks.SPHALERITE_ORE);
+    public static final DeferredBlock<Block> PITCHBLENDE_ORE = mineralBlock(ModMineralBlocks.PITCHBLENDE_ORE);
+    public static final DeferredBlock<Block> KAOLINITE = mineralBlock(ModMineralBlocks.KAOLINITE);
+    public static final DeferredBlock<Block> FIREBRICK = mineralBlock(ModMineralBlocks.FIREBRICK);
+    public static final DeferredBlock<Block> CERAMIC_FIBER = mineralBlock(ModMineralBlocks.CERAMIC_FIBER);
 
     public static final TreeGrower RUBBER_TREE_GROWER = new TreeGrower(
             "extractiveindustries_rubber",
@@ -310,6 +234,23 @@ public final class ModBlocks {
             )
     );
 
+    private static DeferredBlock<LiquidBlock> registerCorrosiveFluidBlock(
+            String name,
+            DeferredHolder<Fluid, FlowingFluid> fluid,
+            MapColor mapColor,
+            boolean gas
+    ) {
+        return registerFluidBlock(
+                name,
+                fluid,
+                mapColor,
+                gas,
+                null,
+                List.of(() -> new MobEffectInstance(MobEffects.POISON, 100, 0, true, false, true)),
+                2.0F
+        );
+    }
+
     private static DeferredBlock<LiquidBlock> registerFluidBlock(
             String name,
             DeferredHolder<Fluid, FlowingFluid> fluid,
@@ -317,7 +258,7 @@ public final class ModBlocks {
             boolean gas,
             @Nullable CombustionProperties combustion
     ) {
-        return registerFluidBlock(name, fluid, mapColor, gas, combustion, List.of());
+        return registerFluidBlock(name, fluid, mapColor, gas, combustion, List.of(), 0.0F);
     }
 
     private static DeferredBlock<LiquidBlock> registerFluidBlock(
@@ -327,6 +268,18 @@ public final class ModBlocks {
             boolean gas,
             @Nullable CombustionProperties combustion,
             List<Supplier<MobEffectInstance>> insideEffects
+    ) {
+        return registerFluidBlock(name, fluid, mapColor, gas, combustion, insideEffects, 0.0F);
+    }
+
+    private static DeferredBlock<LiquidBlock> registerFluidBlock(
+            String name,
+            DeferredHolder<Fluid, FlowingFluid> fluid,
+            MapColor mapColor,
+            boolean gas,
+            @Nullable CombustionProperties combustion,
+            List<Supplier<MobEffectInstance>> insideEffects,
+            float insideDamage
     ) {
         return BLOCKS.register(
                 name,
@@ -340,15 +293,29 @@ public final class ModBlocks {
                             .noLootTable()
                             .liquid()
                             .sound(SoundType.EMPTY);
-                    if (combustion != null || !insideEffects.isEmpty()) {
+                    if (combustion != null || !insideEffects.isEmpty() || insideDamage > 0.0F) {
                         CombustionProperties effectiveCombustion = combustion != null
                                 ? combustion
                                 : new CombustionProperties(0, 0, 0.0F);
-                        return new CombustibleLiquidBlock(fluid.get(), props, effectiveCombustion, insideEffects);
+                        return new CombustibleLiquidBlock(
+                                fluid.get(), props, effectiveCombustion, insideEffects, insideDamage
+                        );
                     }
                     return new LiquidBlock(fluid.get(), props);
                 }
         );
+    }
+
+    public static DeferredBlock<Block> mineralBlock(ModMineralBlocks def) {
+        return MINERAL_BLOCKS.get(def);
+    }
+
+    private static Map<ModMineralBlocks, DeferredBlock<Block>> registerMineralBlocks() {
+        EnumMap<ModMineralBlocks, DeferredBlock<Block>> map = new EnumMap<>(ModMineralBlocks.class);
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            map.put(def, BLOCKS.registerSimpleBlock(def.id(), def.createProperties()));
+        }
+        return map;
     }
 
     private ModBlocks() {

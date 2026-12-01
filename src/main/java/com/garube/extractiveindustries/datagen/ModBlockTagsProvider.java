@@ -2,10 +2,14 @@ package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import org.jetbrains.annotations.Nullable;
@@ -21,35 +25,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        tag(BlockTags.MINEABLE_WITH_SHOVEL)
-                .add(
-                        ModBlocks.TAR_SAND.get(),
-                        ModBlocks.SALT.get(),
-                        ModBlocks.ALKALI_SALT.get(),
-                        ModBlocks.QUICKLIME.get(),
-                        ModBlocks.SLACKED_LIME.get(),
-                        ModBlocks.POTASH.get(),
-                        ModBlocks.SODA_ASH.get(),
-                        ModBlocks.LITHIUM_CARBONATE.get(),
-                        ModBlocks.POTASSIUM_HYDROXIDE.get(),
-                        ModBlocks.SODIUM_HYDROXIDE.get(),
-                        ModBlocks.LITHIUM_HYDROXIDE.get()
-                );
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            Block block = ModBlocks.mineralBlock(def).get();
+            for (TagKey<Block> blockTag : def.blockTags()) {
+                tag(blockTag).add(block);
+            }
+        }
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
-                        ModBlocks.SPODUMENE.get(),
-                        ModBlocks.PHOSPHORATE.get(),
-                        ModBlocks.GYPSUM.get(),
-                        ModBlocks.SALT.get(),
-                        ModBlocks.ALKALI_SALT.get(),
-                        ModBlocks.LIMESTONE.get(),
-                        ModBlocks.FLUORITE.get(),
-                        ModBlocks.POTASH.get(),
-                        ModBlocks.LITHIUM_CARBONATE.get(),
-                        ModBlocks.POTASSIUM_HYDROXIDE.get(),
-                        ModBlocks.SODIUM_HYDROXIDE.get(),
-                        ModBlocks.LITHIUM_HYDROXIDE.get(),
                         ModBlocks.FLUID_PUMP.get(),
                         ModBlocks.WELL_DRILLER.get(),
                         ModBlocks.PUMP_PIPE.get(),
@@ -58,8 +42,20 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.QUARRY_FRAME.get()
                 );
 
-        tag(BlockTags.NEEDS_STONE_TOOL)
-                .add(ModBlocks.SPODUMENE.get());
+        tag(ModTags.Blocks.MACHINE)
+                .add(
+                        ModBlocks.FLUID_PUMP.get(),
+                        ModBlocks.WELL_DRILLER.get(),
+                        ModBlocks.QUARRY.get(),
+                        ModBlocks.TUNNEL_BORER.get()
+                );
+
+        tag(ModTags.Blocks.PLANT)
+                .add(
+                        ModBlocks.RUBBER_LOG.get(),
+                        ModBlocks.RUBBER_LEAVES.get(),
+                        ModBlocks.RUBBER_SAPLING.get()
+                );
 
         tag(BlockTags.LOGS)
                 .add(ModBlocks.RUBBER_LOG.get());

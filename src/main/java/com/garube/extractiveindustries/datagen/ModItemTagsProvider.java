@@ -3,6 +3,8 @@ package com.garube.extractiveindustries.datagen;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -36,7 +38,43 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             Item bucket = entry.bucket().get();
             tag(Tags.Items.BUCKETS).add(bucket);
             tag(commonBucketTag(entry.name())).add(bucket);
+            tag(entry.gas() ? ModTags.Items.GAS : ModTags.Items.LIQUID).add(bucket);
         }
+
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            Item item = ModItems.mineralItem(def).get();
+            if (def.blockTags().contains(ModTags.Blocks.ORES)) {
+                tag(ModTags.Items.ORES).add(item);
+            }
+            if (def.blockTags().contains(ModTags.Blocks.CHEMICAL)) {
+                tag(ModTags.Items.CHEMICAL).add(item);
+            }
+            if (def.blockTags().contains(ModTags.Blocks.BUILDING)) {
+                tag(ModTags.Items.BUILDING).add(item);
+            }
+        }
+
+        ModItems.RAW_MATERIALS.forEach(item -> tag(ModTags.Items.RAW_MATERIALS).add(item.get()));
+        ModItems.GEMSTONES.forEach(item -> {
+            tag(ModTags.Items.GEMS).add(item.get());
+            tag(ModTags.Items.GEMSTONES).add(item.get());
+        });
+        ModItems.DUSTS.forEach(item -> tag(ModTags.Items.DUSTS).add(item.get()));
+
+        tag(ModTags.Items.MACHINE)
+                .add(
+                        ModItems.FLUID_PUMP.get(),
+                        ModItems.WELL_DRILLER.get(),
+                        ModItems.QUARRY.get(),
+                        ModItems.TUNNEL_BORER.get()
+                );
+
+        tag(ModTags.Items.PLANT)
+                .add(
+                        ModItems.RUBBER_LOG.get(),
+                        ModItems.RUBBER_LEAVES.get(),
+                        ModItems.RUBBER_SAPLING.get()
+                );
 
         tag(ItemTags.LOGS).add(ModItems.RUBBER_LOG.get());
         tag(ItemTags.LOGS_THAT_BURN).add(ModItems.RUBBER_LOG.get());

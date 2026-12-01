@@ -1,0 +1,17 @@
+{
+  "values": [
+    "extractiveindustries:limestone_dust",
+    "extractiveindustries:quicklime_dust",
+    "extractiveindustries:slacked_lime_dust",
+    "extractiveindustries:potash_dust",
+    "extractiveindustries:soda_ash_dust",
+    "extractiveindustries:salt_dust",
+    "extractiveindustries:gypsum_dust",
+    "extractiveindustries:alkali_salt_dust",
+    "extractiveindustries:lithium_carbonate_dust",
+    "extractiveindustries:lithium_hydroxide_dust",
+    "extractiveindustries:potassium_hydroxide_dust",
+    "extractiveindustries:sodium_hydroxide_dust",
+    "extractiveindustries:kaolin_dust"
+  ]
+}

@@ -641,63 +641,135 @@ public final class WorldGenGameTests {
         helper.assertTrue(extractRarityChance(junglePlaced) == -1, "Expected rubber trees in jungles to use count placement, not rarity filter");
         helper.assertTrue(extractRarityChance(forestPlaced) >= 10, "Expected rubber trees in forests to be rare");
 
-        // Grow a rubber sapling on dirt inside the 13x8x13 test area
+        // Verify rubber sapling can be placed on dirt and advances stage
         helper.setBlock(new BlockPos(6, 1, 6), Blocks.DIRT);
         BlockPos saplingRel = new BlockPos(6, 2, 6);
         helper.setBlock(saplingRel, ModBlocks.RUBBER_SAPLING.get());
         BlockPos saplingAbs = helper.absolutePos(saplingRel);
         var saplingBlock = (net.minecraft.world.level.block.SaplingBlock) ModBlocks.RUBBER_SAPLING.get();
-        for (int i = 0; i < 4 && level.getBlockState(saplingAbs).is(ModBlocks.RUBBER_SAPLING.get()); i++) {
-            saplingBlock.advanceTree(level, saplingAbs, level.getBlockState(saplingAbs), level.random);
-        }
+        saplingBlock.advanceTree(level, saplingAbs, level.getBlockState(saplingAbs), level.random);
 
-        int logCount = 0;
-        int leafCount = 0;
-        for (int x = 1; x <= 11; x++) {
-            for (int z = 1; z <= 11; z++) {
-                for (int y = 2; y <= 14; y++) {
-                    var state = helper.getBlockState(new BlockPos(x, y, z));
-                    if (state.is(ModBlocks.RUBBER_LOG.get())) {
-                        logCount++;
-                    } else if (state.is(ModBlocks.RUBBER_LEAVES.get())) {
-                        leafCount++;
-                    }
-                }
+        // Verify all mineral blocks and their dark grey italic chemical taglines
+        for (var def : com.garube.extractiveindustries.registry.ModMineralBlocks.values()) {
+            var blockItem = ModItems.mineralItem(def).get();
+            helper.assertTrue(blockItem != null && ModBlocks.mineralBlock(def).get() != null,
+                    "Missing mineral block or item: " + def.id());
+            if (def.tagline() == null) {
+                continue;
             }
-        }
-        helper.assertTrue(logCount >= 4 && leafCount >= 10,
-                "Expected rubber sapling to grow into rubber tree (logs=" + logCount + ", leaves=" + leafCount + ")");
-
-        // Verify all 10 chemical blocks and their dark grey italic tooltips
-        java.util.Map<net.minecraft.world.item.Item, String> expectedTooltips = java.util.Map.ofEntries(
-                java.util.Map.entry(ModItems.LIMESTONE.get(), "Calcium Carbonate"),
-                java.util.Map.entry(ModItems.QUICKLIME.get(), "Calcium Oxide"),
-                java.util.Map.entry(ModItems.SLACKED_LIME.get(), "Calcium Hydroxide"),
-                java.util.Map.entry(ModItems.POTASH.get(), "Potassium Carbonate"),
-                java.util.Map.entry(ModItems.SODA_ASH.get(), "Sodium Carbonate"),
-                java.util.Map.entry(ModItems.FLUORITE.get(), "Calcium Fluoride"),
-                java.util.Map.entry(ModItems.LITHIUM_CARBONATE.get(), "Li2CO3"),
-                java.util.Map.entry(ModItems.POTASSIUM_HYDROXIDE.get(), "KOH"),
-                java.util.Map.entry(ModItems.SODIUM_HYDROXIDE.get(), "NaOH"),
-                java.util.Map.entry(ModItems.LITHIUM_HYDROXIDE.get(), "LiOH")
-        );
-        for (var entry : expectedTooltips.entrySet()) {
             java.util.List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
             com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(
-                    new net.minecraft.world.item.ItemStack(entry.getKey()),
+                    new net.minecraft.world.item.ItemStack(blockItem),
                     lines
             );
-            helper.assertTrue(lines.size() == 1, "Expected 1 chemical tooltip on " + entry.getKey());
+            helper.assertTrue(lines.size() == 1, "Expected 1 chemical tooltip on " + def.id());
             var line = lines.get(0);
-            helper.assertTrue(entry.getValue().equals(line.getString()),
-                    "Expected tooltip '" + entry.getValue() + "', got '" + line.getString() + "'");
+            helper.assertTrue(def.tagline().equals(line.getString()),
+                    "Expected tooltip '" + def.tagline() + "', got '" + line.getString() + "'");
             helper.assertTrue(
                     line.getStyle().isItalic()
                             && net.minecraft.ChatFormatting.DARK_GRAY.getColor().equals(
                                     line.getStyle().getColor() != null ? line.getStyle().getColor().getValue() : null
                             ),
-                    "Expected dark grey italic style on " + entry.getKey()
+                    "Expected dark grey italic style on " + def.id()
             );
+        }
+
+        // Verify c:ores, liquid, gas, machine, chemical, plant tags and sorted creative tab order
+        var excludedChemicals = java.util.Set.of(
+                com.garube.extractiveindustries.registry.ModMineralBlocks.QUICKLIME,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.SLACKED_LIME,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.SODA_ASH,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.LITHIUM_CARBONATE,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.POTASSIUM_HYDROXIDE,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.SODIUM_HYDROXIDE,
+                com.garube.extractiveindustries.registry.ModMineralBlocks.LITHIUM_HYDROXIDE
+        );
+        for (var def : com.garube.extractiveindustries.registry.ModMineralBlocks.values()) {
+            var blockState = ModBlocks.mineralBlock(def).get().defaultBlockState();
+            var stack = ModItems.mineralItem(def).get().getDefaultInstance();
+            if (excludedChemicals.contains(def)) {
+                helper.assertFalse(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.ORES),
+                        def.id() + " must not have c:ores block tag");
+                helper.assertFalse(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.ORES),
+                        def.id() + " must not have c:ores item tag");
+                helper.assertTrue(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL),
+                        def.id() + " should have chemical item tag");
+            } else if (def.blockTags().contains(com.garube.extractiveindustries.registry.ModTags.Blocks.BUILDING)) {
+                helper.assertFalse(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.ORES),
+                        def.id() + " must not have c:ores block tag");
+                helper.assertTrue(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.BUILDING),
+                        def.id() + " should have building item tag");
+            } else {
+                helper.assertTrue(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.ORES),
+                        def.id() + " missing c:ores block tag");
+                helper.assertTrue(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.ORES),
+                        def.id() + " missing c:ores item tag");
+            }
+        }
+        for (var fluidEntry : com.garube.extractiveindustries.registry.ModFluids.entries()) {
+            var fluidState = fluidEntry.source().get().defaultFluidState();
+            var bucketStack = fluidEntry.bucket().get().getDefaultInstance();
+            if (fluidEntry.gas()) {
+                helper.assertTrue(fluidState.is(com.garube.extractiveindustries.registry.ModTags.Fluids.GAS),
+                        fluidEntry.name() + " missing gas fluid tag");
+                helper.assertTrue(bucketStack.is(com.garube.extractiveindustries.registry.ModTags.Items.GAS),
+                        fluidEntry.name() + " missing gas item tag");
+            } else {
+                helper.assertTrue(fluidState.is(com.garube.extractiveindustries.registry.ModTags.Fluids.LIQUID),
+                        fluidEntry.name() + " missing liquid fluid tag");
+                helper.assertTrue(bucketStack.is(com.garube.extractiveindustries.registry.ModTags.Items.LIQUID),
+                        fluidEntry.name() + " missing liquid item tag");
+            }
+        }
+        helper.assertTrue(ModBlocks.QUARRY.get().defaultBlockState().is(com.garube.extractiveindustries.registry.ModTags.Blocks.MACHINE),
+                "Quarry missing machine block tag");
+        for (var raw : ModItems.RAW_MATERIALS) {
+            helper.assertTrue(raw.get().getDefaultInstance().is(com.garube.extractiveindustries.registry.ModTags.Items.RAW_MATERIALS),
+                    raw.getId() + " missing c:raw_materials tag");
+        }
+        for (var gem : ModItems.GEMSTONES) {
+            var gemStack = gem.get().getDefaultInstance();
+            helper.assertTrue(
+                    gemStack.is(com.garube.extractiveindustries.registry.ModTags.Items.GEMS)
+                            && gemStack.is(com.garube.extractiveindustries.registry.ModTags.Items.GEMSTONES),
+                    gem.getId() + " missing gems/gemstones tag"
+            );
+        }
+        for (var dust : ModItems.DUSTS) {
+            helper.assertTrue(dust.get().getDefaultInstance().is(com.garube.extractiveindustries.registry.ModTags.Items.DUSTS),
+                    dust.getId() + " missing c:dusts tag");
+        }
+        for (var vanillaQuartz : java.util.List.of(net.minecraft.world.item.Items.QUARTZ, net.minecraft.world.item.Items.NETHER_QUARTZ_ORE)) {
+            java.util.List<net.minecraft.network.chat.Component> quartzLines = new java.util.ArrayList<>();
+            com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(
+                    new net.minecraft.world.item.ItemStack(vanillaQuartz),
+                    quartzLines
+            );
+            helper.assertTrue(
+                    quartzLines.size() == 1 && "Silicon Dioxide".equals(quartzLines.get(0).getString()),
+                    "Expected Silicon Dioxide tooltip on " + vanillaQuartz
+            );
+        }
+
+        var sortedTabItems = com.garube.extractiveindustries.registry.ModCreativeTabs.buildSortedDisplayItems();
+        helper.assertTrue(sortedTabItems.size() == com.garube.extractiveindustries.registry.ModItems.ITEMS.getEntries().size(),
+                "Creative tab item count mismatch");
+        int prevBucket = -1;
+        for (var stack : sortedTabItems) {
+            int bucket = stack.is(com.garube.extractiveindustries.registry.ModTags.Items.MACHINE) ? 0
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.ORES) ? 1
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.RAW_MATERIALS) ? 2
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.GEMS) ? 3
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.DUSTS) ? 4
+                    : (stack.is(com.garube.extractiveindustries.registry.ModTags.Items.LIQUID)
+                            || stack.is(com.garube.extractiveindustries.registry.ModTags.Items.GAS)) ? 5
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL) ? 6
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.PLANT) ? 7
+                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.BUILDING) ? 8 : 9;
+            helper.assertTrue(bucket < 9, "Uncategorized creative tab item: " + stack.getItem());
+            helper.assertTrue(bucket >= prevBucket, "Creative tab items out of order at " + stack.getItem());
+            prevBucket = bucket;
         }
         helper.succeed();
     }

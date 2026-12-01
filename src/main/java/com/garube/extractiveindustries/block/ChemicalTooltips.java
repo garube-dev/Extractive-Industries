@@ -1,52 +1,65 @@
 package com.garube.extractiveindustries.block;
 
-import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.Block;
+import net.minecraft.world.item.Items;
 
 /**
- * Appends dark grey italic chemical-name/formula tooltips for mineral and reagent blocks.
+ * Appends dark grey italic chemical-name/formula tooltips for mineral, reagent, and quartz items.
  */
 public final class ChemicalTooltips {
-    private static volatile Map<Block, String> blockTooltipKeys;
+    private static volatile Map<Item, String> itemTooltipKeys;
 
     private ChemicalTooltips() {
     }
 
-    private static Map<Block, String> getTooltipKeys() {
-        Map<Block, String> map = blockTooltipKeys;
+    private static Map<Item, String> getTooltipKeys() {
+        Map<Item, String> map = itemTooltipKeys;
         if (map == null) {
-            map = Map.ofEntries(
-                    Map.entry(ModBlocks.LIMESTONE.get(), "tooltip.extractiveindustries.chemical.limestone"),
-                    Map.entry(ModBlocks.QUICKLIME.get(), "tooltip.extractiveindustries.chemical.quicklime"),
-                    Map.entry(ModBlocks.SLACKED_LIME.get(), "tooltip.extractiveindustries.chemical.slacked_lime"),
-                    Map.entry(ModBlocks.POTASH.get(), "tooltip.extractiveindustries.chemical.potash"),
-                    Map.entry(ModBlocks.SODA_ASH.get(), "tooltip.extractiveindustries.chemical.soda_ash"),
-                    Map.entry(ModBlocks.FLUORITE.get(), "tooltip.extractiveindustries.chemical.fluorite"),
-                    Map.entry(ModBlocks.LITHIUM_CARBONATE.get(), "tooltip.extractiveindustries.chemical.lithium_carbonate"),
-                    Map.entry(ModBlocks.POTASSIUM_HYDROXIDE.get(), "tooltip.extractiveindustries.chemical.potassium_hydroxide"),
-                    Map.entry(ModBlocks.SODIUM_HYDROXIDE.get(), "tooltip.extractiveindustries.chemical.sodium_hydroxide"),
-                    Map.entry(ModBlocks.LITHIUM_HYDROXIDE.get(), "tooltip.extractiveindustries.chemical.lithium_hydroxide")
-            );
-            blockTooltipKeys = map;
+            Map<Item, String> built = new HashMap<>();
+            for (ModMineralBlocks def : ModMineralBlocks.values()) {
+                String key = def.tooltipTranslationKey();
+                if (key != null) {
+                    built.put(ModItems.mineralItem(def).get(), key);
+                }
+            }
+            String siliconDioxideKey = ModMineralBlocks.QUARTZ_ORE.tooltipTranslationKey();
+            if (siliconDioxideKey != null) {
+                built.put(Items.QUARTZ, siliconDioxideKey);
+                built.put(Items.NETHER_QUARTZ_ORE, siliconDioxideKey);
+            }
+            built.put(ModItems.LIMESTONE_DUST.get(), ModMineralBlocks.LIMESTONE.tooltipTranslationKey());
+            built.put(ModItems.QUICKLIME_DUST.get(), ModMineralBlocks.QUICKLIME.tooltipTranslationKey());
+            built.put(ModItems.SLACKED_LIME_DUST.get(), ModMineralBlocks.SLACKED_LIME.tooltipTranslationKey());
+            built.put(ModItems.POTASH_DUST.get(), ModMineralBlocks.POTASH.tooltipTranslationKey());
+            built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
+            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.SALT.tooltipTranslationKey());
+            built.put(ModItems.GYPSUM_DUST.get(), ModMineralBlocks.GYPSUM.tooltipTranslationKey());
+            built.put(ModItems.LITHIUM_CARBONATE_DUST.get(), ModMineralBlocks.LITHIUM_CARBONATE.tooltipTranslationKey());
+            built.put(ModItems.LITHIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.LITHIUM_HYDROXIDE.tooltipTranslationKey());
+            built.put(ModItems.POTASSIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.POTASSIUM_HYDROXIDE.tooltipTranslationKey());
+            built.put(ModItems.SODIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.SODIUM_HYDROXIDE.tooltipTranslationKey());
+            built.put(ModItems.KAOLIN_DUST.get(), ModMineralBlocks.KAOLINITE.tooltipTranslationKey());
+            map = Map.copyOf(built);
+            itemTooltipKeys = map;
         }
         return map;
     }
 
     public static void appendChemicalTooltips(ItemStack stack, List<Component> tooltip) {
-        if (stack.getItem() instanceof BlockItem blockItem) {
-            String key = getTooltipKeys().get(blockItem.getBlock());
-            if (key != null) {
-                tooltip.add(
-                        Component.translatable(key)
-                                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
-                );
-            }
+        String key = getTooltipKeys().get(stack.getItem());
+        if (key != null) {
+            tooltip.add(
+                    Component.translatable(key)
+                            .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
+            );
         }
     }
 }

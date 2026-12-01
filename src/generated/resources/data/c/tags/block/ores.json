@@ -1,0 +1,26 @@
+{
+  "values": [
+    "extractiveindustries:tar_sand",
+    "extractiveindustries:spodumene",
+    "extractiveindustries:phosphorate",
+    "extractiveindustries:gypsum",
+    "extractiveindustries:salt",
+    "extractiveindustries:alkali_salt",
+    "extractiveindustries:limestone",
+    "extractiveindustries:potash",
+    "extractiveindustries:fluorite",
+    "extractiveindustries:chromite_ore",
+    "extractiveindustries:corundum_ruby_ore",
+    "extractiveindustries:corundum_sapphire_ore",
+    "extractiveindustries:bauxite_ore",
+    "extractiveindustries:quartz_ore",
+    "extractiveindustries:quartzite",
+    "extractiveindustries:bastnasite_ore",
+    "extractiveindustries:monazite_ore",
+    "extractiveindustries:wolframite_ore",
+    "extractiveindustries:galena_ore",
+    "extractiveindustries:sphalerite_ore",
+    "extractiveindustries:pitchblende_ore",
+    "extractiveindustries:kaolinite"
+  ]
+}

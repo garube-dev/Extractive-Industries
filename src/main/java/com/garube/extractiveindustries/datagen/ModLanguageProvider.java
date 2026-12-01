@@ -3,6 +3,8 @@ package com.garube.extractiveindustries.datagen;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import java.util.Map;
 import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
@@ -14,6 +16,10 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("sour_crude_oil", "Sour Crude Oil"),
             Map.entry("brine", "Brine"),
             Map.entry("ethanol", "Ethanol"),
+            Map.entry("nitric_acid", "Nitric Acid"),
+            Map.entry("sulfuric_acid", "Sulfuric Acid"),
+            Map.entry("hydrofluoric_acid", "Hydrofluoric Acid"),
+            Map.entry("hydrochloric_acid", "Hydrochloric Acid"),
             Map.entry("natural_gas", "Natural Gas"),
             Map.entry("hydrogen", "Hydrogen"),
             Map.entry("helium", "Helium"),
@@ -21,7 +27,10 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("carbon_monoxide", "Carbon Monoxide"),
             Map.entry("ammonia", "Ammonia"),
             Map.entry("hydrogen_sulfide", "Hydrogen Sulfide"),
-            Map.entry("steam", "Steam")
+            Map.entry("steam", "Steam"),
+            Map.entry("fluorine", "Fluorine"),
+            Map.entry("chlorine", "Chlorine"),
+            Map.entry("phosgene", "Phosgene")
     );
 
     private static final Map<String, String> JEI_DESCRIPTIONS = Map.ofEntries(
@@ -29,7 +38,11 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("heavy_crude_oil", "A dense, high-viscosity flammable crude oil that flows slowly and thickly."),
             Map.entry("sour_crude_oil", "A sulfur-rich flammable crude oil fraction with intermediate viscosity."),
             Map.entry("brine", "A concentrated mineral-rich saline brine found in shallow lakes across salt flats."),
-            Map.entry("ethanol", "A clear, flammable liquid biofuel that does not replenish itself."),
+            Map.entry("ethanol", "A clear, very flammable liquid biofuel that does not replenish itself."),
+            Map.entry("nitric_acid", "A corrosive oxidizing mineral acid that damages and poisons entities on contact."),
+            Map.entry("sulfuric_acid", "A dense, strongly corrosive acid that damages and poisons entities on contact."),
+            Map.entry("hydrofluoric_acid", "A penetrating corrosive acid that damages and poisons entities on contact."),
+            Map.entry("hydrochloric_acid", "A strong mineral acid that damages and poisons entities on contact."),
             Map.entry("natural_gas", "A lighter-than-air explosive hydrocarbon gas that rises upwards and detonates when ignited."),
             Map.entry("hydrogen", "A very light, explosive buoyant gas that rapidly rises upwards and detonates when ignited."),
             Map.entry("helium", "An inert, lighter-than-air noble gas that rapidly rises upwards."),
@@ -37,7 +50,10 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("carbon_monoxide", "A heavier-than-air industrial synthesis gas that sinks downward and causes mild nausea."),
             Map.entry("ammonia", "A pungent, lighter-than-air nitrogen-hydrogen gas that rises upwards."),
             Map.entry("hydrogen_sulfide", "A toxic, flammable heavier-than-air gas that sinks downward and inflicts nausea and wither."),
-            Map.entry("steam", "A hot, lighter-than-air water vapor gas that rises rapidly upwards.")
+            Map.entry("steam", "A hot, lighter-than-air water vapor gas that rises rapidly upwards."),
+            Map.entry("fluorine", "A reactive, heavier-than-air halogen gas that sinks downward, damaging and poisoning entities."),
+            Map.entry("chlorine", "A dense, yellow-green toxic gas that sinks downward, damaging and poisoning entities."),
+            Map.entry("phosgene", "A heavy, highly toxic industrial gas that sinks downward, damaging and poisoning entities.")
     );
 
     public ModLanguageProvider(PackOutput output) {
@@ -48,35 +64,40 @@ public class ModLanguageProvider extends LanguageProvider {
     protected void addTranslations() {
         add("itemGroup.extractiveindustries", "Extractive Industries");
 
-        addBlock(ModBlocks.TAR_SAND, "Tar Sand");
-        addBlock(ModBlocks.SPODUMENE, "Spodumene");
-        addBlock(ModBlocks.PHOSPHORATE, "Phosphorate");
-        addBlock(ModBlocks.GYPSUM, "Gypsum");
-        addBlock(ModBlocks.SALT, "Salt");
-        addBlock(ModBlocks.ALKALI_SALT, "Alkali Salt");
-        addBlock(ModBlocks.LIMESTONE, "Limestone");
-        addBlock(ModBlocks.QUICKLIME, "Quicklime");
-        addBlock(ModBlocks.SLACKED_LIME, "Slacked Lime");
-        addBlock(ModBlocks.POTASH, "Potash");
-        addBlock(ModBlocks.SODA_ASH, "Soda Ash");
-        addBlock(ModBlocks.FLUORITE, "Fluorite");
-        addBlock(ModBlocks.LITHIUM_CARBONATE, "Lithium Carbonate");
-        addBlock(ModBlocks.POTASSIUM_HYDROXIDE, "Potassium Hydroxide");
-        addBlock(ModBlocks.SODIUM_HYDROXIDE, "Sodium Hydroxide");
-        addBlock(ModBlocks.LITHIUM_HYDROXIDE, "Lithium Hydroxide");
-        add("tooltip.extractiveindustries.chemical.limestone", "Calcium Carbonate");
-        add("tooltip.extractiveindustries.chemical.quicklime", "Calcium Oxide");
-        add("tooltip.extractiveindustries.chemical.slacked_lime", "Calcium Hydroxide");
-        add("tooltip.extractiveindustries.chemical.potash", "Potassium Carbonate");
-        add("tooltip.extractiveindustries.chemical.soda_ash", "Sodium Carbonate");
-        add("tooltip.extractiveindustries.chemical.fluorite", "Calcium Fluoride");
-        add("tooltip.extractiveindustries.chemical.lithium_carbonate", "Li2CO3");
-        add("tooltip.extractiveindustries.chemical.potassium_hydroxide", "KOH");
-        add("tooltip.extractiveindustries.chemical.sodium_hydroxide", "NaOH");
-        add("tooltip.extractiveindustries.chemical.lithium_hydroxide", "LiOH");
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            addBlock(ModBlocks.mineralBlock(def), def.displayName());
+            String tooltipKey = def.tooltipTranslationKey();
+            if (tooltipKey != null && def.tagline() != null) {
+                add(tooltipKey, def.tagline());
+            }
+        }
         addBlock(ModBlocks.RUBBER_LOG, "Rubber Log");
         addBlock(ModBlocks.RUBBER_LEAVES, "Rubber Leaves");
         addBlock(ModBlocks.RUBBER_SAPLING, "Rubber Sapling");
+        addItem(ModItems.RAW_WOLFRAMITE, "Raw Wolframite");
+        addItem(ModItems.RAW_BAUXITE, "Raw Bauxite");
+        addItem(ModItems.RAW_CHROMITE, "Raw Chromite");
+        addItem(ModItems.RAW_GALENA, "Raw Galena");
+        addItem(ModItems.RAW_BASNASITE, "Raw Basnasite");
+        addItem(ModItems.APATITE, "Apatite");
+        addItem(ModItems.SPODUMENE_GEM, "Spodumene");
+        addItem(ModItems.SAPPHIRE, "Sapphire");
+        addItem(ModItems.RUBY, "Ruby");
+        addItem(ModItems.FLUORITE_GEM, "Fluorite");
+        addItem(ModItems.MONAZITE, "Monazite");
+        addItem(ModItems.LIMESTONE_DUST, "Limestone Dust");
+        addItem(ModItems.QUICKLIME_DUST, "Quicklime Dust");
+        addItem(ModItems.SLACKED_LIME_DUST, "Slacked Lime Dust");
+        addItem(ModItems.POTASH_DUST, "Potash Dust");
+        addItem(ModItems.SODA_ASH_DUST, "Soda Ash Dust");
+        addItem(ModItems.SALT_DUST, "Salt Dust");
+        addItem(ModItems.GYPSUM_DUST, "Gypsum Dust");
+        addItem(ModItems.ALKALI_SALT_DUST, "Alkali Salt Dust");
+        addItem(ModItems.LITHIUM_CARBONATE_DUST, "Lithium Carbonate Dust");
+        addItem(ModItems.LITHIUM_HYDROXIDE_DUST, "Lithium Hydroxide Dust");
+        addItem(ModItems.POTASSIUM_HYDROXIDE_DUST, "Potassium Hydroxide Dust");
+        addItem(ModItems.SODIUM_HYDROXIDE_DUST, "Sodium Hydroxide Dust");
+        addItem(ModItems.KAOLIN_DUST, "Kaolin Dust");
         add("biome." + ExtractiveIndustries.MODID + ".salt_flat", "Salt Flat");
 
         addBlock(ModBlocks.FLUID_PUMP, "Fluid Pump");

@@ -4,7 +4,9 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.QuarryFrameBlock;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import net.minecraft.data.PackOutput;
+import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
@@ -25,22 +27,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
             );
         }
 
-        simpleBlockWithItem(ModBlocks.TAR_SAND.get(), cubeAll(ModBlocks.TAR_SAND.get()));
-        simpleBlockWithItem(ModBlocks.SPODUMENE.get(), cubeAll(ModBlocks.SPODUMENE.get()));
-        simpleBlockWithItem(ModBlocks.PHOSPHORATE.get(), cubeAll(ModBlocks.PHOSPHORATE.get()));
-        simpleBlockWithItem(ModBlocks.GYPSUM.get(), cubeAll(ModBlocks.GYPSUM.get()));
-        simpleBlockWithItem(ModBlocks.SALT.get(), cubeAll(ModBlocks.SALT.get()));
-        simpleBlockWithItem(ModBlocks.ALKALI_SALT.get(), cubeAll(ModBlocks.ALKALI_SALT.get()));
-        simpleBlockWithItem(ModBlocks.LIMESTONE.get(), cubeAll(ModBlocks.LIMESTONE.get()));
-        simpleBlockWithItem(ModBlocks.QUICKLIME.get(), cubeAll(ModBlocks.QUICKLIME.get()));
-        simpleBlockWithItem(ModBlocks.SLACKED_LIME.get(), cubeAll(ModBlocks.SLACKED_LIME.get()));
-        simpleBlockWithItem(ModBlocks.POTASH.get(), cubeAll(ModBlocks.POTASH.get()));
-        simpleBlockWithItem(ModBlocks.SODA_ASH.get(), cubeAll(ModBlocks.SODA_ASH.get()));
-        simpleBlockWithItem(ModBlocks.FLUORITE.get(), cubeAll(ModBlocks.FLUORITE.get()));
-        simpleBlockWithItem(ModBlocks.LITHIUM_CARBONATE.get(), cubeAll(ModBlocks.LITHIUM_CARBONATE.get()));
-        simpleBlockWithItem(ModBlocks.POTASSIUM_HYDROXIDE.get(), cubeAll(ModBlocks.POTASSIUM_HYDROXIDE.get()));
-        simpleBlockWithItem(ModBlocks.SODIUM_HYDROXIDE.get(), cubeAll(ModBlocks.SODIUM_HYDROXIDE.get()));
-        simpleBlockWithItem(ModBlocks.LITHIUM_HYDROXIDE.get(), cubeAll(ModBlocks.LITHIUM_HYDROXIDE.get()));
+        for (ModMineralBlocks def : ModMineralBlocks.values()) {
+            Block block = ModBlocks.mineralBlock(def).get();
+            simpleBlockWithItem(block, cubeAll(block));
+        }
 
         logBlock(ModBlocks.RUBBER_LOG.get());
         simpleBlockItem(

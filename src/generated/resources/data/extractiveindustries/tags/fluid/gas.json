@@ -1,0 +1,26 @@
+{
+  "values": [
+    "extractiveindustries:natural_gas",
+    "extractiveindustries:flowing_natural_gas",
+    "extractiveindustries:hydrogen",
+    "extractiveindustries:flowing_hydrogen",
+    "extractiveindustries:helium",
+    "extractiveindustries:flowing_helium",
+    "extractiveindustries:nitrogen",
+    "extractiveindustries:flowing_nitrogen",
+    "extractiveindustries:carbon_monoxide",
+    "extractiveindustries:flowing_carbon_monoxide",
+    "extractiveindustries:ammonia",
+    "extractiveindustries:flowing_ammonia",
+    "extractiveindustries:hydrogen_sulfide",
+    "extractiveindustries:flowing_hydrogen_sulfide",
+    "extractiveindustries:steam",
+    "extractiveindustries:flowing_steam",
+    "extractiveindustries:fluorine",
+    "extractiveindustries:flowing_fluorine",
+    "extractiveindustries:chlorine",
+    "extractiveindustries:flowing_chlorine",
+    "extractiveindustries:phosgene",
+    "extractiveindustries:flowing_phosgene"
+  ]
+}

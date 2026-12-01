@@ -45,6 +45,26 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ETHANOL =
             registerLiquidFlowing("flowing_ethanol", ModFluids::ethanolProperties);
 
+    public static final DeferredHolder<Fluid, FlowingFluid> NITRIC_ACID =
+            registerLiquidSource("nitric_acid", ModFluids::nitricAcidProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NITRIC_ACID =
+            registerLiquidFlowing("flowing_nitric_acid", ModFluids::nitricAcidProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> SULFURIC_ACID =
+            registerLiquidSource("sulfuric_acid", ModFluids::sulfuricAcidProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_SULFURIC_ACID =
+            registerLiquidFlowing("flowing_sulfuric_acid", ModFluids::sulfuricAcidProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HYDROFLUORIC_ACID =
+            registerLiquidSource("hydrofluoric_acid", ModFluids::hydrofluoricAcidProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HYDROFLUORIC_ACID =
+            registerLiquidFlowing("flowing_hydrofluoric_acid", ModFluids::hydrofluoricAcidProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> HYDROCHLORIC_ACID =
+            registerLiquidSource("hydrochloric_acid", ModFluids::hydrochloricAcidProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_HYDROCHLORIC_ACID =
+            registerLiquidFlowing("flowing_hydrochloric_acid", ModFluids::hydrochloricAcidProperties);
+
     public static final DeferredHolder<Fluid, FlowingFluid> NATURAL_GAS =
             registerGasSource("natural_gas", ModFluids::naturalGasProperties);
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NATURAL_GAS =
@@ -85,6 +105,21 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_STEAM =
             registerGasFlowing("flowing_steam", ModFluids::steamProperties);
 
+    public static final DeferredHolder<Fluid, FlowingFluid> FLUORINE =
+            registerGasSource("fluorine", ModFluids::fluorineProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_FLUORINE =
+            registerGasFlowing("flowing_fluorine", ModFluids::fluorineProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> CHLORINE =
+            registerGasSource("chlorine", ModFluids::chlorineProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_CHLORINE =
+            registerGasFlowing("flowing_chlorine", ModFluids::chlorineProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> PHOSGENE =
+            registerGasSource("phosgene", ModFluids::phosgeneProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_PHOSGENE =
+            registerGasFlowing("flowing_phosgene", ModFluids::phosgeneProperties);
+
     public record FluidEntry(
             String name,
             DeferredHolder<Fluid, FlowingFluid> source,
@@ -108,6 +143,14 @@ public final class ModFluids {
                         ModFluidTypes.BRINE, ModBlocks.BRINE_BLOCK, ModItems.BRINE_BUCKET, false),
                 new FluidEntry("ethanol", ETHANOL, FLOWING_ETHANOL,
                         ModFluidTypes.ETHANOL, ModBlocks.ETHANOL_BLOCK, ModItems.ETHANOL_BUCKET, false),
+                new FluidEntry("nitric_acid", NITRIC_ACID, FLOWING_NITRIC_ACID,
+                        ModFluidTypes.NITRIC_ACID, ModBlocks.NITRIC_ACID_BLOCK, ModItems.NITRIC_ACID_BUCKET, false),
+                new FluidEntry("sulfuric_acid", SULFURIC_ACID, FLOWING_SULFURIC_ACID,
+                        ModFluidTypes.SULFURIC_ACID, ModBlocks.SULFURIC_ACID_BLOCK, ModItems.SULFURIC_ACID_BUCKET, false),
+                new FluidEntry("hydrofluoric_acid", HYDROFLUORIC_ACID, FLOWING_HYDROFLUORIC_ACID,
+                        ModFluidTypes.HYDROFLUORIC_ACID, ModBlocks.HYDROFLUORIC_ACID_BLOCK, ModItems.HYDROFLUORIC_ACID_BUCKET, false),
+                new FluidEntry("hydrochloric_acid", HYDROCHLORIC_ACID, FLOWING_HYDROCHLORIC_ACID,
+                        ModFluidTypes.HYDROCHLORIC_ACID, ModBlocks.HYDROCHLORIC_ACID_BLOCK, ModItems.HYDROCHLORIC_ACID_BUCKET, false),
                 new FluidEntry("natural_gas", NATURAL_GAS, FLOWING_NATURAL_GAS,
                         ModFluidTypes.NATURAL_GAS, ModBlocks.NATURAL_GAS_BLOCK, ModItems.NATURAL_GAS_BUCKET, true),
                 new FluidEntry("hydrogen", HYDROGEN, FLOWING_HYDROGEN,
@@ -123,7 +166,13 @@ public final class ModFluids {
                 new FluidEntry("hydrogen_sulfide", HYDROGEN_SULFIDE, FLOWING_HYDROGEN_SULFIDE,
                         ModFluidTypes.HYDROGEN_SULFIDE, ModBlocks.HYDROGEN_SULFIDE_BLOCK, ModItems.HYDROGEN_SULFIDE_BUCKET, true),
                 new FluidEntry("steam", STEAM, FLOWING_STEAM,
-                        ModFluidTypes.STEAM, ModBlocks.STEAM_BLOCK, ModItems.STEAM_BUCKET, true)
+                        ModFluidTypes.STEAM, ModBlocks.STEAM_BLOCK, ModItems.STEAM_BUCKET, true),
+                new FluidEntry("fluorine", FLUORINE, FLOWING_FLUORINE,
+                        ModFluidTypes.FLUORINE, ModBlocks.FLUORINE_BLOCK, ModItems.FLUORINE_BUCKET, true),
+                new FluidEntry("chlorine", CHLORINE, FLOWING_CHLORINE,
+                        ModFluidTypes.CHLORINE, ModBlocks.CHLORINE_BLOCK, ModItems.CHLORINE_BUCKET, true),
+                new FluidEntry("phosgene", PHOSGENE, FLOWING_PHOSGENE,
+                        ModFluidTypes.PHOSGENE, ModBlocks.PHOSGENE_BLOCK, ModItems.PHOSGENE_BUCKET, true)
         );
     }
 
@@ -234,6 +283,41 @@ public final class ModFluids {
     private static BaseFlowingFluid.Properties steamProperties() {
         return fluidProperties(ModFluidTypes.STEAM, STEAM, FLOWING_STEAM,
                 ModBlocks.STEAM_BLOCK, ModItems.STEAM_BUCKET, 2, 2, 8, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties nitricAcidProperties() {
+        return fluidProperties(ModFluidTypes.NITRIC_ACID, NITRIC_ACID, FLOWING_NITRIC_ACID,
+                ModBlocks.NITRIC_ACID_BLOCK, ModItems.NITRIC_ACID_BUCKET, 3, 2, 12, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties sulfuricAcidProperties() {
+        return fluidProperties(ModFluidTypes.SULFURIC_ACID, SULFURIC_ACID, FLOWING_SULFURIC_ACID,
+                ModBlocks.SULFURIC_ACID_BLOCK, ModItems.SULFURIC_ACID_BUCKET, 2, 2, 20, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties hydrofluoricAcidProperties() {
+        return fluidProperties(ModFluidTypes.HYDROFLUORIC_ACID, HYDROFLUORIC_ACID, FLOWING_HYDROFLUORIC_ACID,
+                ModBlocks.HYDROFLUORIC_ACID_BLOCK, ModItems.HYDROFLUORIC_ACID_BUCKET, 3, 2, 10, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties hydrochloricAcidProperties() {
+        return fluidProperties(ModFluidTypes.HYDROCHLORIC_ACID, HYDROCHLORIC_ACID, FLOWING_HYDROCHLORIC_ACID,
+                ModBlocks.HYDROCHLORIC_ACID_BLOCK, ModItems.HYDROCHLORIC_ACID_BUCKET, 3, 2, 12, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties fluorineProperties() {
+        return fluidProperties(ModFluidTypes.FLUORINE, FLUORINE, FLOWING_FLUORINE,
+                ModBlocks.FLUORINE_BLOCK, ModItems.FLUORINE_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties chlorineProperties() {
+        return fluidProperties(ModFluidTypes.CHLORINE, CHLORINE, FLOWING_CHLORINE,
+                ModBlocks.CHLORINE_BLOCK, ModItems.CHLORINE_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties phosgeneProperties() {
+        return fluidProperties(ModFluidTypes.PHOSGENE, PHOSGENE, FLOWING_PHOSGENE,
+                ModBlocks.PHOSGENE_BLOCK, ModItems.PHOSGENE_BUCKET, 2, 2, 10, 0.0F);
     }
 
     private ModFluids() {
