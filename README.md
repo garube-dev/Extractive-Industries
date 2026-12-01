@@ -10,12 +10,14 @@ Resource Extraction
   - [ ] Lime, Soda Ash, Potash Mining
   - [ ] Alkali Brine Extraction
   - [ ] Ethanol Production
+
 New Worldgen
   - [ ] Oil and Gas Veins
   - [ ] Carbon Monoxide in Caves and Mineshafts
   - [ ] Tar Sand Biomes
   - [ ] Nether Salt Flats and Caustic Lakes
   - [ ] Rubber Trees
+
 Production and Industries
   - [ ] Hydroxide production via calcination
   - [ ] Fractional distilling of petroleum
