@@ -99,6 +99,8 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.SODIUM_HYDROXIDE_DUST, "Sodium Hydroxide Dust");
         addItem(ModItems.KAOLIN_DUST, "Kaolin Dust");
         add("biome." + ExtractiveIndustries.MODID + ".salt_flat", "Salt Flat");
+        add("biome." + ExtractiveIndustries.MODID + ".nether_salt_flat", "Nether Salt Flat");
+        add("biome." + ExtractiveIndustries.MODID + ".oil_sands", "Oil Sands");
 
         addBlock(ModBlocks.FLUID_PUMP, "Fluid Pump");
         addBlock(ModBlocks.PUMP_PIPE, "Pump Intake Pipe");

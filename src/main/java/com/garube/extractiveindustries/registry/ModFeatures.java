@@ -4,10 +4,17 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.worldgen.BrineLakeFeature;
 import com.garube.extractiveindustries.worldgen.CarbonMonoxideCaveFeature;
 import com.garube.extractiveindustries.worldgen.CarbonMonoxideMineshaftFeature;
+import com.garube.extractiveindustries.worldgen.ChlorineVentFeature;
 import com.garube.extractiveindustries.worldgen.FluidPocketConfiguration;
 import com.garube.extractiveindustries.worldgen.FluidPocketFeature;
 import com.garube.extractiveindustries.worldgen.GasCraterFeature;
+import com.garube.extractiveindustries.worldgen.NetherBrinePoolFeature;
 import com.garube.extractiveindustries.worldgen.OilSpringFeature;
+import com.garube.extractiveindustries.worldgen.PairedOreVeinConfiguration;
+import com.garube.extractiveindustries.worldgen.PairedOreVeinFeature;
+import com.garube.extractiveindustries.worldgen.ProximityOreVeinConfiguration;
+import com.garube.extractiveindustries.worldgen.ProximityOreVeinFeature;
+import com.garube.extractiveindustries.worldgen.SaltStalagmiteFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -47,6 +54,31 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, GasCraterFeature> GAS_CRATER = FEATURES.register(
             "gas_crater",
             () -> new GasCraterFeature(FluidPocketConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, NetherBrinePoolFeature> NETHER_BRINE_POOL = FEATURES.register(
+            "nether_brine_pool",
+            () -> new NetherBrinePoolFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, SaltStalagmiteFeature> SALT_STALAGMITE = FEATURES.register(
+            "salt_stalagmite",
+            () -> new SaltStalagmiteFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, ChlorineVentFeature> CHLORINE_VENT = FEATURES.register(
+            "chlorine_vent",
+            () -> new ChlorineVentFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, PairedOreVeinFeature> PAIRED_ORE_VEIN = FEATURES.register(
+            "paired_ore_vein",
+            () -> new PairedOreVeinFeature(PairedOreVeinConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, ProximityOreVeinFeature> PROXIMITY_ORE_VEIN = FEATURES.register(
+            "proximity_ore_vein",
+            () -> new ProximityOreVeinFeature(ProximityOreVeinConfiguration.CODEC)
     );
 
     private ModFeatures() {

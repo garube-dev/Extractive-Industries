@@ -3,6 +3,10 @@
     {
       "id": "extractiveindustries:salt_flat",
       "required": false
+    },
+    {
+      "id": "extractiveindustries:oil_sands",
+      "required": false
     }
   ]
 }

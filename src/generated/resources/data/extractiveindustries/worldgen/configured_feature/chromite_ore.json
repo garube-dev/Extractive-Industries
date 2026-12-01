@@ -1,0 +1,15 @@
+{
+  "type": "extractiveindustries:proximity_ore_vein",
+  "config": {
+    "allow_gravel_or_dirt_host": false,
+    "anchor_blocks": [],
+    "anchor_tag": "minecraft:iron_ores",
+    "max_blocks": 30,
+    "min_blocks": 18,
+    "ore_state": {
+      "Name": "extractiveindustries:chromite_ore"
+    },
+    "search_radius": 6,
+    "underground_only": false
+  }
+}

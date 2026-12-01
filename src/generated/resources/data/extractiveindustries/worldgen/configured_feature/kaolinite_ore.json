@@ -1,0 +1,17 @@
+{
+  "type": "extractiveindustries:proximity_ore_vein",
+  "config": {
+    "allow_gravel_or_dirt_host": true,
+    "anchor_blocks": [
+      "minecraft:clay",
+      "minecraft:gravel"
+    ],
+    "max_blocks": 34,
+    "min_blocks": 22,
+    "ore_state": {
+      "Name": "extractiveindustries:kaolinite"
+    },
+    "search_radius": 6,
+    "underground_only": true
+  }
+}

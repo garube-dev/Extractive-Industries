@@ -1,0 +1,27 @@
+{
+  "feature": "extractiveindustries:chlorine_vent",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 12
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 36
+        },
+        "min_inclusive": {
+          "absolute": 34
+        }
+      }
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

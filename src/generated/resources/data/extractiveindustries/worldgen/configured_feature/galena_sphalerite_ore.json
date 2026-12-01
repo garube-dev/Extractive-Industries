@@ -1,0 +1,14 @@
+{
+  "type": "extractiveindustries:paired_ore_vein",
+  "config": {
+    "max_blocks": 36,
+    "min_blocks": 24,
+    "primary_ore": {
+      "Name": "extractiveindustries:galena_ore"
+    },
+    "radius": 5,
+    "secondary_ore": {
+      "Name": "extractiveindustries:sphalerite_ore"
+    }
+  }
+}

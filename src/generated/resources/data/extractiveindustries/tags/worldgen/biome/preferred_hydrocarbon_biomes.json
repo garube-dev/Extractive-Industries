@@ -8,6 +8,10 @@
       "id": "extractiveindustries:salt_flat",
       "required": false
     },
+    {
+      "id": "extractiveindustries:oil_sands",
+      "required": false
+    },
     "minecraft:desert",
     "minecraft:snowy_plains",
     "minecraft:snowy_taiga",

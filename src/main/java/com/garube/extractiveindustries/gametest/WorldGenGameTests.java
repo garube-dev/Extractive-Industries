@@ -221,6 +221,231 @@ public final class WorldGenGameTests {
     }
 
     @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void netherSaltFlatBiomeAndFeaturesGenerate(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+
+        Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        helper.assertTrue(biomes.containsKey(ModBiomes.NETHER_SALT_FLAT), "Missing nether_salt_flat biome");
+        var netherSaltFlatHolder = biomes.getHolderOrThrow(ModBiomes.NETHER_SALT_FLAT);
+        helper.assertTrue(netherSaltFlatHolder.is(BiomeTags.IS_NETHER), "Expected nether_salt_flat in is_nether");
+
+        Registry<MultiNoiseBiomeSourceParameterList> paramLists =
+                access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST);
+        MultiNoiseBiomeSourceParameterList netherParams =
+                paramLists.getOrThrow(MultiNoiseBiomeSourceParameterLists.NETHER);
+        boolean injectedIntoNether = netherParams.parameters().values().stream()
+                .anyMatch(pair -> pair.getSecond().is(ModBiomes.NETHER_SALT_FLAT));
+        helper.assertTrue(injectedIntoNether, "Expected nether_salt_flat biome injected into Nether multi-noise parameters");
+
+        // Build a flat Salt Block canyon floor for all three Nether Salt Flat features
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                for (int y = 0; y <= 3; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), ModBlocks.SALT.get());
+                }
+            }
+        }
+
+        // 1. Small Brine pool at (3, 4, 3) with Alkali Salt / Salt rim
+        boolean poolPlaced = ModFeatures.NETHER_BRINE_POOL.get().place(new FeaturePlaceContext<>(
+                Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
+                helper.absolutePos(new BlockPos(3, 4, 3)), NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(poolPlaced, "Expected NetherBrinePoolFeature to place pool");
+        helper.assertTrue(helper.getBlockState(new BlockPos(3, 3, 3)).is(ModBlocks.BRINE_BLOCK.get()),
+                "Expected brine block at nether brine pool center");
+
+        // 2. Potash & Soda Ash stalagmite at (9, 4, 3)
+        boolean stalagmitePlaced = ModFeatures.SALT_STALAGMITE.get().place(new FeaturePlaceContext<>(
+                Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
+                helper.absolutePos(new BlockPos(9, 4, 3)), NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(stalagmitePlaced, "Expected SaltStalagmiteFeature to place stalagmite");
+        boolean foundPotashOrSodaAsh = false;
+        for (int y = 4; y <= 12; y++) {
+            var state = helper.getBlockState(new BlockPos(9, y, 3));
+            if (state.is(ModBlocks.POTASH.get()) || state.is(ModBlocks.SODA_ASH.get())) {
+                foundPotashOrSodaAsh = true;
+                break;
+            }
+        }
+        helper.assertTrue(foundPotashOrSodaAsh, "Expected Potash or Soda Ash blocks in stalagmite");
+
+        // 3. Rare small Chlorine vent at (6, 4, 9)
+        boolean ventPlaced = ModFeatures.CHLORINE_VENT.get().place(new FeaturePlaceContext<>(
+                Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
+                helper.absolutePos(new BlockPos(6, 4, 9)), NoneFeatureConfiguration.INSTANCE
+        ));
+        helper.assertTrue(ventPlaced, "Expected ChlorineVentFeature to place vent");
+        helper.assertTrue(helper.getBlockState(new BlockPos(6, 5, 9)).is(ModBlocks.CHLORINE_BLOCK.get()),
+                "Expected Chlorine gas coming out of vent");
+
+        // 4. Verify Nether Salt Flat canyon shaper creates flat Salt floor at NETHER_FLOOR_Y (34)
+        BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 0, 6));
+        var chunk = level.getChunk(absOrigin);
+        int floorCount = 0;
+        for (int dx = 0; dx < 16; dx++) {
+            for (int dz = 0; dz < 16; dz++) {
+                int wx = (chunk.getPos().x << 4) + dx;
+                int wz = (chunk.getPos().z << 4) + dz;
+                com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.shapeNetherSaltFlatColumn(chunk, wx, wz);
+                if (chunk.getBlockState(new BlockPos(wx, com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.NETHER_FLOOR_Y, wz))
+                        .is(ModBlocks.SALT.get())
+                        && chunk.getBlockState(new BlockPos(wx, com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.NETHER_FLOOR_Y + 1, wz))
+                        .isAir()) {
+                    floorCount++;
+                }
+            }
+        }
+        helper.assertTrue(floorCount > 0, "Expected flat Salt floor at Y=34 with canyon air above");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 20)
+    public static void oilSandsBiomeNearTundraAndShapesTarSandHills(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+
+        Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        helper.assertTrue(biomes.containsKey(ModBiomes.OIL_SANDS), "Missing oil_sands biome");
+        var oilSandsHolder = biomes.getHolderOrThrow(ModBiomes.OIL_SANDS);
+        helper.assertTrue(oilSandsHolder.is(BiomeTags.IS_OVERWORLD), "Expected oil_sands in is_overworld");
+        helper.assertTrue(oilSandsHolder.is(Tags.Biomes.IS_COLD_OVERWORLD), "Expected oil_sands in is_cold/overworld");
+        helper.assertTrue(
+                oilSandsHolder.is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
+                "Expected oil_sands in preferred_hydrocarbon_biomes"
+        );
+
+        Registry<MultiNoiseBiomeSourceParameterList> paramLists =
+                access.registryOrThrow(Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST);
+        MultiNoiseBiomeSourceParameterList overworldParams =
+                paramLists.getOrThrow(MultiNoiseBiomeSourceParameterLists.OVERWORLD);
+        var oilSandsPoints = overworldParams.parameters().values().stream()
+                .filter(pair -> pair.getSecond().is(ModBiomes.OIL_SANDS))
+                .toList();
+        helper.assertTrue(!oilSandsPoints.isEmpty(),
+                "Expected oil_sands microbiome injected into Overworld multi-noise parameters");
+        for (var pair : oilSandsPoints) {
+            helper.assertTrue(pair.getFirst().temperature().max() <= 0L,
+                    "Expected oil_sands to only inject into cold/tundra temperature bands");
+        }
+
+        BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 0, 6));
+        var chunk = level.getChunk(absOrigin);
+        int minX = chunk.getPos().getMinBlockX();
+        int minZ = chunk.getPos().getMinBlockZ();
+        int boostedTarSandCols = 0;
+        for (int dx = 0; dx < 16; dx++) {
+            for (int dz = 0; dz < 16; dz++) {
+                int wx = minX + dx;
+                int wz = minZ + dz;
+                chunk.setBlockState(new BlockPos(wx, 70, wz), Blocks.STONE.defaultBlockState(), false);
+                com.garube.extractiveindustries.worldgen.SaltFlatWorldGen.shapeOilSandsColumn(chunk, wx, wz, 70);
+                if (chunk.getBlockState(new BlockPos(wx, 71, wz)).is(ModBlocks.TAR_SAND.get())) {
+                    boostedTarSandCols++;
+                }
+            }
+        }
+        helper.assertTrue(boostedTarSandCols > 0, "Expected windswept Tar Sand hills on Oil Sands chunk");
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
+    public static void oreSpawnsRespectPairingRarityAndProximityRules(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var access = level.registryAccess();
+        var configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var placed = access.registryOrThrow(Registries.PLACED_FEATURE);
+
+        // Verify rare & small vs marble/granite & large vein parameters
+        var monaziteCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.MONAZITE_ORE_CF).config();
+        var bastnasiteCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.BASTNASITE_ORE_CF).config();
+        var limestoneCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.LIMESTONE_ORE_CF).config();
+        var gypsumCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.GYPSUM_ORE_CF).config();
+        var spodumeneCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.SPODUMENE_ORE_CF).config();
+        helper.assertTrue(monaziteCfg.size <= 6 && bastnasiteCfg.size <= 6, "Expected Monazite/Bastnasite small veins");
+        helper.assertTrue(limestoneCfg.size == 64 && gypsumCfg.size == 64, "Expected Limestone/Gypsum marble-scale veins");
+        helper.assertTrue(spodumeneCfg.size >= 20, "Expected Spodumene large veins");
+
+        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.MONAZITE_OVERWORLD_PF)) >= 32,
+                "Expected Monazite to be exceedingly rare");
+        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.BASTNASITE_OVERWORLD_PF)) >= 32,
+                "Expected Bastnasite to be exceedingly rare");
+        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.PITCHBLENDE_OVERWORLD_PF)) >= 8,
+                "Expected Pitchblende to be fairly rare");
+        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.WOLFRAMITE_OVERWORLD_PF)) >= 6,
+                "Expected Wolframite to be fairly rare");
+
+        // Prepare an underground stone block volume inside the chunk (y = 20..30 well below y=45 surface)
+        fillStoneMonolith(helper, 45);
+        BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 25, 6));
+
+        // 1. Galena & Sphalerite only spawn together in the same vein
+        boolean pairedPlaced = configured.getOrThrow(ModWorldGenProvider.GALENA_SPHALERITE_ORE_CF)
+                .place(level, level.getChunkSource().getGenerator(), level.random, absOrigin);
+        helper.assertTrue(pairedPlaced, "Expected Galena + Sphalerite paired vein to place");
+        int galenaCount = 0;
+        int sphaleriteCount = 0;
+        for (BlockPos p : BlockPos.betweenClosed(absOrigin.offset(-5, -5, -5), absOrigin.offset(5, 5, 5))) {
+            var state = level.getBlockState(p);
+            if (state.is(ModBlocks.GALENA_ORE.get())) galenaCount++;
+            if (state.is(ModBlocks.SPHALERITE_ORE.get())) sphaleriteCount++;
+        }
+        helper.assertTrue(galenaCount > 0 && sphaleriteCount > 0,
+                "Expected both Galena (" + galenaCount + ") and Sphalerite (" + sphaleriteCount + ") together");
+
+        // 2. Chromite requires nearby Iron Ore
+        BlockPos chromiteOrigin = helper.absolutePos(new BlockPos(2, 20, 2));
+        helper.assertFalse(
+                configured.getOrThrow(ModWorldGenProvider.CHROMITE_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, chromiteOrigin),
+                "Chromite must not spawn without nearby Iron Ore"
+        );
+        level.setBlock(chromiteOrigin.above(), Blocks.IRON_ORE.defaultBlockState(), 2);
+        helper.assertTrue(
+                configured.getOrThrow(ModWorldGenProvider.CHROMITE_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, chromiteOrigin),
+                "Expected Chromite to spawn near Iron Ore"
+        );
+
+        // 3. Potash requires nearby Apatite (Phosphorate) underground
+        BlockPos potashOrigin = helper.absolutePos(new BlockPos(10, 20, 2));
+        helper.assertFalse(
+                configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
+                "Potash must not spawn without nearby Apatite"
+        );
+        level.setBlock(potashOrigin.above(), ModBlocks.PHOSPHORATE.get().defaultBlockState(), 2);
+        helper.assertTrue(
+                configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
+                "Expected Potash to spawn underground near Apatite"
+        );
+
+        // 4. Kaolinite spawns near Clay/Gravel only underground
+        BlockPos kaoliniteOrigin = helper.absolutePos(new BlockPos(6, 20, 10));
+        helper.assertFalse(
+                configured.getOrThrow(ModWorldGenProvider.KAOLINITE_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, kaoliniteOrigin),
+                "Kaolinite must not spawn without nearby Clay/Gravel"
+        );
+        level.setBlock(kaoliniteOrigin.above(), Blocks.CLAY.defaultBlockState(), 2);
+        helper.assertTrue(
+                configured.getOrThrow(ModWorldGenProvider.KAOLINITE_ORE_CF)
+                        .place(level, level.getChunkSource().getGenerator(), level.random, kaoliniteOrigin),
+                "Expected Kaolinite to spawn underground near Clay"
+        );
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
     public static void oilSpringPlacesSurfaceSpringConduitAndPocket(GameTestHelper helper) {
         int surfaceY = 45;
         fillStoneMonolith(helper, surfaceY - 1);

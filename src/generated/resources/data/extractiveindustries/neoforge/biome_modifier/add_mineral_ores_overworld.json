@@ -3,9 +3,23 @@
   "biomes": "#minecraft:is_overworld",
   "features": [
     "extractiveindustries:tar_sand_overworld",
-    "extractiveindustries:spodumene_overworld",
+    "extractiveindustries:limestone_overworld",
+    "extractiveindustries:gypsum_overworld",
     "extractiveindustries:phosphorate_overworld",
-    "extractiveindustries:gypsum_overworld"
+    "extractiveindustries:fluorite_overworld",
+    "extractiveindustries:bauxite_overworld",
+    "extractiveindustries:quartz_overworld",
+    "extractiveindustries:spodumene_overworld",
+    "extractiveindustries:pitchblende_overworld",
+    "extractiveindustries:wolframite_overworld",
+    "extractiveindustries:corundum_ruby_overworld",
+    "extractiveindustries:corundum_sapphire_overworld",
+    "extractiveindustries:monazite_overworld",
+    "extractiveindustries:bastnasite_overworld",
+    "extractiveindustries:galena_sphalerite_overworld",
+    "extractiveindustries:chromite_overworld",
+    "extractiveindustries:kaolinite_overworld",
+    "extractiveindustries:potash_overworld"
   ],
   "step": "underground_ores"
 }

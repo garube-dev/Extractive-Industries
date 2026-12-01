@@ -35,7 +35,10 @@ public class SurfaceSystemMixin {
     @ModifyVariable(method = "buildSurface", at = @At("HEAD"), argsOnly = true)
     private SurfaceRules.RuleSource extractiveindustries$prependSaltFlatSurface(SurfaceRules.RuleSource ruleSource) {
         if (this.defaultBlock.is(Blocks.STONE)) {
-            return SaltFlatWorldGen.prependSaltFlatSurfaceRule(ruleSource);
+            return SaltFlatWorldGen.prependOverworldSurfaceRules(ruleSource);
+        }
+        if (this.defaultBlock.is(Blocks.NETHERRACK)) {
+            return SaltFlatWorldGen.prependNetherSaltFlatSurfaceRule(ruleSource);
         }
         return ruleSource;
     }
@@ -52,7 +55,25 @@ public class SurfaceSystemMixin {
             SurfaceRules.RuleSource ruleSource,
             CallbackInfo ci
     ) {
-        if (!this.defaultBlock.is(Blocks.STONE) || !biomes.containsKey(ModBiomes.SALT_FLAT)) {
+        if (this.defaultBlock.is(Blocks.NETHERRACK) && biomes.containsKey(ModBiomes.NETHER_SALT_FLAT)) {
+            ChunkPos chunkPos = chunk.getPos();
+            int minX = chunkPos.getMinBlockX();
+            int minZ = chunkPos.getMinBlockZ();
+            BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+            for (int dx = 0; dx < 16; dx++) {
+                for (int dz = 0; dz < 16; dz++) {
+                    int x = minX + dx;
+                    int z = minZ + dz;
+                    if (biomeManager.getBiome(cursor.set(x, 40, z)).is(ModBiomes.NETHER_SALT_FLAT)) {
+                        SaltFlatWorldGen.shapeNetherSaltFlatColumn(chunk, x, z);
+                    }
+                }
+            }
+            return;
+        }
+        boolean hasSaltFlat = biomes.containsKey(ModBiomes.SALT_FLAT);
+        boolean hasOilSands = biomes.containsKey(ModBiomes.OIL_SANDS);
+        if (!this.defaultBlock.is(Blocks.STONE) || (!hasSaltFlat && !hasOilSands)) {
             return;
         }
 
@@ -68,7 +89,11 @@ public class SurfaceSystemMixin {
                 int z = minZ + dz;
                 int topY = chunk.getHeight(Heightmap.Types.WORLD_SURFACE_WG, dx, dz);
                 Holder<Biome> biome = biomeManager.getBiome(cursor.set(x, useLegacyRandomSource ? 0 : topY + 1, z));
-                if (!biome.is(ModBiomes.SALT_FLAT)) {
+                if (hasOilSands && biome.is(ModBiomes.OIL_SANDS)) {
+                    SaltFlatWorldGen.shapeOilSandsColumn(chunk, x, z, topY);
+                    continue;
+                }
+                if (!hasSaltFlat || !biome.is(ModBiomes.SALT_FLAT)) {
                     continue;
                 }
 

@@ -1,0 +1,8 @@
+{
+  "values": [
+    {
+      "id": "extractiveindustries:oil_sands",
+      "required": false
+    }
+  ]
+}
