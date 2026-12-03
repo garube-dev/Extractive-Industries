@@ -1,7 +1,9 @@
 package com.garube.extractiveindustries.block;
 
+import com.garube.extractiveindustries.registry.ModChemicalCompounds;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModMineralOres;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -42,11 +44,49 @@ public final class ChemicalTooltips {
             built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
             built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.SALT.tooltipTranslationKey());
             built.put(ModItems.GYPSUM_DUST.get(), ModMineralBlocks.GYPSUM.tooltipTranslationKey());
-            built.put(ModItems.LITHIUM_CARBONATE_DUST.get(), ModMineralBlocks.LITHIUM_CARBONATE.tooltipTranslationKey());
-            built.put(ModItems.LITHIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.LITHIUM_HYDROXIDE.tooltipTranslationKey());
-            built.put(ModItems.POTASSIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.POTASSIUM_HYDROXIDE.tooltipTranslationKey());
-            built.put(ModItems.SODIUM_HYDROXIDE_DUST.get(), ModMineralBlocks.SODIUM_HYDROXIDE.tooltipTranslationKey());
             built.put(ModItems.KAOLIN_DUST.get(), ModMineralBlocks.KAOLINITE.tooltipTranslationKey());
+            for (ModMineralOres ore : ModMineralOres.values()) {
+                String key = ore.oreBlock().tooltipTranslationKey();
+                if (key != null) {
+                    built.put(ore.rawItem(), key);
+                    built.put(ore.pulverizedItem(), key);
+                }
+            }
+            String chalcociteKey = "tooltip.extractiveindustries.chemical.chalcocite";
+            built.put(Items.COPPER_ORE, chalcociteKey);
+            built.put(Items.DEEPSLATE_COPPER_ORE, chalcociteKey);
+            built.put(Items.RAW_COPPER, chalcociteKey);
+            built.put(ModItems.PULVERIZED_CHALCOCITE.get(), chalcociteKey);
+
+            String hematiteKey = "tooltip.extractiveindustries.chemical.hematite";
+            built.put(Items.IRON_ORE, hematiteKey);
+            built.put(Items.DEEPSLATE_IRON_ORE, hematiteKey);
+            built.put(Items.RAW_IRON, hematiteKey);
+            built.put(ModItems.PULVERIZED_HEMATITE.get(), hematiteKey);
+
+            String goldKey = "tooltip.extractiveindustries.chemical.gold";
+            built.put(Items.GOLD_ORE, goldKey);
+            built.put(Items.DEEPSLATE_GOLD_ORE, goldKey);
+            built.put(Items.RAW_GOLD, goldKey);
+            built.put(ModItems.PULVERIZED_GOLD.get(), goldKey);
+
+            for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+                String key = compound.tooltipTranslationKey();
+                built.put(compound.dust(), key);
+                if (compound.storageBlock() != null) {
+                    built.put(compound.storageBlock().asItem(), key);
+                }
+                if (compound.oreBlock() != null) {
+                    built.put(compound.oreBlock().asItem(), key);
+                }
+                if (compound.gem() != null) {
+                    built.put(compound.gem(), key);
+                }
+                if (compound.rawItem() != null) {
+                    built.put(compound.rawItem(), key);
+                }
+            }
+
             map = Map.copyOf(built);
             itemTooltipKeys = map;
         }

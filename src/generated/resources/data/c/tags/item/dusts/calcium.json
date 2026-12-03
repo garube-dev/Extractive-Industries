@@ -1,0 +1,15 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_apatite",
+    "extractiveindustries:pulverized_limestone",
+    "extractiveindustries:pulverized_gypsum",
+    "extractiveindustries:limestone_dust",
+    "extractiveindustries:quicklime_dust",
+    "extractiveindustries:slaked_lime_dust",
+    "extractiveindustries:gypsum_dust",
+    "extractiveindustries:calcium_phosphate_dust",
+    "extractiveindustries:calcium_nitrate_dust",
+    "extractiveindustries:fluorite_dust",
+    "extractiveindustries:calcium_chloride_dust"
+  ]
+}

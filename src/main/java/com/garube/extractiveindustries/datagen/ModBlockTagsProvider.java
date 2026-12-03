@@ -2,11 +2,14 @@ package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModChemicalCompounds;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModMineralOres;
 import com.garube.extractiveindustries.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
@@ -32,6 +35,26 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             }
         }
 
+        for (ModMineralOres ore : ModMineralOres.values()) {
+            Block oreBlock = ModBlocks.mineralBlock(ore.oreBlock()).get();
+            for (String metal : ore.metalTags()) {
+                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal))).add(oreBlock);
+            }
+        }
+
+        for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+            for (String resource : compound.resourceTags()) {
+                if (compound.storageBlock() != null) {
+                    tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)))
+                            .add(compound.storageBlock());
+                }
+                if (compound.oreBlock() != null) {
+                    tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
+                            .add(compound.oreBlock());
+                }
+            }
+        }
+
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
                         ModBlocks.FLUID_PUMP.get(),
@@ -39,7 +62,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.PUMP_PIPE.get(),
                         ModBlocks.QUARRY.get(),
                         ModBlocks.TUNNEL_BORER.get(),
-                        ModBlocks.QUARRY_FRAME.get()
+                        ModBlocks.QUARRY_FRAME.get(),
+                        ModBlocks.COKE_OVEN.get(),
+                        ModBlocks.ALLOY_FOUNDRY.get(),
+                        ModBlocks.BLAST_FURNACE.get()
                 );
 
         tag(ModTags.Blocks.MACHINE)
@@ -47,7 +73,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.FLUID_PUMP.get(),
                         ModBlocks.WELL_DRILLER.get(),
                         ModBlocks.QUARRY.get(),
-                        ModBlocks.TUNNEL_BORER.get()
+                        ModBlocks.TUNNEL_BORER.get(),
+                        ModBlocks.COKE_OVEN.get(),
+                        ModBlocks.ALLOY_FOUNDRY.get(),
+                        ModBlocks.BLAST_FURNACE.get()
                 );
 
         tag(ModTags.Blocks.PLANT)

@@ -30,6 +30,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.WELL_DRILLER.get());
         dropSelf(ModBlocks.QUARRY.get());
         dropSelf(ModBlocks.TUNNEL_BORER.get());
+        dropSelf(ModBlocks.COKE_OVEN.get());
+        dropSelf(ModBlocks.ALLOY_FOUNDRY.get());
+        dropSelf(ModBlocks.BLAST_FURNACE.get());
     }
 
     @Override
@@ -45,6 +48,9 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         blocks.add(ModBlocks.WELL_DRILLER.get());
         blocks.add(ModBlocks.QUARRY.get());
         blocks.add(ModBlocks.TUNNEL_BORER.get());
+        blocks.add(ModBlocks.COKE_OVEN.get());
+        blocks.add(ModBlocks.ALLOY_FOUNDRY.get());
+        blocks.add(ModBlocks.BLAST_FURNACE.get());
         return blocks;
     }
 }

@@ -2,6 +2,7 @@ package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.menu.FluidPumpMenu;
+import com.garube.extractiveindustries.menu.MultiblockMachineMenu;
 import com.garube.extractiveindustries.menu.QuarryMenu;
 import com.garube.extractiveindustries.menu.TunnelBorerMenu;
 import com.garube.extractiveindustries.menu.WellDrillerMenu;
@@ -27,6 +28,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<TunnelBorerMenu>> TUNNEL_BORER =
             MENUS.register("tunnel_borer", () -> IMenuTypeExtension.create(TunnelBorerMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<MultiblockMachineMenu>> MULTIBLOCK_MACHINE =
+            MENUS.register("multiblock_machine", () -> IMenuTypeExtension.create(MultiblockMachineMenu::new));
 
     private ModMenus() {
     }

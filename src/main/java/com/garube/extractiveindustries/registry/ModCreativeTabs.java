@@ -4,71 +4,208 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Supplier;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.EntityBlock;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+/**
+ * Registers the 5 category Creative Mode tabs for Extractive Industries, routing every mod item
+ * dynamically and sorting each tab by item kind, then alphabetically.
+ */
 public final class ModCreativeTabs {
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ExtractiveIndustries.MODID);
 
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> EXTRACTIVE_INDUSTRIES_TAB =
-            CREATIVE_MODE_TABS.register(
-                    "extractive_industries",
-                    () -> CreativeModeTab.builder()
-                            .title(Component.translatable("itemGroup.extractiveindustries"))
-                            .icon(() -> ModItems.FLUID_PUMP.get().getDefaultInstance())
-                            .displayItems((parameters, output) -> buildSortedDisplayItems().forEach(output::accept))
-                            .build()
-            );
+    private static final TagKey<Item> COMMON_MACHINES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "machines"));
+
+    public enum TabCategory {
+        BUILDING_BLOCKS("building_blocks", () -> ModItems.GYPSUM_BLOCK.get().getDefaultInstance()),
+        FLUIDS("fluids", () -> ModItems.BRINE_BUCKET.get().getDefaultInstance()),
+        MACHINES("machines", () -> ModItems.BLAST_FURNACE.get().getDefaultInstance()),
+        ORES("ores", () -> ModItems.CHALCOPYRITE_ORE.get().getDefaultInstance()),
+        SALTS("salts", () -> ModItems.HALITE_DUST.get().getDefaultInstance());
+
+        private final String id;
+        private final Supplier<ItemStack> iconSupplier;
+
+        TabCategory(String id, Supplier<ItemStack> iconSupplier) {
+            this.id = id;
+            this.iconSupplier = iconSupplier;
+        }
+
+        public String id() {
+            return id;
+        }
+
+        public ItemStack createIcon() {
+            return iconSupplier.get();
+        }
+    }
+
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> BUILDING_BLOCKS =
+            registerTab(TabCategory.BUILDING_BLOCKS);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> FLUIDS =
+            registerTab(TabCategory.FLUIDS);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MACHINES =
+            registerTab(TabCategory.MACHINES);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> ORES =
+            registerTab(TabCategory.ORES);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> SALTS =
+            registerTab(TabCategory.SALTS);
+
+    private static DeferredHolder<CreativeModeTab, CreativeModeTab> registerTab(TabCategory category) {
+        return CREATIVE_MODE_TABS.register(
+                category.id(),
+                () -> CreativeModeTab.builder()
+                        .title(Component.translatable("itemGroup." + ExtractiveIndustries.MODID + "." + category.id()))
+                        .icon(category::createIcon)
+                        .displayItems((parameters, output) ->
+                                buildDisplayItemsFor(category).forEach(output::accept))
+                        .build()
+        );
+    }
 
     /**
-     * Collects all registered mod items and sorts them into Machines, Ores, Fluids, Chemicals,
-     * and Plants according to their item tags while preserving registration order within each group.
+     * Dynamically scans {@link BuiltInRegistries#ITEM} for all items in the mod namespace,
+     * routes each item to its {@link TabCategory}, and sorts by kind then alphabetically.
      */
-    public static List<ItemStack> buildSortedDisplayItems() {
+    public static List<ItemStack> buildDisplayItemsFor(TabCategory category) {
         List<ItemStack> items = new ArrayList<>();
-        ModItems.ITEMS.getEntries().forEach(holder -> items.add(holder.get().getDefaultInstance()));
-        items.sort(Comparator.comparingInt(ModCreativeTabs::categoryOrder));
+        for (Item item : BuiltInRegistries.ITEM) {
+            ResourceLocation key = BuiltInRegistries.ITEM.getKey(item);
+            if (!ExtractiveIndustries.MODID.equals(key.getNamespace())) {
+                continue;
+            }
+            ItemStack stack = item.getDefaultInstance();
+            if (classify(stack) == category) {
+                items.add(stack);
+            }
+        }
+        items.sort(Comparator
+                .comparingInt(ModCreativeTabs::kindOrder)
+                .thenComparing(s -> BuiltInRegistries.ITEM.getKey(s.getItem()).getPath()));
         return items;
     }
 
-    private static int categoryOrder(ItemStack stack) {
-        if (stack.is(ModTags.Items.MACHINE)) {
-            return 0;
+    public static List<ItemStack> buildSortedDisplayItems() {
+        List<ItemStack> all = new ArrayList<>();
+        for (TabCategory category : TabCategory.values()) {
+            all.addAll(buildDisplayItemsFor(category));
         }
-        if (stack.is(ModTags.Items.ORES)) {
-            return 1;
+        return all;
+    }
+
+    public static TabCategory classify(ItemStack stack) {
+        if (isOreOrRawOrGem(stack)) {
+            return TabCategory.ORES;
         }
-        if (stack.is(ModTags.Items.RAW_MATERIALS)) {
-            return 2;
+        if (isFluidItem(stack)) {
+            return TabCategory.FLUIDS;
         }
-        if (stack.is(ModTags.Items.GEMS)) {
-            return 3;
+        if (isDustItem(stack)) {
+            return TabCategory.SALTS;
         }
-        if (stack.is(ModTags.Items.DUSTS)) {
-            return 4;
+        if (isMachineItem(stack)) {
+            return TabCategory.MACHINES;
         }
-        if (stack.is(ModTags.Items.LIQUID)) {
-            return 5;
+        return TabCategory.BUILDING_BLOCKS;
+    }
+
+    private static int kindOrder(ItemStack stack) {
+        String path = BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        return switch (classify(stack)) {
+            case ORES -> {
+                if (stack.is(Tags.Items.ORES) || hasCommonTagPrefix(stack, "ores/")) {
+                    yield 0;
+                }
+                if (stack.is(Tags.Items.RAW_MATERIALS) || hasCommonTagPrefix(stack, "raw_materials/")) {
+                    yield 1;
+                }
+                yield 2; // gems
+            }
+            case FLUIDS -> {
+                if (stack.is(ModTags.Items.LIQUID)) {
+                    yield 0;
+                }
+                if (stack.is(ModTags.Items.GAS)) {
+                    if (stack.getItem() instanceof BucketItem bucket
+                            && bucket.content.getFluidType().isLighterThanAir()) {
+                        yield 2;
+                    }
+                    yield 1;
+                }
+                yield 3;
+            }
+            case SALTS -> path.startsWith("pulverized_") ? 1 : 0;
+            case MACHINES -> 0;
+            case BUILDING_BLOCKS -> {
+                if (stack.is(ModTags.Items.NATURAL_BLOCKS)) {
+                    yield 0;
+                }
+                if (stack.is(Tags.Items.STORAGE_BLOCKS) || hasCommonTagPrefix(stack, "storage_blocks/")) {
+                    yield 1;
+                }
+                if (stack.is(ModTags.Items.BUILDING)) {
+                    yield 2;
+                }
+                if (stack.is(ModTags.Items.PLANT)) {
+                    yield 3;
+                }
+                if (stack.is(Tags.Items.INGOTS)) {
+                    yield 4;
+                }
+                if (stack.is(Tags.Items.NUGGETS)) {
+                    yield 5;
+                }
+                yield 6;
+            }
+        };
+    }
+
+    private static boolean isOreOrRawOrGem(ItemStack stack) {
+        return stack.is(Tags.Items.ORES)
+                || hasCommonTagPrefix(stack, "ores/")
+                || stack.is(Tags.Items.RAW_MATERIALS)
+                || hasCommonTagPrefix(stack, "raw_materials/")
+                || stack.is(Tags.Items.GEMS);
+    }
+
+    private static boolean isFluidItem(ItemStack stack) {
+        return stack.getItem() instanceof BucketItem
+                || stack.is(Tags.Items.BUCKETS)
+                || stack.is(ModTags.Items.LIQUID)
+                || stack.is(ModTags.Items.GAS)
+                || stack.is(ModTags.Items.FLUIDS);
+    }
+
+    private static boolean isDustItem(ItemStack stack) {
+        return stack.is(Tags.Items.DUSTS) || hasCommonTagPrefix(stack, "dusts/");
+    }
+
+    private static boolean isMachineItem(ItemStack stack) {
+        if (stack.getItem() instanceof BlockItem blockItem && blockItem.getBlock() instanceof EntityBlock) {
+            return true;
         }
-        if (stack.is(ModTags.Items.GAS)) {
-            return 6;
-        }
-        if (stack.is(ModTags.Items.CHEMICAL)) {
-            return 7;
-        }
-        if (stack.is(ModTags.Items.PLANT)) {
-            return 8;
-        }
-        if (stack.is(ModTags.Items.BUILDING)) {
-            return 9;
-        }
-        return 10;
+        return stack.is(ModTags.Items.MACHINE) || stack.is(COMMON_MACHINES);
+    }
+
+    private static boolean hasCommonTagPrefix(ItemStack stack, String prefix) {
+        return stack.getTags().anyMatch(tag ->
+                "c".equals(tag.location().getNamespace()) && tag.location().getPath().startsWith(prefix));
     }
 
     private ModCreativeTabs() {

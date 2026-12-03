@@ -1,0 +1,9 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_apatite",
+    "extractiveindustries:calcium_phosphate_dust",
+    "extractiveindustries:sodium_phosphate_dust",
+    "extractiveindustries:potassium_phosphate_dust",
+    "extractiveindustries:lithium_phosphate_dust"
+  ]
+}

@@ -6,7 +6,7 @@
     "targets": [
       {
         "state": {
-          "Name": "extractiveindustries:fluorite"
+          "Name": "extractiveindustries:fluorite_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:fluorite"
+          "Name": "extractiveindustries:fluorite_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

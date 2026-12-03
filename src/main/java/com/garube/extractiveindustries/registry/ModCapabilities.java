@@ -78,6 +78,22 @@ public final class ModCapabilities {
                 ModBlockEntities.TUNNEL_BORER.get(),
                 (borer, side) -> borer.getEnergyStorage()
         );
+
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.COKE_OVEN.get(),
+                (machine, side) -> machine.getItemHandler()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.ALLOY_FOUNDRY.get(),
+                (machine, side) -> machine.getItemHandler()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.BLAST_FURNACE.get(),
+                (machine, side) -> machine.getItemHandler()
+        );
     }
 
     /**

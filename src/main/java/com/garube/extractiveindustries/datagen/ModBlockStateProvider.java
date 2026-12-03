@@ -92,7 +92,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(ModBlocks.TUNNEL_BORER.get(), tunnelBorerModel);
         simpleBlockItem(ModBlocks.TUNNEL_BORER.get(), tunnelBorerModel);
 
+        registerMultiblockController(ModBlocks.COKE_OVEN.get(), "coke_oven");
+        registerMultiblockController(ModBlocks.ALLOY_FOUNDRY.get(), "alloy_foundry");
+        registerMultiblockController(ModBlocks.BLAST_FURNACE.get(), "blast_furnace");
+
         registerQuarryFrameMultipart();
+    }
+
+    private void registerMultiblockController(Block block, String name) {
+        ModelFile model = models().orientableWithBottom(
+                name,
+                modLoc("block/" + name + "_side"),
+                modLoc("block/" + name + "_front"),
+                modLoc("block/" + name + "_top"),
+                modLoc("block/" + name + "_top")
+        );
+        horizontalBlock(block, model);
+        simpleBlockItem(block, model);
     }
 
     private void registerQuarryFrameMultipart() {

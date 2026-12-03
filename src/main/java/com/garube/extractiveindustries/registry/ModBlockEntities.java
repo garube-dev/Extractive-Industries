@@ -2,6 +2,8 @@ package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
+import com.garube.extractiveindustries.block.MultiblockMachineBlockEntity;
+import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.block.QuarryBlockEntity;
 import com.garube.extractiveindustries.block.TunnelBorerBlockEntity;
 import com.garube.extractiveindustries.block.WellDrillerBlockEntity;
@@ -48,6 +50,33 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             TunnelBorerBlockEntity::new,
                             ModBlocks.TUNNEL_BORER.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockMachineBlockEntity>> COKE_OVEN =
+            BLOCK_ENTITIES.register(
+                    "coke_oven",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.COKE_OVEN, pos, state),
+                            ModBlocks.COKE_OVEN.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockMachineBlockEntity>> ALLOY_FOUNDRY =
+            BLOCK_ENTITIES.register(
+                    "alloy_foundry",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.ALLOY_FOUNDRY, pos, state),
+                            ModBlocks.ALLOY_FOUNDRY.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockMachineBlockEntity>> BLAST_FURNACE =
+            BLOCK_ENTITIES.register(
+                    "blast_furnace",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.BLAST_FURNACE, pos, state),
+                            ModBlocks.BLAST_FURNACE.get()
                     ).build(null)
             );
 

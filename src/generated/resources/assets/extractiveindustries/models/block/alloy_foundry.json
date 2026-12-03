@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "extractiveindustries:block/alloy_foundry_top",
+    "front": "extractiveindustries:block/alloy_foundry_front",
+    "side": "extractiveindustries:block/alloy_foundry_side",
+    "top": "extractiveindustries:block/alloy_foundry_top"
+  }
+}

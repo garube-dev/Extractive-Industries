@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "extractiveindustries:block/limestone_ore"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_spodumene",
+    "extractiveindustries:lithium_carbonate_dust",
+    "extractiveindustries:lithium_hydroxide_dust",
+    "extractiveindustries:lithium_sulfate_dust",
+    "extractiveindustries:lithium_phosphate_dust",
+    "extractiveindustries:lithium_nitrate_dust",
+    "extractiveindustries:lithium_fluoride_dust",
+    "extractiveindustries:lithium_salt_dust"
+  ]
+}

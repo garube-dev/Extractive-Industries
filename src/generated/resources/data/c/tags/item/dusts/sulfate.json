@@ -1,0 +1,9 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_gypsum",
+    "extractiveindustries:gypsum_dust",
+    "extractiveindustries:sodium_sulfate_dust",
+    "extractiveindustries:potassium_sulfate_dust",
+    "extractiveindustries:lithium_sulfate_dust"
+  ]
+}

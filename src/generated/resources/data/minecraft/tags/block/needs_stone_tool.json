@@ -11,6 +11,25 @@
     "extractiveindustries:wolframite_ore",
     "extractiveindustries:galena_ore",
     "extractiveindustries:sphalerite_ore",
-    "extractiveindustries:pitchblende_ore"
+    "extractiveindustries:pitchblende_ore",
+    "extractiveindustries:cassiterite_ore",
+    "extractiveindustries:chalcopyrite_ore",
+    "extractiveindustries:acanthite_ore",
+    "extractiveindustries:erythrite_ore",
+    "extractiveindustries:pentlandite_ore",
+    "extractiveindustries:spodumene_ore",
+    "extractiveindustries:cryolite_ore",
+    "extractiveindustries:blast_furnace_bricks",
+    "extractiveindustries:foundry_bricks",
+    "extractiveindustries:bronze_casing",
+    "extractiveindustries:silver_casing",
+    "extractiveindustries:tin_block",
+    "extractiveindustries:bronze_block",
+    "extractiveindustries:brass_block",
+    "extractiveindustries:zinc_block",
+    "extractiveindustries:lead_block",
+    "extractiveindustries:aluminum_block",
+    "extractiveindustries:neodynium_block",
+    "extractiveindustries:silver_block"
   ]
 }

@@ -4,6 +4,8 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock.CombustionProperties;
 import com.garube.extractiveindustries.block.FluidPumpBlock;
+import com.garube.extractiveindustries.block.MultiblockMachineBlock;
+import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.block.PumpPipeBlock;
 import com.garube.extractiveindustries.block.QuarryBlock;
 import com.garube.extractiveindustries.block.QuarryFrameBlock;
@@ -123,11 +125,7 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> SLACKED_LIME = mineralBlock(ModMineralBlocks.SLACKED_LIME);
     public static final DeferredBlock<Block> POTASH = mineralBlock(ModMineralBlocks.POTASH);
     public static final DeferredBlock<Block> SODA_ASH = mineralBlock(ModMineralBlocks.SODA_ASH);
-    public static final DeferredBlock<Block> FLUORITE = mineralBlock(ModMineralBlocks.FLUORITE);
-    public static final DeferredBlock<Block> LITHIUM_CARBONATE = mineralBlock(ModMineralBlocks.LITHIUM_CARBONATE);
-    public static final DeferredBlock<Block> POTASSIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.POTASSIUM_HYDROXIDE);
-    public static final DeferredBlock<Block> SODIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.SODIUM_HYDROXIDE);
-    public static final DeferredBlock<Block> LITHIUM_HYDROXIDE = mineralBlock(ModMineralBlocks.LITHIUM_HYDROXIDE);
+    public static final DeferredBlock<Block> SALTPETER = mineralBlock(ModMineralBlocks.SALTPETER);
     public static final DeferredBlock<Block> CHROMITE_ORE = mineralBlock(ModMineralBlocks.CHROMITE_ORE);
     public static final DeferredBlock<Block> CORUNDUM_RUBY_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_RUBY_ORE);
     public static final DeferredBlock<Block> CORUNDUM_SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE);
@@ -140,9 +138,43 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> GALENA_ORE = mineralBlock(ModMineralBlocks.GALENA_ORE);
     public static final DeferredBlock<Block> SPHALERITE_ORE = mineralBlock(ModMineralBlocks.SPHALERITE_ORE);
     public static final DeferredBlock<Block> PITCHBLENDE_ORE = mineralBlock(ModMineralBlocks.PITCHBLENDE_ORE);
+    public static final DeferredBlock<Block> CASSITERITE_ORE = mineralBlock(ModMineralBlocks.CASSITERITE_ORE);
+    public static final DeferredBlock<Block> CHALCOPYRITE_ORE = mineralBlock(ModMineralBlocks.CHALCOPYRITE_ORE);
+    public static final DeferredBlock<Block> RUTILE_ORE = mineralBlock(ModMineralBlocks.RUTILE_ORE);
+    public static final DeferredBlock<Block> ILMENITE_ORE = mineralBlock(ModMineralBlocks.ILMENITE_ORE);
+    public static final DeferredBlock<Block> ACANTHITE_ORE = mineralBlock(ModMineralBlocks.ACANTHITE_ORE);
+    public static final DeferredBlock<Block> ERYTHRITE_ORE = mineralBlock(ModMineralBlocks.ERYTHRITE_ORE);
+    public static final DeferredBlock<Block> PENTLANDITE_ORE = mineralBlock(ModMineralBlocks.PENTLANDITE_ORE);
+    public static final DeferredBlock<Block> APATITE_ORE = mineralBlock(ModMineralBlocks.APATITE_ORE);
+    public static final DeferredBlock<Block> SPODUMENE_ORE = mineralBlock(ModMineralBlocks.SPODUMENE_ORE);
+    public static final DeferredBlock<Block> CRYOLITE_ORE = mineralBlock(ModMineralBlocks.CRYOLITE_ORE);
+    public static final DeferredBlock<Block> LIMESTONE_ORE = mineralBlock(ModMineralBlocks.LIMESTONE_ORE);
+    public static final DeferredBlock<Block> HALITE_ORE = mineralBlock(ModMineralBlocks.HALITE_ORE);
+    public static final DeferredBlock<Block> POTASH_ORE = mineralBlock(ModMineralBlocks.POTASH_ORE);
+    public static final DeferredBlock<Block> SYLVITE_ORE = mineralBlock(ModMineralBlocks.SYLVITE_ORE);
+    public static final DeferredBlock<Block> GYPSUM_ORE = mineralBlock(ModMineralBlocks.GYPSUM_ORE);
     public static final DeferredBlock<Block> KAOLINITE = mineralBlock(ModMineralBlocks.KAOLINITE);
     public static final DeferredBlock<Block> FIREBRICK = mineralBlock(ModMineralBlocks.FIREBRICK);
     public static final DeferredBlock<Block> CERAMIC_FIBER = mineralBlock(ModMineralBlocks.CERAMIC_FIBER);
+    public static final DeferredBlock<Block> BLAST_FURNACE_BRICKS = mineralBlock(ModMineralBlocks.BLAST_FURNACE_BRICKS);
+    public static final DeferredBlock<Block> FOUNDRY_BRICKS = mineralBlock(ModMineralBlocks.FOUNDRY_BRICKS);
+    public static final DeferredBlock<Block> BRONZE_CASING = mineralBlock(ModMineralBlocks.BRONZE_CASING);
+    public static final DeferredBlock<Block> SILVER_CASING = mineralBlock(ModMineralBlocks.SILVER_CASING);
+    public static final DeferredBlock<Block> TIN_BLOCK = mineralBlock(ModMineralBlocks.TIN_BLOCK);
+    public static final DeferredBlock<Block> BRONZE_BLOCK = mineralBlock(ModMineralBlocks.BRONZE_BLOCK);
+    public static final DeferredBlock<Block> BRASS_BLOCK = mineralBlock(ModMineralBlocks.BRASS_BLOCK);
+    public static final DeferredBlock<Block> ZINC_BLOCK = mineralBlock(ModMineralBlocks.ZINC_BLOCK);
+    public static final DeferredBlock<Block> LEAD_BLOCK = mineralBlock(ModMineralBlocks.LEAD_BLOCK);
+    public static final DeferredBlock<Block> ALUMINUM_BLOCK = mineralBlock(ModMineralBlocks.ALUMINUM_BLOCK);
+    public static final DeferredBlock<Block> NEODYNIUM_BLOCK = mineralBlock(ModMineralBlocks.NEODYNIUM_BLOCK);
+    public static final DeferredBlock<Block> SILVER_BLOCK = mineralBlock(ModMineralBlocks.SILVER_BLOCK);
+    public static final DeferredBlock<Block> LIMESTONE_BLOCK = mineralBlock(ModMineralBlocks.LIMESTONE_BLOCK);
+    public static final DeferredBlock<Block> GYPSUM_BLOCK = mineralBlock(ModMineralBlocks.GYPSUM_BLOCK);
+    public static final DeferredBlock<Block> FLUORITE_ORE = mineralBlock(ModMineralBlocks.FLUORITE_ORE);
+    public static final DeferredBlock<Block> HALITE_BLOCK = mineralBlock(ModMineralBlocks.HALITE_BLOCK);
+    public static final DeferredBlock<Block> POTASH_BLOCK = mineralBlock(ModMineralBlocks.POTASH_BLOCK);
+    public static final DeferredBlock<Block> SYLVITE_BLOCK = mineralBlock(ModMineralBlocks.SYLVITE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_SALT_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_SALT_BLOCK);
 
     public static final TreeGrower RUBBER_TREE_GROWER = new TreeGrower(
             "extractiveindustries_rubber",
@@ -233,6 +265,33 @@ public final class ModBlocks {
                             .requiresCorrectToolForDrops()
             )
     );
+
+    public static final DeferredBlock<MultiblockMachineBlock> COKE_OVEN = registerMultiblockMachine(
+            MultiblockMachineType.COKE_OVEN, MapColor.TERRACOTTA_RED
+    );
+    public static final DeferredBlock<MultiblockMachineBlock> ALLOY_FOUNDRY = registerMultiblockMachine(
+            MultiblockMachineType.ALLOY_FOUNDRY, MapColor.DEEPSLATE
+    );
+    public static final DeferredBlock<MultiblockMachineBlock> BLAST_FURNACE = registerMultiblockMachine(
+            MultiblockMachineType.BLAST_FURNACE, MapColor.TERRACOTTA_RED
+    );
+
+    private static DeferredBlock<MultiblockMachineBlock> registerMultiblockMachine(
+            MultiblockMachineType type,
+            MapColor mapColor
+    ) {
+        return BLOCKS.register(
+                type.id(),
+                () -> new MultiblockMachineBlock(
+                        type,
+                        BlockBehaviour.Properties.of()
+                                .mapColor(mapColor)
+                                .strength(3.5F, 6.0F)
+                                .sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops()
+                )
+        );
+    }
 
     private static DeferredBlock<LiquidBlock> registerCorrosiveFluidBlock(
             String name,

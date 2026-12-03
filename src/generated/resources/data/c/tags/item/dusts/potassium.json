@@ -1,0 +1,13 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_potash",
+    "extractiveindustries:pulverized_sylvite",
+    "extractiveindustries:potash_dust",
+    "extractiveindustries:potassium_hydroxide_dust",
+    "extractiveindustries:potassium_sulfate_dust",
+    "extractiveindustries:potassium_phosphate_dust",
+    "extractiveindustries:potassium_nitrate_dust",
+    "extractiveindustries:potassium_fluoride_dust",
+    "extractiveindustries:sylvite_dust"
+  ]
+}

@@ -246,7 +246,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         registerStoneDeepslateOre(context, PHOSPHORATE_ORE_CF, ModBlocks.PHOSPHORATE.get(), 28, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, GYPSUM_ORE_CF, ModBlocks.GYPSUM.get(), 64, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, LIMESTONE_ORE_CF, ModBlocks.LIMESTONE.get(), 64, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, FLUORITE_ORE_CF, ModBlocks.FLUORITE.get(), 26, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, FLUORITE_ORE_CF, ModBlocks.FLUORITE_ORE.get(), 26, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, BAUXITE_ORE_CF, ModBlocks.BAUXITE_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, PITCHBLENDE_ORE_CF, ModBlocks.PITCHBLENDE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, WOLFRAMITE_ORE_CF, ModBlocks.WOLFRAMITE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);

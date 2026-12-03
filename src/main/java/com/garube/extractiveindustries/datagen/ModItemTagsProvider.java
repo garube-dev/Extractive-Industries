@@ -1,9 +1,11 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.registry.ModChemicalCompounds;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModMineralOres;
 import com.garube.extractiveindustries.registry.ModTags;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
@@ -52,6 +54,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             if (def.blockTags().contains(ModTags.Blocks.BUILDING)) {
                 tag(ModTags.Items.BUILDING).add(item);
             }
+            if (def.blockTags().contains(ModTags.Blocks.STORAGE_BLOCKS)) {
+                tag(ModTags.Items.STORAGE_BLOCKS).add(item);
+            }
+            if (def.blockTags().contains(ModTags.Blocks.NATURAL_BLOCKS)) {
+                tag(ModTags.Items.NATURAL_BLOCKS).add(item);
+            }
         }
 
         ModItems.RAW_MATERIALS.forEach(item -> tag(ModTags.Items.RAW_MATERIALS).add(item.get()));
@@ -59,14 +67,53 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(ModTags.Items.GEMS).add(item.get());
             tag(ModTags.Items.GEMSTONES).add(item.get());
         });
+        ModItems.INGOTS.forEach(item -> tag(ModTags.Items.INGOTS).add(item.get()));
+        ModItems.NUGGETS.forEach(item -> tag(ModTags.Items.NUGGETS).add(item.get()));
         ModItems.DUSTS.forEach(item -> tag(ModTags.Items.DUSTS).add(item.get()));
+
+        for (ModMineralOres ore : ModMineralOres.values()) {
+            Item oreItem = ModItems.mineralItem(ore.oreBlock()).get();
+            for (String metal : ore.metalTags()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal))).add(oreItem);
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + metal))).add(ore.rawItem());
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + metal))).add(ore.pulverizedItem());
+            }
+        }
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/copper"))).add(ModItems.PULVERIZED_CHALCOCITE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/iron"))).add(ModItems.PULVERIZED_HEMATITE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"))).add(ModItems.PULVERIZED_GOLD.get());
+
+        for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+            for (String resource : compound.resourceTags()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + resource))).add(compound.dust());
+                if (compound.storageBlock() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)))
+                            .add(compound.storageBlock().asItem());
+                }
+                if (compound.oreBlock() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
+                            .add(compound.oreBlock().asItem());
+                }
+                if (compound.gem() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + resource)))
+                            .add(compound.gem());
+                }
+                if (compound.rawItem() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + resource)))
+                            .add(compound.rawItem());
+                }
+            }
+        }
 
         tag(ModTags.Items.MACHINE)
                 .add(
                         ModItems.FLUID_PUMP.get(),
                         ModItems.WELL_DRILLER.get(),
                         ModItems.QUARRY.get(),
-                        ModItems.TUNNEL_BORER.get()
+                        ModItems.TUNNEL_BORER.get(),
+                        ModItems.COKE_OVEN.get(),
+                        ModItems.ALLOY_FOUNDRY.get(),
+                        ModItems.BLAST_FURNACE.get()
                 );
 
         tag(ModTags.Items.PLANT)

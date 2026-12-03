@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "extractiveindustries:block/coke_oven_top",
+    "front": "extractiveindustries:block/coke_oven_front",
+    "side": "extractiveindustries:block/coke_oven_side",
+    "top": "extractiveindustries:block/coke_oven_top"
+  }
+}

@@ -4,6 +4,7 @@ import com.garube.extractiveindustries.block.ChemicalTooltips;
 import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
 import com.garube.extractiveindustries.client.renderer.TunnelBorerRenderer;
 import com.garube.extractiveindustries.client.screen.FluidPumpScreen;
+import com.garube.extractiveindustries.client.screen.MultiblockMachineScreen;
 import com.garube.extractiveindustries.client.screen.QuarryScreen;
 import com.garube.extractiveindustries.client.screen.TunnelBorerScreen;
 import com.garube.extractiveindustries.client.screen.WellDrillerScreen;
@@ -57,6 +58,7 @@ public class ExtractiveIndustriesClient {
         event.register(ModMenus.QUARRY.get(), QuarryScreen::new);
         event.register(ModMenus.WELL_DRILLER.get(), WellDrillerScreen::new);
         event.register(ModMenus.TUNNEL_BORER.get(), TunnelBorerScreen::new);
+        event.register(ModMenus.MULTIBLOCK_MACHINE.get(), MultiblockMachineScreen::new);
     }
 
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {

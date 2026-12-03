@@ -944,11 +944,7 @@ public final class WorldGenGameTests {
         var excludedChemicals = java.util.Set.of(
                 com.garube.extractiveindustries.registry.ModMineralBlocks.QUICKLIME,
                 com.garube.extractiveindustries.registry.ModMineralBlocks.SLACKED_LIME,
-                com.garube.extractiveindustries.registry.ModMineralBlocks.SODA_ASH,
-                com.garube.extractiveindustries.registry.ModMineralBlocks.LITHIUM_CARBONATE,
-                com.garube.extractiveindustries.registry.ModMineralBlocks.POTASSIUM_HYDROXIDE,
-                com.garube.extractiveindustries.registry.ModMineralBlocks.SODIUM_HYDROXIDE,
-                com.garube.extractiveindustries.registry.ModMineralBlocks.LITHIUM_HYDROXIDE
+                com.garube.extractiveindustries.registry.ModMineralBlocks.SODA_ASH
         );
         for (var def : com.garube.extractiveindustries.registry.ModMineralBlocks.values()) {
             var blockState = ModBlocks.mineralBlock(def).get().defaultBlockState();
@@ -1020,21 +1016,11 @@ public final class WorldGenGameTests {
         var sortedTabItems = com.garube.extractiveindustries.registry.ModCreativeTabs.buildSortedDisplayItems();
         helper.assertTrue(sortedTabItems.size() == com.garube.extractiveindustries.registry.ModItems.ITEMS.getEntries().size(),
                 "Creative tab item count mismatch");
-        int prevBucket = -1;
+        int prevTab = -1;
         for (var stack : sortedTabItems) {
-            int bucket = stack.is(com.garube.extractiveindustries.registry.ModTags.Items.MACHINE) ? 0
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.ORES) ? 1
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.RAW_MATERIALS) ? 2
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.GEMS) ? 3
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.DUSTS) ? 4
-                    : (stack.is(com.garube.extractiveindustries.registry.ModTags.Items.LIQUID)
-                            || stack.is(com.garube.extractiveindustries.registry.ModTags.Items.GAS)) ? 5
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL) ? 6
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.PLANT) ? 7
-                    : stack.is(com.garube.extractiveindustries.registry.ModTags.Items.BUILDING) ? 8 : 9;
-            helper.assertTrue(bucket < 9, "Uncategorized creative tab item: " + stack.getItem());
-            helper.assertTrue(bucket >= prevBucket, "Creative tab items out of order at " + stack.getItem());
-            prevBucket = bucket;
+            int tab = com.garube.extractiveindustries.registry.ModCreativeTabs.classify(stack).ordinal();
+            helper.assertTrue(tab >= prevTab, "Creative tab items out of order at " + stack.getItem());
+            prevTab = tab;
         }
         helper.succeed();
     }

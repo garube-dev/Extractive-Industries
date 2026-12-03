@@ -24,6 +24,8 @@ public final class ModTags {
         public static final TagKey<Block> CHEMICAL = BlockTags.create(ExtractiveIndustries.id("chemical"));
         public static final TagKey<Block> PLANT = BlockTags.create(ExtractiveIndustries.id("plant"));
         public static final TagKey<Block> BUILDING = BlockTags.create(ExtractiveIndustries.id("building"));
+        public static final TagKey<Block> NATURAL_BLOCKS = BlockTags.create(ExtractiveIndustries.id("natural_blocks"));
+        public static final TagKey<Block> STORAGE_BLOCKS = Tags.Blocks.STORAGE_BLOCKS;
 
         private Blocks() {
         }
@@ -44,13 +46,18 @@ public final class ModTags {
         public static final TagKey<Item> RAW_MATERIALS = Tags.Items.RAW_MATERIALS;
         public static final TagKey<Item> GEMS = Tags.Items.GEMS;
         public static final TagKey<Item> GEMSTONES = ItemTags.create(ExtractiveIndustries.id("gemstones"));
+        public static final TagKey<Item> INGOTS = Tags.Items.INGOTS;
+        public static final TagKey<Item> NUGGETS = Tags.Items.NUGGETS;
         public static final TagKey<Item> DUSTS = Tags.Items.DUSTS;
+        public static final TagKey<Item> STORAGE_BLOCKS = Tags.Items.STORAGE_BLOCKS;
         public static final TagKey<Item> MACHINE = ItemTags.create(ExtractiveIndustries.id("machine"));
         public static final TagKey<Item> LIQUID = ItemTags.create(ExtractiveIndustries.id("liquid"));
         public static final TagKey<Item> GAS = ItemTags.create(ExtractiveIndustries.id("gas"));
         public static final TagKey<Item> CHEMICAL = ItemTags.create(ExtractiveIndustries.id("chemical"));
         public static final TagKey<Item> PLANT = ItemTags.create(ExtractiveIndustries.id("plant"));
         public static final TagKey<Item> BUILDING = ItemTags.create(ExtractiveIndustries.id("building"));
+        public static final TagKey<Item> NATURAL_BLOCKS = ItemTags.create(ExtractiveIndustries.id("natural_blocks"));
+        public static final TagKey<Item> FLUIDS = ItemTags.create(ExtractiveIndustries.id("fluids"));
 
         private Items() {
         }

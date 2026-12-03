@@ -29,6 +29,8 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         ModItems.RAW_MATERIALS.forEach(item -> basicItem(item.get()));
         ModItems.GEMSTONES.forEach(item -> basicItem(item.get()));
+        ModItems.INGOTS.forEach(item -> basicItem(item.get()));
+        ModItems.NUGGETS.forEach(item -> basicItem(item.get()));
         ModItems.DUSTS.forEach(item -> basicItem(item.get()));
 
         withExistingParent("rubber_sapling", mcLoc("item/generated"))

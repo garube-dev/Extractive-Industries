@@ -1,6 +1,5 @@
 {
   "values": [
-    "extractiveindustries:tar_sand",
     "extractiveindustries:spodumene",
     "extractiveindustries:phosphorate",
     "extractiveindustries:gypsum",
@@ -8,19 +7,33 @@
     "extractiveindustries:alkali_salt",
     "extractiveindustries:limestone",
     "extractiveindustries:potash",
-    "extractiveindustries:fluorite",
     "extractiveindustries:chromite_ore",
     "extractiveindustries:corundum_ruby_ore",
     "extractiveindustries:corundum_sapphire_ore",
     "extractiveindustries:bauxite_ore",
     "extractiveindustries:quartz_ore",
-    "extractiveindustries:quartzite",
     "extractiveindustries:bastnasite_ore",
     "extractiveindustries:monazite_ore",
     "extractiveindustries:wolframite_ore",
     "extractiveindustries:galena_ore",
     "extractiveindustries:sphalerite_ore",
     "extractiveindustries:pitchblende_ore",
-    "extractiveindustries:kaolinite"
+    "extractiveindustries:cassiterite_ore",
+    "extractiveindustries:chalcopyrite_ore",
+    "extractiveindustries:rutile_ore",
+    "extractiveindustries:ilmenite_ore",
+    "extractiveindustries:acanthite_ore",
+    "extractiveindustries:erythrite_ore",
+    "extractiveindustries:pentlandite_ore",
+    "extractiveindustries:apatite_ore",
+    "extractiveindustries:spodumene_ore",
+    "extractiveindustries:cryolite_ore",
+    "extractiveindustries:limestone_ore",
+    "extractiveindustries:halite_ore",
+    "extractiveindustries:potash_ore",
+    "extractiveindustries:sylvite_ore",
+    "extractiveindustries:gypsum_ore",
+    "extractiveindustries:kaolinite",
+    "extractiveindustries:fluorite_ore"
   ]
 }

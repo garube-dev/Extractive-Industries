@@ -1,0 +1,8 @@
+{
+  "block.minecraft.copper_ore": "Chalcocite Ore",
+  "block.minecraft.deepslate_copper_ore": "Deepslate Chalcocite Ore",
+  "item.minecraft.raw_copper": "Raw Chalcocite",
+  "block.minecraft.iron_ore": "Hematite Ore",
+  "block.minecraft.deepslate_iron_ore": "Deepslate Hematite Ore",
+  "item.minecraft.raw_iron": "Raw Hematite"
+}
