@@ -1,5 +1,9 @@
 {
   "values": [
+    "extractiveindustries:gypsum",
+    "extractiveindustries:limestone",
+    "extractiveindustries:potash",
+    "extractiveindustries:soda_ash",
     "extractiveindustries:firebrick",
     "extractiveindustries:ceramic_fiber",
     "extractiveindustries:blast_furnace_bricks",
@@ -14,10 +18,17 @@
     "extractiveindustries:aluminum_block",
     "extractiveindustries:neodynium_block",
     "extractiveindustries:silver_block",
-    "extractiveindustries:limestone_block",
-    "extractiveindustries:gypsum_block",
-    "extractiveindustries:halite_block",
-    "extractiveindustries:potash_block",
-    "extractiveindustries:sylvite_block"
+    "extractiveindustries:arsenic_block",
+    "extractiveindustries:chromium_block",
+    "extractiveindustries:cobalt_block",
+    "extractiveindustries:lanthanum_block",
+    "extractiveindustries:nickel_block",
+    "extractiveindustries:titanium_block",
+    "extractiveindustries:tungsten_block",
+    "extractiveindustries:uranium_block",
+    "extractiveindustries:fluorite_block",
+    "extractiveindustries:halite",
+    "extractiveindustries:sylvite_block",
+    "extractiveindustries:lithium_salt_block"
   ]
 }

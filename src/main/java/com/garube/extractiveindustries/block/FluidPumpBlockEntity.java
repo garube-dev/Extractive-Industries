@@ -296,7 +296,7 @@ public class FluidPumpBlockEntity extends BlockEntity implements MenuProvider {
         if (state.isAir() || !state.getFluidState().isEmpty()) {
             return true;
         }
-        return state.canBeReplaced() && !state.blocksMotion();
+        return state.canBeReplaced() && state.getCollisionShape(level, pos).isEmpty();
     }
 
     @Nullable

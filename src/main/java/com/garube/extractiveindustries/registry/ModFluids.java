@@ -40,6 +40,11 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_BRINE =
             registerLiquidFlowing("flowing_brine", ModFluids::brineProperties);
 
+    public static final DeferredHolder<Fluid, FlowingFluid> CAUSTIC_BRINE =
+            registerLiquidSource("caustic_brine", ModFluids::causticBrineProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_CAUSTIC_BRINE =
+            registerLiquidFlowing("flowing_caustic_brine", ModFluids::causticBrineProperties);
+
     public static final DeferredHolder<Fluid, FlowingFluid> ETHANOL =
             registerLiquidSource("ethanol", ModFluids::ethanolProperties);
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ETHANOL =
@@ -238,6 +243,11 @@ public final class ModFluids {
     private static BaseFlowingFluid.Properties brineProperties() {
         return fluidProperties(ModFluidTypes.BRINE, BRINE, FLOWING_BRINE,
                 ModBlocks.BRINE_BLOCK, ModItems.BRINE_BUCKET, 2, 2, 20, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties causticBrineProperties() {
+        return fluidProperties(ModFluidTypes.CAUSTIC_BRINE, CAUSTIC_BRINE, FLOWING_CAUSTIC_BRINE,
+                ModBlocks.CAUSTIC_BRINE_BLOCK, ModItems.BRINE_BUCKET, 2, 2, 20, 100.0F);
     }
 
     private static BaseFlowingFluid.Properties naturalGasProperties() {

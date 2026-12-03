@@ -64,7 +64,7 @@ public abstract class GasFlowingFluid extends BaseFlowingFluid {
                 float neighborHeight = neighborState.getOwnHeight();
                 float delta = 0.0F;
                 if (neighborHeight == 0.0F) {
-                    if (!blockReader.getBlockState(mutablePos).blocksMotion()) {
+                    if (blockReader.getBlockState(mutablePos).getCollisionShape(blockReader, mutablePos).isEmpty()) {
                         BlockPos aboveNeighbor = mutablePos.above();
                         FluidState aboveNeighborFluid = blockReader.getFluidState(aboveNeighbor);
                         if (affectsGasFlow(aboveNeighborFluid)) {
@@ -403,7 +403,7 @@ public abstract class GasFlowingFluid extends BaseFlowingFluid {
                     && !state.is(Blocks.END_PORTAL)
                     && !state.is(Blocks.END_GATEWAY)
                     && !state.is(Blocks.STRUCTURE_VOID)
-                    && !state.blocksMotion();
+                    && state.getCollisionShape(level, pos).isEmpty();
         }
     }
 

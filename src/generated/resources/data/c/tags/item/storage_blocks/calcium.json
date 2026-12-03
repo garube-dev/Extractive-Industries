@@ -1,6 +1,7 @@
 {
   "values": [
-    "extractiveindustries:limestone_block",
-    "extractiveindustries:gypsum_block"
+    "extractiveindustries:limestone",
+    "extractiveindustries:gypsum",
+    "extractiveindustries:fluorite_block"
   ]
 }

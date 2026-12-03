@@ -38,17 +38,20 @@ public final class ChemicalTooltips {
                 built.put(Items.NETHER_QUARTZ_ORE, siliconDioxideKey);
             }
             built.put(ModItems.LIMESTONE_DUST.get(), ModMineralBlocks.LIMESTONE.tooltipTranslationKey());
-            built.put(ModItems.QUICKLIME_DUST.get(), ModMineralBlocks.QUICKLIME.tooltipTranslationKey());
-            built.put(ModItems.SLACKED_LIME_DUST.get(), ModMineralBlocks.SLACKED_LIME.tooltipTranslationKey());
             built.put(ModItems.POTASH_DUST.get(), ModMineralBlocks.POTASH.tooltipTranslationKey());
             built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
-            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.SALT.tooltipTranslationKey());
+            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
             built.put(ModItems.GYPSUM_DUST.get(), ModMineralBlocks.GYPSUM.tooltipTranslationKey());
             built.put(ModItems.KAOLIN_DUST.get(), ModMineralBlocks.KAOLINITE.tooltipTranslationKey());
             for (ModMineralOres ore : ModMineralOres.values()) {
                 String key = ore.oreBlock().tooltipTranslationKey();
                 if (key != null) {
-                    built.put(ore.rawItem(), key);
+                    if (ore.rawItem() != null) {
+                        built.put(ore.rawItem(), key);
+                    }
+                    if (ore.gemItem() != null) {
+                        built.put(ore.gemItem(), key);
+                    }
                     built.put(ore.pulverizedItem(), key);
                 }
             }
@@ -73,6 +76,7 @@ public final class ChemicalTooltips {
             for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
                 String key = compound.tooltipTranslationKey();
                 built.put(compound.dust(), key);
+                built.put(compound.tinyDust(), key);
                 if (compound.storageBlock() != null) {
                     built.put(compound.storageBlock().asItem(), key);
                 }

@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:corundum_sapphire_ore"
+          "Name": "extractiveindustries:deepslate_corundum_sapphire_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

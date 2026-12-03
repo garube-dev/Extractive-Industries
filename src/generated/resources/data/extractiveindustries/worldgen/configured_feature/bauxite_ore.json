@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:bauxite_ore"
+          "Name": "extractiveindustries:deepslate_bauxite_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

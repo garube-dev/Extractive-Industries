@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "extractiveindustries:block/gypsum_block"
-  }
-}

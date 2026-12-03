@@ -92,6 +92,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<ConfiguredFeature<?, ?>> RUBBER_TREE_CF = configuredKey("rubber_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> NETHER_BRINE_POOL_CF = configuredKey("nether_brine_pool");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SALT_STALAGMITE_CF = configuredKey("salt_stalagmite");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SYLVITE_PILLAR_CF = configuredKey("sylvite_pillar");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHLORINE_VENT_CF = configuredKey("chlorine_vent");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CHLORINE_FLOATING_ISLAND_CF = configuredKey("chlorine_floating_island");
 
@@ -142,6 +143,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<PlacedFeature> RUBBER_TREE_FOREST_PF = placedKey("rubber_tree_forest");
     public static final ResourceKey<PlacedFeature> NETHER_BRINE_POOL_PF = placedKey("nether_brine_pool");
     public static final ResourceKey<PlacedFeature> SALT_STALAGMITE_PF = placedKey("salt_stalagmite");
+    public static final ResourceKey<PlacedFeature> SYLVITE_PILLAR_PF = placedKey("sylvite_pillar");
     public static final ResourceKey<PlacedFeature> CHLORINE_VENT_PF = placedKey("chlorine_vent");
     public static final ResourceKey<PlacedFeature> CHLORINE_FLOATING_ISLAND_PF = placedKey("chlorine_floating_island");
 
@@ -209,7 +211,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
 
         RuleTest stoneReplaceables = new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES);
         RuleTest deepslateReplaceables = new TagMatchTest(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
-        RuleTest saltReplaceables = new BlockMatchTest(ModBlocks.SALT.get());
+        RuleTest saltReplaceables = new BlockMatchTest(ModBlocks.HALITE.get());
         RuleTest sandReplaceables = new TagMatchTest(BlockTags.SAND);
 
         BlockState alkaliSaltState = ModBlocks.ALKALI_SALT.get().defaultBlockState();
@@ -242,19 +244,19 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 )
         );
 
-        registerStoneDeepslateOre(context, SPODUMENE_ORE_CF, ModBlocks.SPODUMENE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, PHOSPHORATE_ORE_CF, ModBlocks.PHOSPHORATE.get(), 28, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, SPODUMENE_ORE_CF, ModBlocks.SPODUMENE_ORE.get(), ModBlocks.DEEPSLATE_SPODUMENE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, PHOSPHORATE_ORE_CF, ModBlocks.PHOSPHORATE.get(), ModBlocks.DEEPSLATE_PHOSPHORATE.get(), 28, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, GYPSUM_ORE_CF, ModBlocks.GYPSUM.get(), 64, stoneReplaceables, deepslateReplaceables);
         registerStoneDeepslateOre(context, LIMESTONE_ORE_CF, ModBlocks.LIMESTONE.get(), 64, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, FLUORITE_ORE_CF, ModBlocks.FLUORITE_ORE.get(), 26, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, BAUXITE_ORE_CF, ModBlocks.BAUXITE_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, PITCHBLENDE_ORE_CF, ModBlocks.PITCHBLENDE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, WOLFRAMITE_ORE_CF, ModBlocks.WOLFRAMITE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, MONAZITE_ORE_CF, ModBlocks.MONAZITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, BASTNASITE_ORE_CF, ModBlocks.BASTNASITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, CORUNDUM_RUBY_ORE_CF, ModBlocks.CORUNDUM_RUBY_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, CORUNDUM_SAPPHIRE_ORE_CF, ModBlocks.CORUNDUM_SAPPHIRE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, QUARTZ_ORE_CF, ModBlocks.QUARTZ_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, FLUORITE_ORE_CF, ModBlocks.FLUORITE_ORE.get(), ModBlocks.DEEPSLATE_FLUORITE_ORE.get(), 26, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, BAUXITE_ORE_CF, ModBlocks.BAUXITE_ORE.get(), ModBlocks.DEEPSLATE_BAUXITE_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, PITCHBLENDE_ORE_CF, ModBlocks.PITCHBLENDE_ORE.get(), ModBlocks.DEEPSLATE_PITCHBLENDE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, WOLFRAMITE_ORE_CF, ModBlocks.WOLFRAMITE_ORE.get(), ModBlocks.DEEPSLATE_WOLFRAMITE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, MONAZITE_ORE_CF, ModBlocks.MONAZITE_ORE.get(), ModBlocks.DEEPSLATE_MONAZITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, BASTNASITE_ORE_CF, ModBlocks.BASTNASITE_ORE.get(), ModBlocks.DEEPSLATE_BASTNASITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, CORUNDUM_RUBY_ORE_CF, ModBlocks.CORUNDUM_RUBY_ORE.get(), ModBlocks.DEEPSLATE_CORUNDUM_RUBY_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, CORUNDUM_SAPPHIRE_ORE_CF, ModBlocks.CORUNDUM_SAPPHIRE_ORE.get(), ModBlocks.DEEPSLATE_CORUNDUM_SAPPHIRE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        registerStoneDeepslateOre(context, QUARTZ_ORE_CF, ModBlocks.QUARTZ_ORE.get(), ModBlocks.DEEPSLATE_QUARTZ_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
 
         context.register(
                 GALENA_SPHALERITE_ORE_CF,
@@ -263,6 +265,8 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         new PairedOreVeinConfiguration(
                                 ModBlocks.GALENA_ORE.get().defaultBlockState(),
                                 ModBlocks.SPHALERITE_ORE.get().defaultBlockState(),
+                                Optional.of(ModBlocks.DEEPSLATE_GALENA_ORE.get().defaultBlockState()),
+                                Optional.of(ModBlocks.DEEPSLATE_SPHALERITE_ORE.get().defaultBlockState()),
                                 24, 36, 5
                         )
                 )
@@ -275,6 +279,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                                 List.of(),
                                 Optional.of(BlockTags.IRON_ORES),
                                 ModBlocks.CHROMITE_ORE.get().defaultBlockState(),
+                                Optional.of(ModBlocks.DEEPSLATE_CHROMITE_ORE.get().defaultBlockState()),
                                 18, 30, 6, false, false
                         )
                 )
@@ -287,6 +292,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                                 List.of(Blocks.CLAY, Blocks.GRAVEL),
                                 Optional.empty(),
                                 ModBlocks.KAOLINITE.get().defaultBlockState(),
+                                Optional.of(ModBlocks.DEEPSLATE_KAOLINITE.get().defaultBlockState()),
                                 22, 34, 6, true, true
                         )
                 )
@@ -325,6 +331,10 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         context.register(
                 SALT_STALAGMITE_CF,
                 new ConfiguredFeature<>(ModFeatures.SALT_STALAGMITE.get(), NoneFeatureConfiguration.INSTANCE)
+        );
+        context.register(
+                SYLVITE_PILLAR_CF,
+                new ConfiguredFeature<>(ModFeatures.SYLVITE_PILLAR.get(), NoneFeatureConfiguration.INSTANCE)
         );
         context.register(
                 CHLORINE_VENT_CF,
@@ -511,9 +521,9 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 new PlacedFeature(
                         configured.getOrThrow(NETHER_BRINE_POOL_CF),
                         List.of(
-                                RarityFilter.onAverageOnceEvery(3),
+                                RarityFilter.onAverageOnceEvery(2),
                                 InSquarePlacement.spread(),
-                                HeightRangePlacement.uniform(VerticalAnchor.absolute(34), VerticalAnchor.absolute(36)),
+                                HeightRangePlacement.uniform(VerticalAnchor.absolute(33), VerticalAnchor.absolute(42)),
                                 BiomeFilter.biome()
                         )
                 )
@@ -525,7 +535,19 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         List.of(
                                 CountPlacement.of(3),
                                 InSquarePlacement.spread(),
-                                HeightRangePlacement.uniform(VerticalAnchor.absolute(34), VerticalAnchor.absolute(36)),
+                                HeightRangePlacement.uniform(VerticalAnchor.absolute(33), VerticalAnchor.absolute(42)),
+                                BiomeFilter.biome()
+                        )
+                )
+        );
+        context.register(
+                SYLVITE_PILLAR_PF,
+                new PlacedFeature(
+                        configured.getOrThrow(SYLVITE_PILLAR_CF),
+                        List.of(
+                                CountPlacement.of(2),
+                                InSquarePlacement.spread(),
+                                HeightRangePlacement.uniform(VerticalAnchor.absolute(33), VerticalAnchor.absolute(42)),
                                 BiomeFilter.biome()
                         )
                 )
@@ -537,7 +559,7 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         List.of(
                                 RarityFilter.onAverageOnceEvery(12),
                                 InSquarePlacement.spread(),
-                                HeightRangePlacement.uniform(VerticalAnchor.absolute(34), VerticalAnchor.absolute(36)),
+                                HeightRangePlacement.uniform(VerticalAnchor.absolute(33), VerticalAnchor.absolute(42)),
                                 BiomeFilter.biome()
                         )
                 )
@@ -588,15 +610,26 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
             RuleTest stoneReplaceables,
             RuleTest deepslateReplaceables
     ) {
-        BlockState state = oreBlock.defaultBlockState();
+        registerStoneDeepslateOre(context, key, oreBlock, oreBlock, veinSize, stoneReplaceables, deepslateReplaceables);
+    }
+
+    private static void registerStoneDeepslateOre(
+            BootstrapContext<ConfiguredFeature<?, ?>> context,
+            ResourceKey<ConfiguredFeature<?, ?>> key,
+            Block stoneOre,
+            Block deepslateOre,
+            int veinSize,
+            RuleTest stoneReplaceables,
+            RuleTest deepslateReplaceables
+    ) {
         context.register(
                 key,
                 new ConfiguredFeature<>(
                         Feature.ORE,
                         new OreConfiguration(
                                 List.of(
-                                        OreConfiguration.target(stoneReplaceables, state),
-                                        OreConfiguration.target(deepslateReplaceables, state)
+                                        OreConfiguration.target(stoneReplaceables, stoneOre.defaultBlockState()),
+                                        OreConfiguration.target(deepslateReplaceables, deepslateOre.defaultBlockState())
                                 ),
                                 veinSize
                         )

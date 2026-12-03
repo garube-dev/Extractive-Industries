@@ -16,6 +16,7 @@ import com.garube.extractiveindustries.worldgen.PairedOreVeinFeature;
 import com.garube.extractiveindustries.worldgen.ProximityOreVeinConfiguration;
 import com.garube.extractiveindustries.worldgen.ProximityOreVeinFeature;
 import com.garube.extractiveindustries.worldgen.SaltStalagmiteFeature;
+import com.garube.extractiveindustries.worldgen.SylvitePillarFeature;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
@@ -65,6 +66,11 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, SaltStalagmiteFeature> SALT_STALAGMITE = FEATURES.register(
             "salt_stalagmite",
             () -> new SaltStalagmiteFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, SylvitePillarFeature> SYLVITE_PILLAR = FEATURES.register(
+            "sylvite_pillar",
+            () -> new SylvitePillarFeature(NoneFeatureConfiguration.CODEC)
     );
 
     public static final DeferredHolder<Feature<?>, ChlorineVentFeature> CHLORINE_VENT = FEATURES.register(

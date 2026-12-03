@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.worldgen;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -32,13 +33,13 @@ public class BrineLakeFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         BlockState groundState = level.getBlockState(origin.below());
-        if (!groundState.is(ModBlocks.SALT.get()) && !groundState.is(ModBlocks.ALKALI_SALT.get())) {
+        if (!groundState.is(ModBlocks.HALITE.get()) && !groundState.is(ModBlocks.ALKALI_SALT.get())) {
             return false;
         }
 
-        int rx = 3 + random.nextInt(3);
-        int rz = 3 + random.nextInt(3);
-        int depth = 1 + random.nextInt(2);
+        int rx = 5 + random.nextInt(4);
+        int rz = 5 + random.nextInt(4);
+        int depth = 2 + random.nextInt(2);
         ChunkPos originChunk = new ChunkPos(origin);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
@@ -58,14 +59,14 @@ public class BrineLakeFeature extends Feature<NoneFeatureConfiguration> {
                     return false;
                 }
                 cursor.set(origin.getX() + dx, origin.getY() - depth - 1, origin.getZ() + dz);
-                if (!level.getBlockState(cursor).blocksMotion()) {
+                if (!level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP)) {
                     return false;
                 }
             }
         }
 
         BlockState brineState = ModBlocks.BRINE_BLOCK.get().defaultBlockState();
-        BlockState saltState = ModBlocks.SALT.get().defaultBlockState();
+        BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
         BlockState alkaliSaltState = ModBlocks.ALKALI_SALT.get().defaultBlockState();
 
         for (int dx = -rx - 1; dx <= rx + 1; dx++) {

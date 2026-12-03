@@ -1,8 +1,10 @@
 {
   "values": [
     "extractiveindustries:apatite_ore",
-    "extractiveindustries:limestone_ore",
+    "extractiveindustries:deepslate_apatite_ore",
     "extractiveindustries:gypsum_ore",
-    "extractiveindustries:fluorite_ore"
+    "extractiveindustries:deepslate_gypsum_ore",
+    "extractiveindustries:fluorite_ore",
+    "extractiveindustries:deepslate_fluorite_ore"
   ]
 }

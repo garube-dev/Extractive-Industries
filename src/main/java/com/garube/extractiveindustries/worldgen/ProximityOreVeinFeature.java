@@ -58,11 +58,15 @@ public class ProximityOreVeinFeature extends Feature<ProximityOreVeinConfigurati
             if (!SaltFloorUtils.isWithinWriteMargin(originChunk, pos) || !isValidHost(level, pos, config)) {
                 continue;
             }
-            if (isAnchor(level.getBlockState(pos), config)) {
+            BlockState hostState = level.getBlockState(pos);
+            if (isAnchor(hostState, config)) {
                 continue;
             }
 
-            level.setBlock(pos, config.oreState(), 2);
+            BlockState oreToPlace = hostState.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+                    ? config.deepslateOreState().orElse(config.oreState())
+                    : config.oreState();
+            level.setBlock(pos, oreToPlace, 2);
             placed++;
 
             for (Direction dir : Direction.values()) {

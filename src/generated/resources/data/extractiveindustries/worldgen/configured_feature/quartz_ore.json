@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:quartz_ore"
+          "Name": "extractiveindustries:deepslate_quartz_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

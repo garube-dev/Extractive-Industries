@@ -1,9 +1,14 @@
 {
   "values": [
     "extractiveindustries:wolframite_ore",
+    "extractiveindustries:deepslate_wolframite_ore",
     "extractiveindustries:chalcopyrite_ore",
+    "extractiveindustries:deepslate_chalcopyrite_ore",
     "extractiveindustries:ilmenite_ore",
+    "extractiveindustries:deepslate_ilmenite_ore",
     "extractiveindustries:chromite_ore",
-    "extractiveindustries:pentlandite_ore"
+    "extractiveindustries:deepslate_chromite_ore",
+    "extractiveindustries:pentlandite_ore",
+    "extractiveindustries:deepslate_pentlandite_ore"
   ]
 }

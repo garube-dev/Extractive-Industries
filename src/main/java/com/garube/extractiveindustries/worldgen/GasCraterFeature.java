@@ -2,6 +2,7 @@ package com.garube.extractiveindustries.worldgen;
 
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
@@ -113,7 +114,7 @@ public class GasCraterFeature extends Feature<FluidPocketConfiguration> {
         // Ensure solid rock floor right below the bottom of the shaft
         BlockPos floorPos = new BlockPos(origin.getX(), veinBottomY - 1, origin.getZ());
         if (FluidPocketFeature.isWithinWriteMargin(floorPos, originChunk.x, originChunk.z)
-                && !level.getBlockState(floorPos).blocksMotion()) {
+                && !level.getBlockState(floorPos).isFaceSturdy(level, floorPos, Direction.UP)) {
             BlockState baseRock = (floorPos.getY() < 0 ? Blocks.DEEPSLATE : Blocks.STONE).defaultBlockState();
             level.setBlock(floorPos, baseRock, 2);
         }

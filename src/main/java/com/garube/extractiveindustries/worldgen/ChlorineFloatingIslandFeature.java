@@ -53,7 +53,7 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
             }
         }
 
-        BlockState salt = ModBlocks.SALT.get().defaultBlockState();
+        BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
         BlockState alkaliSalt = ModBlocks.ALKALI_SALT.get().defaultBlockState();
         BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();
@@ -100,7 +100,7 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
                 if (!SaltFloorUtils.isWithinWriteMargin(originChunk, cursor)) {
                     break;
                 }
-                if (level.getBlockState(cursor).is(ModBlocks.SALT.get())
+                if (level.getBlockState(cursor).is(ModBlocks.HALITE.get())
                         || level.getBlockState(cursor).is(ModBlocks.ALKALI_SALT.get())
                         || level.getBlockState(cursor).isAir()) {
                     level.setBlock(cursor, chlorine, 2);

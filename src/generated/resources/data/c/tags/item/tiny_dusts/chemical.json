@@ -1,0 +1,25 @@
+{
+  "values": [
+    "extractiveindustries:quicklime_tiny_dust",
+    "extractiveindustries:slaked_lime_tiny_dust",
+    "extractiveindustries:calcium_phosphate_tiny_dust",
+    "extractiveindustries:calcium_nitrate_tiny_dust",
+    "extractiveindustries:calcium_chloride_tiny_dust",
+    "extractiveindustries:sodium_hydroxide_tiny_dust",
+    "extractiveindustries:sodium_sulfate_tiny_dust",
+    "extractiveindustries:sodium_phosphate_tiny_dust",
+    "extractiveindustries:sodium_nitrate_tiny_dust",
+    "extractiveindustries:sodium_fluoride_tiny_dust",
+    "extractiveindustries:potassium_hydroxide_tiny_dust",
+    "extractiveindustries:potassium_sulfate_tiny_dust",
+    "extractiveindustries:potassium_phosphate_tiny_dust",
+    "extractiveindustries:potassium_nitrate_tiny_dust",
+    "extractiveindustries:potassium_fluoride_tiny_dust",
+    "extractiveindustries:lithium_carbonate_tiny_dust",
+    "extractiveindustries:lithium_hydroxide_tiny_dust",
+    "extractiveindustries:lithium_sulfate_tiny_dust",
+    "extractiveindustries:lithium_phosphate_tiny_dust",
+    "extractiveindustries:lithium_nitrate_tiny_dust",
+    "extractiveindustries:lithium_fluoride_tiny_dust"
+  ]
+}

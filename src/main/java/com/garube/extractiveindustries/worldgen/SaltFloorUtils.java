@@ -27,7 +27,7 @@ final class SaltFloorUtils {
                 BlockState atPos = level.getBlockState(cursor);
                 BlockState below = level.getBlockState(cursor.below());
                 if ((atPos.isAir() || atPos.canBeReplaced())
-                        && (below.is(ModBlocks.SALT.get()) || below.is(ModBlocks.ALKALI_SALT.get()))) {
+                        && (below.is(ModBlocks.HALITE.get()) || below.is(ModBlocks.ALKALI_SALT.get()))) {
                     return cursor.immutable();
                 }
             }

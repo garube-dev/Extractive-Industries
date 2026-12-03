@@ -18,12 +18,26 @@ public record ProximityOreVeinConfiguration(
         List<Block> anchorBlocks,
         Optional<TagKey<Block>> anchorTag,
         BlockState oreState,
+        Optional<BlockState> deepslateOreState,
         int minBlocks,
         int maxBlocks,
         int searchRadius,
         boolean undergroundOnly,
         boolean allowGravelOrDirtHost
 ) implements FeatureConfiguration {
+    public ProximityOreVeinConfiguration(
+            List<Block> anchorBlocks,
+            Optional<TagKey<Block>> anchorTag,
+            BlockState oreState,
+            int minBlocks,
+            int maxBlocks,
+            int searchRadius,
+            boolean undergroundOnly,
+            boolean allowGravelOrDirtHost
+    ) {
+        this(anchorBlocks, anchorTag, oreState, Optional.empty(), minBlocks, maxBlocks, searchRadius, undergroundOnly, allowGravelOrDirtHost);
+    }
+
     public static final Codec<ProximityOreVeinConfiguration> CODEC = RecordCodecBuilder.create(instance ->
             instance.group(
                     BuiltInRegistries.BLOCK.byNameCodec().listOf().fieldOf("anchor_blocks")
@@ -31,6 +45,7 @@ public record ProximityOreVeinConfiguration(
                     TagKey.codec(Registries.BLOCK).optionalFieldOf("anchor_tag")
                             .forGetter(ProximityOreVeinConfiguration::anchorTag),
                     BlockState.CODEC.fieldOf("ore_state").forGetter(ProximityOreVeinConfiguration::oreState),
+                    BlockState.CODEC.optionalFieldOf("deepslate_ore_state").forGetter(ProximityOreVeinConfiguration::deepslateOreState),
                     Codec.INT.fieldOf("min_blocks").forGetter(ProximityOreVeinConfiguration::minBlocks),
                     Codec.INT.fieldOf("max_blocks").forGetter(ProximityOreVeinConfiguration::maxBlocks),
                     Codec.INT.fieldOf("search_radius").forGetter(ProximityOreVeinConfiguration::searchRadius),

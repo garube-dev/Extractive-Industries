@@ -1,7 +1,10 @@
 {
   "values": [
     "extractiveindustries:bauxite_ore",
+    "extractiveindustries:deepslate_bauxite_ore",
     "extractiveindustries:spodumene_ore",
-    "extractiveindustries:cryolite_ore"
+    "extractiveindustries:deepslate_spodumene_ore",
+    "extractiveindustries:cryolite_ore",
+    "extractiveindustries:deepslate_cryolite_ore"
   ]
 }

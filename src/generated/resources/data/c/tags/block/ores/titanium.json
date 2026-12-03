@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:rutile_ore",
-    "extractiveindustries:ilmenite_ore"
+    "extractiveindustries:deepslate_rutile_ore",
+    "extractiveindustries:ilmenite_ore",
+    "extractiveindustries:deepslate_ilmenite_ore"
   ]
 }

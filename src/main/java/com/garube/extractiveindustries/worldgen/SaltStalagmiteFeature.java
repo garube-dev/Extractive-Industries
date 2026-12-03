@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.worldgen;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -41,7 +42,7 @@ public class SaltStalagmiteFeature extends Feature<NoneFeatureConfiguration> {
             for (int dz = -baseRadius; dz <= baseRadius; dz++) {
                 cursor.set(surface.getX() + dx, surface.getY() - 1, surface.getZ() + dz);
                 if (!SaltFloorUtils.isWithinWriteMargin(originChunk, cursor)
-                        || !level.getBlockState(cursor).blocksMotion()) {
+                        || !level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP)) {
                     return false;
                 }
             }

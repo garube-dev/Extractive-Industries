@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:cryolite_ore",
-    "extractiveindustries:fluorite_ore"
+    "extractiveindustries:deepslate_cryolite_ore",
+    "extractiveindustries:fluorite_ore",
+    "extractiveindustries:deepslate_fluorite_ore"
   ]
 }

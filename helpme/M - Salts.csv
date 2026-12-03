@@ -1,0 +1,30 @@
+Dust Name          , Description        , Tags     ,          ,         , Block, Block Style, Ingot, Gemstone, Dust, Tiny Dust
+Limestone          , Calcium Carbonate  , Calcium  , Carbonate,         , TRUE , LAPIS      , FALSE, FALSE   , TRUE, TRUE
+Quicklime          , Calcium Oxide      , Calcium  , Oxide    , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Slaked Lime        , Calcium Hydroxide  , Calcium  , Hydroxide, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Gypsum             , Calcium Sulfate    , Calcium  , Sulfate  ,         , TRUE , LAPIS      , FALSE, FALSE   , TRUE, TRUE
+Calcium Phosphate  , Calcium Phosphate  , Calcium  , Phosphate, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Calcium Nitrate    , Calcium Nitrate    , Calcium  , Nitrate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Fluorite           , Calcium Fluoride   , Calcium  , Fluoride ,         , TRUE , GOLD       , FALSE, TRUE    , TRUE, TRUE
+Calcium Chloride   , Calcium Chloride   , Calcium  , Chloride , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Soda Ash           , Sodium Carbonate   , Sodium   , Carbonate,         , TRUE , REDSTONE   , FALSE, FALSE   , TRUE, TRUE
+Sodium Hydroxide   , Sodium Hydroxide   , Sodium   , Hydroxide, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Sodium Sulfate     , Sodium Sulfate     , Sodium   , Sulfate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Sodium Phosphate   , Sodium Phosphate   , Sodium   , Phosphate, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Sodium Nitrate     , Sodium Nitrate     , Sodium   , Nitrate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Sodium Fluoride    , Sodium Fluoride    , Sodium   , Fluoride , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Halite             , Sodium Chloride    , Sodium   , Chloride ,         , TRUE , COAL       , FALSE, FALSE   , TRUE, TRUE
+Potash             , Potassium Carbonate, Potassium, Carbonate,         , TRUE , REDSTONE   , FALSE, FALSE   , TRUE, TRUE
+Potassium Hydroxide, Potassium Hydroxide, Potassium, Hydroxide, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Potassium Sulfate  , Potassium Sulfate  , Potassium, Sulfate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Potassium Phosphate, Potassium Phosphate, Potassium, Phosphate, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Potassium Nitrate  , Potassium Nitrate  , Potassium, Nitrate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Potassium Fluoride , Potassium Fluoride , Potassium, Fluoride , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Sylvite            , Potassium Chloride , Potassium, Chloride ,         , TRUE , COAL       , FALSE, FALSE   , TRUE, TRUE
+Lithium Carbonate  , Lithium Carbonate  , Lithium  , Carbonate, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Hydroxide  , Lithium Hydroxide  , Lithium  , Hydroxide, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Sulfate    , Lithium Sulfate    , Lithium  , Sulfate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Phosphate  , Lithium Phosphate  , Lithium  , Phosphate, Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Nitrate    , Lithium Nitrate    , Lithium  , Nitrate  , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Fluoride   , Lithium Fluoride   , Lithium  , Fluoride , Chemical, FALSE,            , FALSE, FALSE   , TRUE, TRUE
+Lithium Salt       , Lithium Chloride   , Lithium  , Chloride ,         , TRUE , COAL       , FALSE, FALSE   , TRUE, TRUE

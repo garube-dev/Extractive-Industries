@@ -3,7 +3,7 @@ package com.garube.extractiveindustries.datagen;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModItems;
-import java.util.List;
+import com.garube.extractiveindustries.registry.ModMetals;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -101,24 +101,17 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_rubber_log", has(ModItems.RUBBER_LOG.get()))
                 .save(output, ExtractiveIndustries.id("rubber_log_to_oak_planks"));
 
-        record MetalSet(String name, ItemLike block, ItemLike ingot, ItemLike nugget) {}
-        for (MetalSet metal : List.of(
-                new MetalSet("tin", ModBlocks.TIN_BLOCK.get(), ModItems.TIN_INGOT.get(), ModItems.TIN_NUGGET.get()),
-                new MetalSet("bronze", ModBlocks.BRONZE_BLOCK.get(), ModItems.BRONZE_INGOT.get(), ModItems.BRONZE_NUGGET.get()),
-                new MetalSet("brass", ModBlocks.BRASS_BLOCK.get(), ModItems.BRASS_INGOT.get(), ModItems.BRASS_NUGGET.get()),
-                new MetalSet("zinc", ModBlocks.ZINC_BLOCK.get(), ModItems.ZINC_INGOT.get(), ModItems.ZINC_NUGGET.get()),
-                new MetalSet("lead", ModBlocks.LEAD_BLOCK.get(), ModItems.LEAD_INGOT.get(), ModItems.LEAD_NUGGET.get()),
-                new MetalSet("aluminum", ModBlocks.ALUMINUM_BLOCK.get(), ModItems.ALUMINUM_INGOT.get(), ModItems.ALUMINUM_NUGGET.get()),
-                new MetalSet("neodynium", ModBlocks.NEODYNIUM_BLOCK.get(), ModItems.NEODYNIUM_INGOT.get(), ModItems.NEODYNIUM_NUGGET.get()),
-                new MetalSet("silver", ModBlocks.SILVER_BLOCK.get(), ModItems.SILVER_INGOT.get(), ModItems.SILVER_NUGGET.get())
-        )) {
+        for (ModMetals metal : ModMetals.values()) {
+            if (metal.isVanillaBlock()) {
+                continue;
+            }
             nineBlockStorageRecipesWithCustomPacking(
                     output,
                     RecipeCategory.MISC,
                     metal.ingot(),
                     RecipeCategory.BUILDING_BLOCKS,
                     metal.block(),
-                    ExtractiveIndustries.MODID + ":" + metal.name() + "_block_from_ingots",
+                    ExtractiveIndustries.MODID + ":" + metal.id() + "_block_from_ingots",
                     null
             );
             nineBlockStorageRecipesWithCustomPacking(
@@ -127,7 +120,7 @@ public class ModRecipeProvider extends RecipeProvider {
                     metal.nugget(),
                     RecipeCategory.MISC,
                     metal.ingot(),
-                    ExtractiveIndustries.MODID + ":" + metal.name() + "_ingot_from_nuggets",
+                    ExtractiveIndustries.MODID + ":" + metal.id() + "_ingot_from_nuggets",
                     null
             );
         }

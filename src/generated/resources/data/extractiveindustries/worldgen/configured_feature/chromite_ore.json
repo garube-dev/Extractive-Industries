@@ -4,6 +4,9 @@
     "allow_gravel_or_dirt_host": false,
     "anchor_blocks": [],
     "anchor_tag": "minecraft:iron_ores",
+    "deepslate_ore_state": {
+      "Name": "extractiveindustries:deepslate_chromite_ore"
+    },
     "max_blocks": 30,
     "min_blocks": 18,
     "ore_state": {

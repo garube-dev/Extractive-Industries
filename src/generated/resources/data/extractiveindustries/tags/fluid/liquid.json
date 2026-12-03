@@ -17,6 +17,8 @@
     "extractiveindustries:hydrofluoric_acid",
     "extractiveindustries:flowing_hydrofluoric_acid",
     "extractiveindustries:hydrochloric_acid",
-    "extractiveindustries:flowing_hydrochloric_acid"
+    "extractiveindustries:flowing_hydrochloric_acid",
+    "extractiveindustries:caustic_brine",
+    "extractiveindustries:flowing_caustic_brine"
   ]
 }

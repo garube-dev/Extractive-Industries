@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.datagen;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.QuarryFrameBlock;
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModFluidTypes;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import net.minecraft.data.PackOutput;
@@ -26,6 +27,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                             .texture("particle", entry.fluidType().get().getStillTexture())
             );
         }
+        simpleBlock(
+                ModBlocks.CAUSTIC_BRINE_BLOCK.get(),
+                models().getBuilder("caustic_brine")
+                        .texture("particle", ModFluidTypes.CAUSTIC_BRINE.get().getStillTexture())
+        );
 
         for (ModMineralBlocks def : ModMineralBlocks.values()) {
             Block block = ModBlocks.mineralBlock(def).get();

@@ -63,11 +63,11 @@ public class ModLanguageProvider extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        add("itemGroup.extractiveindustries.building_blocks", "Building Blocks");
-        add("itemGroup.extractiveindustries.fluids", "Fluids");
-        add("itemGroup.extractiveindustries.machines", "Machines");
-        add("itemGroup.extractiveindustries.ores", "Ores");
-        add("itemGroup.extractiveindustries.salts", "Salts");
+        add("itemGroup.extractiveindustries.building_blocks", "Extractive Industries: Building Blocks");
+        add("itemGroup.extractiveindustries.fluids", "Extractive Industries: Fluids");
+        add("itemGroup.extractiveindustries.machines", "Extractive Industries: Machines");
+        add("itemGroup.extractiveindustries.ores", "Extractive Industries: Ores");
+        add("itemGroup.extractiveindustries.salts", "Extractive Industries: Salts");
 
         for (ModMineralBlocks def : ModMineralBlocks.values()) {
             addBlock(ModBlocks.mineralBlock(def), def.displayName());
@@ -85,7 +85,6 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RAW_GALENA, "Raw Galena");
         addItem(ModItems.RAW_BASTNASITE, "Raw Bastnäsite");
         addItem(ModItems.RAW_CASSITERITE, "Raw Cassiterite");
-        addItem(ModItems.RAW_MONAZITE, "Raw Monazite");
         addItem(ModItems.RAW_PITCHBLENDE, "Raw Pitchblende");
         addItem(ModItems.RAW_SPHALERITE, "Raw Sphalerite");
         addItem(ModItems.RAW_CHALCOPYRITE, "Raw Chalcopyrite");
@@ -94,14 +93,6 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RAW_ACANTHITE, "Raw Acanthite");
         addItem(ModItems.RAW_ERYTHRITE, "Raw Erythrite");
         addItem(ModItems.RAW_PENTLANDITE, "Raw Pentlandite");
-        addItem(ModItems.RAW_APATITE, "Raw Apatite");
-        addItem(ModItems.RAW_SPODUMENE, "Raw Spodumene");
-        addItem(ModItems.RAW_CRYOLITE, "Raw Cryolite");
-        addItem(ModItems.RAW_LIMESTONE, "Raw Limestone");
-        addItem(ModItems.RAW_HALITE, "Raw Halite");
-        addItem(ModItems.RAW_POTASH, "Raw Potash");
-        addItem(ModItems.RAW_SYLVITE, "Raw Sylvite");
-        addItem(ModItems.RAW_GYPSUM, "Raw Gypsum");
 
         addItem(ModItems.PULVERIZED_BASTNASITE, "Pulverized Bastnäsite");
         addItem(ModItems.PULVERIZED_BAUXITE, "Pulverized Bauxite");
@@ -124,10 +115,6 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.PULVERIZED_APATITE, "Pulverized Apatite");
         addItem(ModItems.PULVERIZED_SPODUMENE, "Pulverized Spodumene");
         addItem(ModItems.PULVERIZED_CRYOLITE, "Pulverized Cryolite");
-        addItem(ModItems.PULVERIZED_LIMESTONE, "Pulverized Limestone");
-        addItem(ModItems.PULVERIZED_HALITE, "Pulverized Halite");
-        addItem(ModItems.PULVERIZED_POTASH, "Pulverized Potash");
-        addItem(ModItems.PULVERIZED_SYLVITE, "Pulverized Sylvite");
         addItem(ModItems.PULVERIZED_GYPSUM, "Pulverized Gypsum");
         add("tooltip.extractiveindustries.chemical.chalcocite", "Copper Sulfide");
         add("tooltip.extractiveindustries.chemical.hematite", "Iron Oxide");
@@ -162,9 +149,10 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RUBY, "Ruby");
         addItem(ModItems.FLUORITE_GEM, "Fluorite");
         addItem(ModItems.MONAZITE, "Monazite");
+        addItem(ModItems.CRYOLITE, "Cryolite");
+        addItem(ModItems.GYPSUM_GEM, "Gypsum");
         addItem(ModItems.LIMESTONE_DUST, "Limestone Dust");
         addItem(ModItems.QUICKLIME_DUST, "Quicklime Dust");
-        addItem(ModItems.SLACKED_LIME_DUST, "Slacked Lime Dust");
         addItem(ModItems.POTASH_DUST, "Potash Dust");
         addItem(ModItems.SODA_ASH_DUST, "Soda Ash Dust");
         addItem(ModItems.SALT_DUST, "Salt Dust");
@@ -175,8 +163,37 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.POTASSIUM_HYDROXIDE_DUST, "Potassium Hydroxide Dust");
         addItem(ModItems.SODIUM_HYDROXIDE_DUST, "Sodium Hydroxide Dust");
         addItem(ModItems.KAOLIN_DUST, "Kaolin Dust");
-        addItem(ModItems.SALTPETER_DUST, "Saltpeter Dust");
         addItem(ModItems.SODIUM_NITRATE_DUST, "Sodium Nitrate Dust");
+
+        addItem(ModItems.LIMESTONE_TINY_DUST, "Limestone Tiny Dust");
+        addItem(ModItems.QUICKLIME_TINY_DUST, "Quicklime Tiny Dust");
+        addItem(ModItems.SLAKED_LIME_TINY_DUST, "Slaked Lime Tiny Dust");
+        addItem(ModItems.GYPSUM_TINY_DUST, "Gypsum Tiny Dust");
+        addItem(ModItems.CALCIUM_PHOSPHATE_TINY_DUST, "Calcium Phosphate Tiny Dust");
+        addItem(ModItems.CALCIUM_NITRATE_TINY_DUST, "Calcium Nitrate Tiny Dust");
+        addItem(ModItems.FLUORITE_TINY_DUST, "Fluorite Tiny Dust");
+        addItem(ModItems.CALCIUM_CHLORIDE_TINY_DUST, "Calcium Chloride Tiny Dust");
+        addItem(ModItems.SODA_ASH_TINY_DUST, "Soda Ash Tiny Dust");
+        addItem(ModItems.SODIUM_HYDROXIDE_TINY_DUST, "Sodium Hydroxide Tiny Dust");
+        addItem(ModItems.SODIUM_SULFATE_TINY_DUST, "Sodium Sulfate Tiny Dust");
+        addItem(ModItems.SODIUM_PHOSPHATE_TINY_DUST, "Sodium Phosphate Tiny Dust");
+        addItem(ModItems.SODIUM_NITRATE_TINY_DUST, "Sodium Nitrate Tiny Dust");
+        addItem(ModItems.SODIUM_FLUORIDE_TINY_DUST, "Sodium Fluoride Tiny Dust");
+        addItem(ModItems.HALITE_TINY_DUST, "Halite Tiny Dust");
+        addItem(ModItems.POTASH_TINY_DUST, "Potash Tiny Dust");
+        addItem(ModItems.POTASSIUM_HYDROXIDE_TINY_DUST, "Potassium Hydroxide Tiny Dust");
+        addItem(ModItems.POTASSIUM_SULFATE_TINY_DUST, "Potassium Sulfate Tiny Dust");
+        addItem(ModItems.POTASSIUM_PHOSPHATE_TINY_DUST, "Potassium Phosphate Tiny Dust");
+        addItem(ModItems.POTASSIUM_NITRATE_TINY_DUST, "Potassium Nitrate Tiny Dust");
+        addItem(ModItems.POTASSIUM_FLUORIDE_TINY_DUST, "Potassium Fluoride Tiny Dust");
+        addItem(ModItems.SYLVITE_TINY_DUST, "Sylvite Tiny Dust");
+        addItem(ModItems.LITHIUM_CARBONATE_TINY_DUST, "Lithium Carbonate Tiny Dust");
+        addItem(ModItems.LITHIUM_HYDROXIDE_TINY_DUST, "Lithium Hydroxide Tiny Dust");
+        addItem(ModItems.LITHIUM_SULFATE_TINY_DUST, "Lithium Sulfate Tiny Dust");
+        addItem(ModItems.LITHIUM_PHOSPHATE_TINY_DUST, "Lithium Phosphate Tiny Dust");
+        addItem(ModItems.LITHIUM_NITRATE_TINY_DUST, "Lithium Nitrate Tiny Dust");
+        addItem(ModItems.LITHIUM_FLUORIDE_TINY_DUST, "Lithium Fluoride Tiny Dust");
+        addItem(ModItems.LITHIUM_SALT_TINY_DUST, "Lithium Salt Tiny Dust");
 
         addItem(ModItems.TIN_INGOT, "Tin Ingot");
         addItem(ModItems.BRONZE_INGOT, "Bronze Ingot");
@@ -186,6 +203,14 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
         addItem(ModItems.NEODYNIUM_INGOT, "Neodynium Ingot");
         addItem(ModItems.SILVER_INGOT, "Silver Ingot");
+        addItem(ModItems.ARSENIC_INGOT, "Arsenic Ingot");
+        addItem(ModItems.CHROMIUM_INGOT, "Chromium Ingot");
+        addItem(ModItems.COBALT_INGOT, "Cobalt Ingot");
+        addItem(ModItems.LANTHANUM_INGOT, "Lanthanum Ingot");
+        addItem(ModItems.NICKEL_INGOT, "Nickel Ingot");
+        addItem(ModItems.TITANIUM_INGOT, "Titanium Ingot");
+        addItem(ModItems.TUNGSTEN_INGOT, "Tungsten Ingot");
+        addItem(ModItems.URANIUM_INGOT, "Uranium Ingot");
 
         addItem(ModItems.TIN_NUGGET, "Tin Nugget");
         addItem(ModItems.BRONZE_NUGGET, "Bronze Nugget");
@@ -196,6 +221,14 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.ALUMINUM_NUGGET, "Aluminum Nugget");
         addItem(ModItems.NEODYNIUM_NUGGET, "Neodynium Nugget");
         addItem(ModItems.SILVER_NUGGET, "Silver Nugget");
+        addItem(ModItems.ARSENIC_NUGGET, "Arsenic Nugget");
+        addItem(ModItems.CHROMIUM_NUGGET, "Chromium Nugget");
+        addItem(ModItems.COBALT_NUGGET, "Cobalt Nugget");
+        addItem(ModItems.LANTHANUM_NUGGET, "Lanthanum Nugget");
+        addItem(ModItems.NICKEL_NUGGET, "Nickel Nugget");
+        addItem(ModItems.TITANIUM_NUGGET, "Titanium Nugget");
+        addItem(ModItems.TUNGSTEN_NUGGET, "Tungsten Nugget");
+        addItem(ModItems.URANIUM_NUGGET, "Uranium Nugget");
 
         addItem(ModItems.TIN_DUST, "Tin Dust");
         addItem(ModItems.BRONZE_DUST, "Bronze Dust");
@@ -206,6 +239,34 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.ALUMINUM_DUST, "Aluminum Dust");
         addItem(ModItems.NEODYNIUM_DUST, "Neodynium Dust");
         addItem(ModItems.SILVER_DUST, "Silver Dust");
+        addItem(ModItems.ARSENIC_DUST, "Arsenic Dust");
+        addItem(ModItems.CHROMIUM_DUST, "Chromium Dust");
+        addItem(ModItems.COBALT_DUST, "Cobalt Dust");
+        addItem(ModItems.GOLD_DUST, "Gold Dust");
+        addItem(ModItems.IRON_DUST, "Iron Dust");
+        addItem(ModItems.LANTHANUM_DUST, "Lanthanum Dust");
+        addItem(ModItems.NICKEL_DUST, "Nickel Dust");
+        addItem(ModItems.TITANIUM_DUST, "Titanium Dust");
+        addItem(ModItems.TUNGSTEN_DUST, "Tungsten Dust");
+        addItem(ModItems.URANIUM_DUST, "Uranium Dust");
+
+        addItem(ModItems.ALUMINUM_TINY_DUST, "Aluminum Tiny Dust");
+        addItem(ModItems.ARSENIC_TINY_DUST, "Arsenic Tiny Dust");
+        addItem(ModItems.CHROMIUM_TINY_DUST, "Chromium Tiny Dust");
+        addItem(ModItems.COBALT_TINY_DUST, "Cobalt Tiny Dust");
+        addItem(ModItems.COPPER_TINY_DUST, "Copper Tiny Dust");
+        addItem(ModItems.GOLD_TINY_DUST, "Gold Tiny Dust");
+        addItem(ModItems.IRON_TINY_DUST, "Iron Tiny Dust");
+        addItem(ModItems.LANTHANUM_TINY_DUST, "Lanthanum Tiny Dust");
+        addItem(ModItems.LEAD_TINY_DUST, "Lead Tiny Dust");
+        addItem(ModItems.NEODYNIUM_TINY_DUST, "Neodynium Tiny Dust");
+        addItem(ModItems.NICKEL_TINY_DUST, "Nickel Tiny Dust");
+        addItem(ModItems.SILVER_TINY_DUST, "Silver Tiny Dust");
+        addItem(ModItems.TIN_TINY_DUST, "Tin Tiny Dust");
+        addItem(ModItems.TITANIUM_TINY_DUST, "Titanium Tiny Dust");
+        addItem(ModItems.TUNGSTEN_TINY_DUST, "Tungsten Tiny Dust");
+        addItem(ModItems.URANIUM_TINY_DUST, "Uranium Tiny Dust");
+        addItem(ModItems.ZINC_TINY_DUST, "Zinc Tiny Dust");
         add("biome." + ExtractiveIndustries.MODID + ".salt_flat", "Salt Flat");
         add("biome." + ExtractiveIndustries.MODID + ".nether_salt_flat", "Nether Salt Flat");
         add("biome." + ExtractiveIndustries.MODID + ".oil_sands", "Oil Sands");
@@ -242,6 +303,10 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(entry.bucket(), displayName + " Bucket");
             add("jei." + ExtractiveIndustries.MODID + "." + name + ".info", JEI_DESCRIPTIONS.get(name));
         }
+        add("fluid." + ExtractiveIndustries.MODID + ".caustic_brine", "Caustic Brine");
+        addBlock(ModBlocks.CAUSTIC_BRINE_BLOCK, "Caustic Brine");
+        add("jei." + ExtractiveIndustries.MODID + ".caustic_brine.info",
+                "A scalding caustic mineral brine pooling across Nether Salt Flats that damages living entities on contact; collecting it with a bucket yields normal Brine.");
 
         add("extractiveindustries.configuration.title", "Extractive Industries Configs");
         add("extractiveindustries.configuration.section.extractiveindustries.common.toml", "Extractive Industries Configs");

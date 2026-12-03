@@ -1,16 +1,11 @@
 {
   "values": [
     "extractiveindustries:tar_sand",
-    "extractiveindustries:salt",
     "extractiveindustries:alkali_salt",
-    "extractiveindustries:quicklime",
-    "extractiveindustries:slacked_lime",
     "extractiveindustries:potash",
     "extractiveindustries:soda_ash",
-    "extractiveindustries:saltpeter",
     "extractiveindustries:kaolinite",
-    "extractiveindustries:halite_block",
-    "extractiveindustries:potash_block",
+    "extractiveindustries:halite",
     "extractiveindustries:sylvite_block",
     "extractiveindustries:lithium_salt_block"
   ]

@@ -93,7 +93,8 @@ public class OilSpringFeature extends Feature<FluidPocketConfiguration> {
                 if (!FluidPocketFeature.isWithinWriteMargin(cursor, originChunk.x, originChunk.z)) {
                     continue;
                 }
-                if (!level.getBlockState(cursor.below()).blocksMotion()) {
+                BlockPos supportPos = cursor.below();
+                if (!level.getBlockState(supportPos).isFaceSturdy(level, supportPos, Direction.UP)) {
                     continue;
                 }
                 if (dx != 0 || dz != 0) {

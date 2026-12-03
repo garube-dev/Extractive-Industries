@@ -6,6 +6,9 @@
       "minecraft:clay",
       "minecraft:gravel"
     ],
+    "deepslate_ore_state": {
+      "Name": "extractiveindustries:deepslate_kaolinite"
+    },
     "max_blocks": 34,
     "min_blocks": 22,
     "ore_state": {

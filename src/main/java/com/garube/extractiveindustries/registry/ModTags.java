@@ -49,6 +49,7 @@ public final class ModTags {
         public static final TagKey<Item> INGOTS = Tags.Items.INGOTS;
         public static final TagKey<Item> NUGGETS = Tags.Items.NUGGETS;
         public static final TagKey<Item> DUSTS = Tags.Items.DUSTS;
+        public static final TagKey<Item> TINY_DUSTS = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tiny_dusts"));
         public static final TagKey<Item> STORAGE_BLOCKS = Tags.Items.STORAGE_BLOCKS;
         public static final TagKey<Item> MACHINE = ItemTags.create(ExtractiveIndustries.id("machine"));
         public static final TagKey<Item> LIQUID = ItemTags.create(ExtractiveIndustries.id("liquid"));

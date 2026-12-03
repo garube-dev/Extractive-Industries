@@ -33,7 +33,7 @@ public final class ModCreativeTabs {
     private static final TagKey<Item> COMMON_MACHINES = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "machines"));
 
     public enum TabCategory {
-        BUILDING_BLOCKS("building_blocks", () -> ModItems.GYPSUM_BLOCK.get().getDefaultInstance()),
+        BUILDING_BLOCKS("building_blocks", () -> ModItems.GYPSUM.get().getDefaultInstance()),
         FLUIDS("fluids", () -> ModItems.BRINE_BUCKET.get().getDefaultInstance()),
         MACHINES("machines", () -> ModItems.BLAST_FURNACE.get().getDefaultInstance()),
         ORES("ores", () -> ModItems.CHALCOPYRITE_ORE.get().getDefaultInstance()),
@@ -110,14 +110,14 @@ public final class ModCreativeTabs {
     }
 
     public static TabCategory classify(ItemStack stack) {
-        if (isOreOrRawOrGem(stack)) {
+        if (isOreOrRawOrGem(stack) || isIngotOrNugget(stack)) {
             return TabCategory.ORES;
         }
         if (isFluidItem(stack)) {
             return TabCategory.FLUIDS;
         }
         if (isDustItem(stack)) {
-            return TabCategory.SALTS;
+            return isSaltDustItem(stack) ? TabCategory.SALTS : TabCategory.ORES;
         }
         if (isMachineItem(stack)) {
             return TabCategory.MACHINES;
@@ -135,7 +135,19 @@ public final class ModCreativeTabs {
                 if (stack.is(Tags.Items.RAW_MATERIALS) || hasCommonTagPrefix(stack, "raw_materials/")) {
                     yield 1;
                 }
-                yield 2; // gems
+                if (stack.is(Tags.Items.GEMS)) {
+                    yield 2;
+                }
+                if (stack.is(Tags.Items.INGOTS) || hasCommonTagPrefix(stack, "ingots/")) {
+                    yield 3;
+                }
+                if (stack.is(Tags.Items.NUGGETS) || hasCommonTagPrefix(stack, "nuggets/")) {
+                    yield 4;
+                }
+                if (stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/")) {
+                    yield 7;
+                }
+                yield path.startsWith("pulverized_") ? 6 : 5;
             }
             case FLUIDS -> {
                 if (stack.is(ModTags.Items.LIQUID)) {
@@ -150,7 +162,12 @@ public final class ModCreativeTabs {
                 }
                 yield 3;
             }
-            case SALTS -> path.startsWith("pulverized_") ? 1 : 0;
+            case SALTS -> {
+                if (stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/")) {
+                    yield 1;
+                }
+                yield 0;
+            }
             case MACHINES -> 0;
             case BUILDING_BLOCKS -> {
                 if (stack.is(ModTags.Items.NATURAL_BLOCKS)) {
@@ -165,13 +182,7 @@ public final class ModCreativeTabs {
                 if (stack.is(ModTags.Items.PLANT)) {
                     yield 3;
                 }
-                if (stack.is(Tags.Items.INGOTS)) {
-                    yield 4;
-                }
-                if (stack.is(Tags.Items.NUGGETS)) {
-                    yield 5;
-                }
-                yield 6;
+                yield 4;
             }
         };
     }
@@ -184,6 +195,13 @@ public final class ModCreativeTabs {
                 || stack.is(Tags.Items.GEMS);
     }
 
+    private static boolean isIngotOrNugget(ItemStack stack) {
+        return stack.is(Tags.Items.INGOTS)
+                || hasCommonTagPrefix(stack, "ingots/")
+                || stack.is(Tags.Items.NUGGETS)
+                || hasCommonTagPrefix(stack, "nuggets/");
+    }
+
     private static boolean isFluidItem(ItemStack stack) {
         return stack.getItem() instanceof BucketItem
                 || stack.is(Tags.Items.BUCKETS)
@@ -193,7 +211,21 @@ public final class ModCreativeTabs {
     }
 
     private static boolean isDustItem(ItemStack stack) {
-        return stack.is(Tags.Items.DUSTS) || hasCommonTagPrefix(stack, "dusts/");
+        return stack.is(Tags.Items.DUSTS) || hasCommonTagPrefix(stack, "dusts/")
+                || stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/");
+    }
+
+    private static boolean isSaltDustItem(ItemStack stack) {
+        Item item = stack.getItem();
+        if (item == ModItems.SALT_DUST.get() || item == ModItems.ALKALI_SALT_DUST.get()) {
+            return true;
+        }
+        for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+            if (item == compound.dust() || item == compound.tinyDust()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static boolean isMachineItem(ItemStack stack) {

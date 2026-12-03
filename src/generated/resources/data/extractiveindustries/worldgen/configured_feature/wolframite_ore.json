@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:wolframite_ore"
+          "Name": "extractiveindustries:deepslate_wolframite_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

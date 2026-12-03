@@ -4,6 +4,7 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModChemicalCompounds;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModMetals;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import com.garube.extractiveindustries.registry.ModMineralOres;
 import com.garube.extractiveindustries.registry.ModTags;
@@ -47,6 +48,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             Item item = ModItems.mineralItem(def).get();
             if (def.blockTags().contains(ModTags.Blocks.ORES)) {
                 tag(ModTags.Items.ORES).add(item);
+                if (def.id().startsWith("deepslate_")) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores_in_ground/deepslate"))).add(item);
+                }
             }
             if (def.blockTags().contains(ModTags.Blocks.CHEMICAL)) {
                 tag(ModTags.Items.CHEMICAL).add(item);
@@ -67,15 +71,26 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(ModTags.Items.GEMS).add(item.get());
             tag(ModTags.Items.GEMSTONES).add(item.get());
         });
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/sapphire"))).add(ModItems.SAPPHIRE.get());
+        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/ruby"))).add(ModItems.RUBY.get());
         ModItems.INGOTS.forEach(item -> tag(ModTags.Items.INGOTS).add(item.get()));
         ModItems.NUGGETS.forEach(item -> tag(ModTags.Items.NUGGETS).add(item.get()));
         ModItems.DUSTS.forEach(item -> tag(ModTags.Items.DUSTS).add(item.get()));
+        ModItems.TINY_DUSTS.forEach(item -> tag(ModTags.Items.TINY_DUSTS).add(item.get()));
 
         for (ModMineralOres ore : ModMineralOres.values()) {
             Item oreItem = ModItems.mineralItem(ore.oreBlock()).get();
+            Item deepslateOreItem = ModItems.mineralItem(ore.deepslateOreBlock()).get();
             for (String metal : ore.metalTags()) {
-                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal))).add(oreItem);
-                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + metal))).add(ore.rawItem());
+                TagKey<Item> metalOreTag = ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal));
+                tag(metalOreTag).add(oreItem);
+                tag(metalOreTag).add(deepslateOreItem);
+                if (ore.rawItem() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + metal))).add(ore.rawItem());
+                }
+                if (ore.gemItem() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + metal))).add(ore.gemItem());
+                }
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + metal))).add(ore.pulverizedItem());
             }
         }
@@ -84,8 +99,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"))).add(ModItems.PULVERIZED_GOLD.get());
 
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+            if (compound.isChemical()) {
+                tag(ModTags.Items.CHEMICAL).add(compound.dust(), compound.tinyDust());
+            }
             for (String resource : compound.resourceTags()) {
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + resource))).add(compound.dust());
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tiny_dusts/" + resource))).add(compound.tinyDust());
                 if (compound.storageBlock() != null) {
                     tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)))
                             .add(compound.storageBlock().asItem());
@@ -93,6 +112,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 if (compound.oreBlock() != null) {
                     tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
                             .add(compound.oreBlock().asItem());
+                    if (compound == ModChemicalCompounds.FLUORITE) {
+                        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
+                                .add(ModItems.DEEPSLATE_FLUORITE_ORE.get());
+                    }
                 }
                 if (compound.gem() != null) {
                     tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + resource)))
@@ -102,6 +125,28 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                     tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + resource)))
                             .add(compound.rawItem());
                 }
+            }
+        }
+
+        for (ModMetals metal : ModMetals.values()) {
+            String name = metal.id();
+            if (!metal.isVanillaBlock()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + name)))
+                        .add(metal.block().asItem());
+            }
+            if (!metal.isVanillaIngot()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/" + name)))
+                        .add(metal.ingot());
+            }
+            if (!metal.isVanillaNugget()) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "nuggets/" + name)))
+                        .add(metal.nugget());
+            }
+            tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + name)))
+                    .add(metal.dust());
+            if (metal.tinyDust() != null) {
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tiny_dusts/" + name)))
+                        .add(metal.tinyDust());
             }
         }
 

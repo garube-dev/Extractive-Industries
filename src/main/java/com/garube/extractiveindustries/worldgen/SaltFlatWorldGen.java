@@ -110,7 +110,7 @@ public final class SaltFlatWorldGen {
     }
 
     public static SurfaceRules.RuleSource prependOverworldSurfaceRules(SurfaceRules.RuleSource original) {
-        SurfaceRules.RuleSource saltState = SurfaceRules.state(ModBlocks.SALT.get().defaultBlockState());
+        SurfaceRules.RuleSource saltState = SurfaceRules.state(ModBlocks.HALITE.get().defaultBlockState());
         SurfaceRules.RuleSource tarSandState = SurfaceRules.state(ModBlocks.TAR_SAND.get().defaultBlockState());
         SurfaceRules.RuleSource saltFlatRule = SurfaceRules.ifTrue(
                 SurfaceRules.abovePreliminarySurface(),
@@ -191,7 +191,7 @@ public final class SaltFlatWorldGen {
     }
 
     public static SurfaceRules.RuleSource prependNetherSaltFlatSurfaceRule(SurfaceRules.RuleSource original) {
-        SurfaceRules.RuleSource saltState = SurfaceRules.state(ModBlocks.SALT.get().defaultBlockState());
+        SurfaceRules.RuleSource saltState = SurfaceRules.state(ModBlocks.HALITE.get().defaultBlockState());
         SurfaceRules.RuleSource netherSaltFlatRule = SurfaceRules.ifTrue(
                 SurfaceRules.isBiome(ModBiomes.NETHER_SALT_FLAT),
                 SurfaceRules.sequence(
@@ -207,14 +207,18 @@ public final class SaltFlatWorldGen {
     public static final int NETHER_FLOOR_Y = 34;
 
     public static int computeNetherSaltFloorY(int x, int z) {
+        double hillWave = Math.sin(x * 0.045D + 0.7D) * Math.cos(z * 0.045D - 0.4D)
+                + 0.45D * Math.sin((x - z) * 0.075D);
+        int hillOffset = Math.max(0, (int) Math.round(1.6D + 2.4D * hillWave));
+
         double wave = Math.sin(x * 0.025D + Math.cos(z * 0.022D) * 1.4D)
                 + 0.45D * Math.cos(z * 0.028D - Math.sin(x * 0.018D));
         double ridge = Math.abs(wave);
         if (ridge >= 0.92D) {
             double wallFactor = Math.min(1.0D, (ridge - 0.92D) / 0.35D);
-            return NETHER_FLOOR_Y + (int) Math.round(wallFactor * 44.0D);
+            return NETHER_FLOOR_Y + Math.max(hillOffset, (int) Math.round(wallFactor * 44.0D));
         }
-        return NETHER_FLOOR_Y;
+        return NETHER_FLOOR_Y + hillOffset;
     }
 
     /**
@@ -225,7 +229,7 @@ public final class SaltFlatWorldGen {
         int floorTopY = computeNetherSaltFloorY(x, z);
         int ceilingY = 82 + (int) Math.round(6.0D * Math.sin(x * 0.03D + z * 0.03D));
 
-        BlockState saltState = ModBlocks.SALT.get().defaultBlockState();
+        BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
         BlockState airState = Blocks.AIR.defaultBlockState();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 

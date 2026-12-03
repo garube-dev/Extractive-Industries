@@ -81,7 +81,7 @@ public class SurfaceSystemMixin {
         int minX = chunkPos.getMinBlockX();
         int minZ = chunkPos.getMinBlockZ();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        BlockState saltState = ModBlocks.SALT.get().defaultBlockState();
+        BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
 
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {

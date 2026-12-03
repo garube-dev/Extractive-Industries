@@ -41,6 +41,9 @@ public final class ModFluidTypes {
     public static final DeferredHolder<FluidType, CustomFluidType> BRINE = registerOil(
             "brine", 1200, 2200, 0xFF9AD4CB
     );
+    public static final DeferredHolder<FluidType, CustomFluidType> CAUSTIC_BRINE = registerOil(
+            "caustic_brine", 1320, 2400, 0xFF84E2B4
+    );
     public static final DeferredHolder<FluidType, CustomFluidType> ETHANOL = registerLiquid(
             "ethanol", 789, 1200, 295, 0xCCE6F4FA,
             WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
@@ -101,6 +104,7 @@ public final class ModFluidTypes {
             HEAVY_CRUDE_OIL,
             SOUR_CRUDE_OIL,
             BRINE,
+            CAUSTIC_BRINE,
             ETHANOL,
             NITRIC_ACID,
             SULFURIC_ACID,

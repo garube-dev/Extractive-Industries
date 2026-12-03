@@ -9,7 +9,7 @@
           "Name": "extractiveindustries:alkali_salt"
         },
         "target": {
-          "block": "extractiveindustries:salt",
+          "block": "extractiveindustries:halite",
           "predicate_type": "minecraft:block_match"
         }
       },

@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.datagen;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModChemicalCompounds;
+import com.garube.extractiveindustries.registry.ModMetals;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import com.garube.extractiveindustries.registry.ModMineralOres;
 import com.garube.extractiveindustries.registry.ModTags;
@@ -33,12 +34,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             for (TagKey<Block> blockTag : def.blockTags()) {
                 tag(blockTag).add(block);
             }
+            if (def.blockTags().contains(ModTags.Blocks.ORES) && def.id().startsWith("deepslate_")) {
+                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores_in_ground/deepslate"))).add(block);
+            }
         }
 
         for (ModMineralOres ore : ModMineralOres.values()) {
             Block oreBlock = ModBlocks.mineralBlock(ore.oreBlock()).get();
+            Block deepslateOreBlock = ModBlocks.mineralBlock(ore.deepslateOreBlock()).get();
             for (String metal : ore.metalTags()) {
-                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal))).add(oreBlock);
+                TagKey<Block> metalOreTag = BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + metal));
+                tag(metalOreTag).add(oreBlock);
+                tag(metalOreTag).add(deepslateOreBlock);
             }
         }
 
@@ -51,7 +58,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 if (compound.oreBlock() != null) {
                     tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
                             .add(compound.oreBlock());
+                    if (compound == ModChemicalCompounds.FLUORITE) {
+                        tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
+                                .add(ModBlocks.DEEPSLATE_FLUORITE_ORE.get());
+                    }
                 }
+            }
+        }
+
+        for (ModMetals metal : ModMetals.values()) {
+            if (!metal.isVanillaBlock()) {
+                tag(BlockTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + metal.id())))
+                        .add(metal.block());
             }
         }
 

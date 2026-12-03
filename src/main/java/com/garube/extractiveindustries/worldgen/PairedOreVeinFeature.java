@@ -52,7 +52,8 @@ public class PairedOreVeinFeature extends Feature<PairedOreVeinConfiguration> {
 
         while (!queue.isEmpty() && totalPlaced < targetCount) {
             BlockPos pos = queue.poll();
-            if (!SaltFloorUtils.isWithinWriteMargin(originChunk, pos) || !isReplaceableHost(level.getBlockState(pos))) {
+            BlockState hostState = level.getBlockState(pos);
+            if (!SaltFloorUtils.isWithinWriteMargin(originChunk, pos) || !isReplaceableHost(hostState)) {
                 continue;
             }
 
@@ -65,7 +66,11 @@ public class PairedOreVeinFeature extends Feature<PairedOreVeinConfiguration> {
                 choosePrimary = random.nextBoolean();
             }
 
-            level.setBlock(pos, choosePrimary ? config.primaryOre() : config.secondaryOre(), 2);
+            boolean isDeepslate = hostState.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES);
+            BlockState oreToPlace = choosePrimary
+                    ? (isDeepslate ? config.deepslatePrimaryOre().orElse(config.primaryOre()) : config.primaryOre())
+                    : (isDeepslate ? config.deepslateSecondaryOre().orElse(config.secondaryOre()) : config.secondaryOre());
+            level.setBlock(pos, oreToPlace, 2);
             if (choosePrimary) {
                 primaryPlaced++;
             } else {

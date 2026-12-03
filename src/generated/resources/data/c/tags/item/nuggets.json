@@ -8,6 +8,14 @@
     "extractiveindustries:lead_nugget",
     "extractiveindustries:aluminum_nugget",
     "extractiveindustries:neodynium_nugget",
-    "extractiveindustries:silver_nugget"
+    "extractiveindustries:silver_nugget",
+    "extractiveindustries:arsenic_nugget",
+    "extractiveindustries:chromium_nugget",
+    "extractiveindustries:cobalt_nugget",
+    "extractiveindustries:lanthanum_nugget",
+    "extractiveindustries:nickel_nugget",
+    "extractiveindustries:titanium_nugget",
+    "extractiveindustries:tungsten_nugget",
+    "extractiveindustries:uranium_nugget"
   ]
 }

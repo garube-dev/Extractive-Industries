@@ -15,7 +15,7 @@
       },
       {
         "state": {
-          "Name": "extractiveindustries:monazite_ore"
+          "Name": "extractiveindustries:deepslate_monazite_ore"
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

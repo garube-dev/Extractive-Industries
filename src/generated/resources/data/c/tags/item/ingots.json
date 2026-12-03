@@ -7,6 +7,14 @@
     "extractiveindustries:lead_ingot",
     "extractiveindustries:aluminum_ingot",
     "extractiveindustries:neodynium_ingot",
-    "extractiveindustries:silver_ingot"
+    "extractiveindustries:silver_ingot",
+    "extractiveindustries:arsenic_ingot",
+    "extractiveindustries:chromium_ingot",
+    "extractiveindustries:cobalt_ingot",
+    "extractiveindustries:lanthanum_ingot",
+    "extractiveindustries:nickel_ingot",
+    "extractiveindustries:titanium_ingot",
+    "extractiveindustries:tungsten_ingot",
+    "extractiveindustries:uranium_ingot"
   ]
 }

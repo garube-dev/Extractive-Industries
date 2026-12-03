@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.worldgen;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Generates small shallow pools of Brine surrounded by occasional Alkali Salt blocks on Nether Salt Flat floors.
+ * Generates large shallow pools of Caustic Brine surrounded by occasional Alkali Salt blocks on Nether Salt Flat floors.
  */
 public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
     public NetherBrinePoolFeature(Codec<NoneFeatureConfiguration> codec) {
@@ -23,15 +24,15 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
         WorldGenLevel level = context.level();
-        BlockPos surface = SaltFloorUtils.findSaltSurface(level, context.origin(), 4);
+        BlockPos surface = SaltFloorUtils.findSaltSurface(level, context.origin(), 5);
         if (surface == null) {
             return false;
         }
 
         RandomSource random = context.random();
-        int rx = 3 + random.nextInt(3);
-        int rz = 3 + random.nextInt(3);
-        int depth = 1 + random.nextInt(2);
+        int rx = 5 + random.nextInt(4);
+        int rz = 5 + random.nextInt(4);
+        int depth = 2 + random.nextInt(2);
         ChunkPos originChunk = new ChunkPos(surface);
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
 
@@ -46,18 +47,18 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                     return false;
                 }
                 BlockState ground = level.getBlockState(cursor);
-                if (ground.isAir() || !ground.getFluidState().isEmpty()) {
+                if (!ground.getFluidState().isEmpty() || (norm <= 0.75D && ground.isAir())) {
                     return false;
                 }
                 cursor.set(surface.getX() + dx, surface.getY() - depth - 1, surface.getZ() + dz);
-                if (!level.getBlockState(cursor).blocksMotion()) {
+                if (norm <= 1.0D && !level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP)) {
                     return false;
                 }
             }
         }
 
-        BlockState brineState = ModBlocks.BRINE_BLOCK.get().defaultBlockState();
-        BlockState saltState = ModBlocks.SALT.get().defaultBlockState();
+        BlockState causticBrineState = ModBlocks.CAUSTIC_BRINE_BLOCK.get().defaultBlockState();
+        BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
         BlockState alkaliSaltState = ModBlocks.ALKALI_SALT.get().defaultBlockState();
 
         for (int dx = -rx - 1; dx <= rx + 1; dx++) {
@@ -68,19 +69,21 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
                 }
 
                 if (norm <= 1.0D) {
-                    int localDepth = norm <= 0.55D ? depth : 1;
-                    cursor.set(surface.getX() + dx, surface.getY(), surface.getZ() + dz);
-                    level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                    int localDepth = norm <= 0.6D ? depth : 1;
+                    for (int dy = 0; dy <= 2; dy++) {
+                        cursor.set(surface.getX() + dx, surface.getY() + dy, surface.getZ() + dz);
+                        level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                    }
                     for (int dy = -1; dy >= -localDepth; dy--) {
                         cursor.set(surface.getX() + dx, surface.getY() + dy, surface.getZ() + dz);
-                        level.setBlock(cursor, brineState, 2);
+                        level.setBlock(cursor, causticBrineState, 2);
                     }
                     cursor.set(surface.getX() + dx, surface.getY() - localDepth - 1, surface.getZ() + dz);
                     level.setBlock(cursor, random.nextInt(4) == 0 ? alkaliSaltState : saltState, 2);
                 } else {
                     for (int dy = -1; dy >= -depth; dy--) {
                         cursor.set(surface.getX() + dx, surface.getY() + dy, surface.getZ() + dz);
-                        if (!level.getBlockState(cursor).is(ModBlocks.BRINE_BLOCK.get())) {
+                        if (!level.getBlockState(cursor).is(ModBlocks.CAUSTIC_BRINE_BLOCK.get())) {
                             BlockState rim = (dy == -1 && random.nextInt(5) < 2) ? alkaliSaltState : saltState;
                             level.setBlock(cursor, rim, 2);
                         }

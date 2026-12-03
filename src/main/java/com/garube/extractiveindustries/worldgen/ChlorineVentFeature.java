@@ -3,6 +3,7 @@ package com.garube.extractiveindustries.worldgen;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -35,13 +36,13 @@ public class ChlorineVentFeature extends Feature<NoneFeatureConfiguration> {
             for (int dz = -2; dz <= 2; dz++) {
                 cursor.set(surface.getX() + dx, surface.getY() - 1, surface.getZ() + dz);
                 if (!SaltFloorUtils.isWithinWriteMargin(originChunk, cursor)
-                        || !level.getBlockState(cursor).blocksMotion()) {
+                        || !level.getBlockState(cursor).isFaceSturdy(level, cursor, Direction.UP)) {
                     return false;
                 }
             }
         }
 
-        BlockState salt = ModBlocks.SALT.get().defaultBlockState();
+        BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
         BlockState alkaliSalt = ModBlocks.ALKALI_SALT.get().defaultBlockState();
         BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();

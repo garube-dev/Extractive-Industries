@@ -239,7 +239,7 @@ public class FluidPocketFeature extends Feature<FluidPocketConfiguration> {
         BlockState ground = level.getBlockState(origin.below());
         if (ground.isAir()
                 || !ground.getFluidState().isEmpty()
-                || !ground.blocksMotion()
+                || !ground.isFaceSturdy(level, origin.below(), Direction.UP)
                 || ground.is(BlockTags.LEAVES)
                 || ground.is(BlockTags.LOGS)) {
             return false;

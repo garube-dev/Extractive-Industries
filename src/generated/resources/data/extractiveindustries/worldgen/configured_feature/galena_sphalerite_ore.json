@@ -1,6 +1,12 @@
 {
   "type": "extractiveindustries:paired_ore_vein",
   "config": {
+    "deepslate_primary_ore": {
+      "Name": "extractiveindustries:deepslate_galena_ore"
+    },
+    "deepslate_secondary_ore": {
+      "Name": "extractiveindustries:deepslate_sphalerite_ore"
+    },
     "max_blocks": 36,
     "min_blocks": 24,
     "primary_ore": {

@@ -110,6 +110,10 @@ public final class ModBiomes {
         );
         generation.addFeature(
                 GenerationStep.Decoration.SURFACE_STRUCTURES,
+                placedFeatures.getOrThrow(ModWorldGenProvider.SYLVITE_PILLAR_PF)
+        );
+        generation.addFeature(
+                GenerationStep.Decoration.SURFACE_STRUCTURES,
                 placedFeatures.getOrThrow(ModWorldGenProvider.CHLORINE_VENT_PF)
         );
         generation.addFeature(

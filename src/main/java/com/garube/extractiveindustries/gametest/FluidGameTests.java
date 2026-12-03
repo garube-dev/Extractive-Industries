@@ -12,6 +12,7 @@ import com.garube.extractiveindustries.menu.FluidPumpMenu;
 import com.garube.extractiveindustries.network.UpdateMachineConfigPayload;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModFluids;
+import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMenus;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
@@ -1023,6 +1024,30 @@ public final class FluidGameTests {
                     ethanolPig.getHealth() == ethanolPig.getMaxHealth()
                             && !ethanolPig.hasEffect(net.minecraft.world.effect.MobEffects.POISON),
                     "Expected unignited ethanol not to damage or poison entity"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void causticBrineDamagesAndBucketYieldsNormalBrine(GameTestHelper helper) {
+        buildSealedFluidBox(helper, 1, 3, 1, 3, ModBlocks.CAUSTIC_BRINE_BLOCK.get());
+        BlockPos probe = new BlockPos(2, 2, 2);
+        BlockPos absProbe = helper.absolutePos(probe);
+        ItemStack picked = ModBlocks.CAUSTIC_BRINE_BLOCK.get().pickupBlock(
+                null, helper.getLevel(), absProbe, helper.getBlockState(probe)
+        );
+        helper.assertTrue(
+                picked.is(ModItems.BRINE_BUCKET.get()),
+                "Expected bucketing caustic brine to yield normal Brine Bucket, got " + picked
+        );
+
+        helper.setBlock(probe, ModBlocks.CAUSTIC_BRINE_BLOCK.get());
+        Pig pig = helper.spawnWithNoFreeWill(EntityType.PIG, 2.5F, 2.0F, 2.5F);
+        helper.runAtTickTime(20, () -> {
+            helper.assertTrue(
+                    pig.getHealth() < pig.getMaxHealth(),
+                    "Expected entity inside caustic brine to take damage"
             );
             helper.succeed();
         });
