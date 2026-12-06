@@ -1,12 +1,15 @@
 {
   "values": [
     "extractiveindustries:pulverized_cryolite",
+    "extractiveindustries:pulverized_halite",
+    "extractiveindustries:salt_dust",
     "extractiveindustries:soda_ash_dust",
+    "extractiveindustries:sodium_carbonate_dust",
     "extractiveindustries:sodium_hydroxide_dust",
     "extractiveindustries:sodium_sulfate_dust",
     "extractiveindustries:sodium_phosphate_dust",
     "extractiveindustries:sodium_nitrate_dust",
     "extractiveindustries:sodium_fluoride_dust",
-    "extractiveindustries:halite_dust"
+    "extractiveindustries:sodium_chloride_dust"
   ]
 }

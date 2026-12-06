@@ -45,6 +45,7 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(BiomeTags.IS_OVERWORLD).addOptional(ModBiomes.SALT_FLAT.location());
         tag(Tags.Biomes.IS_HOT_OVERWORLD).addOptional(ModBiomes.SALT_FLAT.location());
         tag(Tags.Biomes.IS_DRY_OVERWORLD).addOptional(ModBiomes.SALT_FLAT.location());
+        tag(Tags.Biomes.IS_DESERT).addOptional(ModBiomes.SALT_FLAT.location());
         tag(Tags.Biomes.IS_WASTELAND).addOptional(ModBiomes.SALT_FLAT.location());
 
         tag(BiomeTags.IS_OVERWORLD).addOptional(ModBiomes.OIL_SANDS.location());

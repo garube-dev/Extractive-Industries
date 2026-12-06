@@ -1,12 +1,7 @@
 {
   "values": [
-    "extractiveindustries:apatite",
-    "extractiveindustries:spodumene_gem",
     "extractiveindustries:sapphire",
     "extractiveindustries:ruby",
-    "extractiveindustries:fluorite_gem",
-    "extractiveindustries:monazite",
-    "extractiveindustries:cryolite",
-    "extractiveindustries:gypsum_gem"
+    "extractiveindustries:fluorite_gem"
   ]
 }

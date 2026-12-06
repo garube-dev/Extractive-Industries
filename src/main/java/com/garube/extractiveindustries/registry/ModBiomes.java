@@ -68,6 +68,10 @@ public final class ModBiomes {
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 placedFeatures.getOrThrow(ModWorldGenProvider.ALKALI_SALT_POCKET_PF)
         );
+        generation.addFeature(
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                placedFeatures.getOrThrow(ModWorldGenProvider.LITHIUM_SALT_POCKET_PF)
+        );
 
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(false)
@@ -154,6 +158,10 @@ public final class ModBiomes {
         BiomeDefaultFeatures.addDefaultMonsterRoom(generation);
         BiomeDefaultFeatures.addDefaultUndergroundVariety(generation);
         BiomeDefaultFeatures.addDefaultOres(generation);
+        generation.addFeature(
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                placedFeatures.getOrThrow(ModWorldGenProvider.TAR_SAND_OVERWORLD_PF)
+        );
 
         return new Biome.BiomeBuilder()
                 .hasPrecipitation(false)

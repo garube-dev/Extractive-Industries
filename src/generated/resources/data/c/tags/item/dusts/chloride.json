@@ -1,8 +1,12 @@
 {
   "values": [
+    "extractiveindustries:pulverized_halite",
+    "extractiveindustries:pulverized_sylvite",
+    "extractiveindustries:salt_dust",
+    "extractiveindustries:potassium_salt_dust",
     "extractiveindustries:calcium_chloride_dust",
-    "extractiveindustries:halite_dust",
-    "extractiveindustries:sylvite_dust",
-    "extractiveindustries:lithium_salt_dust"
+    "extractiveindustries:sodium_chloride_dust",
+    "extractiveindustries:potassium_chloride_dust",
+    "extractiveindustries:lithium_chloride_dust"
   ]
 }

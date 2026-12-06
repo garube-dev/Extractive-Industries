@@ -3,7 +3,8 @@
   "config": {
     "allow_gravel_or_dirt_host": false,
     "anchor_blocks": [
-      "extractiveindustries:phosphorate"
+      "extractiveindustries:apatite_ore",
+      "extractiveindustries:deepslate_apatite_ore"
     ],
     "max_blocks": 34,
     "min_blocks": 20,

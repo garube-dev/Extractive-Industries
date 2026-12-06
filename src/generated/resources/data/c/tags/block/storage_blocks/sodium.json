@@ -1,5 +1,13 @@
 {
   "values": [
+    "extractiveindustries:sodium_carbonate_block",
+    "extractiveindustries:sodium_hydroxide_block",
+    "extractiveindustries:sodium_sulfate_block",
+    "extractiveindustries:sodium_phosphate_block",
+    "extractiveindustries:sodium_nitrate_block",
+    "extractiveindustries:sodium_fluoride_block",
+    "extractiveindustries:sodium_chloride_block",
+    "extractiveindustries:salt_sand",
     "extractiveindustries:soda_ash",
     "extractiveindustries:halite"
   ]

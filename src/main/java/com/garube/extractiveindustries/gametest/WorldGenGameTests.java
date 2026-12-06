@@ -171,10 +171,37 @@ public final class WorldGenGameTests {
         // Confirm all 6 new mineral/terrain blocks and items are registered
         helper.assertTrue(ModItems.TAR_SAND.get() != null && ModBlocks.TAR_SAND.get() != null, "Missing tar_sand");
         helper.assertTrue(ModItems.SPODUMENE_ORE.get() != null && ModBlocks.SPODUMENE_ORE.get() != null, "Missing spodumene_ore");
-        helper.assertTrue(ModItems.PHOSPHORATE.get() != null && ModBlocks.PHOSPHORATE.get() != null, "Missing phosphorate");
+        helper.assertTrue(ModItems.APATITE_ORE.get() != null && ModBlocks.APATITE_ORE.get() != null, "Missing apatite_ore");
         helper.assertTrue(ModItems.GYPSUM.get() != null && ModBlocks.GYPSUM.get() != null, "Missing gypsum");
         helper.assertTrue(ModItems.HALITE.get() != null && ModBlocks.HALITE.get() != null, "Missing salt");
-        helper.assertTrue(ModItems.ALKALI_SALT.get() != null && ModBlocks.ALKALI_SALT.get() != null, "Missing alkali_salt");
+        helper.assertTrue(ModItems.SALT_SAND.get() != null && ModBlocks.SALT_SAND.get() != null, "Missing salt_sand");
+        helper.assertTrue(ModBlocks.SALT_SAND.get() instanceof net.minecraft.world.level.block.FallingBlock,
+                "Expected salt_sand to fall like regular sand");
+        var saltSandState = ModBlocks.SALT_SAND.get().defaultBlockState();
+        var saltSandStack = ModItems.SALT_SAND.get().getDefaultInstance();
+        var sodiumBlockTag = net.minecraft.tags.BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/sodium"));
+        var chlorideBlockTag = net.minecraft.tags.BlockTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/chloride"));
+        var sodiumItemTag = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/sodium"));
+        var chlorideItemTag = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/chloride"));
+        helper.assertTrue(
+                saltSandState.is(net.minecraft.tags.BlockTags.SAND)
+                        && saltSandState.is(Tags.Blocks.SANDS)
+                        && saltSandState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.STORAGE_BLOCKS)
+                        && saltSandState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.BUILDING)
+                        && saltSandState.is(sodiumBlockTag)
+                        && saltSandState.is(chlorideBlockTag),
+                "salt_sand missing expected sand or halite-like block tags"
+        );
+        helper.assertTrue(
+                saltSandStack.is(net.minecraft.tags.ItemTags.SAND)
+                        && saltSandStack.is(Tags.Items.SANDS)
+                        && saltSandStack.is(com.garube.extractiveindustries.registry.ModTags.Items.STORAGE_BLOCKS)
+                        && saltSandStack.is(com.garube.extractiveindustries.registry.ModTags.Items.BUILDING)
+                        && saltSandStack.is(sodiumItemTag)
+                        && saltSandStack.is(chlorideItemTag),
+                "salt_sand missing expected sand or halite-like item tags"
+        );
+        helper.assertTrue(ModItems.ALKALI_SALT_SAND.get() != null && ModBlocks.ALKALI_SALT_SAND.get() != null, "Missing alkali_salt_sand");
 
         Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
         helper.assertTrue(biomes.containsKey(ModBiomes.SALT_FLAT), "Missing salt_flat biome");
@@ -182,6 +209,7 @@ public final class WorldGenGameTests {
         helper.assertTrue(saltFlatHolder.is(BiomeTags.IS_OVERWORLD), "Expected salt_flat in is_overworld");
         helper.assertTrue(saltFlatHolder.is(Tags.Biomes.IS_HOT_OVERWORLD), "Expected salt_flat in is_hot/overworld");
         helper.assertTrue(saltFlatHolder.is(Tags.Biomes.IS_DRY_OVERWORLD), "Expected salt_flat in is_dry/overworld");
+        helper.assertTrue(saltFlatHolder.is(Tags.Biomes.IS_DESERT), "Expected salt_flat in c:is_desert");
         helper.assertTrue(
                 saltFlatHolder.is(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES),
                 "Expected salt_flat in preferred_hydrocarbon_biomes"
@@ -195,11 +223,14 @@ public final class WorldGenGameTests {
                 .anyMatch(pair -> pair.getSecond().is(ModBiomes.SALT_FLAT));
         helper.assertTrue(injectedIntoOverworld, "Expected salt_flat biome injected into Overworld multi-noise parameters");
 
-        // Build a flat halite crust basin across the 25x25 test floor and place a brine lake on top
+        // Build a salt sand crust basin over halite across the 25x25 test floor and place a large brine lake
         for (int x = 0; x <= 24; x++) {
             for (int z = 0; z <= 24; z++) {
-                for (int y = 0; y <= 3; y++) {
+                for (int y = 0; y <= 1; y++) {
                     helper.setBlock(new BlockPos(x, y, z), ModBlocks.HALITE.get());
+                }
+                for (int y = 2; y <= 3; y++) {
+                    helper.setBlock(new BlockPos(x, y, z), ModBlocks.SALT_SAND.get());
                 }
             }
         }
@@ -212,12 +243,73 @@ public final class WorldGenGameTests {
                 helper.absolutePos(new BlockPos(12, 4, 12)),
                 NoneFeatureConfiguration.INSTANCE
         ));
-        helper.assertTrue(placed, "Expected BrineLakeFeature to place a brine lake on flat salt crust");
+        helper.assertTrue(placed, "Expected BrineLakeFeature to place a brine lake on flat salt sand");
         helper.assertTrue(
                 helper.getBlockState(new BlockPos(12, 3, 12)).is(ModBlocks.BRINE_BLOCK.get()),
                 "Expected brine block at lake center"
         );
-        helper.succeed();
+        int brineCount = 0;
+        int alkaliShoreCount = 0;
+        for (int x = 0; x <= 24; x++) {
+            for (int z = 0; z <= 24; z++) {
+                if (helper.getBlockState(new BlockPos(x, 3, z)).is(ModBlocks.BRINE_BLOCK.get())) {
+                    brineCount++;
+                }
+                for (int y = 2; y <= 4; y++) {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.ALKALI_SALT_SAND.get())) {
+                        alkaliShoreCount++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(brineCount >= 180, "Expected very large overworld brine lake (got " + brineCount + " surface blocks)");
+        helper.assertTrue(alkaliShoreCount >= 1, "Expected occasional alkali salt deposits around the brine lake");
+        helper.assertTrue(
+                !helper.getBlockState(new BlockPos(12, 1, 12)).is(ModBlocks.BRINE_BLOCK.get()),
+                "Expected brine lake to stay shallow (<= 2 blocks deep)"
+        );
+
+        // Verify Alkali Salt Sand (occasional) and Lithium Salt Sand (rarer) surface patches place cleanly
+        var configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
+        var placedFeatures = access.registryOrThrow(Registries.PLACED_FEATURE);
+        int alkaliRarity = extractRarityChance(placedFeatures.getOrThrow(ModWorldGenProvider.ALKALI_SALT_POCKET_PF));
+        int lithiumRarity = extractRarityChance(placedFeatures.getOrThrow(ModWorldGenProvider.LITHIUM_SALT_POCKET_PF));
+        helper.assertTrue(
+                alkaliRarity > 0 && lithiumRarity > alkaliRarity,
+                "Expected lithium salt sand patches (" + lithiumRarity + ") to be rarer than alkali salt sand patches (" + alkaliRarity + ")"
+        );
+
+        for (int x = 0; x <= 24; x++) {
+            for (int z = 0; z <= 24; z++) {
+                helper.setBlock(new BlockPos(x, 3, z), ModBlocks.SALT_SAND.get());
+                helper.setBlock(new BlockPos(x, 4, z), Blocks.AIR);
+            }
+        }
+        boolean alkaliPatchPlaced = configured.getOrThrow(ModWorldGenProvider.ALKALI_SALT_POCKET_CF).place(
+                level, level.getChunkSource().getGenerator(), level.random, helper.absolutePos(new BlockPos(6, 4, 6))
+        );
+        boolean lithiumPatchPlaced = configured.getOrThrow(ModWorldGenProvider.LITHIUM_SALT_POCKET_CF).place(
+                level, level.getChunkSource().getGenerator(), level.random, helper.absolutePos(new BlockPos(18, 4, 18))
+        );
+        helper.assertTrue(alkaliPatchPlaced && lithiumPatchPlaced, "Expected both alkali and lithium salt sand patches to place");
+        helper.assertTrue(helper.getBlockState(new BlockPos(6, 3, 6)).is(ModBlocks.ALKALI_SALT_SAND.get()),
+                "Expected alkali salt sand surface patch at (6, 3, 6)");
+        helper.assertTrue(helper.getBlockState(new BlockPos(18, 3, 18)).is(ModBlocks.LITHIUM_SALT_SAND.get()),
+                "Expected lithium salt sand surface patch at (18, 3, 18)");
+
+        // Verify Salt Sand Block falls under gravity like regular sand
+        BlockPos fallingStart = new BlockPos(0, 6, 0);
+        BlockPos fallingTarget = new BlockPos(0, 4, 0);
+        helper.setBlock(fallingTarget, Blocks.AIR);
+        helper.setBlock(fallingStart, ModBlocks.SALT_SAND.get());
+        helper.runAfterDelay(20, () -> {
+            helper.assertTrue(
+                    helper.getBlockState(fallingStart).isAir()
+                            && helper.getBlockState(fallingTarget).is(ModBlocks.SALT_SAND.get()),
+                    "Expected salt_sand to fall down onto supporting crust"
+            );
+            helper.succeed();
+        });
     }
 
     @GameTest(template = "empty_25x28x25", timeoutTicks = 40)
@@ -305,7 +397,7 @@ public final class WorldGenGameTests {
         helper.assertTrue(pillarPlaced, "Expected SylvitePillarFeature to place pillar");
         boolean foundSylvitePillar = false;
         for (int y = 4; y <= 18; y++) {
-            if (helper.getBlockState(new BlockPos(5, y, 5)).is(ModBlocks.SYLVITE_BLOCK.get())) {
+            if (helper.getBlockState(new BlockPos(5, y, 5)).is(ModBlocks.SYLVITE.get())) {
                 foundSylvitePillar = true;
                 break;
             }
@@ -355,8 +447,9 @@ public final class WorldGenGameTests {
         helper.assertTrue(islandPlaced, "Expected ChlorineFloatingIslandFeature to place floating island");
         helper.assertTrue(
                 helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.HALITE.get())
-                        || helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.ALKALI_SALT.get()),
-                "Expected Salt/Alkali Salt body on floating island"
+                        || helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.SYLVITE.get())
+                        || helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.ALKALI_SALT_SAND.get()),
+                "Expected Salt body on floating island"
         );
         helper.assertTrue(
                 helper.getBlockState(new BlockPos(12, 21, 12)).is(ModBlocks.CHLORINE_BLOCK.get()),
@@ -393,6 +486,21 @@ public final class WorldGenGameTests {
             helper.assertTrue(pair.getFirst().temperature().max() <= 0L,
                     "Expected oil_sands to only inject into cold/tundra temperature bands");
         }
+
+        var biomeModifiers = access.registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
+        var mineralOresModifier = (net.neoforged.neoforge.common.world.BiomeModifiers.AddFeaturesBiomeModifier)
+                biomeModifiers.get(ModWorldGenProvider.ADD_MINERAL_ORES_OVERWORLD);
+        helper.assertTrue(mineralOresModifier != null, "Missing add_mineral_ores_overworld biome modifier");
+        boolean overworldHasTarSand = mineralOresModifier.features().stream()
+                .anyMatch(holder -> holder.is(ModWorldGenProvider.TAR_SAND_OVERWORLD_PF));
+        helper.assertFalse(overworldHasTarSand,
+                "Expected tar_sand_overworld NOT to spawn in general overworld biomes");
+
+        boolean oilSandsHasTarSand = oilSandsHolder.value().getGenerationSettings().features().stream()
+                .flatMap(net.minecraft.core.HolderSet::stream)
+                .anyMatch(holder -> holder.is(ModWorldGenProvider.TAR_SAND_OVERWORLD_PF));
+        helper.assertTrue(oilSandsHasTarSand,
+                "Expected tar_sand_overworld to spawn inside oil_sands biome");
 
         BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 0, 6));
         var chunk = level.getChunk(absOrigin);
@@ -477,32 +585,18 @@ public final class WorldGenGameTests {
                 "Expected Chromite to spawn near Iron Ore"
         );
 
-        // 3. Potash requires nearby Apatite (Phosphorate) underground
+        // 3. Potash requires nearby Apatite underground
         BlockPos potashOrigin = helper.absolutePos(new BlockPos(10, 20, 2));
         helper.assertFalse(
                 configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
                         .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
                 "Potash must not spawn without nearby Apatite"
         );
-        level.setBlock(potashOrigin.above(), ModBlocks.PHOSPHORATE.get().defaultBlockState(), 2);
+        level.setBlock(potashOrigin.above(), ModBlocks.APATITE_ORE.get().defaultBlockState(), 2);
         helper.assertTrue(
                 configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
                         .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
                 "Expected Potash to spawn underground near Apatite"
-        );
-
-        // 4. Kaolinite spawns near Clay/Gravel only underground
-        BlockPos kaoliniteOrigin = helper.absolutePos(new BlockPos(6, 20, 10));
-        helper.assertFalse(
-                configured.getOrThrow(ModWorldGenProvider.KAOLINITE_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, kaoliniteOrigin),
-                "Kaolinite must not spawn without nearby Clay/Gravel"
-        );
-        level.setBlock(kaoliniteOrigin.above(), Blocks.CLAY.defaultBlockState(), 2);
-        helper.assertTrue(
-                configured.getOrThrow(ModWorldGenProvider.KAOLINITE_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, kaoliniteOrigin),
-                "Expected Kaolinite to spawn underground near Clay"
         );
 
         helper.succeed();
@@ -1046,9 +1140,11 @@ public final class WorldGenGameTests {
             prevTab = tab;
         }
         helper.assertTrue(
-                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.HALITE_DUST.get().getDefaultInstance())
+                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.SODIUM_CHLORIDE_DUST.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.SALTS
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.SODIUM_CHLORIDE_BLOCK.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.SALTS,
-                "Halite dust should be in SALTS tab"
+                "Chemical salt dusts and chemical storage blocks should be in SALTS tab"
         );
         helper.assertTrue(
                 com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.IRON_DUST.get().getDefaultInstance())
@@ -1057,7 +1153,13 @@ public final class WorldGenGameTests {
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
                         && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.PULVERIZED_CHALCOPYRITE.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
-                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.KAOLIN_DUST.get().getDefaultInstance())
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.PULVERIZED_FLUORITE.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.ELECTRUM_INGOT.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.ELECTRUM_NUGGET.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.BRONZE_TINY_DUST.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
                         && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.TIN_INGOT.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
@@ -1097,48 +1199,33 @@ public final class WorldGenGameTests {
                 helper.assertTrue(dustStack.is(dustTag), compound.id() + " dust missing " + dustTag.location());
                 helper.assertTrue(tinyDustStack.is(tinyTag), compound.id() + " tiny dust missing " + tinyTag.location());
 
-                if (compound.storageBlock() != null) {
-                    var blockState = compound.storageBlock().defaultBlockState();
-                    var blockItem = compound.storageBlock().asItem().getDefaultInstance();
-                    var blockTag = net.minecraft.tags.BlockTags.create(
-                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
-                    );
-                    var blockItemTag = net.minecraft.tags.ItemTags.create(
-                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
-                    );
-                    helper.assertTrue(
-                            blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.STORAGE_BLOCKS)
-                                    && blockState.is(blockTag),
-                            compound.id() + " storage block missing tag " + blockTag.location()
-                    );
-                    helper.assertTrue(
-                            blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.STORAGE_BLOCKS)
-                                    && blockItem.is(blockItemTag),
-                            compound.id() + " storage block item missing tag " + blockItemTag.location()
-                    );
-                }
-                if (compound.gem() != null) {
-                    var gemStack = compound.gem().getDefaultInstance();
-                    var gemTag = net.minecraft.tags.ItemTags.create(
-                            net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "gems/" + resource)
-                    );
-                    helper.assertTrue(
-                            gemStack.is(com.garube.extractiveindustries.registry.ModTags.Items.GEMS)
-                                    && gemStack.is(gemTag),
-                            compound.id() + " gem missing tag " + gemTag.location()
-                    );
-                }
+                var blockState = compound.storageBlock().defaultBlockState();
+                var blockItem = compound.storageBlock().asItem().getDefaultInstance();
+                var blockTag = net.minecraft.tags.BlockTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
+                );
+                var blockItemTag = net.minecraft.tags.ItemTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
+                );
+                helper.assertTrue(
+                        blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.STORAGE_BLOCKS)
+                                && blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.CHEMICAL)
+                                && blockState.is(blockTag),
+                        compound.id() + " storage block missing tag " + blockTag.location()
+                );
+                helper.assertTrue(
+                        blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.STORAGE_BLOCKS)
+                                && blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL)
+                                && blockItem.is(blockItemTag),
+                        compound.id() + " storage block item missing tag " + blockItemTag.location()
+                );
             }
 
-            java.util.List<net.minecraft.world.item.ItemStack> activeVariants = new java.util.ArrayList<>();
-            activeVariants.add(dustStack);
-            activeVariants.add(tinyDustStack);
-            if (compound.storageBlock() != null) {
-                activeVariants.add(compound.storageBlock().asItem().getDefaultInstance());
-            }
-            if (compound.gem() != null) {
-                activeVariants.add(compound.gem().getDefaultInstance());
-            }
+            java.util.List<net.minecraft.world.item.ItemStack> activeVariants = java.util.List.of(
+                    dustStack,
+                    tinyDustStack,
+                    compound.storageBlock().asItem().getDefaultInstance()
+            );
             for (var variantStack : activeVariants) {
                 java.util.List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
                 com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(variantStack, lines);

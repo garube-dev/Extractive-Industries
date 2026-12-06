@@ -15,6 +15,8 @@ import com.garube.extractiveindustries.worldgen.PairedOreVeinConfiguration;
 import com.garube.extractiveindustries.worldgen.PairedOreVeinFeature;
 import com.garube.extractiveindustries.worldgen.ProximityOreVeinConfiguration;
 import com.garube.extractiveindustries.worldgen.ProximityOreVeinFeature;
+import com.garube.extractiveindustries.worldgen.SaltPatchConfiguration;
+import com.garube.extractiveindustries.worldgen.SaltPatchFeature;
 import com.garube.extractiveindustries.worldgen.SaltStalagmiteFeature;
 import com.garube.extractiveindustries.worldgen.SylvitePillarFeature;
 import net.minecraft.core.registries.Registries;
@@ -46,6 +48,11 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, BrineLakeFeature> BRINE_LAKE = FEATURES.register(
             "brine_lake",
             () -> new BrineLakeFeature(NoneFeatureConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, SaltPatchFeature> SALT_PATCH = FEATURES.register(
+            "salt_patch",
+            () -> new SaltPatchFeature(SaltPatchConfiguration.CODEC)
     );
 
     public static final DeferredHolder<Feature<?>, OilSpringFeature> OIL_SPRING = FEATURES.register(

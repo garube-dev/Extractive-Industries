@@ -43,7 +43,7 @@ public class ChlorineVentFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
-        BlockState alkaliSalt = ModBlocks.ALKALI_SALT.get().defaultBlockState();
+        BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
         BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();
 

@@ -13,6 +13,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSourceParameterList;
@@ -27,9 +28,13 @@ import net.neoforged.neoforge.event.server.ServerAboutToStartEvent;
  */
 public final class SaltFlatWorldGen {
     private static final long MIN_FLAT_DESERT_EROSION = Climate.quantizeCoord(0.45F);
-    private static final long MAX_DRY_MANGROVE_HUMIDITY = Climate.quantizeCoord(-0.1F);
-    private static final long MAX_ARID_DESERT_HUMIDITY = Climate.quantizeCoord(-0.35F);
+    private static final long MAX_DRY_DESERT_HUMIDITY = Climate.quantizeCoord(-0.1F);
     private static final long MAX_WINDSWEPT_TUNDRA_EROSION = Climate.quantizeCoord(-0.2225F);
+    public static final int OVERWORLD_SALT_FLAT_BASE_Y = 64;
+    private static final int[][] BIOME_BLEND_OFFSETS = {
+            {8, 0}, {-8, 0}, {0, 8}, {0, -8},
+            {14, 0}, {-14, 0}, {0, 14}, {0, -14}
+    };
 
     private SaltFlatWorldGen() {
     }
@@ -100,27 +105,107 @@ public final class SaltFlatWorldGen {
     }
 
     private static boolean shouldReplaceWithSaltFlat(Climate.ParameterPoint point, Holder<Biome> biome) {
-        if (biome.is(Biomes.MANGROVE_SWAMP) && point.humidity().max() <= MAX_DRY_MANGROVE_HUMIDITY) {
-            return true;
-        }
         return biome.is(Biomes.DESERT)
                 && point.erosion().min() >= MIN_FLAT_DESERT_EROSION
-                && point.humidity().max() <= MAX_ARID_DESERT_HUMIDITY
-                && point.weirdness().max() <= 0L;
+                && point.humidity().max() <= MAX_DRY_DESERT_HUMIDITY;
+    }
+
+    /**
+     * Shapes Overworld {@link ModBiomes#SALT_FLAT} columns to resemble deserts but much flatter,
+     * filling stray shallow water basins and smoothly blending relief into neighboring biomes.
+     */
+    public static void shapeOverworldSaltFlatColumn(
+            ChunkAccess chunk,
+            BiomeManager biomeManager,
+            int x,
+            int z,
+            int topY,
+            boolean useLegacyRandomSource
+    ) {
+        if (topY < chunk.getMinBuildHeight() + 8 || topY >= chunk.getMaxBuildHeight() - 16) {
+            return;
+        }
+
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos(x, topY, z);
+        BlockState topState = chunk.getBlockState(cursor);
+        BlockState saltSand = ModBlocks.SALT_SAND.get().defaultBlockState();
+        BlockState halite = ModBlocks.HALITE.get().defaultBlockState();
+
+        // Fill shallow aquifer basins at sea level into a dry salt-sand flat instead of stray water.
+        if (topState.is(Blocks.WATER) && topY >= 54 && topY <= OVERWORLD_SALT_FLAT_BASE_Y) {
+            int bedY = topY;
+            while (bedY > 50 && chunk.getBlockState(cursor.set(x, bedY, z)).is(Blocks.WATER)) {
+                bedY--;
+            }
+            for (int y = bedY + 1; y <= OVERWORLD_SALT_FLAT_BASE_Y; y++) {
+                cursor.set(x, y, z);
+                if (!chunk.getBlockState(cursor).is(Blocks.BEDROCK)) {
+                    BlockState fill = y >= OVERWORLD_SALT_FLAT_BASE_Y - 2 ? saltSand : halite;
+                    chunk.setBlockState(cursor, fill, false);
+                }
+            }
+            return;
+        }
+
+        if (!topState.getFluidState().isEmpty()) {
+            return;
+        }
+
+        int compressedY = topY >= OVERWORLD_SALT_FLAT_BASE_Y
+                ? OVERWORLD_SALT_FLAT_BASE_Y + (int) Math.round((topY - OVERWORLD_SALT_FLAT_BASE_Y) * 0.16D)
+                : Math.max(topY, OVERWORLD_SALT_FLAT_BASE_Y - 1);
+
+        int matchingSamples = 0;
+        int sampleY = useLegacyRandomSource ? 0 : topY + 1;
+        for (int[] offset : BIOME_BLEND_OFFSETS) {
+            if (biomeManager.getBiome(cursor.set(x + offset[0], sampleY, z + offset[1])).is(ModBiomes.SALT_FLAT)) {
+                matchingSamples++;
+            }
+        }
+        double saltFlatWeight = matchingSamples / (double) BIOME_BLEND_OFFSETS.length;
+        int targetY = (int) Math.round(topY + (compressedY - topY) * saltFlatWeight);
+
+        if (targetY < topY) {
+            for (int y = topY; y > targetY; y--) {
+                cursor.set(x, y, z);
+                if (!chunk.getBlockState(cursor).is(Blocks.BEDROCK)) {
+                    chunk.setBlockState(cursor, Blocks.AIR.defaultBlockState(), false);
+                }
+            }
+            for (int y = targetY; y >= targetY - 2 && y >= chunk.getMinBuildHeight() + 1; y--) {
+                cursor.set(x, y, z);
+                BlockState existing = chunk.getBlockState(cursor);
+                if (existing.isAir() || !existing.getFluidState().isEmpty()) {
+                    break;
+                }
+                if (!existing.is(Blocks.BEDROCK)) {
+                    chunk.setBlockState(cursor, saltSand, false);
+                }
+            }
+        } else if (targetY > topY) {
+            for (int y = topY + 1; y <= targetY; y++) {
+                cursor.set(x, y, z);
+                if (!chunk.getBlockState(cursor).is(Blocks.BEDROCK)) {
+                    BlockState fill = y >= targetY - 2 ? saltSand : halite;
+                    chunk.setBlockState(cursor, fill, false);
+                }
+            }
+        }
     }
 
     public static SurfaceRules.RuleSource prependOverworldSurfaceRules(SurfaceRules.RuleSource original) {
-        SurfaceRules.RuleSource saltState = SurfaceRules.state(ModBlocks.HALITE.get().defaultBlockState());
+        SurfaceRules.RuleSource saltSandState = SurfaceRules.state(ModBlocks.SALT_SAND.get().defaultBlockState());
+        SurfaceRules.RuleSource haliteState = SurfaceRules.state(ModBlocks.HALITE.get().defaultBlockState());
         SurfaceRules.RuleSource tarSandState = SurfaceRules.state(ModBlocks.TAR_SAND.get().defaultBlockState());
         SurfaceRules.RuleSource saltFlatRule = SurfaceRules.ifTrue(
                 SurfaceRules.abovePreliminarySurface(),
                 SurfaceRules.ifTrue(
                         SurfaceRules.isBiome(ModBiomes.SALT_FLAT),
                         SurfaceRules.sequence(
-                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, saltState),
-                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, saltState),
-                                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, saltState),
-                                SurfaceRules.ifTrue(SurfaceRules.VERY_DEEP_UNDER_FLOOR, saltState)
+                                SurfaceRules.ifTrue(SurfaceRules.ON_FLOOR, saltSandState),
+                                SurfaceRules.ifTrue(SurfaceRules.UNDER_FLOOR, saltSandState),
+                                SurfaceRules.ifTrue(SurfaceRules.DEEP_UNDER_FLOOR, haliteState),
+                                SurfaceRules.ifTrue(SurfaceRules.VERY_DEEP_UNDER_FLOOR, haliteState)
                         )
                 )
         );

@@ -32,17 +32,9 @@ public final class ChemicalTooltips {
                     built.put(ModItems.mineralItem(def).get(), key);
                 }
             }
-            String siliconDioxideKey = ModMineralBlocks.QUARTZ_ORE.tooltipTranslationKey();
-            if (siliconDioxideKey != null) {
-                built.put(Items.QUARTZ, siliconDioxideKey);
-                built.put(Items.NETHER_QUARTZ_ORE, siliconDioxideKey);
-            }
-            built.put(ModItems.LIMESTONE_DUST.get(), ModMineralBlocks.LIMESTONE.tooltipTranslationKey());
-            built.put(ModItems.POTASH_DUST.get(), ModMineralBlocks.POTASH.tooltipTranslationKey());
-            built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
-            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
-            built.put(ModItems.GYPSUM_DUST.get(), ModMineralBlocks.GYPSUM.tooltipTranslationKey());
-            built.put(ModItems.KAOLIN_DUST.get(), ModMineralBlocks.KAOLINITE.tooltipTranslationKey());
+            String siliconDioxideKey = "tooltip.extractiveindustries.chemical.silicon_dioxide";
+            built.put(Items.QUARTZ, siliconDioxideKey);
+            built.put(Items.NETHER_QUARTZ_ORE, siliconDioxideKey);
             for (ModMineralOres ore : ModMineralOres.values()) {
                 String key = ore.oreBlock().tooltipTranslationKey();
                 if (key != null) {
@@ -52,7 +44,9 @@ public final class ChemicalTooltips {
                     if (ore.gemItem() != null) {
                         built.put(ore.gemItem(), key);
                     }
-                    built.put(ore.pulverizedItem(), key);
+                    if (ore.pulverizedItem() != null) {
+                        built.put(ore.pulverizedItem(), key);
+                    }
                 }
             }
             String chalcociteKey = "tooltip.extractiveindustries.chemical.chalcocite";
@@ -72,23 +66,19 @@ public final class ChemicalTooltips {
             built.put(Items.DEEPSLATE_GOLD_ORE, goldKey);
             built.put(Items.RAW_GOLD, goldKey);
             built.put(ModItems.PULVERIZED_GOLD.get(), goldKey);
+            built.put(ModItems.PULVERIZED_HALITE.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
+            built.put(ModItems.PULVERIZED_SYLVITE.get(), ModMineralBlocks.SYLVITE.tooltipTranslationKey());
+            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
+            built.put(ModItems.ALKALI_SALT_SAND_DUST.get(), ModMineralBlocks.ALKALI_SALT_SAND.tooltipTranslationKey());
+            built.put(ModItems.POTASSIUM_SALT_DUST.get(), ModMineralBlocks.SYLVITE.tooltipTranslationKey());
+            built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
+            built.put(ModItems.POTASH_DUST.get(), ModMineralBlocks.POTASH.tooltipTranslationKey());
 
             for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
                 String key = compound.tooltipTranslationKey();
                 built.put(compound.dust(), key);
                 built.put(compound.tinyDust(), key);
-                if (compound.storageBlock() != null) {
-                    built.put(compound.storageBlock().asItem(), key);
-                }
-                if (compound.oreBlock() != null) {
-                    built.put(compound.oreBlock().asItem(), key);
-                }
-                if (compound.gem() != null) {
-                    built.put(compound.gem(), key);
-                }
-                if (compound.rawItem() != null) {
-                    built.put(compound.rawItem(), key);
-                }
+                built.put(compound.storageBlock().asItem(), key);
             }
 
             map = Map.copyOf(built);

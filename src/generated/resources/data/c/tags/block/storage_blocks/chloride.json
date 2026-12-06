@@ -1,7 +1,12 @@
 {
   "values": [
+    "extractiveindustries:calcium_chloride_block",
+    "extractiveindustries:sodium_chloride_block",
+    "extractiveindustries:potassium_chloride_block",
+    "extractiveindustries:lithium_chloride_block",
+    "extractiveindustries:salt_sand",
+    "extractiveindustries:lithium_salt_sand",
     "extractiveindustries:halite",
-    "extractiveindustries:sylvite_block",
-    "extractiveindustries:lithium_salt_block"
+    "extractiveindustries:sylvite"
   ]
 }

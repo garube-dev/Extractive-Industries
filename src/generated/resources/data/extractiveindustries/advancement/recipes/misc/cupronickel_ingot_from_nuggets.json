@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_cupronickel_nugget": {
+      "conditions": {
+        "items": [
+          {
+            "items": "extractiveindustries:cupronickel_nugget"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "extractiveindustries:cupronickel_ingot_from_nuggets"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_cupronickel_nugget"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "extractiveindustries:cupronickel_ingot_from_nuggets"
+    ]
+  }
+}

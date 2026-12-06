@@ -1,11 +1,11 @@
 {
   "values": [
-    "extractiveindustries:potash_tiny_dust",
+    "extractiveindustries:potassium_carbonate_tiny_dust",
     "extractiveindustries:potassium_hydroxide_tiny_dust",
     "extractiveindustries:potassium_sulfate_tiny_dust",
     "extractiveindustries:potassium_phosphate_tiny_dust",
     "extractiveindustries:potassium_nitrate_tiny_dust",
     "extractiveindustries:potassium_fluoride_tiny_dust",
-    "extractiveindustries:sylvite_tiny_dust"
+    "extractiveindustries:potassium_chloride_tiny_dust"
   ]
 }

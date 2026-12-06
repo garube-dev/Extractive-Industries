@@ -69,7 +69,8 @@
       "minecraft:ore_lapis_buried",
       "minecraft:ore_copper",
       "minecraft:underwater_magma",
-      "extractiveindustries:alkali_salt_pocket"
+      "extractiveindustries:alkali_salt_pocket",
+      "extractiveindustries:lithium_salt_pocket"
     ],
     [],
     [],

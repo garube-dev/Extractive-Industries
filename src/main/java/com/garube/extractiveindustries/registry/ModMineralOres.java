@@ -14,7 +14,7 @@ public enum ModMineralOres {
     BAUXITE(ModMineralBlocks.BAUXITE_ORE, ModMineralBlocks.DEEPSLATE_BAUXITE_ORE, ModItems.RAW_BAUXITE, null, ModItems.PULVERIZED_BAUXITE, "aluminum"),
     CASSITERITE(ModMineralBlocks.CASSITERITE_ORE, ModMineralBlocks.DEEPSLATE_CASSITERITE_ORE, ModItems.RAW_CASSITERITE, null, ModItems.PULVERIZED_CASSITERITE, "tin"),
     GALENA(ModMineralBlocks.GALENA_ORE, ModMineralBlocks.DEEPSLATE_GALENA_ORE, ModItems.RAW_GALENA, null, ModItems.PULVERIZED_GALENA, "lead"),
-    MONAZITE(ModMineralBlocks.MONAZITE_ORE, ModMineralBlocks.DEEPSLATE_MONAZITE_ORE, null, ModItems.MONAZITE, ModItems.PULVERIZED_MONAZITE, "neodymium"),
+    MONAZITE(ModMineralBlocks.MONAZITE_ORE, ModMineralBlocks.DEEPSLATE_MONAZITE_ORE, ModItems.RAW_MONAZITE, null, ModItems.PULVERIZED_MONAZITE, "neodynium"),
     PITCHBLENDE(ModMineralBlocks.PITCHBLENDE_ORE, ModMineralBlocks.DEEPSLATE_PITCHBLENDE_ORE, ModItems.RAW_PITCHBLENDE, null, ModItems.PULVERIZED_PITCHBLENDE, "uranium"),
     SPHALERITE(ModMineralBlocks.SPHALERITE_ORE, ModMineralBlocks.DEEPSLATE_SPHALERITE_ORE, ModItems.RAW_SPHALERITE, null, ModItems.PULVERIZED_SPHALERITE, "zinc"),
     WOLFRAMITE(ModMineralBlocks.WOLFRAMITE_ORE, ModMineralBlocks.DEEPSLATE_WOLFRAMITE_ORE, ModItems.RAW_WOLFRAMITE, null, ModItems.PULVERIZED_WOLFRAMITE, "tungsten", "iron"),
@@ -25,16 +25,18 @@ public enum ModMineralOres {
     ACANTHITE(ModMineralBlocks.ACANTHITE_ORE, ModMineralBlocks.DEEPSLATE_ACANTHITE_ORE, ModItems.RAW_ACANTHITE, null, ModItems.PULVERIZED_ACANTHITE, "silver"),
     ERYTHRITE(ModMineralBlocks.ERYTHRITE_ORE, ModMineralBlocks.DEEPSLATE_ERYTHRITE_ORE, ModItems.RAW_ERYTHRITE, null, ModItems.PULVERIZED_ERYTHRITE, "cobalt", "arsenic"),
     PENTLANDITE(ModMineralBlocks.PENTLANDITE_ORE, ModMineralBlocks.DEEPSLATE_PENTLANDITE_ORE, ModItems.RAW_PENTLANDITE, null, ModItems.PULVERIZED_PENTLANDITE, "nickel", "iron"),
-    APATITE(ModMineralBlocks.APATITE_ORE, ModMineralBlocks.DEEPSLATE_APATITE_ORE, null, ModItems.APATITE, ModItems.PULVERIZED_APATITE, "calcium", "phosphate"),
-    SPODUMENE(ModMineralBlocks.SPODUMENE_ORE, ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE, null, ModItems.SPODUMENE_GEM, ModItems.PULVERIZED_SPODUMENE, "lithium", "aluminum", "silicate"),
-    CRYOLITE(ModMineralBlocks.CRYOLITE_ORE, ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE, null, ModItems.CRYOLITE, ModItems.PULVERIZED_CRYOLITE, "sodium", "fluoride", "aluminum"),
-    GYPSUM(ModMineralBlocks.GYPSUM_ORE, ModMineralBlocks.DEEPSLATE_GYPSUM_ORE, null, ModItems.GYPSUM_GEM, ModItems.PULVERIZED_GYPSUM, "calcium", "sulfate");
+    APATITE(ModMineralBlocks.APATITE_ORE, ModMineralBlocks.DEEPSLATE_APATITE_ORE, ModItems.RAW_APATITE, null, ModItems.PULVERIZED_APATITE, "calcium", "phosphate"),
+    SPODUMENE(ModMineralBlocks.SPODUMENE_ORE, ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE, ModItems.RAW_SPODUMENE, null, ModItems.PULVERIZED_SPODUMENE, "lithium", "aluminum", "silicate"),
+    CRYOLITE(ModMineralBlocks.CRYOLITE_ORE, ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE, ModItems.RAW_CRYOLITE, null, ModItems.PULVERIZED_CRYOLITE, "sodium", "fluoride", "aluminum"),
+    SAPPHIRE(ModMineralBlocks.SAPPHIRE_ORE, ModMineralBlocks.DEEPSLATE_SAPPHIRE_ORE, null, ModItems.SAPPHIRE, null, "sapphire"),
+    RUBY(ModMineralBlocks.RUBY_ORE, ModMineralBlocks.DEEPSLATE_RUBY_ORE, null, ModItems.RUBY, null, "ruby"),
+    FLUORITE(ModMineralBlocks.FLUORITE_ORE, ModMineralBlocks.DEEPSLATE_FLUORITE_ORE, null, ModItems.FLUORITE_GEM, ModItems.PULVERIZED_FLUORITE, "calcium", "fluoride");
 
     private final ModMineralBlocks oreBlock;
     private final ModMineralBlocks deepslateOreBlock;
     private final @Nullable Supplier<Item> rawItem;
     private final @Nullable Supplier<Item> gemItem;
-    private final Supplier<Item> pulverizedItem;
+    private final @Nullable Supplier<Item> pulverizedItem;
     private final List<String> metalTags;
 
     ModMineralOres(
@@ -42,7 +44,7 @@ public enum ModMineralOres {
             ModMineralBlocks deepslateOreBlock,
             @Nullable Supplier<Item> rawItem,
             @Nullable Supplier<Item> gemItem,
-            Supplier<Item> pulverizedItem,
+            @Nullable Supplier<Item> pulverizedItem,
             String... metalTags
     ) {
         this.oreBlock = oreBlock;
@@ -69,8 +71,8 @@ public enum ModMineralOres {
         return gemItem != null ? gemItem.get() : null;
     }
 
-    public Item pulverizedItem() {
-        return pulverizedItem.get();
+    public @Nullable Item pulverizedItem() {
+        return pulverizedItem != null ? pulverizedItem.get() : null;
     }
 
     public List<String> metalTags() {

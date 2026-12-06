@@ -72,8 +72,7 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
     private static final List<MachineRecipe> COKE_OVEN_RECIPES = List.of(
             new MachineRecipe(s -> s.is(ItemTags.LOGS_THAT_BURN), 1, null, 0, new ItemStack(Items.CHARCOAL, 2), 160),
             new MachineRecipe(s -> s.is(ModItems.TAR_SAND.get()), 1, null, 0, new ItemStack(Items.COAL, 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.LIMESTONE.get()) || s.is(ModItems.LIMESTONE_DUST.get()), 1, null, 0, new ItemStack(ModItems.QUICKLIME_DUST.get(), 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.KAOLINITE.get()) || s.is(ModItems.KAOLIN_DUST.get()), 1, null, 0, new ItemStack(Items.BRICK, 1), 160)
+            new MachineRecipe(s -> s.is(ModItems.LIMESTONE.get()) || s.is(ModItems.CALCIUM_CARBONATE_DUST.get()), 1, null, 0, new ItemStack(ModItems.CALCIUM_OXIDE_DUST.get(), 1), 200)
     );
 
     private static final List<MachineRecipe> ALLOY_FOUNDRY_RECIPES = List.of(
@@ -94,7 +93,7 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
             new MachineRecipe(s -> s.is(ModItems.BAUXITE_ORE.get()) || s.is(ModItems.RAW_BAUXITE.get()) || s.is(ModItems.ALUMINUM_DUST.get()), 1, null, 0, new ItemStack(ModItems.ALUMINUM_INGOT.get(), 1), 200),
             new MachineRecipe(s -> s.is(ModItems.GALENA_ORE.get()) || s.is(ModItems.RAW_GALENA.get()) || s.is(ModItems.LEAD_DUST.get()), 1, null, 0, new ItemStack(ModItems.LEAD_INGOT.get(), 1), 160),
             new MachineRecipe(s -> s.is(ModItems.SPHALERITE_ORE.get()) || s.is(ModItems.ZINC_DUST.get()), 1, null, 0, new ItemStack(ModItems.ZINC_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.MONAZITE_ORE.get()) || s.is(ModItems.MONAZITE.get()) || s.is(ModItems.NEODYNIUM_DUST.get()), 1, null, 0, new ItemStack(ModItems.NEODYNIUM_INGOT.get(), 1), 200),
+            new MachineRecipe(s -> s.is(ModItems.MONAZITE_ORE.get()) || s.is(ModItems.RAW_MONAZITE.get()) || s.is(ModItems.NEODYNIUM_DUST.get()), 1, null, 0, new ItemStack(ModItems.NEODYNIUM_INGOT.get(), 1), 200),
             new MachineRecipe(s -> s.is(ModItems.BRONZE_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRONZE_INGOT.get(), 1), 160),
             new MachineRecipe(s -> s.is(ModItems.BRASS_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRASS_INGOT.get(), 1), 160),
             new MachineRecipe(s -> s.is(ModItems.SILVER_DUST.get()), 1, null, 0, new ItemStack(ModItems.SILVER_INGOT.get(), 1), 160),

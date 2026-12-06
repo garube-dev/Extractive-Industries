@@ -1,7 +1,6 @@
 package com.garube.extractiveindustries.mixin;
 
 import com.garube.extractiveindustries.registry.ModBiomes;
-import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.worldgen.SaltFlatWorldGen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -81,7 +80,6 @@ public class SurfaceSystemMixin {
         int minX = chunkPos.getMinBlockX();
         int minZ = chunkPos.getMinBlockZ();
         BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
-        BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
 
         for (int dx = 0; dx < 16; dx++) {
             for (int dz = 0; dz < 16; dz++) {
@@ -93,19 +91,8 @@ public class SurfaceSystemMixin {
                     SaltFlatWorldGen.shapeOilSandsColumn(chunk, x, z, topY);
                     continue;
                 }
-                if (!hasSaltFlat || !biome.is(ModBiomes.SALT_FLAT)) {
-                    continue;
-                }
-
-                // Replace shallow sea-level aquifer water in flat basins with a dry salt crust.
-                if (topY >= 58 && topY <= 64 && chunk.getBlockState(cursor.set(x, topY, z)).is(Blocks.WATER)) {
-                    for (int y = topY; y >= 58; y--) {
-                        cursor.set(x, y, z);
-                        if (!chunk.getBlockState(cursor).is(Blocks.WATER)) {
-                            break;
-                        }
-                        chunk.setBlockState(cursor, saltState, false);
-                    }
+                if (hasSaltFlat && biome.is(ModBiomes.SALT_FLAT)) {
+                    SaltFlatWorldGen.shapeOverworldSaltFlatColumn(chunk, biomeManager, x, z, topY, useLegacyRandomSource);
                 }
             }
         }

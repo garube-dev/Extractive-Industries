@@ -1,25 +1,33 @@
 {
   "values": [
-    "extractiveindustries:quicklime_dust",
-    "extractiveindustries:slaked_lime_dust",
+    "extractiveindustries:calcium_carbonate_dust",
+    "extractiveindustries:calcium_oxide_dust",
+    "extractiveindustries:calcium_hydroxide_dust",
+    "extractiveindustries:calcium_sulfate_dust",
     "extractiveindustries:calcium_phosphate_dust",
     "extractiveindustries:calcium_nitrate_dust",
+    "extractiveindustries:calcium_fluoride_dust",
     "extractiveindustries:calcium_chloride_dust",
+    "extractiveindustries:sodium_carbonate_dust",
     "extractiveindustries:sodium_hydroxide_dust",
     "extractiveindustries:sodium_sulfate_dust",
     "extractiveindustries:sodium_phosphate_dust",
     "extractiveindustries:sodium_nitrate_dust",
     "extractiveindustries:sodium_fluoride_dust",
+    "extractiveindustries:sodium_chloride_dust",
+    "extractiveindustries:potassium_carbonate_dust",
     "extractiveindustries:potassium_hydroxide_dust",
     "extractiveindustries:potassium_sulfate_dust",
     "extractiveindustries:potassium_phosphate_dust",
     "extractiveindustries:potassium_nitrate_dust",
     "extractiveindustries:potassium_fluoride_dust",
+    "extractiveindustries:potassium_chloride_dust",
     "extractiveindustries:lithium_carbonate_dust",
     "extractiveindustries:lithium_hydroxide_dust",
     "extractiveindustries:lithium_sulfate_dust",
     "extractiveindustries:lithium_phosphate_dust",
     "extractiveindustries:lithium_nitrate_dust",
-    "extractiveindustries:lithium_fluoride_dust"
+    "extractiveindustries:lithium_fluoride_dust",
+    "extractiveindustries:lithium_chloride_dust"
   ]
 }

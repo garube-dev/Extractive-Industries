@@ -1,11 +1,9 @@
 {
   "values": [
-    "extractiveindustries:deepslate_phosphorate",
     "extractiveindustries:deepslate_chromite_ore",
-    "extractiveindustries:deepslate_corundum_ruby_ore",
-    "extractiveindustries:deepslate_corundum_sapphire_ore",
+    "extractiveindustries:deepslate_ruby_ore",
+    "extractiveindustries:deepslate_sapphire_ore",
     "extractiveindustries:deepslate_bauxite_ore",
-    "extractiveindustries:deepslate_quartz_ore",
     "extractiveindustries:deepslate_bastnasite_ore",
     "extractiveindustries:deepslate_monazite_ore",
     "extractiveindustries:deepslate_wolframite_ore",
@@ -22,8 +20,6 @@
     "extractiveindustries:deepslate_apatite_ore",
     "extractiveindustries:deepslate_spodumene_ore",
     "extractiveindustries:deepslate_cryolite_ore",
-    "extractiveindustries:deepslate_gypsum_ore",
-    "extractiveindustries:deepslate_kaolinite",
     "extractiveindustries:deepslate_fluorite_ore"
   ]
 }

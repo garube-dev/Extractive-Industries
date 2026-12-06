@@ -17,10 +17,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.function.Supplier;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColoredFallingBlock;
 import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
@@ -119,17 +121,19 @@ public final class ModBlocks {
     private static final Map<ModMineralBlocks, DeferredBlock<Block>> MINERAL_BLOCKS = registerMineralBlocks();
 
     public static final DeferredBlock<Block> TAR_SAND = mineralBlock(ModMineralBlocks.TAR_SAND);
-    public static final DeferredBlock<Block> PHOSPHORATE = mineralBlock(ModMineralBlocks.PHOSPHORATE);
-    public static final DeferredBlock<Block> GYPSUM = mineralBlock(ModMineralBlocks.GYPSUM);
-    public static final DeferredBlock<Block> ALKALI_SALT = mineralBlock(ModMineralBlocks.ALKALI_SALT);
+    public static final DeferredBlock<Block> SALT_SAND = mineralBlock(ModMineralBlocks.SALT_SAND);
+    public static final DeferredBlock<Block> ALKALI_SALT_SAND = mineralBlock(ModMineralBlocks.ALKALI_SALT_SAND);
+    public static final DeferredBlock<Block> LITHIUM_SALT_SAND = mineralBlock(ModMineralBlocks.LITHIUM_SALT_SAND);
     public static final DeferredBlock<Block> LIMESTONE = mineralBlock(ModMineralBlocks.LIMESTONE);
-    public static final DeferredBlock<Block> POTASH = mineralBlock(ModMineralBlocks.POTASH);
+    public static final DeferredBlock<Block> GYPSUM = mineralBlock(ModMineralBlocks.GYPSUM);
     public static final DeferredBlock<Block> SODA_ASH = mineralBlock(ModMineralBlocks.SODA_ASH);
+    public static final DeferredBlock<Block> HALITE = mineralBlock(ModMineralBlocks.HALITE);
+    public static final DeferredBlock<Block> POTASH = mineralBlock(ModMineralBlocks.POTASH);
+    public static final DeferredBlock<Block> SYLVITE = mineralBlock(ModMineralBlocks.SYLVITE);
     public static final DeferredBlock<Block> CHROMITE_ORE = mineralBlock(ModMineralBlocks.CHROMITE_ORE);
-    public static final DeferredBlock<Block> CORUNDUM_RUBY_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_RUBY_ORE);
-    public static final DeferredBlock<Block> CORUNDUM_SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredBlock<Block> RUBY_ORE = mineralBlock(ModMineralBlocks.RUBY_ORE);
+    public static final DeferredBlock<Block> SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.SAPPHIRE_ORE);
     public static final DeferredBlock<Block> BAUXITE_ORE = mineralBlock(ModMineralBlocks.BAUXITE_ORE);
-    public static final DeferredBlock<Block> QUARTZ_ORE = mineralBlock(ModMineralBlocks.QUARTZ_ORE);
     public static final DeferredBlock<Block> BASTNASITE_ORE = mineralBlock(ModMineralBlocks.BASTNASITE_ORE);
     public static final DeferredBlock<Block> MONAZITE_ORE = mineralBlock(ModMineralBlocks.MONAZITE_ORE);
     public static final DeferredBlock<Block> WOLFRAMITE_ORE = mineralBlock(ModMineralBlocks.WOLFRAMITE_ORE);
@@ -146,8 +150,7 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> APATITE_ORE = mineralBlock(ModMineralBlocks.APATITE_ORE);
     public static final DeferredBlock<Block> SPODUMENE_ORE = mineralBlock(ModMineralBlocks.SPODUMENE_ORE);
     public static final DeferredBlock<Block> CRYOLITE_ORE = mineralBlock(ModMineralBlocks.CRYOLITE_ORE);
-    public static final DeferredBlock<Block> GYPSUM_ORE = mineralBlock(ModMineralBlocks.GYPSUM_ORE);
-    public static final DeferredBlock<Block> KAOLINITE = mineralBlock(ModMineralBlocks.KAOLINITE);
+    public static final DeferredBlock<Block> FLUORITE_ORE = mineralBlock(ModMineralBlocks.FLUORITE_ORE);
     public static final DeferredBlock<Block> FIREBRICK = mineralBlock(ModMineralBlocks.FIREBRICK);
     public static final DeferredBlock<Block> CERAMIC_FIBER = mineralBlock(ModMineralBlocks.CERAMIC_FIBER);
     public static final DeferredBlock<Block> BLAST_FURNACE_BRICKS = mineralBlock(ModMineralBlocks.BLAST_FURNACE_BRICKS);
@@ -170,18 +173,44 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> TITANIUM_BLOCK = mineralBlock(ModMineralBlocks.TITANIUM_BLOCK);
     public static final DeferredBlock<Block> TUNGSTEN_BLOCK = mineralBlock(ModMineralBlocks.TUNGSTEN_BLOCK);
     public static final DeferredBlock<Block> URANIUM_BLOCK = mineralBlock(ModMineralBlocks.URANIUM_BLOCK);
-    public static final DeferredBlock<Block> FLUORITE_ORE = mineralBlock(ModMineralBlocks.FLUORITE_ORE);
-    public static final DeferredBlock<Block> FLUORITE_BLOCK = mineralBlock(ModMineralBlocks.FLUORITE_BLOCK);
-    public static final DeferredBlock<Block> HALITE = mineralBlock(ModMineralBlocks.HALITE);
-    public static final DeferredBlock<Block> SYLVITE_BLOCK = mineralBlock(ModMineralBlocks.SYLVITE_BLOCK);
-    public static final DeferredBlock<Block> LITHIUM_SALT_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_SALT_BLOCK);
+    public static final DeferredBlock<Block> ELECTRUM_BLOCK = mineralBlock(ModMineralBlocks.ELECTRUM_BLOCK);
+    public static final DeferredBlock<Block> CUPRONICKEL_BLOCK = mineralBlock(ModMineralBlocks.CUPRONICKEL_BLOCK);
+    public static final DeferredBlock<Block> INVAR_BLOCK = mineralBlock(ModMineralBlocks.INVAR_BLOCK);
 
-    public static final DeferredBlock<Block> DEEPSLATE_PHOSPHORATE = mineralBlock(ModMineralBlocks.DEEPSLATE_PHOSPHORATE);
+    public static final DeferredBlock<Block> CALCIUM_CARBONATE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_CARBONATE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_OXIDE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_OXIDE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_HYDROXIDE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_HYDROXIDE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_SULFATE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_SULFATE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_PHOSPHATE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_PHOSPHATE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_NITRATE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_NITRATE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_FLUORIDE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_FLUORIDE_BLOCK);
+    public static final DeferredBlock<Block> CALCIUM_CHLORIDE_BLOCK = mineralBlock(ModMineralBlocks.CALCIUM_CHLORIDE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_CARBONATE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_CARBONATE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_HYDROXIDE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_HYDROXIDE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_SULFATE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_SULFATE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_PHOSPHATE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_PHOSPHATE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_NITRATE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_NITRATE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_FLUORIDE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_FLUORIDE_BLOCK);
+    public static final DeferredBlock<Block> SODIUM_CHLORIDE_BLOCK = mineralBlock(ModMineralBlocks.SODIUM_CHLORIDE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_CARBONATE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_CARBONATE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_HYDROXIDE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_HYDROXIDE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_SULFATE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_SULFATE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_PHOSPHATE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_PHOSPHATE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_NITRATE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_NITRATE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_FLUORIDE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_FLUORIDE_BLOCK);
+    public static final DeferredBlock<Block> POTASSIUM_CHLORIDE_BLOCK = mineralBlock(ModMineralBlocks.POTASSIUM_CHLORIDE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_CARBONATE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_CARBONATE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_HYDROXIDE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_HYDROXIDE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_SULFATE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_SULFATE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_PHOSPHATE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_PHOSPHATE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_NITRATE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_NITRATE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_FLUORIDE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_FLUORIDE_BLOCK);
+    public static final DeferredBlock<Block> LITHIUM_CHLORIDE_BLOCK = mineralBlock(ModMineralBlocks.LITHIUM_CHLORIDE_BLOCK);
+
     public static final DeferredBlock<Block> DEEPSLATE_CHROMITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_CHROMITE_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_CORUNDUM_RUBY_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_CORUNDUM_RUBY_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_CORUNDUM_SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredBlock<Block> DEEPSLATE_RUBY_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_RUBY_ORE);
+    public static final DeferredBlock<Block> DEEPSLATE_SAPPHIRE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_SAPPHIRE_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_BAUXITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_BAUXITE_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_QUARTZ_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_QUARTZ_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_BASTNASITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_BASTNASITE_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_MONAZITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_MONAZITE_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_WOLFRAMITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_WOLFRAMITE_ORE);
@@ -198,8 +227,6 @@ public final class ModBlocks {
     public static final DeferredBlock<Block> DEEPSLATE_APATITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_APATITE_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_SPODUMENE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE);
     public static final DeferredBlock<Block> DEEPSLATE_CRYOLITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_GYPSUM_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_GYPSUM_ORE);
-    public static final DeferredBlock<Block> DEEPSLATE_KAOLINITE = mineralBlock(ModMineralBlocks.DEEPSLATE_KAOLINITE);
     public static final DeferredBlock<Block> DEEPSLATE_FLUORITE_ORE = mineralBlock(ModMineralBlocks.DEEPSLATE_FLUORITE_ORE);
 
     public static final TreeGrower RUBBER_TREE_GROWER = new TreeGrower(
@@ -398,7 +425,20 @@ public final class ModBlocks {
     private static Map<ModMineralBlocks, DeferredBlock<Block>> registerMineralBlocks() {
         EnumMap<ModMineralBlocks, DeferredBlock<Block>> map = new EnumMap<>(ModMineralBlocks.class);
         for (ModMineralBlocks def : ModMineralBlocks.values()) {
-            map.put(def, BLOCKS.registerSimpleBlock(def.id(), def.createProperties()));
+            Integer sandColor = switch (def) {
+                case SALT_SAND -> 0xEAE6E7;
+                case ALKALI_SALT_SAND -> 0xDCD6CE;
+                case LITHIUM_SALT_SAND -> 0xE1E5E8;
+                case SODA_ASH -> 0xE7E3DD;
+                default -> null;
+            };
+            if (sandColor != null) {
+                map.put(def, BLOCKS.register(def.id(), () -> new ColoredFallingBlock(
+                        new ColorRGBA(sandColor), def.createProperties()
+                )));
+            } else {
+                map.put(def, BLOCKS.registerSimpleBlock(def.id(), def.createProperties()));
+            }
         }
         return map;
     }

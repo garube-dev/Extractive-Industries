@@ -54,7 +54,8 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
         }
 
         BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
-        BlockState alkaliSalt = ModBlocks.ALKALI_SALT.get().defaultBlockState();
+        BlockState sylvite = ModBlocks.SYLVITE.get().defaultBlockState();
+        BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
         BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();
 
@@ -72,8 +73,10 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
                     BlockState block;
                     if (dy == -undersideDepth && random.nextInt(5) == 0) {
                         block = potash;
+                    } else if (dy == 0 && random.nextInt(4) == 0) {
+                        block = alkaliSalt;
                     } else {
-                        block = random.nextInt(4) == 0 ? alkaliSalt : salt;
+                        block = random.nextInt(6) == 0 ? sylvite : salt;
                     }
                     level.setBlock(cursor, block, 2);
                 }
@@ -101,7 +104,8 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
                     break;
                 }
                 if (level.getBlockState(cursor).is(ModBlocks.HALITE.get())
-                        || level.getBlockState(cursor).is(ModBlocks.ALKALI_SALT.get())
+                        || level.getBlockState(cursor).is(ModBlocks.SYLVITE.get())
+                        || level.getBlockState(cursor).is(ModBlocks.ALKALI_SALT_SAND.get())
                         || level.getBlockState(cursor).isAir()) {
                     level.setBlock(cursor, chlorine, 2);
                     level.scheduleTick(cursor, chlorine.getBlock(), 1);

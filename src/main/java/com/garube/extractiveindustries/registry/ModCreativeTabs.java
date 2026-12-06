@@ -37,7 +37,7 @@ public final class ModCreativeTabs {
         FLUIDS("fluids", () -> ModItems.BRINE_BUCKET.get().getDefaultInstance()),
         MACHINES("machines", () -> ModItems.BLAST_FURNACE.get().getDefaultInstance()),
         ORES("ores", () -> ModItems.CHALCOPYRITE_ORE.get().getDefaultInstance()),
-        SALTS("salts", () -> ModItems.HALITE_DUST.get().getDefaultInstance());
+        SALTS("salts", () -> ModItems.SODIUM_CHLORIDE_DUST.get().getDefaultInstance());
 
         private final String id;
         private final Supplier<ItemStack> iconSupplier;
@@ -117,7 +117,10 @@ public final class ModCreativeTabs {
             return TabCategory.FLUIDS;
         }
         if (isDustItem(stack)) {
-            return isSaltDustItem(stack) ? TabCategory.SALTS : TabCategory.ORES;
+            return isSaltCompoundItem(stack) ? TabCategory.SALTS : TabCategory.ORES;
+        }
+        if (isSaltCompoundItem(stack)) {
+            return TabCategory.SALTS;
         }
         if (isMachineItem(stack)) {
             return TabCategory.MACHINES;
@@ -163,10 +166,13 @@ public final class ModCreativeTabs {
                 yield 3;
             }
             case SALTS -> {
-                if (stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/")) {
-                    yield 1;
+                if (stack.is(Tags.Items.STORAGE_BLOCKS) || hasCommonTagPrefix(stack, "storage_blocks/")) {
+                    yield 0;
                 }
-                yield 0;
+                if (stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/")) {
+                    yield 2;
+                }
+                yield 1;
             }
             case MACHINES -> 0;
             case BUILDING_BLOCKS -> {
@@ -215,13 +221,12 @@ public final class ModCreativeTabs {
                 || stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/");
     }
 
-    private static boolean isSaltDustItem(ItemStack stack) {
+    private static boolean isSaltCompoundItem(ItemStack stack) {
         Item item = stack.getItem();
-        if (item == ModItems.SALT_DUST.get() || item == ModItems.ALKALI_SALT_DUST.get()) {
-            return true;
-        }
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
-            if (item == compound.dust() || item == compound.tinyDust()) {
+            if (item == compound.dust()
+                    || item == compound.tinyDust()
+                    || item == compound.storageBlock().asItem()) {
                 return true;
             }
         }

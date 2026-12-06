@@ -1,8 +1,8 @@
 {
   "values": [
-    "extractiveindustries:limestone_tiny_dust",
-    "extractiveindustries:soda_ash_tiny_dust",
-    "extractiveindustries:potash_tiny_dust",
+    "extractiveindustries:calcium_carbonate_tiny_dust",
+    "extractiveindustries:sodium_carbonate_tiny_dust",
+    "extractiveindustries:potassium_carbonate_tiny_dust",
     "extractiveindustries:lithium_carbonate_tiny_dust"
   ]
 }

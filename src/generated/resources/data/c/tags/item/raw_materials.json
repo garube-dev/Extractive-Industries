@@ -5,6 +5,7 @@
     "extractiveindustries:raw_chromite",
     "extractiveindustries:raw_galena",
     "extractiveindustries:raw_bastnasite",
+    "extractiveindustries:raw_monazite",
     "extractiveindustries:raw_cassiterite",
     "extractiveindustries:raw_pitchblende",
     "extractiveindustries:raw_sphalerite",
@@ -13,6 +14,9 @@
     "extractiveindustries:raw_ilmenite",
     "extractiveindustries:raw_acanthite",
     "extractiveindustries:raw_erythrite",
-    "extractiveindustries:raw_pentlandite"
+    "extractiveindustries:raw_pentlandite",
+    "extractiveindustries:raw_apatite",
+    "extractiveindustries:raw_spodumene",
+    "extractiveindustries:raw_cryolite"
   ]
 }

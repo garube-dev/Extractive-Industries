@@ -1,5 +1,12 @@
 {
   "values": [
-    "extractiveindustries:lithium_salt_block"
+    "extractiveindustries:lithium_carbonate_block",
+    "extractiveindustries:lithium_hydroxide_block",
+    "extractiveindustries:lithium_sulfate_block",
+    "extractiveindustries:lithium_phosphate_block",
+    "extractiveindustries:lithium_nitrate_block",
+    "extractiveindustries:lithium_fluoride_block",
+    "extractiveindustries:lithium_chloride_block",
+    "extractiveindustries:lithium_salt_sand"
   ]
 }

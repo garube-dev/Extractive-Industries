@@ -44,34 +44,26 @@ public final class EiTextures {
             new ItemStyle(ModItems.PULVERIZED_CHALCOCITE, "crushed_dust", "common", 0xD4824E),
             new ItemStyle(ModItems.PULVERIZED_HEMATITE, "crushed_dust", "common", 0xB8625A),
             new ItemStyle(ModItems.PULVERIZED_GOLD, "crushed_dust", "shiny", 0xF2CA38),
-            new ItemStyle(ModItems.ALKALI_SALT_DUST, "dust", "common", 0xDCD6CE),
-            new ItemStyle(ModItems.KAOLIN_DUST, "dust", "common", 0xE4DFD6),
-            new ItemStyle(ModItems.SALT_DUST, "dust", "shiny", 0xF0F1F4)
+            new ItemStyle(ModItems.PULVERIZED_HALITE, "crushed_dust", "shiny", 0xEAE6E7),
+            new ItemStyle(ModItems.PULVERIZED_SYLVITE, "crushed_dust", "shiny", 0xF0BCA4),
+            new ItemStyle(ModItems.SALT_DUST, "dust", "shiny", 0xEAE6E7),
+            new ItemStyle(ModItems.ALKALI_SALT_SAND_DUST, "dust", "shiny", 0xDCD6CE),
+            new ItemStyle(ModItems.POTASSIUM_SALT_DUST, "dust", "shiny", 0xF0BCA4),
+            new ItemStyle(ModItems.SODA_ASH_DUST, "dust", "common", 0xE7E3DD),
+            new ItemStyle(ModItems.POTASH_DUST, "dust", "common", 0xDDB3AF)
     );
     private static final Map<ModChemicalCompounds, Integer> COMPOUND_COLORS = buildCompoundColors();
-    private static final Map<ModChemicalCompounds, ModMetals.BlockStyle> COMPOUND_BLOCK_STYLES = Map.of(
-            ModChemicalCompounds.LIMESTONE, ModMetals.BlockStyle.LAPIS,
-            ModChemicalCompounds.GYPSUM, ModMetals.BlockStyle.LAPIS,
-            ModChemicalCompounds.FLUORITE, ModMetals.BlockStyle.GOLD,
-            ModChemicalCompounds.SODA_ASH, ModMetals.BlockStyle.REDSTONE,
-            ModChemicalCompounds.HALITE, ModMetals.BlockStyle.COAL,
-            ModChemicalCompounds.POTASH, ModMetals.BlockStyle.REDSTONE,
-            ModChemicalCompounds.SYLVITE, ModMetals.BlockStyle.COAL,
-            ModChemicalCompounds.LITHIUM_SALT, ModMetals.BlockStyle.COAL
-    );
 
     private EiTextures() {
     }
 
     private static Map<ModMineralBlocks, OreStyle> buildOreStyles() {
         Map<ModMineralBlocks, OreStyle> map = new LinkedHashMap<>();
-        registerOrePair(map, ModMineralBlocks.PHOSPHORATE, ModMineralBlocks.DEEPSLATE_PHOSPHORATE, "redstone", "iridium", 0x3A9E9C, true);
         registerOrePair(map, ModMineralBlocks.APATITE_ORE, ModMineralBlocks.DEEPSLATE_APATITE_ORE, "redstone", "iridium", 0x46B8B0, true);
         registerOrePair(map, ModMineralBlocks.CHROMITE_ORE, ModMineralBlocks.DEEPSLATE_CHROMITE_ORE, "gold", "gold", 0x7A7088, false);
-        registerOrePair(map, ModMineralBlocks.CORUNDUM_RUBY_ORE, ModMineralBlocks.DEEPSLATE_CORUNDUM_RUBY_ORE, "emerald", "iridium", 0xD62839, true);
-        registerOrePair(map, ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE, ModMineralBlocks.DEEPSLATE_CORUNDUM_SAPPHIRE_ORE, "emerald", "iridium", 0x2B59C3, true);
+        registerOrePair(map, ModMineralBlocks.RUBY_ORE, ModMineralBlocks.DEEPSLATE_RUBY_ORE, "emerald", "iridium", 0xD62839, true);
+        registerOrePair(map, ModMineralBlocks.SAPPHIRE_ORE, ModMineralBlocks.DEEPSLATE_SAPPHIRE_ORE, "emerald", "iridium", 0x2B59C3, true);
         registerOrePair(map, ModMineralBlocks.BAUXITE_ORE, ModMineralBlocks.DEEPSLATE_BAUXITE_ORE, "gold", "copper", 0xC85A32, false);
-        registerOrePair(map, ModMineralBlocks.QUARTZ_ORE, ModMineralBlocks.DEEPSLATE_QUARTZ_ORE, "quartz", "iridium", 0xECE8E0, true);
         registerOrePair(map, ModMineralBlocks.BASTNASITE_ORE, ModMineralBlocks.DEEPSLATE_BASTNASITE_ORE, "diamond", "uranium", 0xD49B35, true);
         registerOrePair(map, ModMineralBlocks.MONAZITE_ORE, ModMineralBlocks.DEEPSLATE_MONAZITE_ORE, "diamond", "uranium", 0xD96B27, true);
         registerOrePair(map, ModMineralBlocks.WOLFRAMITE_ORE, ModMineralBlocks.DEEPSLATE_WOLFRAMITE_ORE, "gold", "iron", 0x565D6B, false);
@@ -87,43 +79,41 @@ public final class EiTextures {
         registerOrePair(map, ModMineralBlocks.PENTLANDITE_ORE, ModMineralBlocks.DEEPSLATE_PENTLANDITE_ORE, "iron", "iron", 0xCFC37E, false);
         registerOrePair(map, ModMineralBlocks.SPODUMENE_ORE, ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE, "gold", "iridium", 0xDF88BD, true);
         registerOrePair(map, ModMineralBlocks.CRYOLITE_ORE, ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE, "diamond", "iridium", 0xD2EAFA, true);
-        registerOrePair(map, ModMineralBlocks.GYPSUM_ORE, ModMineralBlocks.DEEPSLATE_GYPSUM_ORE, "old", "iridium", 0xE8E2D8, false);
-        registerOrePair(map, ModMineralBlocks.KAOLINITE, ModMineralBlocks.DEEPSLATE_KAOLINITE, "coal", "iron", 0xDBD2C5, false);
         registerOrePair(map, ModMineralBlocks.FLUORITE_ORE, ModMineralBlocks.DEEPSLATE_FLUORITE_ORE, "quartz", "iridium", 0x9452E0, true);
         return Map.copyOf(map);
     }
 
     private static Map<ModChemicalCompounds, Integer> buildCompoundColors() {
         EnumMap<ModChemicalCompounds, Integer> map = new EnumMap<>(ModChemicalCompounds.class);
-        map.put(ModChemicalCompounds.LIMESTONE, 0xD2CBB8);
-        map.put(ModChemicalCompounds.QUICKLIME, 0xE2DED8);
-        map.put(ModChemicalCompounds.SLAKED_LIME, 0xEAE6DE);
-        map.put(ModChemicalCompounds.GYPSUM, 0xE2DAD2);
+        map.put(ModChemicalCompounds.CALCIUM_CARBONATE, 0xD2CBB8);
+        map.put(ModChemicalCompounds.CALCIUM_OXIDE, 0xE2DED8);
+        map.put(ModChemicalCompounds.CALCIUM_HYDROXIDE, 0xEAE6DE);
+        map.put(ModChemicalCompounds.CALCIUM_SULFATE, 0xE2DAD2);
         map.put(ModChemicalCompounds.CALCIUM_PHOSPHATE, 0xDEDBC8);
         map.put(ModChemicalCompounds.CALCIUM_NITRATE, 0xE5DDD0);
-        map.put(ModChemicalCompounds.FLUORITE, 0xC694EA);
+        map.put(ModChemicalCompounds.CALCIUM_FLUORIDE, 0xC694EA);
         map.put(ModChemicalCompounds.CALCIUM_CHLORIDE, 0xE1E2E4);
-        map.put(ModChemicalCompounds.SODA_ASH, 0xE7E3DD);
+        map.put(ModChemicalCompounds.SODIUM_CARBONATE, 0xE7E3DD);
         map.put(ModChemicalCompounds.SODIUM_HYDROXIDE, 0xEFEFF2);
         map.put(ModChemicalCompounds.SODIUM_SULFATE, 0xE4E0D6);
         map.put(ModChemicalCompounds.SODIUM_PHOSPHATE, 0xE0E0CE);
         map.put(ModChemicalCompounds.SODIUM_NITRATE, 0xE5EDF5);
         map.put(ModChemicalCompounds.SODIUM_FLUORIDE, 0xD6E1E8);
-        map.put(ModChemicalCompounds.HALITE, 0xEAE6E7);
-        map.put(ModChemicalCompounds.POTASH, 0xDDB3AF);
+        map.put(ModChemicalCompounds.SODIUM_CHLORIDE, 0xEAE6E7);
+        map.put(ModChemicalCompounds.POTASSIUM_CARBONATE, 0xDDB3AF);
         map.put(ModChemicalCompounds.POTASSIUM_HYDROXIDE, 0xEAE6E2);
         map.put(ModChemicalCompounds.POTASSIUM_SULFATE, 0xE8D6CA);
         map.put(ModChemicalCompounds.POTASSIUM_PHOSPHATE, 0xE5D3D9);
         map.put(ModChemicalCompounds.POTASSIUM_NITRATE, 0xEAE1CB);
         map.put(ModChemicalCompounds.POTASSIUM_FLUORIDE, 0xE1D4E2);
-        map.put(ModChemicalCompounds.SYLVITE, 0xF0BCA4);
+        map.put(ModChemicalCompounds.POTASSIUM_CHLORIDE, 0xF0BCA4);
         map.put(ModChemicalCompounds.LITHIUM_CARBONATE, 0xECECF0);
         map.put(ModChemicalCompounds.LITHIUM_HYDROXIDE, 0xEEF0F4);
         map.put(ModChemicalCompounds.LITHIUM_SULFATE, 0xDFDEE3);
         map.put(ModChemicalCompounds.LITHIUM_PHOSPHATE, 0xDCE1DA);
         map.put(ModChemicalCompounds.LITHIUM_NITRATE, 0xE2DCE0);
         map.put(ModChemicalCompounds.LITHIUM_FLUORIDE, 0xD7E2E4);
-        map.put(ModChemicalCompounds.LITHIUM_SALT, 0xE1E5E8);
+        map.put(ModChemicalCompounds.LITHIUM_CHLORIDE, 0xE1E5E8);
         return Map.copyOf(map);
     }
 
@@ -213,18 +203,20 @@ public final class EiTextures {
                     defer.accept(() -> generateColorizedTemplate(tm, MI_MATERIALSETS + "raw/" + style.rawTemplate() + ".png", rawId, coloramp));
                 }
             }
-            if (ore.gemItem() != null && ore != ModMineralOres.GYPSUM) {
+            if (ore.gemItem() != null) {
                 String gemPath = BuiltInRegistries.ITEM.getKey(ore.gemItem()).getPath();
                 String gemId = ExtractiveIndustries.MODID + ":textures/item/" + gemPath + ".png";
                 if (!shouldSkipExisting(tm, gemId)) {
                     defer.accept(() -> generateColorizedTemplate(tm, "minecraft:textures/item/emerald.png", gemId, coloramp));
                 }
             }
-            String pulverizedPath = BuiltInRegistries.ITEM.getKey(ore.pulverizedItem()).getPath();
-            String pulverizedId = ExtractiveIndustries.MODID + ":textures/item/" + pulverizedPath + ".png";
-            if (!shouldSkipExisting(tm, pulverizedId)) {
-                defer.accept(() -> generateItemPartTexture(
-                        tm, "crushed_dust", null, style.shiny() ? "shiny" : "common", pulverizedPath, false, coloramp));
+            if (ore.pulverizedItem() != null) {
+                String pulverizedPath = BuiltInRegistries.ITEM.getKey(ore.pulverizedItem()).getPath();
+                String pulverizedId = ExtractiveIndustries.MODID + ":textures/item/" + pulverizedPath + ".png";
+                if (!shouldSkipExisting(tm, pulverizedId)) {
+                    defer.accept(() -> generateItemPartTexture(
+                            tm, "crushed_dust", null, style.shiny() ? "shiny" : "common", pulverizedPath, false, coloramp));
+                }
             }
         }
 
@@ -241,6 +233,17 @@ public final class EiTextures {
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
             defer.accept(() -> generateMissingCompoundTextures(tm, compound));
         }
+
+        // Generate BLOCKS.csv textures (SAND, STONE, COAL styles) when not overridden statically.
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SALT_SAND, "minecraft:textures/block/sand.png", 0xF6F4F5, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.ALKALI_SALT_SAND, "minecraft:textures/block/sand.png", 0xDCD6CE, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.LITHIUM_SALT_SAND, "minecraft:textures/block/sand.png", 0xE5E9EC, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SODA_ASH, "minecraft:textures/block/sand.png", 0xEDE9E3, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.LIMESTONE, "minecraft:textures/block/stone.png", 0xD2CBB8, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.GYPSUM, "minecraft:textures/block/stone.png", 0xE2DAD2, true);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.HALITE, ModMetals.BlockStyle.COAL.templateTextureId(), 0xEAE6E7, false);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.POTASH, ModMetals.BlockStyle.COAL.templateTextureId(), 0xDDB3AF, false);
+        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SYLVITE, ModMetals.BlockStyle.COAL.templateTextureId(), 0xF0BCA4, false);
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenComposeAsync(v -> tm.doEndWork(), Util.backgroundExecutor())
@@ -273,6 +276,66 @@ public final class EiTextures {
         }
     }
 
+    private static void generateNaturalBlockTexture(
+            TextureManager tm,
+            Consumer<TextureManager.IORunnable> defer,
+            ModMineralBlocks blockDef,
+            String templateTextureId,
+            int rgb,
+            boolean normalizeLuminance
+    ) {
+        String textureId = ExtractiveIndustries.MODID + ":textures/block/" + blockDef.id() + ".png";
+        if (!shouldSkipExisting(tm, textureId)) {
+            if (normalizeLuminance) {
+                defer.accept(() -> generateNormalizedTintedBlock(tm, templateTextureId, textureId, rgb));
+            } else {
+                Coloramp coloramp = new TabulatedColoramp(tm, rgb, blockDef.id());
+                defer.accept(() -> generateColorizedTemplate(tm, templateTextureId, textureId, coloramp));
+            }
+        }
+    }
+
+    private static void generateNormalizedTintedBlock(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId,
+            int tintRgb
+    ) throws IOException {
+        int baseR = TextureHelper.getRrgb(tintRgb);
+        int baseG = TextureHelper.getGrgb(tintRgb);
+        int baseB = TextureHelper.getBrgb(tintRgb);
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            double minLum = 1.0;
+            double maxLum = 0.0;
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    if (TextureHelper.getA(abgr) > 0) {
+                        double lum = TextureHelper.getLuminance(abgr);
+                        minLum = Math.min(minLum, lum);
+                        maxLum = Math.max(maxLum, lum);
+                    }
+                }
+            }
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    int alpha = TextureHelper.getA(abgr);
+                    if (alpha == 0) {
+                        continue;
+                    }
+                    double lum = TextureHelper.getLuminance(abgr);
+                    double normalized = maxLum > minLum ? 0.78 + 0.22 * ((lum - minLum) / (maxLum - minLum)) : 0.90;
+                    int r = Math.clamp((int) Math.round(normalized * baseR), 0, 255);
+                    int g = Math.clamp((int) Math.round(normalized * baseG), 0, 255);
+                    int b = Math.clamp((int) Math.round(normalized * baseB), 0, 255);
+                    image.setPixelRGBA(x, y, TextureHelper.fromArgb(alpha, r, g, b));
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
     private static void generateMissingCompoundTextures(TextureManager tm, ModChemicalCompounds compound) throws IOException {
         String dustPath = BuiltInRegistries.ITEM.getKey(compound.dust()).getPath();
         String dustTexture = ExtractiveIndustries.MODID + ":textures/item/" + dustPath + ".png";
@@ -282,10 +345,10 @@ public final class EiTextures {
         int defaultRgb = COMPOUND_COLORS.getOrDefault(compound, 0xE0E0E0);
         int rgb = sampleAverageRgbOrDefault(tm, dustTexture, defaultRgb);
         Coloramp coloramp = new TabulatedColoramp(tm, rgb, compound.id());
-        String dustSet = compound == ModChemicalCompounds.FLUORITE
-                || compound == ModChemicalCompounds.HALITE
-                || compound == ModChemicalCompounds.SYLVITE
-                || compound == ModChemicalCompounds.LITHIUM_SALT
+        String dustSet = compound == ModChemicalCompounds.CALCIUM_FLUORIDE
+                || compound == ModChemicalCompounds.SODIUM_CHLORIDE
+                || compound == ModChemicalCompounds.POTASSIUM_CHLORIDE
+                || compound == ModChemicalCompounds.LITHIUM_CHLORIDE
                 ? "shiny"
                 : "common";
 
@@ -295,20 +358,10 @@ public final class EiTextures {
         if (!shouldSkipExisting(tm, tinyTexture)) {
             generateItemPartTexture(tm, "tiny_dust", null, dustSet, tinyPath, false, coloramp);
         }
-        if (compound.storageBlock() != null) {
-            String blockPath = BuiltInRegistries.BLOCK.getKey(compound.storageBlock()).getPath();
-            String blockTexture = ExtractiveIndustries.MODID + ":textures/block/" + blockPath + ".png";
-            if (!shouldSkipExisting(tm, blockTexture)) {
-                ModMetals.BlockStyle style = COMPOUND_BLOCK_STYLES.getOrDefault(compound, ModMetals.BlockStyle.IRON);
-                generateColorizedTemplate(tm, style.templateTextureId(), blockTexture, coloramp);
-            }
-        }
-        if (compound.gem() != null) {
-            String gemPath = BuiltInRegistries.ITEM.getKey(compound.gem()).getPath();
-            String gemTexture = ExtractiveIndustries.MODID + ":textures/item/" + gemPath + ".png";
-            if (!shouldSkipExisting(tm, gemTexture)) {
-                generateColorizedTemplate(tm, "minecraft:textures/item/emerald.png", gemTexture, coloramp);
-            }
+        String blockPath = BuiltInRegistries.BLOCK.getKey(compound.storageBlock()).getPath();
+        String blockTexture = ExtractiveIndustries.MODID + ":textures/block/" + blockPath + ".png";
+        if (!shouldSkipExisting(tm, blockTexture)) {
+            generateColorizedTemplate(tm, ModMetals.BlockStyle.REDSTONE.templateTextureId(), blockTexture, coloramp);
         }
     }
 

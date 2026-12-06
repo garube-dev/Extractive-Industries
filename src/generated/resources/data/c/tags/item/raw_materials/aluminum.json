@@ -1,5 +1,7 @@
 {
   "values": [
-    "extractiveindustries:raw_bauxite"
+    "extractiveindustries:raw_bauxite",
+    "extractiveindustries:raw_spodumene",
+    "extractiveindustries:raw_cryolite"
   ]
 }

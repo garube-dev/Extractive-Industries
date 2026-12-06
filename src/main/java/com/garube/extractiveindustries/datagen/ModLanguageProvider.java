@@ -84,6 +84,7 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RAW_CHROMITE, "Raw Chromite");
         addItem(ModItems.RAW_GALENA, "Raw Galena");
         addItem(ModItems.RAW_BASTNASITE, "Raw Bastnäsite");
+        addItem(ModItems.RAW_MONAZITE, "Raw Monazite");
         addItem(ModItems.RAW_CASSITERITE, "Raw Cassiterite");
         addItem(ModItems.RAW_PITCHBLENDE, "Raw Pitchblende");
         addItem(ModItems.RAW_SPHALERITE, "Raw Sphalerite");
@@ -93,6 +94,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RAW_ACANTHITE, "Raw Acanthite");
         addItem(ModItems.RAW_ERYTHRITE, "Raw Erythrite");
         addItem(ModItems.RAW_PENTLANDITE, "Raw Pentlandite");
+        addItem(ModItems.RAW_APATITE, "Raw Apatite");
+        addItem(ModItems.RAW_SPODUMENE, "Raw Spodumene");
+        addItem(ModItems.RAW_CRYOLITE, "Raw Cryolite");
 
         addItem(ModItems.PULVERIZED_BASTNASITE, "Pulverized Bastnäsite");
         addItem(ModItems.PULVERIZED_BAUXITE, "Pulverized Bauxite");
@@ -115,89 +119,35 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.PULVERIZED_APATITE, "Pulverized Apatite");
         addItem(ModItems.PULVERIZED_SPODUMENE, "Pulverized Spodumene");
         addItem(ModItems.PULVERIZED_CRYOLITE, "Pulverized Cryolite");
-        addItem(ModItems.PULVERIZED_GYPSUM, "Pulverized Gypsum");
+        addItem(ModItems.PULVERIZED_FLUORITE, "Pulverized Fluorite");
+        addItem(ModItems.PULVERIZED_HALITE, "Pulverized Halite");
+        addItem(ModItems.PULVERIZED_SYLVITE, "Pulverized Sylvite");
+        addItem(ModItems.SALT_DUST, "Salt Dust");
+        addItem(ModItems.ALKALI_SALT_SAND_DUST, "Alkali Salt Sand Dust");
+        addItem(ModItems.POTASSIUM_SALT_DUST, "Potassium Salt Dust");
+        addItem(ModItems.SODA_ASH_DUST, "Soda Ash");
+        addItem(ModItems.POTASH_DUST, "Potash");
+        add("tooltip.extractiveindustries.chemical.silicon_dioxide", "Silicon Dioxide");
         add("tooltip.extractiveindustries.chemical.chalcocite", "Copper Sulfide");
         add("tooltip.extractiveindustries.chemical.hematite", "Iron Oxide");
         add("tooltip.extractiveindustries.chemical.gold", "Gold");
 
-        addItem(ModItems.SLAKED_LIME_DUST, "Slaked Lime Dust");
-        addItem(ModItems.CALCIUM_PHOSPHATE_DUST, "Calcium Phosphate Dust");
-        addItem(ModItems.CALCIUM_NITRATE_DUST, "Calcium Nitrate Dust");
-        addItem(ModItems.FLUORITE_DUST, "Fluorite Dust");
-        addItem(ModItems.CALCIUM_CHLORIDE_DUST, "Calcium Chloride Dust");
-        addItem(ModItems.SODIUM_SULFATE_DUST, "Sodium Sulfate Dust");
-        addItem(ModItems.SODIUM_PHOSPHATE_DUST, "Sodium Phosphate Dust");
-        addItem(ModItems.SODIUM_FLUORIDE_DUST, "Sodium Fluoride Dust");
-        addItem(ModItems.HALITE_DUST, "Halite Dust");
-        addItem(ModItems.POTASSIUM_SULFATE_DUST, "Potassium Sulfate Dust");
-        addItem(ModItems.POTASSIUM_PHOSPHATE_DUST, "Potassium Phosphate Dust");
-        addItem(ModItems.POTASSIUM_NITRATE_DUST, "Potassium Nitrate Dust");
-        addItem(ModItems.POTASSIUM_FLUORIDE_DUST, "Potassium Fluoride Dust");
-        addItem(ModItems.SYLVITE_DUST, "Sylvite Dust");
-        addItem(ModItems.LITHIUM_SULFATE_DUST, "Lithium Sulfate Dust");
-        addItem(ModItems.LITHIUM_PHOSPHATE_DUST, "Lithium Phosphate Dust");
-        addItem(ModItems.LITHIUM_NITRATE_DUST, "Lithium Nitrate Dust");
-        addItem(ModItems.LITHIUM_FLUORIDE_DUST, "Lithium Fluoride Dust");
-        addItem(ModItems.LITHIUM_SALT_DUST, "Lithium Salt Dust");
-
-        for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
-            add(compound.tooltipTranslationKey(), compound.description());
-        }
-        addItem(ModItems.APATITE, "Apatite");
-        addItem(ModItems.SPODUMENE_GEM, "Spodumene");
         addItem(ModItems.SAPPHIRE, "Sapphire");
         addItem(ModItems.RUBY, "Ruby");
         addItem(ModItems.FLUORITE_GEM, "Fluorite");
-        addItem(ModItems.MONAZITE, "Monazite");
-        addItem(ModItems.CRYOLITE, "Cryolite");
-        addItem(ModItems.GYPSUM_GEM, "Gypsum");
-        addItem(ModItems.LIMESTONE_DUST, "Limestone Dust");
-        addItem(ModItems.QUICKLIME_DUST, "Quicklime Dust");
-        addItem(ModItems.POTASH_DUST, "Potash Dust");
-        addItem(ModItems.SODA_ASH_DUST, "Soda Ash Dust");
-        addItem(ModItems.SALT_DUST, "Salt Dust");
-        addItem(ModItems.GYPSUM_DUST, "Gypsum Dust");
-        addItem(ModItems.ALKALI_SALT_DUST, "Alkali Salt Dust");
-        addItem(ModItems.LITHIUM_CARBONATE_DUST, "Lithium Carbonate Dust");
-        addItem(ModItems.LITHIUM_HYDROXIDE_DUST, "Lithium Hydroxide Dust");
-        addItem(ModItems.POTASSIUM_HYDROXIDE_DUST, "Potassium Hydroxide Dust");
-        addItem(ModItems.SODIUM_HYDROXIDE_DUST, "Sodium Hydroxide Dust");
-        addItem(ModItems.KAOLIN_DUST, "Kaolin Dust");
-        addItem(ModItems.SODIUM_NITRATE_DUST, "Sodium Nitrate Dust");
 
-        addItem(ModItems.LIMESTONE_TINY_DUST, "Limestone Tiny Dust");
-        addItem(ModItems.QUICKLIME_TINY_DUST, "Quicklime Tiny Dust");
-        addItem(ModItems.SLAKED_LIME_TINY_DUST, "Slaked Lime Tiny Dust");
-        addItem(ModItems.GYPSUM_TINY_DUST, "Gypsum Tiny Dust");
-        addItem(ModItems.CALCIUM_PHOSPHATE_TINY_DUST, "Calcium Phosphate Tiny Dust");
-        addItem(ModItems.CALCIUM_NITRATE_TINY_DUST, "Calcium Nitrate Tiny Dust");
-        addItem(ModItems.FLUORITE_TINY_DUST, "Fluorite Tiny Dust");
-        addItem(ModItems.CALCIUM_CHLORIDE_TINY_DUST, "Calcium Chloride Tiny Dust");
-        addItem(ModItems.SODA_ASH_TINY_DUST, "Soda Ash Tiny Dust");
-        addItem(ModItems.SODIUM_HYDROXIDE_TINY_DUST, "Sodium Hydroxide Tiny Dust");
-        addItem(ModItems.SODIUM_SULFATE_TINY_DUST, "Sodium Sulfate Tiny Dust");
-        addItem(ModItems.SODIUM_PHOSPHATE_TINY_DUST, "Sodium Phosphate Tiny Dust");
-        addItem(ModItems.SODIUM_NITRATE_TINY_DUST, "Sodium Nitrate Tiny Dust");
-        addItem(ModItems.SODIUM_FLUORIDE_TINY_DUST, "Sodium Fluoride Tiny Dust");
-        addItem(ModItems.HALITE_TINY_DUST, "Halite Tiny Dust");
-        addItem(ModItems.POTASH_TINY_DUST, "Potash Tiny Dust");
-        addItem(ModItems.POTASSIUM_HYDROXIDE_TINY_DUST, "Potassium Hydroxide Tiny Dust");
-        addItem(ModItems.POTASSIUM_SULFATE_TINY_DUST, "Potassium Sulfate Tiny Dust");
-        addItem(ModItems.POTASSIUM_PHOSPHATE_TINY_DUST, "Potassium Phosphate Tiny Dust");
-        addItem(ModItems.POTASSIUM_NITRATE_TINY_DUST, "Potassium Nitrate Tiny Dust");
-        addItem(ModItems.POTASSIUM_FLUORIDE_TINY_DUST, "Potassium Fluoride Tiny Dust");
-        addItem(ModItems.SYLVITE_TINY_DUST, "Sylvite Tiny Dust");
-        addItem(ModItems.LITHIUM_CARBONATE_TINY_DUST, "Lithium Carbonate Tiny Dust");
-        addItem(ModItems.LITHIUM_HYDROXIDE_TINY_DUST, "Lithium Hydroxide Tiny Dust");
-        addItem(ModItems.LITHIUM_SULFATE_TINY_DUST, "Lithium Sulfate Tiny Dust");
-        addItem(ModItems.LITHIUM_PHOSPHATE_TINY_DUST, "Lithium Phosphate Tiny Dust");
-        addItem(ModItems.LITHIUM_NITRATE_TINY_DUST, "Lithium Nitrate Tiny Dust");
-        addItem(ModItems.LITHIUM_FLUORIDE_TINY_DUST, "Lithium Fluoride Tiny Dust");
-        addItem(ModItems.LITHIUM_SALT_TINY_DUST, "Lithium Salt Tiny Dust");
+        for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
+            add(compound.tooltipTranslationKey(), compound.description());
+            addItem(compound::dust, compound.description() + " Dust");
+            addItem(compound::tinyDust, compound.description() + " Tiny Dust");
+        }
 
         addItem(ModItems.TIN_INGOT, "Tin Ingot");
         addItem(ModItems.BRONZE_INGOT, "Bronze Ingot");
         addItem(ModItems.BRASS_INGOT, "Brass Ingot");
+        addItem(ModItems.ELECTRUM_INGOT, "Electrum Ingot");
+        addItem(ModItems.CUPRONICKEL_INGOT, "Cupronickel Ingot");
+        addItem(ModItems.INVAR_INGOT, "Invar Ingot");
         addItem(ModItems.ZINC_INGOT, "Zinc Ingot");
         addItem(ModItems.LEAD_INGOT, "Lead Ingot");
         addItem(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
@@ -215,6 +165,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.TIN_NUGGET, "Tin Nugget");
         addItem(ModItems.BRONZE_NUGGET, "Bronze Nugget");
         addItem(ModItems.BRASS_NUGGET, "Brass Nugget");
+        addItem(ModItems.ELECTRUM_NUGGET, "Electrum Nugget");
+        addItem(ModItems.CUPRONICKEL_NUGGET, "Cupronickel Nugget");
+        addItem(ModItems.INVAR_NUGGET, "Invar Nugget");
         addItem(ModItems.COPPER_NUGGET, "Copper Nugget");
         addItem(ModItems.ZINC_NUGGET, "Zinc Nugget");
         addItem(ModItems.LEAD_NUGGET, "Lead Nugget");
@@ -233,6 +186,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.TIN_DUST, "Tin Dust");
         addItem(ModItems.BRONZE_DUST, "Bronze Dust");
         addItem(ModItems.BRASS_DUST, "Brass Dust");
+        addItem(ModItems.ELECTRUM_DUST, "Electrum Dust");
+        addItem(ModItems.CUPRONICKEL_DUST, "Cupronickel Dust");
+        addItem(ModItems.INVAR_DUST, "Invar Dust");
         addItem(ModItems.COPPER_DUST, "Copper Dust");
         addItem(ModItems.ZINC_DUST, "Zinc Dust");
         addItem(ModItems.LEAD_DUST, "Lead Dust");
@@ -252,10 +208,15 @@ public class ModLanguageProvider extends LanguageProvider {
 
         addItem(ModItems.ALUMINUM_TINY_DUST, "Aluminum Tiny Dust");
         addItem(ModItems.ARSENIC_TINY_DUST, "Arsenic Tiny Dust");
+        addItem(ModItems.BRASS_TINY_DUST, "Brass Tiny Dust");
+        addItem(ModItems.BRONZE_TINY_DUST, "Bronze Tiny Dust");
         addItem(ModItems.CHROMIUM_TINY_DUST, "Chromium Tiny Dust");
         addItem(ModItems.COBALT_TINY_DUST, "Cobalt Tiny Dust");
         addItem(ModItems.COPPER_TINY_DUST, "Copper Tiny Dust");
+        addItem(ModItems.CUPRONICKEL_TINY_DUST, "Cupronickel Tiny Dust");
+        addItem(ModItems.ELECTRUM_TINY_DUST, "Electrum Tiny Dust");
         addItem(ModItems.GOLD_TINY_DUST, "Gold Tiny Dust");
+        addItem(ModItems.INVAR_TINY_DUST, "Invar Tiny Dust");
         addItem(ModItems.IRON_TINY_DUST, "Iron Tiny Dust");
         addItem(ModItems.LANTHANUM_TINY_DUST, "Lanthanum Tiny Dust");
         addItem(ModItems.LEAD_TINY_DUST, "Lead Tiny Dust");

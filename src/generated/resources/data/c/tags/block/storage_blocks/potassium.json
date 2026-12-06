@@ -1,6 +1,13 @@
 {
   "values": [
+    "extractiveindustries:potassium_carbonate_block",
+    "extractiveindustries:potassium_hydroxide_block",
+    "extractiveindustries:potassium_sulfate_block",
+    "extractiveindustries:potassium_phosphate_block",
+    "extractiveindustries:potassium_nitrate_block",
+    "extractiveindustries:potassium_fluoride_block",
+    "extractiveindustries:potassium_chloride_block",
     "extractiveindustries:potash",
-    "extractiveindustries:sylvite_block"
+    "extractiveindustries:sylvite"
   ]
 }

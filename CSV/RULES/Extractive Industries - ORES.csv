@@ -1,0 +1,27 @@
+Ore Details ,          ,          , Tooltip / Description     ,                  , Ore Tags ,          ,         , TYPES TO GENERATE,    , 
+Ore         , Ore Style, Raw Style, Principle Species         , Secondary Species, First    , Second   , Third   , ORE              , RAW, PULVERIZED
+Bastnäsite  , DIAMOND  , URANIUM  , Lanthanum Fluorocarbonate ,                  , Lanthanum,          ,         , ORE              , RAW, PULVERIZED
+Bauxite     , GOLD     , COPPER   , Aluminum Hydroxide        ,                  , Aluminum ,          ,         , ORE              , RAW, PULVERIZED
+Cassiterite , COPPER   , COPPER   , Tin Oxide                 ,                  , Tin      ,          ,         , ORE              , RAW, PULVERIZED
+Galena      , IRON     , IRON     , Lead Sulfide              ,                  , Lead     ,          ,         , ORE              , RAW, PULVERIZED
+Monazite    , DIAMOND  , URANIUM  , Neodynium Phosphate       ,                  , Neodynium,          ,         , ORE              , RAW, PULVERIZED
+Pitchblende , GOLD     , URANIUM  , Uranium Dioxide           ,                  , Uranium  ,          ,         , ORE              , RAW, PULVERIZED
+Sphalerite  , GOLD     , GOLD     , Zinc Sulfide              ,                  , Zinc     ,          ,         , ORE              , RAW, PULVERIZED
+Wolframite  , GOLD     , IRON     , Iron Tungstate            ,                  , Tungsten , Iron     ,         , ORE              , RAW, PULVERIZED
+Chalcopyrite, IRON     , COPPER   , Copper Iron Sulfide       ,                  , Copper   , Iron     ,         , ORE              , RAW, PULVERIZED
+Rutile      , COPPER   , COPPER   , Titanium Dioxide          ,                  , Titanium ,          ,         , ORE              , RAW, PULVERIZED
+Ilmenite    , IRON     , COPPER   , Iron Titanium Oxide       ,                  , Titanium , Iron     ,         , ORE              , RAW, PULVERIZED
+Chromite    , GOLD     , GOLD     , Iron Chromium Tetraoxide  ,                  , Chromium , Iron     ,         , ORE              , RAW, PULVERIZED
+Acanthite   , GOLD     , GOLD     , Silver Sulfide            ,                  , Silver   ,          ,         , ORE              , RAW, PULVERIZED
+Erythrite   , DIAMOND  , IRON     , Cobalt Diarsenate         ,                  , Cobalt   , Arsenic  ,         , ORE              , RAW, PULVERIZED
+Pentlandite , IRON     , IRON     , Nickel Sulfide            , Iron Sulfide     , Nickel   , Iron     ,         , ORE              , RAW, PULVERIZED
+            ,          ,          ,                           ,                  ,          ,          ,         ,                  ,    , 
+            ,          ,          ,                           ,                  ,          ,          ,         ,                  ,    , 
+Apatite     , REDSTONE ,          , Calcium Phosphate         ,                  , Calcium  , Phosphate,         , ORE              , RAW, PULVERIZED
+Spodumene   , GOLD     ,          , Lithium Aluminum Silicate ,                  , Lithium  , Aluminum , Silicate, ORE              , RAW, PULVERIZED
+Cryolite    , DIAMOND  ,          , Sodium Hexafluoroaluminate,                  , Sodium   , Fluoride , Aluminum, ORE              , RAW, PULVERIZED
+            ,          ,          ,                           ,                  ,          ,          ,         ,                  ,    , 
+            ,          ,          ,                           ,                  ,          ,          ,         ,                  ,    , 
+Sapphire    , EMERALD  , IRIDIUM  ,                           ,                  , Sapphire ,          ,         , ORE              , GEM, 
+Ruby        , EMERALD  , IRIDIUM  ,                           ,                  , Ruby     ,          ,         , ORE              , GEM, 
+Fluorite    , QUARTZ   , IRIDIUM  , Calcium Fluoride          ,                  , Calcium  , Fluoride ,         , ORE              , GEM, PULVERIZED

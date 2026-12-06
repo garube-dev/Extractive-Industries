@@ -13,6 +13,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.ItemTagsProvider;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -64,6 +65,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             if (def.blockTags().contains(ModTags.Blocks.NATURAL_BLOCKS)) {
                 tag(ModTags.Items.NATURAL_BLOCKS).add(item);
             }
+            if (def.blockTags().contains(BlockTags.SAND)) {
+                tag(ItemTags.SAND).add(item);
+            }
         }
 
         ModItems.RAW_MATERIALS.forEach(item -> tag(ModTags.Items.RAW_MATERIALS).add(item.get()));
@@ -91,12 +95,20 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 if (ore.gemItem() != null) {
                     tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + metal))).add(ore.gemItem());
                 }
-                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + metal))).add(ore.pulverizedItem());
+                if (ore.pulverizedItem() != null) {
+                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + metal))).add(ore.pulverizedItem());
+                }
             }
         }
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/copper"))).add(ModItems.PULVERIZED_CHALCOCITE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/iron"))).add(ModItems.PULVERIZED_HEMATITE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"))).add(ModItems.PULVERIZED_GOLD.get());
+        addDustElementTags(ModItems.PULVERIZED_HALITE.get(), "sodium", "chloride");
+        addDustElementTags(ModItems.PULVERIZED_SYLVITE.get(), "potassium", "chloride");
+        addDustElementTags(ModItems.SALT_DUST.get(), "sodium", "chloride");
+        addDustElementTags(ModItems.POTASSIUM_SALT_DUST.get(), "potassium", "chloride");
+        addDustElementTags(ModItems.SODA_ASH_DUST.get(), "sodium", "carbonate");
+        addDustElementTags(ModItems.POTASH_DUST.get(), "potassium", "carbonate");
 
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
             if (compound.isChemical()) {
@@ -105,26 +117,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             for (String resource : compound.resourceTags()) {
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/" + resource))).add(compound.dust());
                 tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "tiny_dusts/" + resource))).add(compound.tinyDust());
-                if (compound.storageBlock() != null) {
-                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)))
-                            .add(compound.storageBlock().asItem());
-                }
-                if (compound.oreBlock() != null) {
-                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
-                            .add(compound.oreBlock().asItem());
-                    if (compound == ModChemicalCompounds.FLUORITE) {
-                        tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ores/" + resource)))
-                                .add(ModItems.DEEPSLATE_FLUORITE_ORE.get());
-                    }
-                }
-                if (compound.gem() != null) {
-                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "gems/" + resource)))
-                            .add(compound.gem());
-                }
-                if (compound.rawItem() != null) {
-                    tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "raw_materials/" + resource)))
-                            .add(compound.rawItem());
-                }
+                tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)))
+                        .add(compound.storageBlock().asItem());
             }
         }
 
@@ -172,5 +166,41 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.LOGS_THAT_BURN).add(ModItems.RUBBER_LOG.get());
         tag(ItemTags.LEAVES).add(ModItems.RUBBER_LEAVES.get());
         tag(ItemTags.SAPLINGS).add(ModItems.RUBBER_SAPLING.get());
+
+        // BLOCKS.csv sand blocks and mineral block element storage tags.
+        tag(Tags.Items.SANDS).add(
+                ModItems.SALT_SAND.get(),
+                ModItems.ALKALI_SALT_SAND.get(),
+                ModItems.LITHIUM_SALT_SAND.get(),
+                ModItems.SODA_ASH.get()
+        );
+        tag(Tags.Items.SANDS_COLORLESS).add(
+                ModItems.SALT_SAND.get(),
+                ModItems.ALKALI_SALT_SAND.get(),
+                ModItems.LITHIUM_SALT_SAND.get(),
+                ModItems.SODA_ASH.get()
+        );
+        addStorageElementItemTags(ModItems.SALT_SAND.get(), "sodium", "chloride");
+        addStorageElementItemTags(ModItems.LITHIUM_SALT_SAND.get(), "lithium", "chloride");
+        addStorageElementItemTags(ModItems.LIMESTONE.get(), "calcium", "carbonate");
+        addStorageElementItemTags(ModItems.GYPSUM.get(), "calcium", "sulfate");
+        addStorageElementItemTags(ModItems.SODA_ASH.get(), "sodium", "carbonate");
+        addStorageElementItemTags(ModItems.HALITE.get(), "sodium", "chloride");
+        addStorageElementItemTags(ModItems.POTASH.get(), "potassium", "carbonate");
+        addStorageElementItemTags(ModItems.SYLVITE.get(), "potassium", "chloride");
+    }
+
+    private void addDustElementTags(Item item, String... resources) {
+        addElementItemTags("dusts/", item, resources);
+    }
+
+    private void addStorageElementItemTags(Item item, String... resources) {
+        addElementItemTags("storage_blocks/", item, resources);
+    }
+
+    private void addElementItemTags(String prefix, Item item, String... resources) {
+        for (String resource : resources) {
+            tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", prefix + resource))).add(item);
+        }
     }
 }

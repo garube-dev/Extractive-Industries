@@ -1,5 +1,9 @@
 {
   "values": [
+    "extractiveindustries:calcium_carbonate_block",
+    "extractiveindustries:sodium_carbonate_block",
+    "extractiveindustries:potassium_carbonate_block",
+    "extractiveindustries:lithium_carbonate_block",
     "extractiveindustries:limestone",
     "extractiveindustries:soda_ash",
     "extractiveindustries:potash"

@@ -1,12 +1,12 @@
 {
   "values": [
-    "extractiveindustries:limestone_tiny_dust",
-    "extractiveindustries:quicklime_tiny_dust",
-    "extractiveindustries:slaked_lime_tiny_dust",
-    "extractiveindustries:gypsum_tiny_dust",
+    "extractiveindustries:calcium_carbonate_tiny_dust",
+    "extractiveindustries:calcium_oxide_tiny_dust",
+    "extractiveindustries:calcium_hydroxide_tiny_dust",
+    "extractiveindustries:calcium_sulfate_tiny_dust",
     "extractiveindustries:calcium_phosphate_tiny_dust",
     "extractiveindustries:calcium_nitrate_tiny_dust",
-    "extractiveindustries:fluorite_tiny_dust",
+    "extractiveindustries:calcium_fluoride_tiny_dust",
     "extractiveindustries:calcium_chloride_tiny_dust"
   ]
 }

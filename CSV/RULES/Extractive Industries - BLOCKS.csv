@@ -1,0 +1,11 @@
+Dust Name              , Description         , Tags     ,          , BLOCK TYPE
+Salt Sand Block        , Sodium Chloride     , Sodium   , Chloride , SAND
+Alkali Salt Sand Block , Various Halide Salts,          ,          , SAND
+Lithium Salt Sand Block, Lithium Chloride    , Lithium  , Chloride , SAND
+Limestone              , Calcium Carbonate   , Calcium  , Carbonate, STONE
+Gypsum                 , Calcium Sulfate     , Calcium  , Sulfate  , STONE
+Fluorite               , Calcium Fluoride    , Calcium  , Fluoride , ORE
+Soda Ash               , Sodium Carbonate    , Sodium   , Carbonate, SAND
+Halite                 , Sodium Chloride     , Sodium   , Chloride , COAL
+Potash                 , Potassium Carbonate , Potassium, Carbonate, COAL
+Sylvite                , Potassium Chloride  , Potassium, Chloride , COAL

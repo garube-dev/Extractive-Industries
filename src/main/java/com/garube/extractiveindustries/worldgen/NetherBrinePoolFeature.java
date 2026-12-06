@@ -59,7 +59,7 @@ public class NetherBrinePoolFeature extends Feature<NoneFeatureConfiguration> {
 
         BlockState causticBrineState = ModBlocks.CAUSTIC_BRINE_BLOCK.get().defaultBlockState();
         BlockState saltState = ModBlocks.HALITE.get().defaultBlockState();
-        BlockState alkaliSaltState = ModBlocks.ALKALI_SALT.get().defaultBlockState();
+        BlockState alkaliSaltState = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
 
         for (int dx = -rx - 1; dx <= rx + 1; dx++) {
             for (int dz = -rz - 1; dz <= rz + 1; dz++) {

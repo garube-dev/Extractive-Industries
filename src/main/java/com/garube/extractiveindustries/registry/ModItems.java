@@ -63,17 +63,19 @@ public final class ModItems {
     private static final Map<ModMineralBlocks, DeferredItem<BlockItem>> MINERAL_ITEMS = registerMineralItems();
 
     public static final DeferredItem<BlockItem> TAR_SAND = mineralItem(ModMineralBlocks.TAR_SAND);
-    public static final DeferredItem<BlockItem> PHOSPHORATE = mineralItem(ModMineralBlocks.PHOSPHORATE);
-    public static final DeferredItem<BlockItem> GYPSUM = mineralItem(ModMineralBlocks.GYPSUM);
-    public static final DeferredItem<BlockItem> ALKALI_SALT = mineralItem(ModMineralBlocks.ALKALI_SALT);
+    public static final DeferredItem<BlockItem> SALT_SAND = mineralItem(ModMineralBlocks.SALT_SAND);
+    public static final DeferredItem<BlockItem> ALKALI_SALT_SAND = mineralItem(ModMineralBlocks.ALKALI_SALT_SAND);
+    public static final DeferredItem<BlockItem> LITHIUM_SALT_SAND = mineralItem(ModMineralBlocks.LITHIUM_SALT_SAND);
     public static final DeferredItem<BlockItem> LIMESTONE = mineralItem(ModMineralBlocks.LIMESTONE);
-    public static final DeferredItem<BlockItem> POTASH = mineralItem(ModMineralBlocks.POTASH);
+    public static final DeferredItem<BlockItem> GYPSUM = mineralItem(ModMineralBlocks.GYPSUM);
     public static final DeferredItem<BlockItem> SODA_ASH = mineralItem(ModMineralBlocks.SODA_ASH);
+    public static final DeferredItem<BlockItem> HALITE = mineralItem(ModMineralBlocks.HALITE);
+    public static final DeferredItem<BlockItem> POTASH = mineralItem(ModMineralBlocks.POTASH);
+    public static final DeferredItem<BlockItem> SYLVITE = mineralItem(ModMineralBlocks.SYLVITE);
     public static final DeferredItem<BlockItem> CHROMITE_ORE = mineralItem(ModMineralBlocks.CHROMITE_ORE);
-    public static final DeferredItem<BlockItem> CORUNDUM_RUBY_ORE = mineralItem(ModMineralBlocks.CORUNDUM_RUBY_ORE);
-    public static final DeferredItem<BlockItem> CORUNDUM_SAPPHIRE_ORE = mineralItem(ModMineralBlocks.CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredItem<BlockItem> RUBY_ORE = mineralItem(ModMineralBlocks.RUBY_ORE);
+    public static final DeferredItem<BlockItem> SAPPHIRE_ORE = mineralItem(ModMineralBlocks.SAPPHIRE_ORE);
     public static final DeferredItem<BlockItem> BAUXITE_ORE = mineralItem(ModMineralBlocks.BAUXITE_ORE);
-    public static final DeferredItem<BlockItem> QUARTZ_ORE = mineralItem(ModMineralBlocks.QUARTZ_ORE);
     public static final DeferredItem<BlockItem> BASTNASITE_ORE = mineralItem(ModMineralBlocks.BASTNASITE_ORE);
     public static final DeferredItem<BlockItem> MONAZITE_ORE = mineralItem(ModMineralBlocks.MONAZITE_ORE);
     public static final DeferredItem<BlockItem> WOLFRAMITE_ORE = mineralItem(ModMineralBlocks.WOLFRAMITE_ORE);
@@ -90,8 +92,7 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> APATITE_ORE = mineralItem(ModMineralBlocks.APATITE_ORE);
     public static final DeferredItem<BlockItem> SPODUMENE_ORE = mineralItem(ModMineralBlocks.SPODUMENE_ORE);
     public static final DeferredItem<BlockItem> CRYOLITE_ORE = mineralItem(ModMineralBlocks.CRYOLITE_ORE);
-    public static final DeferredItem<BlockItem> GYPSUM_ORE = mineralItem(ModMineralBlocks.GYPSUM_ORE);
-    public static final DeferredItem<BlockItem> KAOLINITE = mineralItem(ModMineralBlocks.KAOLINITE);
+    public static final DeferredItem<BlockItem> FLUORITE_ORE = mineralItem(ModMineralBlocks.FLUORITE_ORE);
     public static final DeferredItem<BlockItem> FIREBRICK = mineralItem(ModMineralBlocks.FIREBRICK);
     public static final DeferredItem<BlockItem> CERAMIC_FIBER = mineralItem(ModMineralBlocks.CERAMIC_FIBER);
     public static final DeferredItem<BlockItem> BLAST_FURNACE_BRICKS = mineralItem(ModMineralBlocks.BLAST_FURNACE_BRICKS);
@@ -114,18 +115,44 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> TITANIUM_BLOCK = mineralItem(ModMineralBlocks.TITANIUM_BLOCK);
     public static final DeferredItem<BlockItem> TUNGSTEN_BLOCK = mineralItem(ModMineralBlocks.TUNGSTEN_BLOCK);
     public static final DeferredItem<BlockItem> URANIUM_BLOCK = mineralItem(ModMineralBlocks.URANIUM_BLOCK);
-    public static final DeferredItem<BlockItem> FLUORITE_ORE = mineralItem(ModMineralBlocks.FLUORITE_ORE);
-    public static final DeferredItem<BlockItem> FLUORITE_BLOCK = mineralItem(ModMineralBlocks.FLUORITE_BLOCK);
-    public static final DeferredItem<BlockItem> HALITE = mineralItem(ModMineralBlocks.HALITE);
-    public static final DeferredItem<BlockItem> SYLVITE_BLOCK = mineralItem(ModMineralBlocks.SYLVITE_BLOCK);
-    public static final DeferredItem<BlockItem> LITHIUM_SALT_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_SALT_BLOCK);
+    public static final DeferredItem<BlockItem> ELECTRUM_BLOCK = mineralItem(ModMineralBlocks.ELECTRUM_BLOCK);
+    public static final DeferredItem<BlockItem> CUPRONICKEL_BLOCK = mineralItem(ModMineralBlocks.CUPRONICKEL_BLOCK);
+    public static final DeferredItem<BlockItem> INVAR_BLOCK = mineralItem(ModMineralBlocks.INVAR_BLOCK);
 
-    public static final DeferredItem<BlockItem> DEEPSLATE_PHOSPHORATE = mineralItem(ModMineralBlocks.DEEPSLATE_PHOSPHORATE);
+    public static final DeferredItem<BlockItem> CALCIUM_CARBONATE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_CARBONATE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_OXIDE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_OXIDE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_HYDROXIDE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_HYDROXIDE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_SULFATE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_SULFATE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_PHOSPHATE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_PHOSPHATE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_NITRATE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_NITRATE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_FLUORIDE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_FLUORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> CALCIUM_CHLORIDE_BLOCK = mineralItem(ModMineralBlocks.CALCIUM_CHLORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_CARBONATE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_CARBONATE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_HYDROXIDE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_HYDROXIDE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_SULFATE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_SULFATE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_PHOSPHATE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_PHOSPHATE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_NITRATE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_NITRATE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_FLUORIDE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_FLUORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> SODIUM_CHLORIDE_BLOCK = mineralItem(ModMineralBlocks.SODIUM_CHLORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_CARBONATE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_CARBONATE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_HYDROXIDE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_HYDROXIDE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_SULFATE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_SULFATE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_PHOSPHATE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_PHOSPHATE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_NITRATE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_NITRATE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_FLUORIDE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_FLUORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> POTASSIUM_CHLORIDE_BLOCK = mineralItem(ModMineralBlocks.POTASSIUM_CHLORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_CARBONATE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_CARBONATE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_HYDROXIDE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_HYDROXIDE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_SULFATE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_SULFATE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_PHOSPHATE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_PHOSPHATE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_NITRATE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_NITRATE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_FLUORIDE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_FLUORIDE_BLOCK);
+    public static final DeferredItem<BlockItem> LITHIUM_CHLORIDE_BLOCK = mineralItem(ModMineralBlocks.LITHIUM_CHLORIDE_BLOCK);
+
     public static final DeferredItem<BlockItem> DEEPSLATE_CHROMITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_CHROMITE_ORE);
-    public static final DeferredItem<BlockItem> DEEPSLATE_CORUNDUM_RUBY_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_CORUNDUM_RUBY_ORE);
-    public static final DeferredItem<BlockItem> DEEPSLATE_CORUNDUM_SAPPHIRE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_CORUNDUM_SAPPHIRE_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_RUBY_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_RUBY_ORE);
+    public static final DeferredItem<BlockItem> DEEPSLATE_SAPPHIRE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_SAPPHIRE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_BAUXITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_BAUXITE_ORE);
-    public static final DeferredItem<BlockItem> DEEPSLATE_QUARTZ_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_QUARTZ_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_BASTNASITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_BASTNASITE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_MONAZITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_MONAZITE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_WOLFRAMITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_WOLFRAMITE_ORE);
@@ -142,8 +169,6 @@ public final class ModItems {
     public static final DeferredItem<BlockItem> DEEPSLATE_APATITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_APATITE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_SPODUMENE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE);
     public static final DeferredItem<BlockItem> DEEPSLATE_CRYOLITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE);
-    public static final DeferredItem<BlockItem> DEEPSLATE_GYPSUM_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_GYPSUM_ORE);
-    public static final DeferredItem<BlockItem> DEEPSLATE_KAOLINITE = mineralItem(ModMineralBlocks.DEEPSLATE_KAOLINITE);
     public static final DeferredItem<BlockItem> DEEPSLATE_FLUORITE_ORE = mineralItem(ModMineralBlocks.DEEPSLATE_FLUORITE_ORE);
 
     public static final DeferredItem<Item> RAW_WOLFRAMITE = registerSimpleItem("raw_wolframite");
@@ -151,6 +176,7 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_CHROMITE = registerSimpleItem("raw_chromite");
     public static final DeferredItem<Item> RAW_GALENA = registerSimpleItem("raw_galena");
     public static final DeferredItem<Item> RAW_BASTNASITE = registerSimpleItem("raw_bastnasite");
+    public static final DeferredItem<Item> RAW_MONAZITE = registerSimpleItem("raw_monazite");
     public static final DeferredItem<Item> RAW_CASSITERITE = registerSimpleItem("raw_cassiterite");
     public static final DeferredItem<Item> RAW_PITCHBLENDE = registerSimpleItem("raw_pitchblende");
     public static final DeferredItem<Item> RAW_SPHALERITE = registerSimpleItem("raw_sphalerite");
@@ -160,6 +186,9 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_ACANTHITE = registerSimpleItem("raw_acanthite");
     public static final DeferredItem<Item> RAW_ERYTHRITE = registerSimpleItem("raw_erythrite");
     public static final DeferredItem<Item> RAW_PENTLANDITE = registerSimpleItem("raw_pentlandite");
+    public static final DeferredItem<Item> RAW_APATITE = registerSimpleItem("raw_apatite");
+    public static final DeferredItem<Item> RAW_SPODUMENE = registerSimpleItem("raw_spodumene");
+    public static final DeferredItem<Item> RAW_CRYOLITE = registerSimpleItem("raw_cryolite");
 
     public static final DeferredItem<Item> PULVERIZED_BASTNASITE = registerSimpleItem("pulverized_bastnasite");
     public static final DeferredItem<Item> PULVERIZED_BAUXITE = registerSimpleItem("pulverized_bauxite");
@@ -182,84 +211,86 @@ public final class ModItems {
     public static final DeferredItem<Item> PULVERIZED_APATITE = registerSimpleItem("pulverized_apatite");
     public static final DeferredItem<Item> PULVERIZED_SPODUMENE = registerSimpleItem("pulverized_spodumene");
     public static final DeferredItem<Item> PULVERIZED_CRYOLITE = registerSimpleItem("pulverized_cryolite");
-    public static final DeferredItem<Item> PULVERIZED_GYPSUM = registerSimpleItem("pulverized_gypsum");
+    public static final DeferredItem<Item> PULVERIZED_FLUORITE = registerSimpleItem("pulverized_fluorite");
+    public static final DeferredItem<Item> PULVERIZED_HALITE = registerSimpleItem("pulverized_halite");
+    public static final DeferredItem<Item> PULVERIZED_SYLVITE = registerSimpleItem("pulverized_sylvite");
 
-    public static final DeferredItem<Item> SLAKED_LIME_DUST = registerSimpleItem("slaked_lime_dust");
+    public static final DeferredItem<Item> SALT_DUST = registerSimpleItem("salt_dust");
+    public static final DeferredItem<Item> ALKALI_SALT_SAND_DUST = registerSimpleItem("alkali_salt_sand_dust");
+    public static final DeferredItem<Item> POTASSIUM_SALT_DUST = registerSimpleItem("potassium_salt_dust");
+    public static final DeferredItem<Item> SODA_ASH_DUST = registerSimpleItem("soda_ash_dust");
+    public static final DeferredItem<Item> POTASH_DUST = registerSimpleItem("potash_dust");
+
+    public static final DeferredItem<Item> CALCIUM_CARBONATE_DUST = registerSimpleItem("calcium_carbonate_dust");
+    public static final DeferredItem<Item> CALCIUM_OXIDE_DUST = registerSimpleItem("calcium_oxide_dust");
+    public static final DeferredItem<Item> CALCIUM_HYDROXIDE_DUST = registerSimpleItem("calcium_hydroxide_dust");
+    public static final DeferredItem<Item> CALCIUM_SULFATE_DUST = registerSimpleItem("calcium_sulfate_dust");
     public static final DeferredItem<Item> CALCIUM_PHOSPHATE_DUST = registerSimpleItem("calcium_phosphate_dust");
     public static final DeferredItem<Item> CALCIUM_NITRATE_DUST = registerSimpleItem("calcium_nitrate_dust");
-    public static final DeferredItem<Item> FLUORITE_DUST = registerSimpleItem("fluorite_dust");
+    public static final DeferredItem<Item> CALCIUM_FLUORIDE_DUST = registerSimpleItem("calcium_fluoride_dust");
     public static final DeferredItem<Item> CALCIUM_CHLORIDE_DUST = registerSimpleItem("calcium_chloride_dust");
+    public static final DeferredItem<Item> SODIUM_CARBONATE_DUST = registerSimpleItem("sodium_carbonate_dust");
+    public static final DeferredItem<Item> SODIUM_HYDROXIDE_DUST = registerSimpleItem("sodium_hydroxide_dust");
     public static final DeferredItem<Item> SODIUM_SULFATE_DUST = registerSimpleItem("sodium_sulfate_dust");
     public static final DeferredItem<Item> SODIUM_PHOSPHATE_DUST = registerSimpleItem("sodium_phosphate_dust");
+    public static final DeferredItem<Item> SODIUM_NITRATE_DUST = registerSimpleItem("sodium_nitrate_dust");
     public static final DeferredItem<Item> SODIUM_FLUORIDE_DUST = registerSimpleItem("sodium_fluoride_dust");
-    public static final DeferredItem<Item> HALITE_DUST = registerSimpleItem("halite_dust");
+    public static final DeferredItem<Item> SODIUM_CHLORIDE_DUST = registerSimpleItem("sodium_chloride_dust");
+    public static final DeferredItem<Item> POTASSIUM_CARBONATE_DUST = registerSimpleItem("potassium_carbonate_dust");
+    public static final DeferredItem<Item> POTASSIUM_HYDROXIDE_DUST = registerSimpleItem("potassium_hydroxide_dust");
     public static final DeferredItem<Item> POTASSIUM_SULFATE_DUST = registerSimpleItem("potassium_sulfate_dust");
     public static final DeferredItem<Item> POTASSIUM_PHOSPHATE_DUST = registerSimpleItem("potassium_phosphate_dust");
     public static final DeferredItem<Item> POTASSIUM_NITRATE_DUST = registerSimpleItem("potassium_nitrate_dust");
     public static final DeferredItem<Item> POTASSIUM_FLUORIDE_DUST = registerSimpleItem("potassium_fluoride_dust");
-    public static final DeferredItem<Item> SYLVITE_DUST = registerSimpleItem("sylvite_dust");
+    public static final DeferredItem<Item> POTASSIUM_CHLORIDE_DUST = registerSimpleItem("potassium_chloride_dust");
+    public static final DeferredItem<Item> LITHIUM_CARBONATE_DUST = registerSimpleItem("lithium_carbonate_dust");
+    public static final DeferredItem<Item> LITHIUM_HYDROXIDE_DUST = registerSimpleItem("lithium_hydroxide_dust");
     public static final DeferredItem<Item> LITHIUM_SULFATE_DUST = registerSimpleItem("lithium_sulfate_dust");
     public static final DeferredItem<Item> LITHIUM_PHOSPHATE_DUST = registerSimpleItem("lithium_phosphate_dust");
     public static final DeferredItem<Item> LITHIUM_NITRATE_DUST = registerSimpleItem("lithium_nitrate_dust");
     public static final DeferredItem<Item> LITHIUM_FLUORIDE_DUST = registerSimpleItem("lithium_fluoride_dust");
-    public static final DeferredItem<Item> LITHIUM_SALT_DUST = registerSimpleItem("lithium_salt_dust");
+    public static final DeferredItem<Item> LITHIUM_CHLORIDE_DUST = registerSimpleItem("lithium_chloride_dust");
 
-    public static final DeferredItem<Item> APATITE = registerSimpleItem("apatite");
-    public static final DeferredItem<Item> SPODUMENE_GEM = registerSimpleItem("spodumene_gem");
     public static final DeferredItem<Item> SAPPHIRE = registerSimpleItem("sapphire");
     public static final DeferredItem<Item> RUBY = registerSimpleItem("ruby");
     public static final DeferredItem<Item> FLUORITE_GEM = registerSimpleItem("fluorite_gem");
-    public static final DeferredItem<Item> MONAZITE = registerSimpleItem("monazite");
-    public static final DeferredItem<Item> CRYOLITE = registerSimpleItem("cryolite");
-    public static final DeferredItem<Item> GYPSUM_GEM = registerSimpleItem("gypsum_gem");
 
-    public static final DeferredItem<Item> LIMESTONE_DUST = registerSimpleItem("limestone_dust");
-    public static final DeferredItem<Item> QUICKLIME_DUST = registerSimpleItem("quicklime_dust");
-    public static final DeferredItem<Item> POTASH_DUST = registerSimpleItem("potash_dust");
-    public static final DeferredItem<Item> SODA_ASH_DUST = registerSimpleItem("soda_ash_dust");
-    public static final DeferredItem<Item> SALT_DUST = registerSimpleItem("salt_dust");
-    public static final DeferredItem<Item> GYPSUM_DUST = registerSimpleItem("gypsum_dust");
-    public static final DeferredItem<Item> ALKALI_SALT_DUST = registerSimpleItem("alkali_salt_dust");
-    public static final DeferredItem<Item> LITHIUM_CARBONATE_DUST = registerSimpleItem("lithium_carbonate_dust");
-    public static final DeferredItem<Item> LITHIUM_HYDROXIDE_DUST = registerSimpleItem("lithium_hydroxide_dust");
-    public static final DeferredItem<Item> POTASSIUM_HYDROXIDE_DUST = registerSimpleItem("potassium_hydroxide_dust");
-    public static final DeferredItem<Item> SODIUM_HYDROXIDE_DUST = registerSimpleItem("sodium_hydroxide_dust");
-    public static final DeferredItem<Item> KAOLIN_DUST = registerSimpleItem("kaolin_dust");
-    public static final DeferredItem<Item> SODIUM_NITRATE_DUST = registerSimpleItem("sodium_nitrate_dust");
-
-    public static final DeferredItem<Item> LIMESTONE_TINY_DUST = registerSimpleItem("limestone_tiny_dust");
-    public static final DeferredItem<Item> QUICKLIME_TINY_DUST = registerSimpleItem("quicklime_tiny_dust");
-    public static final DeferredItem<Item> SLAKED_LIME_TINY_DUST = registerSimpleItem("slaked_lime_tiny_dust");
-    public static final DeferredItem<Item> GYPSUM_TINY_DUST = registerSimpleItem("gypsum_tiny_dust");
+    public static final DeferredItem<Item> CALCIUM_CARBONATE_TINY_DUST = registerSimpleItem("calcium_carbonate_tiny_dust");
+    public static final DeferredItem<Item> CALCIUM_OXIDE_TINY_DUST = registerSimpleItem("calcium_oxide_tiny_dust");
+    public static final DeferredItem<Item> CALCIUM_HYDROXIDE_TINY_DUST = registerSimpleItem("calcium_hydroxide_tiny_dust");
+    public static final DeferredItem<Item> CALCIUM_SULFATE_TINY_DUST = registerSimpleItem("calcium_sulfate_tiny_dust");
     public static final DeferredItem<Item> CALCIUM_PHOSPHATE_TINY_DUST = registerSimpleItem("calcium_phosphate_tiny_dust");
     public static final DeferredItem<Item> CALCIUM_NITRATE_TINY_DUST = registerSimpleItem("calcium_nitrate_tiny_dust");
-    public static final DeferredItem<Item> FLUORITE_TINY_DUST = registerSimpleItem("fluorite_tiny_dust");
+    public static final DeferredItem<Item> CALCIUM_FLUORIDE_TINY_DUST = registerSimpleItem("calcium_fluoride_tiny_dust");
     public static final DeferredItem<Item> CALCIUM_CHLORIDE_TINY_DUST = registerSimpleItem("calcium_chloride_tiny_dust");
-    public static final DeferredItem<Item> SODA_ASH_TINY_DUST = registerSimpleItem("soda_ash_tiny_dust");
+    public static final DeferredItem<Item> SODIUM_CARBONATE_TINY_DUST = registerSimpleItem("sodium_carbonate_tiny_dust");
     public static final DeferredItem<Item> SODIUM_HYDROXIDE_TINY_DUST = registerSimpleItem("sodium_hydroxide_tiny_dust");
     public static final DeferredItem<Item> SODIUM_SULFATE_TINY_DUST = registerSimpleItem("sodium_sulfate_tiny_dust");
     public static final DeferredItem<Item> SODIUM_PHOSPHATE_TINY_DUST = registerSimpleItem("sodium_phosphate_tiny_dust");
     public static final DeferredItem<Item> SODIUM_NITRATE_TINY_DUST = registerSimpleItem("sodium_nitrate_tiny_dust");
     public static final DeferredItem<Item> SODIUM_FLUORIDE_TINY_DUST = registerSimpleItem("sodium_fluoride_tiny_dust");
-    public static final DeferredItem<Item> HALITE_TINY_DUST = registerSimpleItem("halite_tiny_dust");
-    public static final DeferredItem<Item> POTASH_TINY_DUST = registerSimpleItem("potash_tiny_dust");
+    public static final DeferredItem<Item> SODIUM_CHLORIDE_TINY_DUST = registerSimpleItem("sodium_chloride_tiny_dust");
+    public static final DeferredItem<Item> POTASSIUM_CARBONATE_TINY_DUST = registerSimpleItem("potassium_carbonate_tiny_dust");
     public static final DeferredItem<Item> POTASSIUM_HYDROXIDE_TINY_DUST = registerSimpleItem("potassium_hydroxide_tiny_dust");
     public static final DeferredItem<Item> POTASSIUM_SULFATE_TINY_DUST = registerSimpleItem("potassium_sulfate_tiny_dust");
     public static final DeferredItem<Item> POTASSIUM_PHOSPHATE_TINY_DUST = registerSimpleItem("potassium_phosphate_tiny_dust");
     public static final DeferredItem<Item> POTASSIUM_NITRATE_TINY_DUST = registerSimpleItem("potassium_nitrate_tiny_dust");
     public static final DeferredItem<Item> POTASSIUM_FLUORIDE_TINY_DUST = registerSimpleItem("potassium_fluoride_tiny_dust");
-    public static final DeferredItem<Item> SYLVITE_TINY_DUST = registerSimpleItem("sylvite_tiny_dust");
+    public static final DeferredItem<Item> POTASSIUM_CHLORIDE_TINY_DUST = registerSimpleItem("potassium_chloride_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_CARBONATE_TINY_DUST = registerSimpleItem("lithium_carbonate_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_HYDROXIDE_TINY_DUST = registerSimpleItem("lithium_hydroxide_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_SULFATE_TINY_DUST = registerSimpleItem("lithium_sulfate_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_PHOSPHATE_TINY_DUST = registerSimpleItem("lithium_phosphate_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_NITRATE_TINY_DUST = registerSimpleItem("lithium_nitrate_tiny_dust");
     public static final DeferredItem<Item> LITHIUM_FLUORIDE_TINY_DUST = registerSimpleItem("lithium_fluoride_tiny_dust");
-    public static final DeferredItem<Item> LITHIUM_SALT_TINY_DUST = registerSimpleItem("lithium_salt_tiny_dust");
+    public static final DeferredItem<Item> LITHIUM_CHLORIDE_TINY_DUST = registerSimpleItem("lithium_chloride_tiny_dust");
 
     public static final DeferredItem<Item> TIN_INGOT = registerSimpleItem("tin_ingot");
     public static final DeferredItem<Item> BRONZE_INGOT = registerSimpleItem("bronze_ingot");
     public static final DeferredItem<Item> BRASS_INGOT = registerSimpleItem("brass_ingot");
+    public static final DeferredItem<Item> ELECTRUM_INGOT = registerSimpleItem("electrum_ingot");
+    public static final DeferredItem<Item> CUPRONICKEL_INGOT = registerSimpleItem("cupronickel_ingot");
+    public static final DeferredItem<Item> INVAR_INGOT = registerSimpleItem("invar_ingot");
     public static final DeferredItem<Item> ZINC_INGOT = registerSimpleItem("zinc_ingot");
     public static final DeferredItem<Item> LEAD_INGOT = registerSimpleItem("lead_ingot");
     public static final DeferredItem<Item> ALUMINUM_INGOT = registerSimpleItem("aluminum_ingot");
@@ -277,6 +308,9 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_NUGGET = registerSimpleItem("tin_nugget");
     public static final DeferredItem<Item> BRONZE_NUGGET = registerSimpleItem("bronze_nugget");
     public static final DeferredItem<Item> BRASS_NUGGET = registerSimpleItem("brass_nugget");
+    public static final DeferredItem<Item> ELECTRUM_NUGGET = registerSimpleItem("electrum_nugget");
+    public static final DeferredItem<Item> CUPRONICKEL_NUGGET = registerSimpleItem("cupronickel_nugget");
+    public static final DeferredItem<Item> INVAR_NUGGET = registerSimpleItem("invar_nugget");
     public static final DeferredItem<Item> COPPER_NUGGET = registerSimpleItem("copper_nugget");
     public static final DeferredItem<Item> ZINC_NUGGET = registerSimpleItem("zinc_nugget");
     public static final DeferredItem<Item> LEAD_NUGGET = registerSimpleItem("lead_nugget");
@@ -295,6 +329,9 @@ public final class ModItems {
     public static final DeferredItem<Item> TIN_DUST = registerSimpleItem("tin_dust");
     public static final DeferredItem<Item> BRONZE_DUST = registerSimpleItem("bronze_dust");
     public static final DeferredItem<Item> BRASS_DUST = registerSimpleItem("brass_dust");
+    public static final DeferredItem<Item> ELECTRUM_DUST = registerSimpleItem("electrum_dust");
+    public static final DeferredItem<Item> CUPRONICKEL_DUST = registerSimpleItem("cupronickel_dust");
+    public static final DeferredItem<Item> INVAR_DUST = registerSimpleItem("invar_dust");
     public static final DeferredItem<Item> COPPER_DUST = registerSimpleItem("copper_dust");
     public static final DeferredItem<Item> ZINC_DUST = registerSimpleItem("zinc_dust");
     public static final DeferredItem<Item> LEAD_DUST = registerSimpleItem("lead_dust");
@@ -314,10 +351,15 @@ public final class ModItems {
 
     public static final DeferredItem<Item> ALUMINUM_TINY_DUST = registerSimpleItem("aluminum_tiny_dust");
     public static final DeferredItem<Item> ARSENIC_TINY_DUST = registerSimpleItem("arsenic_tiny_dust");
+    public static final DeferredItem<Item> BRASS_TINY_DUST = registerSimpleItem("brass_tiny_dust");
+    public static final DeferredItem<Item> BRONZE_TINY_DUST = registerSimpleItem("bronze_tiny_dust");
     public static final DeferredItem<Item> CHROMIUM_TINY_DUST = registerSimpleItem("chromium_tiny_dust");
     public static final DeferredItem<Item> COBALT_TINY_DUST = registerSimpleItem("cobalt_tiny_dust");
     public static final DeferredItem<Item> COPPER_TINY_DUST = registerSimpleItem("copper_tiny_dust");
+    public static final DeferredItem<Item> CUPRONICKEL_TINY_DUST = registerSimpleItem("cupronickel_tiny_dust");
+    public static final DeferredItem<Item> ELECTRUM_TINY_DUST = registerSimpleItem("electrum_tiny_dust");
     public static final DeferredItem<Item> GOLD_TINY_DUST = registerSimpleItem("gold_tiny_dust");
+    public static final DeferredItem<Item> INVAR_TINY_DUST = registerSimpleItem("invar_tiny_dust");
     public static final DeferredItem<Item> IRON_TINY_DUST = registerSimpleItem("iron_tiny_dust");
     public static final DeferredItem<Item> LANTHANUM_TINY_DUST = registerSimpleItem("lanthanum_tiny_dust");
     public static final DeferredItem<Item> LEAD_TINY_DUST = registerSimpleItem("lead_tiny_dust");
@@ -336,6 +378,7 @@ public final class ModItems {
             RAW_CHROMITE,
             RAW_GALENA,
             RAW_BASTNASITE,
+            RAW_MONAZITE,
             RAW_CASSITERITE,
             RAW_PITCHBLENDE,
             RAW_SPHALERITE,
@@ -344,37 +387,25 @@ public final class ModItems {
             RAW_ILMENITE,
             RAW_ACANTHITE,
             RAW_ERYTHRITE,
-            RAW_PENTLANDITE
+            RAW_PENTLANDITE,
+            RAW_APATITE,
+            RAW_SPODUMENE,
+            RAW_CRYOLITE
     );
 
     public static final List<DeferredItem<Item>> GEMSTONES = List.of(
-            APATITE,
-            SPODUMENE_GEM,
             SAPPHIRE,
             RUBY,
-            FLUORITE_GEM,
-            MONAZITE,
-            CRYOLITE,
-            GYPSUM_GEM
+            FLUORITE_GEM
     );
 
     public static final List<DeferredItem<Item>> DUSTS = List.of(
-            LIMESTONE_DUST,
-            QUICKLIME_DUST,
-            POTASH_DUST,
-            SODA_ASH_DUST,
-            SALT_DUST,
-            GYPSUM_DUST,
-            ALKALI_SALT_DUST,
-            LITHIUM_CARBONATE_DUST,
-            LITHIUM_HYDROXIDE_DUST,
-            POTASSIUM_HYDROXIDE_DUST,
-            SODIUM_HYDROXIDE_DUST,
-            KAOLIN_DUST,
-            SODIUM_NITRATE_DUST,
             TIN_DUST,
             BRONZE_DUST,
             BRASS_DUST,
+            ELECTRUM_DUST,
+            CUPRONICKEL_DUST,
+            INVAR_DUST,
             COPPER_DUST,
             ZINC_DUST,
             LEAD_DUST,
@@ -412,64 +443,86 @@ public final class ModItems {
             PULVERIZED_APATITE,
             PULVERIZED_SPODUMENE,
             PULVERIZED_CRYOLITE,
-            PULVERIZED_GYPSUM,
-            SLAKED_LIME_DUST,
+            PULVERIZED_FLUORITE,
+            PULVERIZED_HALITE,
+            PULVERIZED_SYLVITE,
+            SALT_DUST,
+            ALKALI_SALT_SAND_DUST,
+            POTASSIUM_SALT_DUST,
+            SODA_ASH_DUST,
+            POTASH_DUST,
+            CALCIUM_CARBONATE_DUST,
+            CALCIUM_OXIDE_DUST,
+            CALCIUM_HYDROXIDE_DUST,
+            CALCIUM_SULFATE_DUST,
             CALCIUM_PHOSPHATE_DUST,
             CALCIUM_NITRATE_DUST,
-            FLUORITE_DUST,
+            CALCIUM_FLUORIDE_DUST,
             CALCIUM_CHLORIDE_DUST,
+            SODIUM_CARBONATE_DUST,
+            SODIUM_HYDROXIDE_DUST,
             SODIUM_SULFATE_DUST,
             SODIUM_PHOSPHATE_DUST,
+            SODIUM_NITRATE_DUST,
             SODIUM_FLUORIDE_DUST,
-            HALITE_DUST,
+            SODIUM_CHLORIDE_DUST,
+            POTASSIUM_CARBONATE_DUST,
+            POTASSIUM_HYDROXIDE_DUST,
             POTASSIUM_SULFATE_DUST,
             POTASSIUM_PHOSPHATE_DUST,
             POTASSIUM_NITRATE_DUST,
             POTASSIUM_FLUORIDE_DUST,
-            SYLVITE_DUST,
+            POTASSIUM_CHLORIDE_DUST,
+            LITHIUM_CARBONATE_DUST,
+            LITHIUM_HYDROXIDE_DUST,
             LITHIUM_SULFATE_DUST,
             LITHIUM_PHOSPHATE_DUST,
             LITHIUM_NITRATE_DUST,
             LITHIUM_FLUORIDE_DUST,
-            LITHIUM_SALT_DUST
+            LITHIUM_CHLORIDE_DUST
     );
 
     public static final List<DeferredItem<Item>> TINY_DUSTS = List.of(
-            LIMESTONE_TINY_DUST,
-            QUICKLIME_TINY_DUST,
-            SLAKED_LIME_TINY_DUST,
-            GYPSUM_TINY_DUST,
+            CALCIUM_CARBONATE_TINY_DUST,
+            CALCIUM_OXIDE_TINY_DUST,
+            CALCIUM_HYDROXIDE_TINY_DUST,
+            CALCIUM_SULFATE_TINY_DUST,
             CALCIUM_PHOSPHATE_TINY_DUST,
             CALCIUM_NITRATE_TINY_DUST,
-            FLUORITE_TINY_DUST,
+            CALCIUM_FLUORIDE_TINY_DUST,
             CALCIUM_CHLORIDE_TINY_DUST,
-            SODA_ASH_TINY_DUST,
+            SODIUM_CARBONATE_TINY_DUST,
             SODIUM_HYDROXIDE_TINY_DUST,
             SODIUM_SULFATE_TINY_DUST,
             SODIUM_PHOSPHATE_TINY_DUST,
             SODIUM_NITRATE_TINY_DUST,
             SODIUM_FLUORIDE_TINY_DUST,
-            HALITE_TINY_DUST,
-            POTASH_TINY_DUST,
+            SODIUM_CHLORIDE_TINY_DUST,
+            POTASSIUM_CARBONATE_TINY_DUST,
             POTASSIUM_HYDROXIDE_TINY_DUST,
             POTASSIUM_SULFATE_TINY_DUST,
             POTASSIUM_PHOSPHATE_TINY_DUST,
             POTASSIUM_NITRATE_TINY_DUST,
             POTASSIUM_FLUORIDE_TINY_DUST,
-            SYLVITE_TINY_DUST,
+            POTASSIUM_CHLORIDE_TINY_DUST,
             LITHIUM_CARBONATE_TINY_DUST,
             LITHIUM_HYDROXIDE_TINY_DUST,
             LITHIUM_SULFATE_TINY_DUST,
             LITHIUM_PHOSPHATE_TINY_DUST,
             LITHIUM_NITRATE_TINY_DUST,
             LITHIUM_FLUORIDE_TINY_DUST,
-            LITHIUM_SALT_TINY_DUST,
+            LITHIUM_CHLORIDE_TINY_DUST,
             ALUMINUM_TINY_DUST,
             ARSENIC_TINY_DUST,
+            BRASS_TINY_DUST,
+            BRONZE_TINY_DUST,
             CHROMIUM_TINY_DUST,
             COBALT_TINY_DUST,
             COPPER_TINY_DUST,
+            CUPRONICKEL_TINY_DUST,
+            ELECTRUM_TINY_DUST,
             GOLD_TINY_DUST,
+            INVAR_TINY_DUST,
             IRON_TINY_DUST,
             LANTHANUM_TINY_DUST,
             LEAD_TINY_DUST,
@@ -487,6 +540,9 @@ public final class ModItems {
             TIN_INGOT,
             BRONZE_INGOT,
             BRASS_INGOT,
+            ELECTRUM_INGOT,
+            CUPRONICKEL_INGOT,
+            INVAR_INGOT,
             ZINC_INGOT,
             LEAD_INGOT,
             ALUMINUM_INGOT,
@@ -506,6 +562,9 @@ public final class ModItems {
             TIN_NUGGET,
             BRONZE_NUGGET,
             BRASS_NUGGET,
+            ELECTRUM_NUGGET,
+            CUPRONICKEL_NUGGET,
+            INVAR_NUGGET,
             COPPER_NUGGET,
             ZINC_NUGGET,
             LEAD_NUGGET,

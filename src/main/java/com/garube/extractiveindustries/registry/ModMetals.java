@@ -47,9 +47,15 @@ public enum ModMetals {
     ZINC("zinc", "Zinc", BlockStyle.COPPER, 0xBAC4B4, false,
             ModBlocks.ZINC_BLOCK, ModItems.ZINC_INGOT, ModItems.ZINC_NUGGET, ModItems.ZINC_DUST, ModItems.ZINC_TINY_DUST),
     BRONZE("bronze", "Bronze", BlockStyle.COPPER, 0xD88642, false,
-            ModBlocks.BRONZE_BLOCK, ModItems.BRONZE_INGOT, ModItems.BRONZE_NUGGET, ModItems.BRONZE_DUST, null),
+            ModBlocks.BRONZE_BLOCK, ModItems.BRONZE_INGOT, ModItems.BRONZE_NUGGET, ModItems.BRONZE_DUST, ModItems.BRONZE_TINY_DUST),
     BRASS("brass", "Brass", BlockStyle.COPPER, 0xE5BA4E, false,
-            ModBlocks.BRASS_BLOCK, ModItems.BRASS_INGOT, ModItems.BRASS_NUGGET, ModItems.BRASS_DUST, null);
+            ModBlocks.BRASS_BLOCK, ModItems.BRASS_INGOT, ModItems.BRASS_NUGGET, ModItems.BRASS_DUST, ModItems.BRASS_TINY_DUST),
+    ELECTRUM("electrum", "Electrum", BlockStyle.DIAMOND, 0xF3DB6B, true,
+            ModBlocks.ELECTRUM_BLOCK, ModItems.ELECTRUM_INGOT, ModItems.ELECTRUM_NUGGET, ModItems.ELECTRUM_DUST, ModItems.ELECTRUM_TINY_DUST),
+    CUPRONICKEL("cupronickel", "Cupronickel", BlockStyle.IRON, 0xD2A98E, false,
+            ModBlocks.CUPRONICKEL_BLOCK, ModItems.CUPRONICKEL_INGOT, ModItems.CUPRONICKEL_NUGGET, ModItems.CUPRONICKEL_DUST, ModItems.CUPRONICKEL_TINY_DUST),
+    INVAR("invar", "Invar", BlockStyle.IRON, 0xB8BCB2, false,
+            ModBlocks.INVAR_BLOCK, ModItems.INVAR_INGOT, ModItems.INVAR_NUGGET, ModItems.INVAR_DUST, ModItems.INVAR_TINY_DUST);
 
     public enum BlockStyle {
         COAL("coal"),

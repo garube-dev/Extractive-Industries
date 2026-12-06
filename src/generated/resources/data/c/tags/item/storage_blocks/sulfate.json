@@ -1,5 +1,9 @@
 {
   "values": [
+    "extractiveindustries:calcium_sulfate_block",
+    "extractiveindustries:sodium_sulfate_block",
+    "extractiveindustries:potassium_sulfate_block",
+    "extractiveindustries:lithium_sulfate_block",
     "extractiveindustries:gypsum"
   ]
 }

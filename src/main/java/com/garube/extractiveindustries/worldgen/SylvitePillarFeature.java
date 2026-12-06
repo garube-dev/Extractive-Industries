@@ -48,9 +48,9 @@ public class SylvitePillarFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        BlockState sylvite = ModBlocks.SYLVITE_BLOCK.get().defaultBlockState();
+        BlockState sylvite = ModBlocks.SYLVITE.get().defaultBlockState();
         BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
-        BlockState alkaliSalt = ModBlocks.ALKALI_SALT.get().defaultBlockState();
+        BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
 
         for (int y = 0; y < height; y++) {
             double progress = y / (double) Math.max(1, height - 1);
