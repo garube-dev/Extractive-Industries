@@ -25,17 +25,24 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 public final class ModTexturesProvider implements DataProvider {
     private final PackOutput packOutput;
     private final ExistingFileHelper existingFileHelper;
+    private final boolean runtimeDatagen;
 
     public ModTexturesProvider(PackOutput packOutput, ExistingFileHelper existingFileHelper) {
+        this(packOutput, existingFileHelper, false);
+    }
+
+    public ModTexturesProvider(PackOutput packOutput, ExistingFileHelper existingFileHelper, boolean runtimeDatagen) {
         this.packOutput = packOutput;
         this.existingFileHelper = existingFileHelper;
+        this.runtimeDatagen = runtimeDatagen;
     }
 
     @Override
     public CompletableFuture<?> run(CachedOutput cachedOutput) {
         Path mainResources = packOutput.getOutputFolder().resolve("../../main/resources").normalize();
         CloseableResourceManager manager = TextureManager.openTemplateResourceManager(
-                Files.isDirectory(mainResources) ? mainResources : null
+                !runtimeDatagen && Files.isDirectory(mainResources) ? mainResources : null,
+                runtimeDatagen
         );
         List<CompletableFuture<?>> jsonFutures = new ArrayList<>();
 

@@ -1,11 +1,18 @@
 {
   "values": [
+    "extractiveindustries:sodium_chloride_tiny_dust",
+    "extractiveindustries:sodium_fluoride_tiny_dust",
     "extractiveindustries:sodium_carbonate_tiny_dust",
-    "extractiveindustries:sodium_hydroxide_tiny_dust",
     "extractiveindustries:sodium_sulfate_tiny_dust",
     "extractiveindustries:sodium_phosphate_tiny_dust",
     "extractiveindustries:sodium_nitrate_tiny_dust",
-    "extractiveindustries:sodium_fluoride_tiny_dust",
-    "extractiveindustries:sodium_chloride_tiny_dust"
+    "extractiveindustries:sodium_hydroxide_tiny_dust",
+    "extractiveindustries:sodium_oxide_tiny_dust",
+    "extractiveindustries:sodium_sulfide_tiny_dust",
+    "extractiveindustries:sodium_borate_tiny_dust",
+    "extractiveindustries:sodium_acetate_tiny_dust",
+    "extractiveindustries:sodium_tungstate_tiny_dust",
+    "extractiveindustries:sodium_cyanide_tiny_dust",
+    "extractiveindustries:sodium_arsenate_tiny_dust"
   ]
 }

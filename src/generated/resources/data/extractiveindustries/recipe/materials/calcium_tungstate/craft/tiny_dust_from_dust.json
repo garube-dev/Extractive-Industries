@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:calcium_tungstate_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:calcium_tungstate_tiny_dust"
+  }
+}

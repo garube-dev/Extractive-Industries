@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:chromium_block"
+    "extractiveindustries:chromium_block",
+    "extractiveindustries:chromium_chloride_block",
+    "extractiveindustries:chromium_fluoride_block",
+    "extractiveindustries:chromium_carbonate_block",
+    "extractiveindustries:chromium_sulfate_block",
+    "extractiveindustries:chromium_phosphate_block",
+    "extractiveindustries:chromium_nitrate_block",
+    "extractiveindustries:chromium_hydroxide_block",
+    "extractiveindustries:chromium_oxide_block",
+    "extractiveindustries:chromium_sulfide_block",
+    "extractiveindustries:chromium_borate_block",
+    "extractiveindustries:chromium_acetate_block",
+    "extractiveindustries:chromium_tungstate_block",
+    "extractiveindustries:chromium_cyanide_block",
+    "extractiveindustries:chromium_arsenate_block"
   ]
 }

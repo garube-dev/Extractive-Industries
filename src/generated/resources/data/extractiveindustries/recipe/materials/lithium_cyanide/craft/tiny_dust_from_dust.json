@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:lithium_cyanide_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:lithium_cyanide_tiny_dust"
+  }
+}

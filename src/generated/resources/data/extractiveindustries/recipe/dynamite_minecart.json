@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": {
+      "item": "extractiveindustries:dynamite"
+    },
+    "M": {
+      "item": "minecraft:minecart"
+    }
+  },
+  "pattern": [
+    "E",
+    "M"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:dynamite_minecart"
+  }
+}

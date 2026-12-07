@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:lanthanum_carbonate_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:lanthanum_carbonate_dust"
+  }
+}

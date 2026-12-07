@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.worldgen;
 
-import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.part.EiParts;
 import com.mojang.serialization.Codec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -13,7 +14,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
- * Generates tapered stalagmites made of Potash and Soda Ash on Nether Salt Flat canyon floors.
+ * Generates tapered stalagmites made of Potassium Carbonate and Sodium Carbonate on Nether Salt Flat canyon floors.
  */
 public class SaltStalagmiteFeature extends Feature<NoneFeatureConfiguration> {
     public SaltStalagmiteFeature(Codec<NoneFeatureConfiguration> codec) {
@@ -48,9 +49,9 @@ public class SaltStalagmiteFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
-        BlockState sodaAsh = ModBlocks.SODA_ASH.get().defaultBlockState();
-        boolean mostlyPotash = random.nextBoolean();
+        BlockState potassiumCarbonate = MaterialRegistry.getMaterial("potassium_carbonate").getPart(EiParts.BLOCK).asBlock().defaultBlockState();
+        BlockState sodiumCarbonate = MaterialRegistry.getMaterial("sodium_carbonate").getPart(EiParts.BLOCK).asBlock().defaultBlockState();
+        boolean mostlyPotassiumCarbonate = random.nextBoolean();
 
         for (int y = 0; y < height; y++) {
             double progress = y / (double) Math.max(1, height - 1);
@@ -68,7 +69,7 @@ public class SaltStalagmiteFeature extends Feature<NoneFeatureConfiguration> {
                     BlockState existing = level.getBlockState(cursor);
                     if (existing.isAir() || existing.canBeReplaced()) {
                         boolean usePrimary = random.nextInt(5) != 0;
-                        BlockState material = (mostlyPotash == usePrimary) ? potash : sodaAsh;
+                        BlockState material = (mostlyPotassiumCarbonate == usePrimary) ? potassiumCarbonate : sodiumCarbonate;
                         level.setBlock(cursor, material, 2);
                     }
                 }

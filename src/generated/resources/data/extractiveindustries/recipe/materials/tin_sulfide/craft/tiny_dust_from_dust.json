@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:tin_sulfide_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:tin_sulfide_tiny_dust"
+  }
+}

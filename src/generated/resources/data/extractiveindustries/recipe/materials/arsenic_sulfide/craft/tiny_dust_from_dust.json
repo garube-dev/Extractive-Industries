@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:arsenic_sulfide_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:arsenic_sulfide_tiny_dust"
+  }
+}

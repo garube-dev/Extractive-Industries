@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "tag": "c:tiny_dusts/lithium_tungstate"
+    },
+    "y": {
+      "item": "extractiveindustries:lithium_tungstate_tiny_dust"
+    }
+  },
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:lithium_tungstate_dust"
+  }
+}

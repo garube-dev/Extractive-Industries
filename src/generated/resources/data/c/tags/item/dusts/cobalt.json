@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_erythrite",
-    "extractiveindustries:cobalt_dust"
+    "extractiveindustries:cobalt_dust",
+    "extractiveindustries:cobalt_chloride_dust",
+    "extractiveindustries:cobalt_fluoride_dust",
+    "extractiveindustries:cobalt_carbonate_dust",
+    "extractiveindustries:cobalt_sulfate_dust",
+    "extractiveindustries:cobalt_phosphate_dust",
+    "extractiveindustries:cobalt_nitrate_dust",
+    "extractiveindustries:cobalt_hydroxide_dust",
+    "extractiveindustries:cobalt_oxide_dust",
+    "extractiveindustries:cobalt_sulfide_dust",
+    "extractiveindustries:cobalt_borate_dust",
+    "extractiveindustries:cobalt_acetate_dust",
+    "extractiveindustries:cobalt_tungstate_dust",
+    "extractiveindustries:cobalt_cyanide_dust",
+    "extractiveindustries:cobalt_arsenate_dust"
   ]
 }

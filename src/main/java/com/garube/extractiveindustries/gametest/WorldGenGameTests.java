@@ -364,21 +364,34 @@ public final class WorldGenGameTests {
             }
         }
 
-        // 2. Potash & Soda Ash stalagmite at (19, 4, 5)
+        // 2. Potassium Carbonate & Sodium Carbonate stalagmite at (19, 4, 5)
+        var potassiumCarbonateBlock = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock();
+        var sodiumCarbonateBlock = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("sodium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock();
+        var potassiumChlorideBlock = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_chloride")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock();
+
         boolean stalagmitePlaced = ModFeatures.SALT_STALAGMITE.get().place(new FeaturePlaceContext<>(
                 Optional.empty(), level, level.getChunkSource().getGenerator(), level.random,
                 helper.absolutePos(new BlockPos(19, 4, 5)), NoneFeatureConfiguration.INSTANCE
         ));
         helper.assertTrue(stalagmitePlaced, "Expected SaltStalagmiteFeature to place stalagmite");
-        boolean foundPotashOrSodaAsh = false;
+        boolean foundCarbonateStalagmite = false;
         for (int y = 4; y <= 12; y++) {
             var state = helper.getBlockState(new BlockPos(19, y, 5));
-            if (state.is(ModBlocks.POTASH.get()) || state.is(ModBlocks.SODA_ASH.get())) {
-                foundPotashOrSodaAsh = true;
+            if (state.is(potassiumCarbonateBlock) || state.is(sodiumCarbonateBlock)) {
+                foundCarbonateStalagmite = true;
                 break;
             }
         }
-        helper.assertTrue(foundPotashOrSodaAsh, "Expected Potash or Soda Ash blocks in stalagmite");
+        helper.assertTrue(foundCarbonateStalagmite, "Expected Potassium Carbonate or Sodium Carbonate blocks in stalagmite");
 
         // 3. Rare small Chlorine vent at (6, 4, 19)
         boolean ventPlaced = ModFeatures.CHLORINE_VENT.get().place(new FeaturePlaceContext<>(
@@ -395,14 +408,14 @@ public final class WorldGenGameTests {
                 helper.absolutePos(new BlockPos(5, 4, 5)), NoneFeatureConfiguration.INSTANCE
         ));
         helper.assertTrue(pillarPlaced, "Expected SylvitePillarFeature to place pillar");
-        boolean foundSylvitePillar = false;
+        boolean foundChloridePillar = false;
         for (int y = 4; y <= 18; y++) {
-            if (helper.getBlockState(new BlockPos(5, y, 5)).is(ModBlocks.SYLVITE.get())) {
-                foundSylvitePillar = true;
+            if (helper.getBlockState(new BlockPos(5, y, 5)).is(potassiumChlorideBlock)) {
+                foundChloridePillar = true;
                 break;
             }
         }
-        helper.assertTrue(foundSylvitePillar, "Expected Sylvite blocks in pillar");
+        helper.assertTrue(foundChloridePillar, "Expected Potassium Chloride blocks in pillar");
 
         // 4. Verify Nether Salt Flat canyon shaper creates hilly Salt floor with canyon air above
         BlockPos absOrigin = helper.absolutePos(new BlockPos(12, 0, 12));
@@ -447,7 +460,7 @@ public final class WorldGenGameTests {
         helper.assertTrue(islandPlaced, "Expected ChlorineFloatingIslandFeature to place floating island");
         helper.assertTrue(
                 helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.HALITE.get())
-                        || helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.SYLVITE.get())
+                        || helper.getBlockState(new BlockPos(12, 20, 12)).is(potassiumChlorideBlock)
                         || helper.getBlockState(new BlockPos(12, 20, 12)).is(ModBlocks.ALKALI_SALT_SAND.get()),
                 "Expected Salt body on floating island"
         );
@@ -1074,6 +1087,13 @@ public final class WorldGenGameTests {
                         def.id() + " must not have c:ores block tag");
                 helper.assertTrue(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.BUILDING),
                         def.id() + " should have building item tag");
+            } else if (def.blockTags().contains(com.garube.extractiveindustries.registry.ModTags.Blocks.NATURAL_BLOCKS)) {
+                helper.assertFalse(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.ORES),
+                        def.id() + " must not have c:ores block tag");
+                helper.assertTrue(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.NATURAL_BLOCKS),
+                        def.id() + " should have natural_blocks block tag");
+                helper.assertTrue(stack.is(com.garube.extractiveindustries.registry.ModTags.Items.NATURAL_BLOCKS),
+                        def.id() + " should have natural_blocks item tag");
             } else {
                 helper.assertTrue(blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.ORES),
                         def.id() + " missing c:ores block tag");
@@ -1140,16 +1160,24 @@ public final class WorldGenGameTests {
             prevTab = tab;
         }
         helper.assertTrue(
-                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.SODIUM_CHLORIDE_DUST.get().getDefaultInstance())
+                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("sodium_chloride")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.SALTS
-                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.SODIUM_CHLORIDE_BLOCK.get().getDefaultInstance())
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("sodium_chloride")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.SALTS,
                 "Chemical salt dusts and chemical storage blocks should be in SALTS tab"
         );
         helper.assertTrue(
-                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.IRON_DUST.get().getDefaultInstance())
+                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
-                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.IRON_TINY_DUST.get().getDefaultInstance())
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
                         && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.PULVERIZED_CHALCOPYRITE.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
@@ -1161,9 +1189,13 @@ public final class WorldGenGameTests {
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
                         && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.BRONZE_TINY_DUST.get().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
-                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.TIN_INGOT.get().getDefaultInstance())
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("tin")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES
-                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.TIN_NUGGET.get().getDefaultInstance())
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(
+                        com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("tin")
+                                .getPart(com.garube.extractiveindustries.materials.part.EiParts.NUGGET).asItem().getDefaultInstance())
                         == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.ORES,
                 "Non-salt dusts, ingots, and nuggets should be in ORES tab"
         );
@@ -1221,6 +1253,14 @@ public final class WorldGenGameTests {
                 );
             }
 
+            helper.assertFalse(
+                    dustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY)
+                            || tinyDustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY)
+                            || compound.storageBlock().defaultBlockState().is(com.garube.extractiveindustries.registry.ModTags.Blocks.SALT_ONLY)
+                            || compound.storageBlock().asItem().getDefaultInstance().is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY),
+                    compound.id() + " must not have salt_only tag"
+            );
+
             java.util.List<net.minecraft.world.item.ItemStack> activeVariants = java.util.List.of(
                     dustStack,
                     tinyDustStack,
@@ -1235,7 +1275,497 @@ public final class WorldGenGameTests {
                 );
             }
         }
+
+        int saltCount = 0;
+        for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
+            if (!Boolean.TRUE.equals(material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT))) {
+                continue;
+            }
+            saltCount++;
+            var dustStack = material.getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance();
+            var tinyDustStack = material.getPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST).asItem().getDefaultInstance();
+            var blockPart = material.getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK);
+            var blockState = blockPart.asBlock().defaultBlockState();
+            var blockItem = blockPart.asItem().getDefaultInstance();
+
+            helper.assertTrue(
+                    dustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.DUSTS)
+                            && dustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL)
+                            && dustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY),
+                    material.name + " dust missing c:dusts, chemical, or salt_only tag"
+            );
+            helper.assertTrue(
+                    tinyDustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.TINY_DUSTS)
+                            && tinyDustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL)
+                            && tinyDustStack.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY),
+                    material.name + " tiny dust missing c:tiny_dusts, chemical, or salt_only tag"
+            );
+            helper.assertTrue(
+                    blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.STORAGE_BLOCKS)
+                            && blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.CHEMICAL)
+                            && blockState.is(com.garube.extractiveindustries.registry.ModTags.Blocks.SALT_ONLY),
+                    material.name + " storage block missing c:storage_blocks, chemical, or salt_only tag"
+            );
+            helper.assertTrue(
+                    blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.STORAGE_BLOCKS)
+                            && blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.CHEMICAL)
+                            && blockItem.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY),
+                    material.name + " storage block item missing c:storage_blocks, chemical, or salt_only tag"
+            );
+
+            java.util.List<String> expectedResources = new java.util.ArrayList<>();
+            expectedResources.add(material.name);
+            var resourceTags = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.RESOURCE_TAGS);
+            helper.assertTrue(resourceTags != null && resourceTags.size() >= 2,
+                    material.name + " missing separate cation/anion resource tags");
+            expectedResources.addAll(resourceTags);
+
+            for (String resource : expectedResources) {
+                var dustTag = net.minecraft.tags.ItemTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "dusts/" + resource)
+                );
+                var tinyTag = net.minecraft.tags.ItemTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "tiny_dusts/" + resource)
+                );
+                var blockTag = net.minecraft.tags.BlockTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
+                );
+                var blockItemTag = net.minecraft.tags.ItemTags.create(
+                        net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/" + resource)
+                );
+                helper.assertTrue(dustStack.is(dustTag), material.name + " dust missing " + dustTag.location());
+                helper.assertTrue(tinyDustStack.is(tinyTag), material.name + " tiny dust missing " + tinyTag.location());
+                helper.assertTrue(blockState.is(blockTag), material.name + " block missing " + blockTag.location());
+                helper.assertTrue(blockItem.is(blockItemTag), material.name + " block item missing " + blockItemTag.location());
+            }
+
+            String expectedTooltip = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA);
+            for (var variantStack : java.util.List.of(dustStack, tinyDustStack, blockItem)) {
+                helper.assertTrue(
+                        com.garube.extractiveindustries.registry.ModCreativeTabs.classify(variantStack)
+                                == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.SALTS,
+                        "Expected SALTS tab for " + variantStack.getItem()
+                );
+                java.util.List<net.minecraft.network.chat.Component> lines = new java.util.ArrayList<>();
+                com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(variantStack, lines);
+                helper.assertTrue(
+                        lines.size() == 1 && expectedTooltip != null && expectedTooltip.equals(lines.get(0).getString()),
+                        "Expected tooltip '" + expectedTooltip + "' on " + variantStack.getItem()
+                );
+            }
+        }
+        int expectedSalts = (6 + 17) * com.garube.extractiveindustries.materials.SaltAnion.values().length;
+        helper.assertTrue(
+                saltCount == expectedSalts,
+                "Expected " + expectedSalts + " salts in MaterialRegistry, found " + saltCount
+        );
+        var calciumOxide = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("calcium_oxide");
+        helper.assertTrue(
+                Boolean.TRUE.equals(calciumOxide.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
+                "Expected calcium_oxide to be registered as an EiSalts material"
+        );
+
+        for (String metalId : java.util.List.of(
+                "aluminum", "arsenic", "chromium", "cobalt", "copper", "gold", "iron",
+                "lanthanum", "lead", "neodynium", "nickel", "silver", "tin", "titanium",
+                "tungsten", "uranium", "zinc"
+        )) {
+            var metal = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(metalId);
+            helper.assertFalse(
+                    Boolean.TRUE.equals(metal.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
+                    metalId + " must not have IS_SALT"
+            );
+            var metalDust = metal.getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance();
+            var metalTiny = metal.getPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST).asItem().getDefaultInstance();
+            helper.assertFalse(
+                    metalDust.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY)
+                            || metalTiny.is(com.garube.extractiveindustries.registry.ModTags.Items.SALT_ONLY),
+                    metalId + " metal dust must not have salt_only tag"
+            );
+            helper.assertTrue(
+                    metal.getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK).asItem() != net.minecraft.world.item.Items.AIR
+                            && metal.getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem() != net.minecraft.world.item.Items.AIR
+                            && metal.getPart(com.garube.extractiveindustries.materials.part.EiParts.NUGGET).asItem() != net.minecraft.world.item.Items.AIR,
+                    metalId + " missing block, ingot, or nugget part"
+            );
+            for (var anion : com.garube.extractiveindustries.materials.SaltAnion.values()) {
+                var salt = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(metalId + "_" + anion.id());
+                helper.assertTrue(
+                        Boolean.TRUE.equals(salt.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
+                        salt.name + " must have IS_SALT"
+                );
+            }
+        }
+        helper.assertTrue(
+                com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("copper")
+                        .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem() == net.minecraft.world.item.Items.COPPER_INGOT
+                        && com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("gold")
+                        .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem() == net.minecraft.world.item.Items.GOLD_INGOT
+                        && com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                        .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem() == net.minecraft.world.item.Items.IRON_INGOT,
+                "Vanilla metals must use external vanilla ingot references"
+        );
+
+        var allAnionBuilders = com.garube.extractiveindustries.materials.SaltBuilder.forCation("Test")
+                .allAnions()
+                .toMaterialBuilders();
+        helper.assertTrue(
+                allAnionBuilders.size() == com.garube.extractiveindustries.materials.SaltAnion.values().length
+                        && allAnionBuilders.size() >= 13,
+                "Expected SaltBuilder.allAnions() count (" + allAnionBuilders.size() + ") to match SaltAnion.values() ("
+                        + com.garube.extractiveindustries.materials.SaltAnion.values().length + ")"
+        );
+        java.util.Set<String> generatedIds = allAnionBuilders.stream()
+                .map(com.garube.extractiveindustries.materials.MaterialBuilder::getMaterialName)
+                .collect(java.util.stream.Collectors.toSet());
+        for (var anion : com.garube.extractiveindustries.materials.SaltAnion.values()) {
+            helper.assertTrue(generatedIds.contains("test_" + anion.id()), "Missing SaltBuilder output for test_" + anion.id());
+        }
+
+        // Verify EiMaterials-style MaterialBuilder fluent salt generation
+        var parentMetal = new com.garube.extractiveindustries.materials.MaterialBuilder("Test Metal", "test_metal")
+                .salts(s -> s.chloride().sulfate(0xABCDEF))
+                .salt(com.garube.extractiveindustries.materials.SaltAnion.NITRATE)
+                .gradient(0x112233, 0x445566);
+
+        helper.assertTrue(
+                !Boolean.TRUE.equals(parentMetal.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
+                "Parent MaterialBuilder must remain non-salt"
+        );
+        var metalSalts = parentMetal.toSaltMaterialBuilders();
+        helper.assertTrue(metalSalts.size() == 3, "Expected 3 salt builders from parentMetal, found " + metalSalts.size());
+
+        var saltById = metalSalts.stream().collect(java.util.stream.Collectors.toMap(
+                com.garube.extractiveindustries.materials.MaterialBuilder::getMaterialName,
+                java.util.function.Function.identity()
+        ));
+        var chloride = saltById.get("test_metal_chloride");
+        var sulfate = saltById.get("test_metal_sulfate");
+        var nitrate = saltById.get("test_metal_nitrate");
+        helper.assertTrue(chloride != null && sulfate != null && nitrate != null, "Missing expected generated salt IDs from MaterialBuilder");
+
+        helper.assertTrue("Test Metal Chloride".equals(chloride.getEnglishName()), "Unexpected English name for chloride");
+        helper.assertTrue(
+                Boolean.TRUE.equals(chloride.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
+                "Generated salt builder must have IS_SALT = true"
+        );
+        int[] chlorideGrad = chloride.get(com.garube.extractiveindustries.materials.property.MaterialProperty.GRADIENT_COLORS);
+        helper.assertTrue(
+                chlorideGrad != null && chlorideGrad.length == 2 && chlorideGrad[0] == 0x112233 && chlorideGrad[1] == 0x445566,
+                "Expected chloride to inherit parent gradient colors"
+        );
+        helper.assertTrue(
+                sulfate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.GRADIENT_COLORS) == null
+                        && Integer.valueOf(0xABCDEF).equals(sulfate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.MEAN_RGB)),
+                "Expected sulfate per-anion color override to clear inherited gradient and use 0xABCDEF"
+        );
+        var nitrateTags = nitrate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.RESOURCE_TAGS);
+        helper.assertTrue(
+                nitrateTags != null && nitrateTags.contains("test_metal") && nitrateTags.contains("nitrate"),
+                "Expected nitrate RESOURCE_TAGS to include cation and anion"
+        );
+        helper.assertTrue(
+                chloride.hasPart(com.garube.extractiveindustries.materials.part.EiParts.DUST)
+                        && chloride.hasPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST)
+                        && chloride.hasPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK),
+                "Expected generated salt to include dust, tiny_dust, and block parts"
+        );
+
+        var allSaltMetal = new com.garube.extractiveindustries.materials.MaterialBuilder("All Salt Metal", "all_salt_metal")
+                .color(0x778899)
+                .allSalts()
+                .saltName(com.garube.extractiveindustries.materials.SaltAnion.SULFATE, "Blue Vitriol")
+                .salt(com.garube.extractiveindustries.materials.SaltAnion.ACETATE, opts -> opts.name("Verdigris", "verdigris").chemicalFormula("Cu(CH3COO)2"));
+        var allMetalSalts = allSaltMetal.toSaltMaterialBuilders();
+        helper.assertTrue(
+                allMetalSalts.size() == com.garube.extractiveindustries.materials.SaltAnion.values().length,
+                "Expected MaterialBuilder.allSalts() to generate all SaltAnion forms"
+        );
+        var allSaltById = allMetalSalts.stream().collect(java.util.stream.Collectors.toMap(
+                com.garube.extractiveindustries.materials.MaterialBuilder::getMaterialName,
+                java.util.function.Function.identity()
+        ));
+        var customSulfate = allSaltById.get("all_salt_metal_sulfate");
+        var customAcetate = allSaltById.get("verdigris");
+        var defaultChloride = allSaltById.get("all_salt_metal_chloride");
+        helper.assertTrue(
+                customSulfate != null
+                        && "Blue Vitriol".equals(customSulfate.getEnglishName())
+                        && "All Salt Metal Sulfate".equals(customSulfate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA)),
+                "Expected custom salt name with preserved registry id and default chemical formula tooltip"
+        );
+        helper.assertTrue(
+                customAcetate != null
+                        && "Verdigris".equals(customAcetate.getEnglishName())
+                        && "Cu(CH3COO)2".equals(customAcetate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA))
+                        && customAcetate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.RESOURCE_TAGS).contains("all_salt_metal")
+                        && customAcetate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.RESOURCE_TAGS).contains("acetate"),
+                "Expected custom salt name + id with cation/anion resource tags and custom formula"
+        );
+        helper.assertTrue(
+                defaultChloride != null && "All Salt Metal Chloride".equals(defaultChloride.getEnglishName()),
+                "Expected non-overridden salts to keep generated cation + anion English name"
+        );
+
+        var customSaltBuilderList = com.garube.extractiveindustries.materials.SaltBuilder.forCation("Sample")
+                .allAnions()
+                .oxide(opts -> opts.name("Quicklime"))
+                .saltName(com.garube.extractiveindustries.materials.SaltAnion.HYDROXIDE, "Slaked Lime", "slaked_lime")
+                .toMaterialBuilders();
+        var customSaltMap = customSaltBuilderList.stream().collect(java.util.stream.Collectors.toMap(
+                com.garube.extractiveindustries.materials.MaterialBuilder::getMaterialName,
+                java.util.function.Function.identity()
+        ));
+        helper.assertTrue(
+                customSaltMap.containsKey("sample_oxide")
+                        && "Quicklime".equals(customSaltMap.get("sample_oxide").getEnglishName())
+                        && "Sample Oxide".equals(customSaltMap.get("sample_oxide").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA))
+                        && customSaltMap.containsKey("slaked_lime")
+                        && "Slaked Lime".equals(customSaltMap.get("slaked_lime").getEnglishName())
+                        && "Sample Hydroxide".equals(customSaltMap.get("slaked_lime").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA)),
+                "Expected SaltBuilder custom salt name options to apply per-anion"
+        );
         helper.succeed();
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 120)
+    public static void explosiveBlocksPropertiesAndDetonationBehavior(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        var nitro = ModBlocks.NITROGLYCERIN.get();
+        var nuke = ModBlocks.NUCLEAR_WEAPON.get();
+        var thermo = ModBlocks.THERMONUCLEAR_WEAPON.get();
+        var dynamite = ModBlocks.DYNAMITE.get();
+        var miningNuke = ModBlocks.MINING_NUKE.get();
+        var stunt = ModBlocks.STUNT_EXPLOSIVE.get();
+
+        helper.assertTrue(nitro.getExplosiveType().radius() == 8.0F && !nitro.getExplosiveType().isInstant()
+                        && nitro.getExplosiveType().damagesBlocks() && nitro.getExplosiveType().dropsBlocks()
+                        && !nitro.getExplosiveType().piercesStone() && !nitro.getExplosiveType().setsFire()
+                        && nitro.getExplosiveType().damagesEntities(),
+                "Nitroglycerin must be 2x TNT (8.0F), fused, and drop blocks");
+        helper.assertTrue(nuke.getExplosiveType().radius() == 20.0F && !nuke.getExplosiveType().isInstant()
+                        && nuke.getExplosiveType().damagesBlocks() && nuke.getExplosiveType().dropsBlocks()
+                        && nuke.getExplosiveType().piercesStone() && nuke.getExplosiveType().setsFire()
+                        && nuke.getExplosiveType().damagesEntities(),
+                "Nuclear Weapon must be 5x TNT (20.0F), fused, stone-piercing, fire-spreading, and drop blocks");
+        helper.assertTrue(thermo.getExplosiveType().radius() == 60.0F && !thermo.getExplosiveType().isInstant()
+                        && thermo.getExplosiveType().damagesBlocks() && thermo.getExplosiveType().dropsBlocks()
+                        && thermo.getExplosiveType().piercesStone() && thermo.getExplosiveType().setsFire()
+                        && thermo.getExplosiveType().damagesEntities(),
+                "Thermonuclear Weapon must be 15x TNT (60.0F), fused, stone-piercing, fire-spreading, and drop blocks");
+        helper.assertTrue(dynamite.getExplosiveType().radius() == 8.0F && dynamite.getExplosiveType().isInstant()
+                        && dynamite.getExplosiveType().damagesBlocks() && !dynamite.getExplosiveType().dropsBlocks()
+                        && dynamite.getExplosiveType().piercesStone() && !dynamite.getExplosiveType().setsFire()
+                        && dynamite.getExplosiveType().damagesEntities(),
+                "Dynamite must be 2x TNT (8.0F), instant, stone-piercing, and drop no blocks");
+        helper.assertTrue(miningNuke.getExplosiveType().radius() == 20.0F && miningNuke.getExplosiveType().isInstant()
+                        && miningNuke.getExplosiveType().damagesBlocks() && !miningNuke.getExplosiveType().dropsBlocks()
+                        && miningNuke.getExplosiveType().piercesStone() && !miningNuke.getExplosiveType().setsFire()
+                        && miningNuke.getExplosiveType().damagesEntities(),
+                "Mining Nuke must be 5x TNT (20.0F), instant, stone-piercing, and drop no blocks");
+        helper.assertTrue(stunt.getExplosiveType().radius() == 20.0F && stunt.getExplosiveType().isInstant()
+                        && !stunt.getExplosiveType().damagesBlocks() && !stunt.getExplosiveType().dropsBlocks()
+                        && !stunt.getExplosiveType().damagesEntities(),
+                "Stunt Explosive must be 5x TNT (20.0F), instant, and deal no block or entity damage");
+
+        for (var explosiveHolder : ModBlocks.EXPLOSIVES) {
+            var block = explosiveHolder.get();
+            helper.assertTrue(
+                    block.getFlammability(block.defaultBlockState(), level, BlockPos.ZERO, net.minecraft.core.Direction.UP) == 100
+                            && block.getFireSpreadSpeed(block.defaultBlockState(), level, BlockPos.ZERO, net.minecraft.core.Direction.UP) == 15,
+                    block.getExplosiveType().id() + " must be flammable like TNT"
+            );
+            helper.assertTrue(
+                    ModItems.ITEMS.getEntries().stream().anyMatch(h -> h.get() == block.asItem()),
+                    block.getExplosiveType().id() + " missing item registration"
+            );
+            var minecartItem = ModItems.explosiveMinecart(block.getExplosiveType()).get();
+            helper.assertTrue(
+                    minecartItem.getExplosiveType() == block.getExplosiveType(),
+                    block.getExplosiveType().id() + " minecart item mismatch"
+            );
+        }
+
+        // Verify priming spawns PrimedExplosiveEntity for Nuclear Weapon and Thermonuclear Weapon without blowing up neighboring tests
+        for (var fusedExplosive : java.util.List.of(nuke, thermo)) {
+            BlockPos pos = new BlockPos(2, 2, 2);
+            BlockPos powerPos = new BlockPos(2, 3, 2);
+            helper.setBlock(pos, fusedExplosive);
+            helper.setBlock(powerPos, Blocks.REDSTONE_BLOCK);
+            var primedList = level.getEntitiesOfClass(
+                    com.garube.extractiveindustries.entity.PrimedExplosiveEntity.class,
+                    helper.getBounds(),
+                    e -> e.getBlockState().is(fusedExplosive)
+            );
+            helper.assertTrue(primedList.size() == 1, "Expected 1 PrimedExplosiveEntity for " + fusedExplosive.getExplosiveType().id());
+            helper.assertTrue(primedList.get(0).getFuse() == com.garube.extractiveindustries.block.ExplosiveBlock.DEFAULT_FUSE_TICKS,
+                    "Expected default TNT fuse for " + fusedExplosive.getExplosiveType().id());
+            primedList.forEach(net.minecraft.world.entity.Entity::discard);
+            helper.setBlock(powerPos, Blocks.AIR);
+        }
+
+        // Encase interior chamber in bedrock so no blast rays escape and fire cannot light a Nether Portal
+        for (int x = 1; x <= 11; x++) {
+            for (int y = 1; y <= 7; y++) {
+                for (int z = 1; z <= 11; z++) {
+                    boolean shell = x == 1 || x == 11 || y == 1 || y == 7 || z == 1 || z == 11;
+                    helper.setBlock(new BlockPos(x, y, z), shell ? Blocks.BEDROCK : Blocks.AIR);
+                }
+            }
+        }
+
+        // Fill inner 5x3x5 with solid STONE and verify Dynamite and Mining Nuke cut right through stone with no drops
+        for (var instantExplosive : java.util.List.of(dynamite, miningNuke)) {
+            for (int x = 4; x <= 8; x++) {
+                for (int y = 3; y <= 5; y++) {
+                    for (int z = 4; z <= 8; z++) {
+                        helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
+                    }
+                }
+            }
+            helper.setBlock(new BlockPos(6, 4, 6), instantExplosive);
+            helper.setBlock(new BlockPos(6, 5, 6), Blocks.REDSTONE_BLOCK);
+
+            helper.assertTrue(helper.getBlockState(new BlockPos(6, 4, 6)).isAir(),
+                    instantExplosive.getExplosiveType().id() + " must detonate instantly on redstone");
+            helper.assertTrue(helper.getBlockState(new BlockPos(6, 3, 6)).isAir()
+                            && helper.getBlockState(new BlockPos(4, 4, 6)).isAir()
+                            && helper.getBlockState(new BlockPos(8, 4, 6)).isAir(),
+                    instantExplosive.getExplosiveType().id() + " must cut cleanly through multiple blocks of solid stone");
+            var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds());
+            helper.assertTrue(drops.isEmpty(),
+                    instantExplosive.getExplosiveType().id() + " must drop no blocks, found " + drops.size());
+        }
+
+        // Test Stunt Explosive: no block damage, no entity damage, keeps knockback
+        helper.setBlock(new BlockPos(5, 3, 6), Blocks.STONE);
+        helper.setBlock(new BlockPos(7, 3, 6), Blocks.DIRT);
+        net.minecraft.world.entity.animal.Pig stuntPig =
+                helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, 6.5F, 2.0F, 8.5F);
+        float pigInitialHealth = stuntPig.getHealth();
+
+        helper.setBlock(new BlockPos(6, 3, 6), stunt);
+        helper.setBlock(new BlockPos(6, 4, 6), Blocks.REDSTONE_BLOCK);
+
+        helper.assertTrue(helper.getBlockState(new BlockPos(6, 3, 6)).isAir(),
+                "Stunt Explosive must detonate instantly on redstone");
+        helper.assertTrue(helper.getBlockState(new BlockPos(5, 3, 6)).is(Blocks.STONE)
+                        && helper.getBlockState(new BlockPos(7, 3, 6)).is(Blocks.DIRT)
+                        && helper.getBlockState(new BlockPos(6, 4, 6)).is(Blocks.REDSTONE_BLOCK),
+                "Stunt Explosive must not damage stone, dirt, or redstone blocks");
+        helper.assertTrue(stuntPig.getHealth() == pigInitialHealth,
+                "Stunt Explosive must not damage entities");
+        helper.assertTrue(stuntPig.getDeltaMovement().lengthSqr() > 0.05,
+                "Stunt Explosive must keep knockback on entities, got " + stuntPig.getDeltaMovement());
+        helper.setBlock(new BlockPos(6, 4, 6), Blocks.AIR);
+        stuntPig.discard();
+
+        // Test Nuclear Weapon stone piercing + fire spread inside obsidian chamber (after clearing chamber interior)
+        for (int x = 2; x <= 10; x++) {
+            for (int y = 2; y <= 6; y++) {
+                for (int z = 2; z <= 10; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                }
+            }
+        }
+        helper.setBlock(new BlockPos(4, 2, 6), Blocks.STONE);
+        helper.setBlock(new BlockPos(5, 2, 6), Blocks.STONE);
+        com.garube.extractiveindustries.block.ExplosiveBlock.detonate(
+                level, null, null,
+                helper.absolutePos(new BlockPos(6, 2, 6)).getX() + 0.5,
+                helper.absolutePos(new BlockPos(6, 2, 6)).getY() + 0.5,
+                helper.absolutePos(new BlockPos(6, 2, 6)).getZ() + 0.5,
+                nuke.getExplosiveType().radius(),
+                nuke.getExplosiveType()
+        );
+        var destroyed4 = helper.getBlockState(new BlockPos(4, 2, 6));
+        var destroyed5 = helper.getBlockState(new BlockPos(5, 2, 6));
+        helper.assertTrue(
+                (destroyed4.isAir() || destroyed4.is(net.minecraft.tags.BlockTags.FIRE))
+                        && (destroyed5.isAir() || destroyed5.is(net.minecraft.tags.BlockTags.FIRE)),
+                "Nuclear Weapon must cut through stone (found " + destroyed4 + ", " + destroyed5 + ")"
+        );
+        int fireCount = 0;
+        for (int x = 2; x <= 10; x++) {
+            for (int z = 2; z <= 10; z++) {
+                if (helper.getBlockState(new BlockPos(x, 2, z)).is(net.minecraft.tags.BlockTags.FIRE)) {
+                    fireCount++;
+                }
+            }
+        }
+        helper.assertTrue(fireCount > 0, "Nuclear Weapon must spread fire outwards on detonation");
+        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds())
+                .forEach(net.minecraft.world.entity.Entity::discard);
+
+        // Clear fires before Nitroglycerin test
+        for (int x = 2; x <= 10; x++) {
+            for (int z = 2; z <= 10; z++) {
+                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
+            }
+        }
+
+        // Test all 6 minecart variants (display state, drop/pick item, NBT round-trip, activator rail behavior)
+        BlockPos railPos = new BlockPos(3, 2, 3);
+        helper.setBlock(railPos, Blocks.ACTIVATOR_RAIL);
+        for (var type : com.garube.extractiveindustries.block.ExplosiveBlock.ExplosiveType.values()) {
+            var cart = new com.garube.extractiveindustries.entity.ExplosiveMinecartEntity(
+                    level,
+                    helper.absolutePos(railPos).getX() + 0.5,
+                    helper.absolutePos(railPos).getY() + 0.0625,
+                    helper.absolutePos(railPos).getZ() + 0.5,
+                    type
+            );
+            helper.assertTrue(cart.getDefaultDisplayBlockState().is(ModBlocks.explosiveBlock(type).get()),
+                    "Minecart display block mismatch for " + type.id());
+            helper.assertTrue(cart.getPickResult().is(ModItems.explosiveMinecart(type).get()),
+                    "Minecart pick/drop item mismatch for " + type.id());
+            net.minecraft.nbt.CompoundTag tag = new net.minecraft.nbt.CompoundTag();
+            cart.saveWithoutId(tag);
+            var reloaded = new com.garube.extractiveindustries.entity.ExplosiveMinecartEntity(
+                    com.garube.extractiveindustries.registry.ModEntities.EXPLOSIVE_MINECART.get(), level);
+            reloaded.load(tag);
+            helper.assertTrue(reloaded.getExplosiveType() == type,
+                    "Minecart NBT round-trip mismatch for " + type.id());
+        }
+
+        // Test instant minecart activation (Stunt Explosive Minecart keeps stone intact and removes cart)
+        helper.setBlock(new BlockPos(4, 2, 3), Blocks.STONE);
+        var stuntCart = new com.garube.extractiveindustries.entity.ExplosiveMinecartEntity(
+                level,
+                helper.absolutePos(railPos).getX() + 0.5,
+                helper.absolutePos(railPos).getY() + 0.0625,
+                helper.absolutePos(railPos).getZ() + 0.5,
+                com.garube.extractiveindustries.block.ExplosiveBlock.ExplosiveType.STUNT_EXPLOSIVE
+        );
+        level.addFreshEntity(stuntCart);
+        stuntCart.activateMinecart(railPos.getX(), railPos.getY(), railPos.getZ(), true);
+        helper.assertTrue(stuntCart.isRemoved(), "Instant Stunt Explosive minecart must detonate and discard on powered activator rail");
+        helper.assertTrue(helper.getBlockState(new BlockPos(4, 2, 3)).is(Blocks.STONE),
+                "Stunt Explosive minecart must not break stone");
+        helper.setBlock(railPos, Blocks.AIR);
+        helper.setBlock(new BlockPos(4, 2, 3), Blocks.AIR);
+
+        // Test fused block-dropping detonation with Nitroglycerin inside the same obsidian chamber
+        for (int x = 5; x <= 7; x++) {
+            for (int y = 3; y <= 5; y++) {
+                for (int z = 5; z <= 7; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.DIRT);
+                }
+            }
+        }
+        helper.setBlock(new BlockPos(6, 4, 6), nitro);
+        helper.setBlock(new BlockPos(6, 5, 6), Blocks.REDSTONE_BLOCK);
+        helper.assertEntityPresent(com.garube.extractiveindustries.registry.ModEntities.PRIMED_EXPLOSIVE.get());
+
+        helper.runAfterDelay(85, () -> {
+            helper.assertEntityNotPresent(com.garube.extractiveindustries.registry.ModEntities.PRIMED_EXPLOSIVE.get());
+            helper.assertTrue(helper.getBlockState(new BlockPos(6, 3, 6)).isAir(),
+                    "Nitroglycerin must destroy surrounding dirt after fuse expires");
+            var drops = level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds());
+            helper.assertTrue(!drops.isEmpty(), "Nitroglycerin must drop destroyed blocks normally");
+            helper.succeed();
+        });
     }
 
     private static int extractRarityChance(net.minecraft.world.level.levelgen.placement.PlacedFeature placedFeature) {

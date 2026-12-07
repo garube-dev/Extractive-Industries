@@ -1,12 +1,30 @@
 {
   "values": [
-    "extractiveindustries:calcium_chloride_block",
-    "extractiveindustries:sodium_chloride_block",
-    "extractiveindustries:potassium_chloride_block",
-    "extractiveindustries:lithium_chloride_block",
     "extractiveindustries:salt_sand",
     "extractiveindustries:lithium_salt_sand",
     "extractiveindustries:halite",
-    "extractiveindustries:sylvite"
+    "extractiveindustries:aluminum_chloride_block",
+    "extractiveindustries:arsenic_chloride_block",
+    "extractiveindustries:chromium_chloride_block",
+    "extractiveindustries:cobalt_chloride_block",
+    "extractiveindustries:copper_chloride_block",
+    "extractiveindustries:gold_chloride_block",
+    "extractiveindustries:iron_chloride_block",
+    "extractiveindustries:lanthanum_chloride_block",
+    "extractiveindustries:lead_chloride_block",
+    "extractiveindustries:neodynium_chloride_block",
+    "extractiveindustries:nickel_chloride_block",
+    "extractiveindustries:silver_chloride_block",
+    "extractiveindustries:tin_chloride_block",
+    "extractiveindustries:titanium_chloride_block",
+    "extractiveindustries:tungsten_chloride_block",
+    "extractiveindustries:uranium_chloride_block",
+    "extractiveindustries:zinc_chloride_block",
+    "extractiveindustries:sodium_chloride_block",
+    "extractiveindustries:potassium_chloride_block",
+    "extractiveindustries:calcium_chloride_block",
+    "extractiveindustries:lithium_chloride_block",
+    "extractiveindustries:magnesium_chloride_block",
+    "extractiveindustries:ammonium_chloride_block"
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "tag": "c:dusts/magnesium_sulfide"
+    },
+    "y": {
+      "item": "extractiveindustries:magnesium_sulfide_dust"
+    }
+  },
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:magnesium_sulfide_block"
+  }
+}

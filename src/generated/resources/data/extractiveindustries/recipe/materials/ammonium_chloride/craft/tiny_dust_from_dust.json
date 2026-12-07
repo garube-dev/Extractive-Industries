@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:ammonium_chloride_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:ammonium_chloride_tiny_dust"
+  }
+}

@@ -1,9 +1,28 @@
 {
   "values": [
     "extractiveindustries:pulverized_apatite",
-    "extractiveindustries:calcium_phosphate_dust",
+    "extractiveindustries:aluminum_phosphate_dust",
+    "extractiveindustries:arsenic_phosphate_dust",
+    "extractiveindustries:chromium_phosphate_dust",
+    "extractiveindustries:cobalt_phosphate_dust",
+    "extractiveindustries:copper_phosphate_dust",
+    "extractiveindustries:gold_phosphate_dust",
+    "extractiveindustries:iron_phosphate_dust",
+    "extractiveindustries:lanthanum_phosphate_dust",
+    "extractiveindustries:lead_phosphate_dust",
+    "extractiveindustries:neodynium_phosphate_dust",
+    "extractiveindustries:nickel_phosphate_dust",
+    "extractiveindustries:silver_phosphate_dust",
+    "extractiveindustries:tin_phosphate_dust",
+    "extractiveindustries:titanium_phosphate_dust",
+    "extractiveindustries:tungsten_phosphate_dust",
+    "extractiveindustries:uranium_phosphate_dust",
+    "extractiveindustries:zinc_phosphate_dust",
     "extractiveindustries:sodium_phosphate_dust",
     "extractiveindustries:potassium_phosphate_dust",
-    "extractiveindustries:lithium_phosphate_dust"
+    "extractiveindustries:calcium_phosphate_dust",
+    "extractiveindustries:lithium_phosphate_dust",
+    "extractiveindustries:magnesium_phosphate_dust",
+    "extractiveindustries:ammonium_phosphate_dust"
   ]
 }

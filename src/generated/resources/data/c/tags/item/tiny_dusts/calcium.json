@@ -1,12 +1,18 @@
 {
   "values": [
+    "extractiveindustries:calcium_chloride_tiny_dust",
+    "extractiveindustries:calcium_fluoride_tiny_dust",
     "extractiveindustries:calcium_carbonate_tiny_dust",
-    "extractiveindustries:calcium_oxide_tiny_dust",
-    "extractiveindustries:calcium_hydroxide_tiny_dust",
     "extractiveindustries:calcium_sulfate_tiny_dust",
     "extractiveindustries:calcium_phosphate_tiny_dust",
     "extractiveindustries:calcium_nitrate_tiny_dust",
-    "extractiveindustries:calcium_fluoride_tiny_dust",
-    "extractiveindustries:calcium_chloride_tiny_dust"
+    "extractiveindustries:calcium_hydroxide_tiny_dust",
+    "extractiveindustries:calcium_oxide_tiny_dust",
+    "extractiveindustries:calcium_sulfide_tiny_dust",
+    "extractiveindustries:calcium_borate_tiny_dust",
+    "extractiveindustries:calcium_acetate_tiny_dust",
+    "extractiveindustries:calcium_tungstate_tiny_dust",
+    "extractiveindustries:calcium_cyanide_tiny_dust",
+    "extractiveindustries:calcium_arsenate_tiny_dust"
   ]
 }

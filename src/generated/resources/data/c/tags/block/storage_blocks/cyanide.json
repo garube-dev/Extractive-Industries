@@ -1,0 +1,27 @@
+{
+  "values": [
+    "extractiveindustries:aluminum_cyanide_block",
+    "extractiveindustries:arsenic_cyanide_block",
+    "extractiveindustries:chromium_cyanide_block",
+    "extractiveindustries:cobalt_cyanide_block",
+    "extractiveindustries:copper_cyanide_block",
+    "extractiveindustries:gold_cyanide_block",
+    "extractiveindustries:iron_cyanide_block",
+    "extractiveindustries:lanthanum_cyanide_block",
+    "extractiveindustries:lead_cyanide_block",
+    "extractiveindustries:neodynium_cyanide_block",
+    "extractiveindustries:nickel_cyanide_block",
+    "extractiveindustries:silver_cyanide_block",
+    "extractiveindustries:tin_cyanide_block",
+    "extractiveindustries:titanium_cyanide_block",
+    "extractiveindustries:tungsten_cyanide_block",
+    "extractiveindustries:uranium_cyanide_block",
+    "extractiveindustries:zinc_cyanide_block",
+    "extractiveindustries:sodium_cyanide_block",
+    "extractiveindustries:potassium_cyanide_block",
+    "extractiveindustries:calcium_cyanide_block",
+    "extractiveindustries:lithium_cyanide_block",
+    "extractiveindustries:magnesium_cyanide_block",
+    "extractiveindustries:ammonium_cyanide_block"
+  ]
+}

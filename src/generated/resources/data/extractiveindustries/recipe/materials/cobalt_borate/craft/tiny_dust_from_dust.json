@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:cobalt_borate_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:cobalt_borate_tiny_dust"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "tag": "c:dusts/gold_fluoride"
+    },
+    "y": {
+      "item": "extractiveindustries:gold_fluoride_dust"
+    }
+  },
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:gold_fluoride_block"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:nickel_arsenate_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:nickel_arsenate_tiny_dust"
+  }
+}

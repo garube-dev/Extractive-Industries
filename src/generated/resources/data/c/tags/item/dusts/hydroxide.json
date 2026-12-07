@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_hydroxide_dust",
+    "extractiveindustries:aluminum_hydroxide_dust",
+    "extractiveindustries:arsenic_hydroxide_dust",
+    "extractiveindustries:chromium_hydroxide_dust",
+    "extractiveindustries:cobalt_hydroxide_dust",
+    "extractiveindustries:copper_hydroxide_dust",
+    "extractiveindustries:gold_hydroxide_dust",
+    "extractiveindustries:iron_hydroxide_dust",
+    "extractiveindustries:lanthanum_hydroxide_dust",
+    "extractiveindustries:lead_hydroxide_dust",
+    "extractiveindustries:neodynium_hydroxide_dust",
+    "extractiveindustries:nickel_hydroxide_dust",
+    "extractiveindustries:silver_hydroxide_dust",
+    "extractiveindustries:tin_hydroxide_dust",
+    "extractiveindustries:titanium_hydroxide_dust",
+    "extractiveindustries:tungsten_hydroxide_dust",
+    "extractiveindustries:uranium_hydroxide_dust",
+    "extractiveindustries:zinc_hydroxide_dust",
     "extractiveindustries:sodium_hydroxide_dust",
     "extractiveindustries:potassium_hydroxide_dust",
-    "extractiveindustries:lithium_hydroxide_dust"
+    "extractiveindustries:calcium_hydroxide_dust",
+    "extractiveindustries:lithium_hydroxide_dust",
+    "extractiveindustries:magnesium_hydroxide_dust",
+    "extractiveindustries:ammonium_hydroxide_dust"
   ]
 }

@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_acanthite",
-    "extractiveindustries:silver_dust"
+    "extractiveindustries:silver_dust",
+    "extractiveindustries:silver_chloride_dust",
+    "extractiveindustries:silver_fluoride_dust",
+    "extractiveindustries:silver_carbonate_dust",
+    "extractiveindustries:silver_sulfate_dust",
+    "extractiveindustries:silver_phosphate_dust",
+    "extractiveindustries:silver_nitrate_dust",
+    "extractiveindustries:silver_hydroxide_dust",
+    "extractiveindustries:silver_oxide_dust",
+    "extractiveindustries:silver_sulfide_dust",
+    "extractiveindustries:silver_borate_dust",
+    "extractiveindustries:silver_acetate_dust",
+    "extractiveindustries:silver_tungstate_dust",
+    "extractiveindustries:silver_cyanide_dust",
+    "extractiveindustries:silver_arsenate_dust"
   ]
 }

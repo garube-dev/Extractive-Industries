@@ -4,6 +4,7 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.fluid.CustomFluidType;
 import com.garube.extractiveindustries.fluid.FiniteLavaFlowingFluid;
 import com.garube.extractiveindustries.fluid.GasFlowingFluid;
+import com.garube.extractiveindustries.fluid.NonReplenishingWaterFluid;
 import java.util.List;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
@@ -44,6 +45,11 @@ public final class ModFluids {
             registerLiquidSource("caustic_brine", ModFluids::causticBrineProperties);
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_CAUSTIC_BRINE =
             registerLiquidFlowing("flowing_caustic_brine", ModFluids::causticBrineProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> SOLUTION =
+            FLUIDS.register("solution", () -> new NonReplenishingWaterFluid.Source(solutionProperties()));
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_SOLUTION =
+            FLUIDS.register("flowing_solution", () -> new NonReplenishingWaterFluid.Flowing(solutionProperties()));
 
     public static final DeferredHolder<Fluid, FlowingFluid> ETHANOL =
             registerLiquidSource("ethanol", ModFluids::ethanolProperties);
@@ -248,6 +254,11 @@ public final class ModFluids {
     private static BaseFlowingFluid.Properties causticBrineProperties() {
         return fluidProperties(ModFluidTypes.CAUSTIC_BRINE, CAUSTIC_BRINE, FLOWING_CAUSTIC_BRINE,
                 ModBlocks.CAUSTIC_BRINE_BLOCK, ModItems.BRINE_BUCKET, 2, 2, 20, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties solutionProperties() {
+        return fluidProperties(ModFluidTypes.SOLUTION, SOLUTION, FLOWING_SOLUTION,
+                ModBlocks.SOLUTION_BLOCK, ModItems.SOLUTION_BUCKET, 4, 1, 5, 100.0F);
     }
 
     private static BaseFlowingFluid.Properties naturalGasProperties() {

@@ -1,13 +1,18 @@
 {
   "values": [
+    "extractiveindustries:potassium_chloride_block",
+    "extractiveindustries:potassium_fluoride_block",
     "extractiveindustries:potassium_carbonate_block",
-    "extractiveindustries:potassium_hydroxide_block",
     "extractiveindustries:potassium_sulfate_block",
     "extractiveindustries:potassium_phosphate_block",
     "extractiveindustries:potassium_nitrate_block",
-    "extractiveindustries:potassium_fluoride_block",
-    "extractiveindustries:potassium_chloride_block",
-    "extractiveindustries:potash",
-    "extractiveindustries:sylvite"
+    "extractiveindustries:potassium_hydroxide_block",
+    "extractiveindustries:potassium_oxide_block",
+    "extractiveindustries:potassium_sulfide_block",
+    "extractiveindustries:potassium_borate_block",
+    "extractiveindustries:potassium_acetate_block",
+    "extractiveindustries:potassium_tungstate_block",
+    "extractiveindustries:potassium_cyanide_block",
+    "extractiveindustries:potassium_arsenate_block"
   ]
 }

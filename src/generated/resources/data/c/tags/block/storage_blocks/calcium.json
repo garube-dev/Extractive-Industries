@@ -1,14 +1,20 @@
 {
   "values": [
+    "extractiveindustries:limestone",
+    "extractiveindustries:gypsum",
+    "extractiveindustries:calcium_chloride_block",
+    "extractiveindustries:calcium_fluoride_block",
     "extractiveindustries:calcium_carbonate_block",
-    "extractiveindustries:calcium_oxide_block",
-    "extractiveindustries:calcium_hydroxide_block",
     "extractiveindustries:calcium_sulfate_block",
     "extractiveindustries:calcium_phosphate_block",
     "extractiveindustries:calcium_nitrate_block",
-    "extractiveindustries:calcium_fluoride_block",
-    "extractiveindustries:calcium_chloride_block",
-    "extractiveindustries:limestone",
-    "extractiveindustries:gypsum"
+    "extractiveindustries:calcium_hydroxide_block",
+    "extractiveindustries:calcium_oxide_block",
+    "extractiveindustries:calcium_sulfide_block",
+    "extractiveindustries:calcium_borate_block",
+    "extractiveindustries:calcium_acetate_block",
+    "extractiveindustries:calcium_tungstate_block",
+    "extractiveindustries:calcium_cyanide_block",
+    "extractiveindustries:calcium_arsenate_block"
   ]
 }

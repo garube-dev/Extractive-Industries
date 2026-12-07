@@ -1,5 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_oxide_dust"
+    "extractiveindustries:aluminum_oxide_dust",
+    "extractiveindustries:arsenic_oxide_dust",
+    "extractiveindustries:chromium_oxide_dust",
+    "extractiveindustries:cobalt_oxide_dust",
+    "extractiveindustries:copper_oxide_dust",
+    "extractiveindustries:gold_oxide_dust",
+    "extractiveindustries:iron_oxide_dust",
+    "extractiveindustries:lanthanum_oxide_dust",
+    "extractiveindustries:lead_oxide_dust",
+    "extractiveindustries:neodynium_oxide_dust",
+    "extractiveindustries:nickel_oxide_dust",
+    "extractiveindustries:silver_oxide_dust",
+    "extractiveindustries:tin_oxide_dust",
+    "extractiveindustries:titanium_oxide_dust",
+    "extractiveindustries:tungsten_oxide_dust",
+    "extractiveindustries:uranium_oxide_dust",
+    "extractiveindustries:zinc_oxide_dust",
+    "extractiveindustries:sodium_oxide_dust",
+    "extractiveindustries:potassium_oxide_dust",
+    "extractiveindustries:calcium_oxide_dust",
+    "extractiveindustries:lithium_oxide_dust",
+    "extractiveindustries:magnesium_oxide_dust",
+    "extractiveindustries:ammonium_oxide_dust"
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:copper_chloride_block",
+    "extractiveindustries:copper_fluoride_block",
+    "extractiveindustries:copper_carbonate_block",
+    "extractiveindustries:copper_sulfate_block",
+    "extractiveindustries:copper_phosphate_block",
+    "extractiveindustries:copper_nitrate_block",
+    "extractiveindustries:copper_hydroxide_block",
+    "extractiveindustries:copper_oxide_block",
+    "extractiveindustries:copper_sulfide_block",
+    "extractiveindustries:copper_borate_block",
+    "extractiveindustries:copper_acetate_block",
+    "extractiveindustries:copper_tungstate_block",
+    "extractiveindustries:copper_cyanide_block",
+    "extractiveindustries:copper_arsenate_block"
+  ]
+}

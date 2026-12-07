@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:nickel_block"
+    "extractiveindustries:nickel_block",
+    "extractiveindustries:nickel_chloride_block",
+    "extractiveindustries:nickel_fluoride_block",
+    "extractiveindustries:nickel_carbonate_block",
+    "extractiveindustries:nickel_sulfate_block",
+    "extractiveindustries:nickel_phosphate_block",
+    "extractiveindustries:nickel_nitrate_block",
+    "extractiveindustries:nickel_hydroxide_block",
+    "extractiveindustries:nickel_oxide_block",
+    "extractiveindustries:nickel_sulfide_block",
+    "extractiveindustries:nickel_borate_block",
+    "extractiveindustries:nickel_acetate_block",
+    "extractiveindustries:nickel_tungstate_block",
+    "extractiveindustries:nickel_cyanide_block",
+    "extractiveindustries:nickel_arsenate_block"
   ]
 }

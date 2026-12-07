@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:gold_nitrate_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:gold_nitrate_dust"
+  }
+}

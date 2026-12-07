@@ -1,12 +1,29 @@
 {
   "values": [
-    "extractiveindustries:pulverized_halite",
-    "extractiveindustries:pulverized_sylvite",
     "extractiveindustries:salt_dust",
     "extractiveindustries:potassium_salt_dust",
-    "extractiveindustries:calcium_chloride_dust",
+    "extractiveindustries:aluminum_chloride_dust",
+    "extractiveindustries:arsenic_chloride_dust",
+    "extractiveindustries:chromium_chloride_dust",
+    "extractiveindustries:cobalt_chloride_dust",
+    "extractiveindustries:copper_chloride_dust",
+    "extractiveindustries:gold_chloride_dust",
+    "extractiveindustries:iron_chloride_dust",
+    "extractiveindustries:lanthanum_chloride_dust",
+    "extractiveindustries:lead_chloride_dust",
+    "extractiveindustries:neodynium_chloride_dust",
+    "extractiveindustries:nickel_chloride_dust",
+    "extractiveindustries:silver_chloride_dust",
+    "extractiveindustries:tin_chloride_dust",
+    "extractiveindustries:titanium_chloride_dust",
+    "extractiveindustries:tungsten_chloride_dust",
+    "extractiveindustries:uranium_chloride_dust",
+    "extractiveindustries:zinc_chloride_dust",
     "extractiveindustries:sodium_chloride_dust",
     "extractiveindustries:potassium_chloride_dust",
-    "extractiveindustries:lithium_chloride_dust"
+    "extractiveindustries:calcium_chloride_dust",
+    "extractiveindustries:lithium_chloride_dust",
+    "extractiveindustries:magnesium_chloride_dust",
+    "extractiveindustries:ammonium_chloride_dust"
   ]
 }

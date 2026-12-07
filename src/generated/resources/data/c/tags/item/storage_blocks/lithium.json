@@ -1,12 +1,19 @@
 {
   "values": [
+    "extractiveindustries:lithium_salt_sand",
+    "extractiveindustries:lithium_chloride_block",
+    "extractiveindustries:lithium_fluoride_block",
     "extractiveindustries:lithium_carbonate_block",
-    "extractiveindustries:lithium_hydroxide_block",
     "extractiveindustries:lithium_sulfate_block",
     "extractiveindustries:lithium_phosphate_block",
     "extractiveindustries:lithium_nitrate_block",
-    "extractiveindustries:lithium_fluoride_block",
-    "extractiveindustries:lithium_chloride_block",
-    "extractiveindustries:lithium_salt_sand"
+    "extractiveindustries:lithium_hydroxide_block",
+    "extractiveindustries:lithium_oxide_block",
+    "extractiveindustries:lithium_sulfide_block",
+    "extractiveindustries:lithium_borate_block",
+    "extractiveindustries:lithium_acetate_block",
+    "extractiveindustries:lithium_tungstate_block",
+    "extractiveindustries:lithium_cyanide_block",
+    "extractiveindustries:lithium_arsenate_block"
   ]
 }

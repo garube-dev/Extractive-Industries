@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:aluminum_block"
+    "extractiveindustries:aluminum_block",
+    "extractiveindustries:aluminum_chloride_block",
+    "extractiveindustries:aluminum_fluoride_block",
+    "extractiveindustries:aluminum_carbonate_block",
+    "extractiveindustries:aluminum_sulfate_block",
+    "extractiveindustries:aluminum_phosphate_block",
+    "extractiveindustries:aluminum_nitrate_block",
+    "extractiveindustries:aluminum_hydroxide_block",
+    "extractiveindustries:aluminum_oxide_block",
+    "extractiveindustries:aluminum_sulfide_block",
+    "extractiveindustries:aluminum_borate_block",
+    "extractiveindustries:aluminum_acetate_block",
+    "extractiveindustries:aluminum_tungstate_block",
+    "extractiveindustries:aluminum_cyanide_block",
+    "extractiveindustries:aluminum_arsenate_block"
   ]
 }

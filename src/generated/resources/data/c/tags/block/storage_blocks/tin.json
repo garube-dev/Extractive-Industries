@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:tin_block"
+    "extractiveindustries:tin_block",
+    "extractiveindustries:tin_chloride_block",
+    "extractiveindustries:tin_fluoride_block",
+    "extractiveindustries:tin_carbonate_block",
+    "extractiveindustries:tin_sulfate_block",
+    "extractiveindustries:tin_phosphate_block",
+    "extractiveindustries:tin_nitrate_block",
+    "extractiveindustries:tin_hydroxide_block",
+    "extractiveindustries:tin_oxide_block",
+    "extractiveindustries:tin_sulfide_block",
+    "extractiveindustries:tin_borate_block",
+    "extractiveindustries:tin_acetate_block",
+    "extractiveindustries:tin_tungstate_block",
+    "extractiveindustries:tin_cyanide_block",
+    "extractiveindustries:tin_arsenate_block"
   ]
 }

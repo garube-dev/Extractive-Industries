@@ -1,11 +1,18 @@
 {
   "values": [
+    "extractiveindustries:lithium_chloride_tiny_dust",
+    "extractiveindustries:lithium_fluoride_tiny_dust",
     "extractiveindustries:lithium_carbonate_tiny_dust",
-    "extractiveindustries:lithium_hydroxide_tiny_dust",
     "extractiveindustries:lithium_sulfate_tiny_dust",
     "extractiveindustries:lithium_phosphate_tiny_dust",
     "extractiveindustries:lithium_nitrate_tiny_dust",
-    "extractiveindustries:lithium_fluoride_tiny_dust",
-    "extractiveindustries:lithium_chloride_tiny_dust"
+    "extractiveindustries:lithium_hydroxide_tiny_dust",
+    "extractiveindustries:lithium_oxide_tiny_dust",
+    "extractiveindustries:lithium_sulfide_tiny_dust",
+    "extractiveindustries:lithium_borate_tiny_dust",
+    "extractiveindustries:lithium_acetate_tiny_dust",
+    "extractiveindustries:lithium_tungstate_tiny_dust",
+    "extractiveindustries:lithium_cyanide_tiny_dust",
+    "extractiveindustries:lithium_arsenate_tiny_dust"
   ]
 }

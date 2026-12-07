@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:nickel_fluoride_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:nickel_fluoride_dust"
+  }
+}

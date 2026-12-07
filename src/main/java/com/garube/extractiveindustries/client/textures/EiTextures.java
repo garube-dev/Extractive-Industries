@@ -1,8 +1,13 @@
 package com.garube.extractiveindustries.client.textures;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.ExplosiveBlock;
 import com.garube.extractiveindustries.client.textures.coloramp.Coloramp;
 import com.garube.extractiveindustries.client.textures.coloramp.TabulatedColoramp;
+import com.garube.extractiveindustries.materials.Material;
+import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.part.MaterialItemPart;
+import com.garube.extractiveindustries.materials.property.MaterialProperty;
 import com.garube.extractiveindustries.registry.ModChemicalCompounds;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMetals;
@@ -44,13 +49,9 @@ public final class EiTextures {
             new ItemStyle(ModItems.PULVERIZED_CHALCOCITE, "crushed_dust", "common", 0xD4824E),
             new ItemStyle(ModItems.PULVERIZED_HEMATITE, "crushed_dust", "common", 0xB8625A),
             new ItemStyle(ModItems.PULVERIZED_GOLD, "crushed_dust", "shiny", 0xF2CA38),
-            new ItemStyle(ModItems.PULVERIZED_HALITE, "crushed_dust", "shiny", 0xEAE6E7),
-            new ItemStyle(ModItems.PULVERIZED_SYLVITE, "crushed_dust", "shiny", 0xF0BCA4),
             new ItemStyle(ModItems.SALT_DUST, "dust", "shiny", 0xEAE6E7),
             new ItemStyle(ModItems.ALKALI_SALT_SAND_DUST, "dust", "shiny", 0xDCD6CE),
-            new ItemStyle(ModItems.POTASSIUM_SALT_DUST, "dust", "shiny", 0xF0BCA4),
-            new ItemStyle(ModItems.SODA_ASH_DUST, "dust", "common", 0xE7E3DD),
-            new ItemStyle(ModItems.POTASH_DUST, "dust", "common", 0xDDB3AF)
+            new ItemStyle(ModItems.POTASSIUM_SALT_DUST, "dust", "shiny", 0xF0BCA4)
     );
     private static final Map<ModChemicalCompounds, Integer> COMPOUND_COLORS = buildCompoundColors();
 
@@ -85,35 +86,6 @@ public final class EiTextures {
 
     private static Map<ModChemicalCompounds, Integer> buildCompoundColors() {
         EnumMap<ModChemicalCompounds, Integer> map = new EnumMap<>(ModChemicalCompounds.class);
-        map.put(ModChemicalCompounds.CALCIUM_CARBONATE, 0xD2CBB8);
-        map.put(ModChemicalCompounds.CALCIUM_OXIDE, 0xE2DED8);
-        map.put(ModChemicalCompounds.CALCIUM_HYDROXIDE, 0xEAE6DE);
-        map.put(ModChemicalCompounds.CALCIUM_SULFATE, 0xE2DAD2);
-        map.put(ModChemicalCompounds.CALCIUM_PHOSPHATE, 0xDEDBC8);
-        map.put(ModChemicalCompounds.CALCIUM_NITRATE, 0xE5DDD0);
-        map.put(ModChemicalCompounds.CALCIUM_FLUORIDE, 0xC694EA);
-        map.put(ModChemicalCompounds.CALCIUM_CHLORIDE, 0xE1E2E4);
-        map.put(ModChemicalCompounds.SODIUM_CARBONATE, 0xE7E3DD);
-        map.put(ModChemicalCompounds.SODIUM_HYDROXIDE, 0xEFEFF2);
-        map.put(ModChemicalCompounds.SODIUM_SULFATE, 0xE4E0D6);
-        map.put(ModChemicalCompounds.SODIUM_PHOSPHATE, 0xE0E0CE);
-        map.put(ModChemicalCompounds.SODIUM_NITRATE, 0xE5EDF5);
-        map.put(ModChemicalCompounds.SODIUM_FLUORIDE, 0xD6E1E8);
-        map.put(ModChemicalCompounds.SODIUM_CHLORIDE, 0xEAE6E7);
-        map.put(ModChemicalCompounds.POTASSIUM_CARBONATE, 0xDDB3AF);
-        map.put(ModChemicalCompounds.POTASSIUM_HYDROXIDE, 0xEAE6E2);
-        map.put(ModChemicalCompounds.POTASSIUM_SULFATE, 0xE8D6CA);
-        map.put(ModChemicalCompounds.POTASSIUM_PHOSPHATE, 0xE5D3D9);
-        map.put(ModChemicalCompounds.POTASSIUM_NITRATE, 0xEAE1CB);
-        map.put(ModChemicalCompounds.POTASSIUM_FLUORIDE, 0xE1D4E2);
-        map.put(ModChemicalCompounds.POTASSIUM_CHLORIDE, 0xF0BCA4);
-        map.put(ModChemicalCompounds.LITHIUM_CARBONATE, 0xECECF0);
-        map.put(ModChemicalCompounds.LITHIUM_HYDROXIDE, 0xEEF0F4);
-        map.put(ModChemicalCompounds.LITHIUM_SULFATE, 0xDFDEE3);
-        map.put(ModChemicalCompounds.LITHIUM_PHOSPHATE, 0xDCE1DA);
-        map.put(ModChemicalCompounds.LITHIUM_NITRATE, 0xE2DCE0);
-        map.put(ModChemicalCompounds.LITHIUM_FLUORIDE, 0xD7E2E4);
-        map.put(ModChemicalCompounds.LITHIUM_CHLORIDE, 0xE1E5E8);
         return Map.copyOf(map);
     }
 
@@ -238,12 +210,43 @@ public final class EiTextures {
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SALT_SAND, "minecraft:textures/block/sand.png", 0xF6F4F5, true);
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.ALKALI_SALT_SAND, "minecraft:textures/block/sand.png", 0xDCD6CE, true);
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.LITHIUM_SALT_SAND, "minecraft:textures/block/sand.png", 0xE5E9EC, true);
-        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SODA_ASH, "minecraft:textures/block/sand.png", 0xEDE9E3, true);
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.LIMESTONE, "minecraft:textures/block/stone.png", 0xD2CBB8, true);
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.GYPSUM, "minecraft:textures/block/stone.png", 0xE2DAD2, true);
         generateNaturalBlockTexture(tm, defer, ModMineralBlocks.HALITE, ModMetals.BlockStyle.COAL.templateTextureId(), 0xEAE6E7, false);
-        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.POTASH, ModMetals.BlockStyle.COAL.templateTextureId(), 0xDDB3AF, false);
-        generateNaturalBlockTexture(tm, defer, ModMineralBlocks.SYLVITE, ModMetals.BlockStyle.COAL.templateTextureId(), 0xF0BCA4, false);
+
+        for (Material material : MaterialRegistry.getMaterials().values()) {
+            String colorampName = material.get(MaterialProperty.COLORAMP_NAME);
+            if (colorampName == null) {
+                colorampName = Boolean.TRUE.equals(material.get(MaterialProperty.IS_SALT))
+                        && material.get(MaterialProperty.GRADIENT_COLORS) == null
+                        && Integer.valueOf(0).equals(material.get(MaterialProperty.MEAN_RGB))
+                        ? "salt"
+                        : material.name;
+            }
+            int meanRgb = material.get(MaterialProperty.MEAN_RGB);
+            int[] gradientColors = material.get(MaterialProperty.GRADIENT_COLORS);
+            Coloramp coloramp = new TabulatedColoramp(tm, meanRgb, gradientColors, colorampName);
+            for (MaterialItemPart part : material.getParts().values()) {
+                defer.accept(() -> PartTextureGenerator.processPart(coloramp, tm, material, part));
+            }
+        }
+
+        for (ExplosiveBlock.ExplosiveType type : ExplosiveBlock.ExplosiveType.values()) {
+            for (String face : List.of("side", "top", "bottom")) {
+                String textureId = ExtractiveIndustries.MODID + ":textures/block/" + type.id() + "_" + face + ".png";
+                if (!shouldSkipExisting(tm, textureId)) {
+                    String templateId = "minecraft:textures/block/tnt_" + face + ".png";
+                    boolean checkerboard = !"side".equals(face);
+                    defer.accept(() -> generateExplosiveTexture(tm, templateId, textureId, type, checkerboard, false));
+                }
+            }
+            String minecartTextureId = ExtractiveIndustries.MODID + ":textures/item/" + type.id() + "_minecart.png";
+            if (!shouldSkipExisting(tm, minecartTextureId)) {
+                defer.accept(() -> generateExplosiveTexture(
+                        tm, "minecraft:textures/item/tnt_minecart.png", minecartTextureId, type, false, true
+                ));
+            }
+        }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenComposeAsync(v -> tm.doEndWork(), Util.backgroundExecutor())
@@ -251,7 +254,7 @@ public final class EiTextures {
                 .thenRun(() -> ExtractiveIndustries.LOGGER.info("Generated dynamic Extractive Industries textures."));
     }
 
-    private static boolean shouldSkipExisting(TextureManager tm, String textureId) {
+    static boolean shouldSkipExisting(TextureManager tm, String textureId) {
         String overrideId = textureId.replace(":textures/", ":datagen_texture_overrides/");
         return !tm.hasAsset(overrideId) && tm.hasAsset(textureId);
     }
@@ -295,7 +298,7 @@ public final class EiTextures {
         }
     }
 
-    private static void generateNormalizedTintedBlock(
+    static void generateNormalizedTintedBlock(
             TextureManager tm,
             String templateTextureId,
             String outputTextureId,
@@ -345,12 +348,7 @@ public final class EiTextures {
         int defaultRgb = COMPOUND_COLORS.getOrDefault(compound, 0xE0E0E0);
         int rgb = sampleAverageRgbOrDefault(tm, dustTexture, defaultRgb);
         Coloramp coloramp = new TabulatedColoramp(tm, rgb, compound.id());
-        String dustSet = compound == ModChemicalCompounds.CALCIUM_FLUORIDE
-                || compound == ModChemicalCompounds.SODIUM_CHLORIDE
-                || compound == ModChemicalCompounds.POTASSIUM_CHLORIDE
-                || compound == ModChemicalCompounds.LITHIUM_CHLORIDE
-                ? "shiny"
-                : "common";
+        String dustSet = "common";
 
         if (!shouldSkipExisting(tm, dustTexture)) {
             generateItemPartTexture(tm, "dust", null, dustSet, dustPath, false, coloramp);
@@ -438,7 +436,7 @@ public final class EiTextures {
         }
     }
 
-    private static @Nullable NativeImage generateLayeredTexture(
+    static @Nullable NativeImage generateLayeredTexture(
             TextureManager tm,
             String partTemplate,
             String materialSet,
@@ -471,5 +469,129 @@ public final class EiTextures {
 
     private static String getTemplate(String materialSet, String part, String suffix) {
         return String.format("%s%s/%s%s.png", MI_MATERIALSETS, materialSet, part, suffix);
+    }
+
+    private static void generateExplosiveTexture(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId,
+            ExplosiveBlock.ExplosiveType type,
+            boolean checkerboard,
+            boolean isMinecart
+    ) throws IOException {
+        boolean rainbow = type == ExplosiveBlock.ExplosiveType.STUNT_EXPLOSIVE;
+        int primaryRgb = -1;
+        int secondaryRgb = -1;
+        if (!rainbow) {
+            switch (type) {
+                case NITROGLYCERIN -> {
+                    primaryRgb = 0xF7D51D;
+                    secondaryRgb = 0xF7D51D;
+                }
+                case NUCLEAR_WEAPON -> {
+                    primaryRgb = 0x2EC42E;
+                    secondaryRgb = 0x2EC42E;
+                }
+                case THERMONUCLEAR_WEAPON -> {
+                    primaryRgb = 0x2E7CF6;
+                    secondaryRgb = 0x2E7CF6;
+                }
+                case DYNAMITE -> {
+                    primaryRgb = -1;
+                    secondaryRgb = 0xF7D51D;
+                }
+                case MINING_NUKE -> {
+                    primaryRgb = 0x2EC42E;
+                    secondaryRgb = -1;
+                }
+                default -> throw new IllegalStateException("Unexpected explosive type: " + type);
+            }
+        }
+
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            int width = image.getWidth();
+            int height = image.getHeight();
+            int stickWidth = isMinecart ? Math.max(1, width / 8) : Math.max(1, width / 4);
+            int stickHeight = Math.max(1, height / 4);
+
+            int minR = 255;
+            int maxR = 0;
+            for (int x = 0; x < width; x++) {
+                for (int y = 0; y < height; y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    if (isTntStickPixel(abgr)) {
+                        int r = TextureHelper.getR(abgr);
+                        minR = Math.min(minR, r);
+                        maxR = Math.max(maxR, r);
+                    }
+                }
+            }
+
+            for (int x = 0; x < width; x++) {
+                for (int y = 0; y < height; y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    if (!isTntStickPixel(abgr)) {
+                        continue;
+                    }
+                    int targetRgb;
+                    if (rainbow) {
+                        float hue = checkerboard
+                                ? (float) (x + y) / (float) Math.max(1, width + height)
+                                : ((float) x / (float) Math.max(1, width)) * (isMinecart ? 1.5F : 1.0F);
+                        targetRgb = hsvToRgb(hue, 0.92F, 1.0F);
+                    } else {
+                        int index = checkerboard ? ((x / stickWidth) + (y / stickHeight)) : (x / stickWidth);
+                        targetRgb = (index & 1) != 0 ? secondaryRgb : primaryRgb;
+                        if (targetRgb < 0) {
+                            continue;
+                        }
+                    }
+                    int alpha = TextureHelper.getA(abgr);
+                    int r = TextureHelper.getR(abgr);
+                    double norm = maxR > minR ? (double) (r - minR) / (maxR - minR) : 1.0;
+                    double shade = 0.58 + 0.42 * norm;
+                    int newR = Math.clamp((int) Math.round(TextureHelper.getRrgb(targetRgb) * shade), 0, 255);
+                    int newG = Math.clamp((int) Math.round(TextureHelper.getGrgb(targetRgb) * shade), 0, 255);
+                    int newB = Math.clamp((int) Math.round(TextureHelper.getBrgb(targetRgb) * shade), 0, 255);
+                    image.setPixelRGBA(x, y, TextureHelper.fromArgb(alpha, newR, newG, newB));
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static int hsvToRgb(float hue, float saturation, float value) {
+        float h = (hue % 1.0F + 1.0F) % 1.0F;
+        float scaled = h * 6.0F;
+        int sector = (int) Math.floor(scaled);
+        float f = scaled - sector;
+        float p = value * (1.0F - saturation);
+        float q = value * (1.0F - saturation * f);
+        float t = value * (1.0F - saturation * (1.0F - f));
+        float r;
+        float g;
+        float b;
+        switch (sector % 6) {
+            case 0 -> { r = value; g = t; b = p; }
+            case 1 -> { r = q; g = value; b = p; }
+            case 2 -> { r = p; g = value; b = t; }
+            case 3 -> { r = p; g = q; b = value; }
+            case 4 -> { r = t; g = p; b = value; }
+            default -> { r = value; g = p; b = q; }
+        }
+        int ir = Math.clamp(Math.round(r * 255.0F), 0, 255);
+        int ig = Math.clamp(Math.round(g * 255.0F), 0, 255);
+        int ib = Math.clamp(Math.round(b * 255.0F), 0, 255);
+        return (ir << 16) | (ig << 8) | ib;
+    }
+
+    private static boolean isTntStickPixel(int abgr) {
+        if (TextureHelper.getA(abgr) == 0) {
+            return false;
+        }
+        int r = TextureHelper.getR(abgr);
+        int g = TextureHelper.getG(abgr);
+        int b = TextureHelper.getB(abgr);
+        return r >= 80 && r > g * 1.45 && r > b * 1.45;
     }
 }

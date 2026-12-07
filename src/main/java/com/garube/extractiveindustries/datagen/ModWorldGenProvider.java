@@ -288,7 +288,11 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         new ProximityOreVeinConfiguration(
                                 List.of(ModBlocks.APATITE_ORE.get(), ModBlocks.DEEPSLATE_APATITE_ORE.get()),
                                 Optional.empty(),
-                                ModBlocks.POTASH.get().defaultBlockState(),
+                                com.garube.extractiveindustries.materials.MaterialRegistry
+                                        .getMaterial("potassium_carbonate")
+                                        .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                                        .asBlock()
+                                        .defaultBlockState(),
                                 20, 34, 7, true, false
                         )
                 )
@@ -328,6 +332,22 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 CHLORINE_FLOATING_ISLAND_CF,
                 new ConfiguredFeature<>(ModFeatures.CHLORINE_FLOATING_ISLAND.get(), NoneFeatureConfiguration.INSTANCE)
         );
+
+        for (var ore : com.garube.extractiveindustries.materials.MaterialRegistry.getOreWorldGenEntries()) {
+            List<OreConfiguration.TargetBlockState> targets = new java.util.ArrayList<>();
+            if (ore.stoneOre() != null) {
+                targets.add(OreConfiguration.target(stoneReplaceables, ore.stoneOre().get().defaultBlockState()));
+            }
+            if (ore.deepslateOre() != null) {
+                targets.add(OreConfiguration.target(deepslateReplaceables, ore.deepslateOre().get().defaultBlockState()));
+            }
+            if (!targets.isEmpty()) {
+                context.register(
+                        configuredKey(ore.materialName() + "_material_ore"),
+                        new ConfiguredFeature<>(Feature.ORE, new OreConfiguration(targets, ore.veinSize()))
+                );
+            }
+        }
     }
 
     private static void registerPocket(
@@ -548,6 +568,21 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         )
                 )
         );
+
+        for (var ore : com.garube.extractiveindustries.materials.MaterialRegistry.getOreWorldGenEntries()) {
+            if (ore.stoneOre() == null && ore.deepslateOre() == null) {
+                continue;
+            }
+            registerOreCountPlacement(
+                    context,
+                    configured,
+                    placedKey(ore.materialName() + "_material_ore"),
+                    configuredKey(ore.materialName() + "_material_ore"),
+                    ore.veinsPerChunk(),
+                    ore.minYLevel(),
+                    ore.maxYLevel()
+            );
+        }
     }
 
     private static void bootstrapBiomes(BootstrapContext<Biome> context) {
@@ -808,6 +843,20 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         GenerationStep.Decoration.VEGETAL_DECORATION
                 )
         );
+
+        for (var ore : com.garube.extractiveindustries.materials.MaterialRegistry.getOreWorldGenEntries()) {
+            if (ore.stoneOre() == null && ore.deepslateOre() == null) {
+                continue;
+            }
+            context.register(
+                    biomeModifierKey("add_" + ore.materialName() + "_material_ore"),
+                    new BiomeModifiers.AddFeaturesBiomeModifier(
+                            biomes.getOrThrow(ore.biomeTag()),
+                            HolderSet.direct(placed.getOrThrow(placedKey(ore.materialName() + "_material_ore"))),
+                            GenerationStep.Decoration.UNDERGROUND_ORES
+                    )
+            );
+        }
     }
 
     private static ResourceKey<ConfiguredFeature<?, ?>> configuredKey(String name) {

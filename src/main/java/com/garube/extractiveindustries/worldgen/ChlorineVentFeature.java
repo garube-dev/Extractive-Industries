@@ -44,7 +44,11 @@ public class ChlorineVentFeature extends Feature<NoneFeatureConfiguration> {
 
         BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
         BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
-        BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
+        BlockState potassiumCarbonate = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock()
+                .defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();
 
         // Build a small vent rim and deeper mineral throat so dense chlorine gas pools out of the vent.
@@ -55,7 +59,7 @@ public class ChlorineVentFeature extends Feature<NoneFeatureConfiguration> {
                 }
                 cursor.set(surface.getX() + dx, surface.getY(), surface.getZ() + dz);
                 if (level.getBlockState(cursor).isAir() || level.getBlockState(cursor).canBeReplaced()) {
-                    BlockState rim = random.nextInt(3) == 0 ? potash : (random.nextBoolean() ? alkaliSalt : salt);
+                    BlockState rim = random.nextInt(3) == 0 ? potassiumCarbonate : (random.nextBoolean() ? alkaliSalt : salt);
                     level.setBlock(cursor, rim, 2);
                 }
                 cursor.set(surface.getX() + dx, surface.getY() - 1, surface.getZ() + dz);

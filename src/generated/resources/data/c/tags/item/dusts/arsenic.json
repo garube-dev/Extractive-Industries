@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_erythrite",
-    "extractiveindustries:arsenic_dust"
+    "extractiveindustries:arsenic_dust",
+    "extractiveindustries:arsenic_chloride_dust",
+    "extractiveindustries:arsenic_fluoride_dust",
+    "extractiveindustries:arsenic_carbonate_dust",
+    "extractiveindustries:arsenic_sulfate_dust",
+    "extractiveindustries:arsenic_phosphate_dust",
+    "extractiveindustries:arsenic_nitrate_dust",
+    "extractiveindustries:arsenic_hydroxide_dust",
+    "extractiveindustries:arsenic_oxide_dust",
+    "extractiveindustries:arsenic_sulfide_dust",
+    "extractiveindustries:arsenic_borate_dust",
+    "extractiveindustries:arsenic_acetate_dust",
+    "extractiveindustries:arsenic_tungstate_dust",
+    "extractiveindustries:arsenic_cyanide_dust",
+    "extractiveindustries:arsenic_arsenate_dust"
   ]
 }

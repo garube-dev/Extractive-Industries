@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:iron_chloride_block",
+    "extractiveindustries:iron_fluoride_block",
+    "extractiveindustries:iron_carbonate_block",
+    "extractiveindustries:iron_sulfate_block",
+    "extractiveindustries:iron_phosphate_block",
+    "extractiveindustries:iron_nitrate_block",
+    "extractiveindustries:iron_hydroxide_block",
+    "extractiveindustries:iron_oxide_block",
+    "extractiveindustries:iron_sulfide_block",
+    "extractiveindustries:iron_borate_block",
+    "extractiveindustries:iron_acetate_block",
+    "extractiveindustries:iron_tungstate_block",
+    "extractiveindustries:iron_cyanide_block",
+    "extractiveindustries:iron_arsenate_block"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:chromium_fluoride_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:chromium_fluoride_dust"
+  }
+}

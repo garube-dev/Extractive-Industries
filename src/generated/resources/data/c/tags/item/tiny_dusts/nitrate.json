@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_nitrate_tiny_dust",
+    "extractiveindustries:aluminum_nitrate_tiny_dust",
+    "extractiveindustries:arsenic_nitrate_tiny_dust",
+    "extractiveindustries:chromium_nitrate_tiny_dust",
+    "extractiveindustries:cobalt_nitrate_tiny_dust",
+    "extractiveindustries:copper_nitrate_tiny_dust",
+    "extractiveindustries:gold_nitrate_tiny_dust",
+    "extractiveindustries:iron_nitrate_tiny_dust",
+    "extractiveindustries:lanthanum_nitrate_tiny_dust",
+    "extractiveindustries:lead_nitrate_tiny_dust",
+    "extractiveindustries:neodynium_nitrate_tiny_dust",
+    "extractiveindustries:nickel_nitrate_tiny_dust",
+    "extractiveindustries:silver_nitrate_tiny_dust",
+    "extractiveindustries:tin_nitrate_tiny_dust",
+    "extractiveindustries:titanium_nitrate_tiny_dust",
+    "extractiveindustries:tungsten_nitrate_tiny_dust",
+    "extractiveindustries:uranium_nitrate_tiny_dust",
+    "extractiveindustries:zinc_nitrate_tiny_dust",
     "extractiveindustries:sodium_nitrate_tiny_dust",
     "extractiveindustries:potassium_nitrate_tiny_dust",
-    "extractiveindustries:lithium_nitrate_tiny_dust"
+    "extractiveindustries:calcium_nitrate_tiny_dust",
+    "extractiveindustries:lithium_nitrate_tiny_dust",
+    "extractiveindustries:magnesium_nitrate_tiny_dust",
+    "extractiveindustries:ammonium_nitrate_tiny_dust"
   ]
 }

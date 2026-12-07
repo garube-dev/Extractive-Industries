@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_cassiterite",
-    "extractiveindustries:tin_dust"
+    "extractiveindustries:tin_dust",
+    "extractiveindustries:tin_chloride_dust",
+    "extractiveindustries:tin_fluoride_dust",
+    "extractiveindustries:tin_carbonate_dust",
+    "extractiveindustries:tin_sulfate_dust",
+    "extractiveindustries:tin_phosphate_dust",
+    "extractiveindustries:tin_nitrate_dust",
+    "extractiveindustries:tin_hydroxide_dust",
+    "extractiveindustries:tin_oxide_dust",
+    "extractiveindustries:tin_sulfide_dust",
+    "extractiveindustries:tin_borate_dust",
+    "extractiveindustries:tin_acetate_dust",
+    "extractiveindustries:tin_tungstate_dust",
+    "extractiveindustries:tin_cyanide_dust",
+    "extractiveindustries:tin_arsenate_dust"
   ]
 }

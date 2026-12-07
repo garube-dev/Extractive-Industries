@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_fluoride_tiny_dust",
+    "extractiveindustries:aluminum_fluoride_tiny_dust",
+    "extractiveindustries:arsenic_fluoride_tiny_dust",
+    "extractiveindustries:chromium_fluoride_tiny_dust",
+    "extractiveindustries:cobalt_fluoride_tiny_dust",
+    "extractiveindustries:copper_fluoride_tiny_dust",
+    "extractiveindustries:gold_fluoride_tiny_dust",
+    "extractiveindustries:iron_fluoride_tiny_dust",
+    "extractiveindustries:lanthanum_fluoride_tiny_dust",
+    "extractiveindustries:lead_fluoride_tiny_dust",
+    "extractiveindustries:neodynium_fluoride_tiny_dust",
+    "extractiveindustries:nickel_fluoride_tiny_dust",
+    "extractiveindustries:silver_fluoride_tiny_dust",
+    "extractiveindustries:tin_fluoride_tiny_dust",
+    "extractiveindustries:titanium_fluoride_tiny_dust",
+    "extractiveindustries:tungsten_fluoride_tiny_dust",
+    "extractiveindustries:uranium_fluoride_tiny_dust",
+    "extractiveindustries:zinc_fluoride_tiny_dust",
     "extractiveindustries:sodium_fluoride_tiny_dust",
     "extractiveindustries:potassium_fluoride_tiny_dust",
-    "extractiveindustries:lithium_fluoride_tiny_dust"
+    "extractiveindustries:calcium_fluoride_tiny_dust",
+    "extractiveindustries:lithium_fluoride_tiny_dust",
+    "extractiveindustries:magnesium_fluoride_tiny_dust",
+    "extractiveindustries:ammonium_fluoride_tiny_dust"
   ]
 }

@@ -9,7 +9,7 @@
     "max_blocks": 34,
     "min_blocks": 20,
     "ore_state": {
-      "Name": "extractiveindustries:potash"
+      "Name": "extractiveindustries:potassium_carbonate_block"
     },
     "search_radius": 7,
     "underground_only": true

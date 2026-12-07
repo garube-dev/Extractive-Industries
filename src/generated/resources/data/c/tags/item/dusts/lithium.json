@@ -1,12 +1,19 @@
 {
   "values": [
     "extractiveindustries:pulverized_spodumene",
+    "extractiveindustries:lithium_chloride_dust",
+    "extractiveindustries:lithium_fluoride_dust",
     "extractiveindustries:lithium_carbonate_dust",
-    "extractiveindustries:lithium_hydroxide_dust",
     "extractiveindustries:lithium_sulfate_dust",
     "extractiveindustries:lithium_phosphate_dust",
     "extractiveindustries:lithium_nitrate_dust",
-    "extractiveindustries:lithium_fluoride_dust",
-    "extractiveindustries:lithium_chloride_dust"
+    "extractiveindustries:lithium_hydroxide_dust",
+    "extractiveindustries:lithium_oxide_dust",
+    "extractiveindustries:lithium_sulfide_dust",
+    "extractiveindustries:lithium_borate_dust",
+    "extractiveindustries:lithium_acetate_dust",
+    "extractiveindustries:lithium_tungstate_dust",
+    "extractiveindustries:lithium_cyanide_dust",
+    "extractiveindustries:lithium_arsenate_dust"
   ]
 }

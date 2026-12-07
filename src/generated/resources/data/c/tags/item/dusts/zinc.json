@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_sphalerite",
-    "extractiveindustries:zinc_dust"
+    "extractiveindustries:zinc_dust",
+    "extractiveindustries:zinc_chloride_dust",
+    "extractiveindustries:zinc_fluoride_dust",
+    "extractiveindustries:zinc_carbonate_dust",
+    "extractiveindustries:zinc_sulfate_dust",
+    "extractiveindustries:zinc_phosphate_dust",
+    "extractiveindustries:zinc_nitrate_dust",
+    "extractiveindustries:zinc_hydroxide_dust",
+    "extractiveindustries:zinc_oxide_dust",
+    "extractiveindustries:zinc_sulfide_dust",
+    "extractiveindustries:zinc_borate_dust",
+    "extractiveindustries:zinc_acetate_dust",
+    "extractiveindustries:zinc_tungstate_dust",
+    "extractiveindustries:zinc_cyanide_dust",
+    "extractiveindustries:zinc_arsenate_dust"
   ]
 }

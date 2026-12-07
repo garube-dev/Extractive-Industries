@@ -2,6 +2,20 @@
   "values": [
     "extractiveindustries:pulverized_rutile",
     "extractiveindustries:pulverized_ilmenite",
-    "extractiveindustries:titanium_dust"
+    "extractiveindustries:titanium_dust",
+    "extractiveindustries:titanium_chloride_dust",
+    "extractiveindustries:titanium_fluoride_dust",
+    "extractiveindustries:titanium_carbonate_dust",
+    "extractiveindustries:titanium_sulfate_dust",
+    "extractiveindustries:titanium_phosphate_dust",
+    "extractiveindustries:titanium_nitrate_dust",
+    "extractiveindustries:titanium_hydroxide_dust",
+    "extractiveindustries:titanium_oxide_dust",
+    "extractiveindustries:titanium_sulfide_dust",
+    "extractiveindustries:titanium_borate_dust",
+    "extractiveindustries:titanium_acetate_dust",
+    "extractiveindustries:titanium_tungstate_dust",
+    "extractiveindustries:titanium_cyanide_dust",
+    "extractiveindustries:titanium_arsenate_dust"
   ]
 }

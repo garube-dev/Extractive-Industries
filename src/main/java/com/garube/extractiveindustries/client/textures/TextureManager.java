@@ -146,18 +146,37 @@ public class TextureManager {
      * Modern Industrialization materialsets, and Extractive Industries' own resources.
      */
     public static CloseableResourceManager openTemplateResourceManager(@Nullable Path overrideModResourcesPath) {
+        return openTemplateResourceManager(overrideModResourcesPath, false);
+    }
+
+    public static CloseableResourceManager openTemplateResourceManager(
+            @Nullable Path overrideModResourcesPath,
+            boolean runtimeDatagen
+    ) {
         List<PackResources> packs = new ArrayList<>();
         packs.add(new VanillaPackResourcesBuilder()
                 .exposeNamespace("minecraft")
                 .applyDevelopmentConfig()
                 .pushJarResources()
                 .build(makePackInfo("vanilla-textures")));
+        addModPack(packs, "modern_industrialization");
         if (overrideModResourcesPath != null) {
             packs.add(new PathPackResources(makePackInfo("ei-template-src"), overrideModResourcesPath));
         } else {
             addModPack(packs, ExtractiveIndustries.MODID);
         }
-        addModPack(packs, "modern_industrialization");
+        if (runtimeDatagen) {
+            Path extraDatagenResources = net.neoforged.fml.loading.FMLPaths.GAMEDIR.get()
+                    .resolve(ExtractiveIndustries.MODID)
+                    .resolve("extra_datagen_resources");
+            if (java.nio.file.Files.isDirectory(extraDatagenResources)) {
+                packs.add(new com.garube.extractiveindustries.resource.GeneratedPathPackResources(
+                        makePackInfo("ei-extra-datagen"),
+                        extraDatagenResources,
+                        PackType.CLIENT_RESOURCES
+                ));
+            }
+        }
         return new MultiPackResourceManager(PackType.CLIENT_RESOURCES, packs);
     }
 

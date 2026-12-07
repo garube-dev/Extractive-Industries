@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:titanium_tungstate_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:titanium_tungstate_tiny_dust"
+  }
+}

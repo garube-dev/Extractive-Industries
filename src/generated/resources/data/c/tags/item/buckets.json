@@ -19,6 +19,7 @@
     "extractiveindustries:steam_bucket",
     "extractiveindustries:fluorine_bucket",
     "extractiveindustries:chlorine_bucket",
-    "extractiveindustries:phosgene_bucket"
+    "extractiveindustries:phosgene_bucket",
+    "extractiveindustries:solution_bucket"
   ]
 }

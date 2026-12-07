@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "extractiveindustries:block/nitroglycerin_bottom",
+    "side": "extractiveindustries:block/nitroglycerin_side",
+    "top": "extractiveindustries:block/nitroglycerin_top"
+  }
+}

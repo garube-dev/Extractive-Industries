@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "tag": "c:tiny_dusts/lead_sulfate"
+    },
+    "y": {
+      "item": "extractiveindustries:lead_sulfate_tiny_dust"
+    }
+  },
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:lead_sulfate_dust"
+  }
+}

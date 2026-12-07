@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:ammonium_chloride_block",
+    "extractiveindustries:ammonium_fluoride_block",
+    "extractiveindustries:ammonium_carbonate_block",
+    "extractiveindustries:ammonium_sulfate_block",
+    "extractiveindustries:ammonium_phosphate_block",
+    "extractiveindustries:ammonium_nitrate_block",
+    "extractiveindustries:ammonium_hydroxide_block",
+    "extractiveindustries:ammonium_oxide_block",
+    "extractiveindustries:ammonium_sulfide_block",
+    "extractiveindustries:ammonium_borate_block",
+    "extractiveindustries:ammonium_acetate_block",
+    "extractiveindustries:ammonium_tungstate_block",
+    "extractiveindustries:ammonium_cyanide_block",
+    "extractiveindustries:ammonium_arsenate_block"
+  ]
+}

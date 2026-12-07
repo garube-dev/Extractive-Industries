@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_pentlandite",
-    "extractiveindustries:nickel_dust"
+    "extractiveindustries:nickel_dust",
+    "extractiveindustries:nickel_chloride_dust",
+    "extractiveindustries:nickel_fluoride_dust",
+    "extractiveindustries:nickel_carbonate_dust",
+    "extractiveindustries:nickel_sulfate_dust",
+    "extractiveindustries:nickel_phosphate_dust",
+    "extractiveindustries:nickel_nitrate_dust",
+    "extractiveindustries:nickel_hydroxide_dust",
+    "extractiveindustries:nickel_oxide_dust",
+    "extractiveindustries:nickel_sulfide_dust",
+    "extractiveindustries:nickel_borate_dust",
+    "extractiveindustries:nickel_acetate_dust",
+    "extractiveindustries:nickel_tungstate_dust",
+    "extractiveindustries:nickel_cyanide_dust",
+    "extractiveindustries:nickel_arsenate_dust"
   ]
 }

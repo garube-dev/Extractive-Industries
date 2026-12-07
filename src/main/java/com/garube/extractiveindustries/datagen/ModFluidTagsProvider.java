@@ -21,6 +21,7 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
     public static final TagKey<Fluid> SOUR_CRUDE_OIL = commonFluidTag("sour_crude_oil");
     public static final TagKey<Fluid> BRINE = commonFluidTag("brine");
     public static final TagKey<Fluid> CAUSTIC_BRINE = commonFluidTag("caustic_brine");
+    public static final TagKey<Fluid> SOLUTION = commonFluidTag("solution");
     public static final TagKey<Fluid> ETHANOL = commonFluidTag("ethanol");
     public static final TagKey<Fluid> NITRIC_ACID = commonFluidTag("nitric_acid");
     public static final TagKey<Fluid> SULFURIC_ACID = commonFluidTag("sulfuric_acid");
@@ -74,6 +75,13 @@ public class ModFluidTagsProvider extends FluidTagsProvider {
                 .add(ModFluids.CAUSTIC_BRINE.get(), ModFluids.FLOWING_CAUSTIC_BRINE.get());
         tag(ModTags.Fluids.COMMON_LIQUID)
                 .add(ModFluids.CAUSTIC_BRINE.get(), ModFluids.FLOWING_CAUSTIC_BRINE.get());
+
+        tag(SOLUTION)
+                .add(ModFluids.SOLUTION.get(), ModFluids.FLOWING_SOLUTION.get());
+        tag(ModTags.Fluids.LIQUID)
+                .add(ModFluids.SOLUTION.get(), ModFluids.FLOWING_SOLUTION.get());
+        tag(ModTags.Fluids.COMMON_LIQUID)
+                .add(ModFluids.SOLUTION.get(), ModFluids.FLOWING_SOLUTION.get());
 
         tag(CRUDE_OIL)
                 .addTag(LIGHT_CRUDE_OIL)

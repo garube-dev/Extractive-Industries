@@ -54,9 +54,17 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
         }
 
         BlockState salt = ModBlocks.HALITE.get().defaultBlockState();
-        BlockState sylvite = ModBlocks.SYLVITE.get().defaultBlockState();
+        BlockState potassiumChloride = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_chloride")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock()
+                .defaultBlockState();
         BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
-        BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
+        BlockState potassiumCarbonate = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock()
+                .defaultBlockState();
         BlockState chlorine = ModBlocks.CHLORINE_BLOCK.get().defaultBlockState();
 
         // Build tapered floating island body with a rimmed top basin.
@@ -72,11 +80,11 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
                     cursor.set(origin.getX() + dx, origin.getY() + dy, origin.getZ() + dz);
                     BlockState block;
                     if (dy == -undersideDepth && random.nextInt(5) == 0) {
-                        block = potash;
+                        block = potassiumCarbonate;
                     } else if (dy == 0 && random.nextInt(4) == 0) {
                         block = alkaliSalt;
                     } else {
-                        block = random.nextInt(6) == 0 ? sylvite : salt;
+                        block = random.nextInt(6) == 0 ? potassiumChloride : salt;
                     }
                     level.setBlock(cursor, block, 2);
                 }
@@ -104,7 +112,7 @@ public class ChlorineFloatingIslandFeature extends Feature<NoneFeatureConfigurat
                     break;
                 }
                 if (level.getBlockState(cursor).is(ModBlocks.HALITE.get())
-                        || level.getBlockState(cursor).is(ModBlocks.SYLVITE.get())
+                        || level.getBlockState(cursor).is(potassiumChloride.getBlock())
                         || level.getBlockState(cursor).is(ModBlocks.ALKALI_SALT_SAND.get())
                         || level.getBlockState(cursor).isAir()) {
                     level.setBlock(cursor, chlorine, 2);

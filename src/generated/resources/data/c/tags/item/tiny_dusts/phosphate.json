@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_phosphate_tiny_dust",
+    "extractiveindustries:aluminum_phosphate_tiny_dust",
+    "extractiveindustries:arsenic_phosphate_tiny_dust",
+    "extractiveindustries:chromium_phosphate_tiny_dust",
+    "extractiveindustries:cobalt_phosphate_tiny_dust",
+    "extractiveindustries:copper_phosphate_tiny_dust",
+    "extractiveindustries:gold_phosphate_tiny_dust",
+    "extractiveindustries:iron_phosphate_tiny_dust",
+    "extractiveindustries:lanthanum_phosphate_tiny_dust",
+    "extractiveindustries:lead_phosphate_tiny_dust",
+    "extractiveindustries:neodynium_phosphate_tiny_dust",
+    "extractiveindustries:nickel_phosphate_tiny_dust",
+    "extractiveindustries:silver_phosphate_tiny_dust",
+    "extractiveindustries:tin_phosphate_tiny_dust",
+    "extractiveindustries:titanium_phosphate_tiny_dust",
+    "extractiveindustries:tungsten_phosphate_tiny_dust",
+    "extractiveindustries:uranium_phosphate_tiny_dust",
+    "extractiveindustries:zinc_phosphate_tiny_dust",
     "extractiveindustries:sodium_phosphate_tiny_dust",
     "extractiveindustries:potassium_phosphate_tiny_dust",
-    "extractiveindustries:lithium_phosphate_tiny_dust"
+    "extractiveindustries:calcium_phosphate_tiny_dust",
+    "extractiveindustries:lithium_phosphate_tiny_dust",
+    "extractiveindustries:magnesium_phosphate_tiny_dust",
+    "extractiveindustries:ammonium_phosphate_tiny_dust"
   ]
 }

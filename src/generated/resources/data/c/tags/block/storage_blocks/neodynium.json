@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:neodynium_block"
+    "extractiveindustries:neodynium_block",
+    "extractiveindustries:neodynium_chloride_block",
+    "extractiveindustries:neodynium_fluoride_block",
+    "extractiveindustries:neodynium_carbonate_block",
+    "extractiveindustries:neodynium_sulfate_block",
+    "extractiveindustries:neodynium_phosphate_block",
+    "extractiveindustries:neodynium_nitrate_block",
+    "extractiveindustries:neodynium_hydroxide_block",
+    "extractiveindustries:neodynium_oxide_block",
+    "extractiveindustries:neodynium_sulfide_block",
+    "extractiveindustries:neodynium_borate_block",
+    "extractiveindustries:neodynium_acetate_block",
+    "extractiveindustries:neodynium_tungstate_block",
+    "extractiveindustries:neodynium_cyanide_block",
+    "extractiveindustries:neodynium_arsenate_block"
   ]
 }

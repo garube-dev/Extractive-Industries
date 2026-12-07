@@ -22,6 +22,7 @@ public final class ModTags {
         public static final TagKey<Block> ORES = Tags.Blocks.ORES;
         public static final TagKey<Block> MACHINE = BlockTags.create(ExtractiveIndustries.id("machine"));
         public static final TagKey<Block> CHEMICAL = BlockTags.create(ExtractiveIndustries.id("chemical"));
+        public static final TagKey<Block> SALT_ONLY = BlockTags.create(ExtractiveIndustries.id("salt_only"));
         public static final TagKey<Block> PLANT = BlockTags.create(ExtractiveIndustries.id("plant"));
         public static final TagKey<Block> BUILDING = BlockTags.create(ExtractiveIndustries.id("building"));
         public static final TagKey<Block> NATURAL_BLOCKS = BlockTags.create(ExtractiveIndustries.id("natural_blocks"));
@@ -55,6 +56,7 @@ public final class ModTags {
         public static final TagKey<Item> LIQUID = ItemTags.create(ExtractiveIndustries.id("liquid"));
         public static final TagKey<Item> GAS = ItemTags.create(ExtractiveIndustries.id("gas"));
         public static final TagKey<Item> CHEMICAL = ItemTags.create(ExtractiveIndustries.id("chemical"));
+        public static final TagKey<Item> SALT_ONLY = ItemTags.create(ExtractiveIndustries.id("salt_only"));
         public static final TagKey<Item> PLANT = ItemTags.create(ExtractiveIndustries.id("plant"));
         public static final TagKey<Item> BUILDING = ItemTags.create(ExtractiveIndustries.id("building"));
         public static final TagKey<Item> NATURAL_BLOCKS = ItemTags.create(ExtractiveIndustries.id("natural_blocks"));

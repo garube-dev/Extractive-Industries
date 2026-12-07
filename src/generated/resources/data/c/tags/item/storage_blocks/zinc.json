@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:zinc_block"
+    "extractiveindustries:zinc_block",
+    "extractiveindustries:zinc_chloride_block",
+    "extractiveindustries:zinc_fluoride_block",
+    "extractiveindustries:zinc_carbonate_block",
+    "extractiveindustries:zinc_sulfate_block",
+    "extractiveindustries:zinc_phosphate_block",
+    "extractiveindustries:zinc_nitrate_block",
+    "extractiveindustries:zinc_hydroxide_block",
+    "extractiveindustries:zinc_oxide_block",
+    "extractiveindustries:zinc_sulfide_block",
+    "extractiveindustries:zinc_borate_block",
+    "extractiveindustries:zinc_acetate_block",
+    "extractiveindustries:zinc_tungstate_block",
+    "extractiveindustries:zinc_cyanide_block",
+    "extractiveindustries:zinc_arsenate_block"
   ]
 }

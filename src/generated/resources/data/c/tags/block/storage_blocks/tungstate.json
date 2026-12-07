@@ -1,0 +1,27 @@
+{
+  "values": [
+    "extractiveindustries:aluminum_tungstate_block",
+    "extractiveindustries:arsenic_tungstate_block",
+    "extractiveindustries:chromium_tungstate_block",
+    "extractiveindustries:cobalt_tungstate_block",
+    "extractiveindustries:copper_tungstate_block",
+    "extractiveindustries:gold_tungstate_block",
+    "extractiveindustries:iron_tungstate_block",
+    "extractiveindustries:lanthanum_tungstate_block",
+    "extractiveindustries:lead_tungstate_block",
+    "extractiveindustries:neodynium_tungstate_block",
+    "extractiveindustries:nickel_tungstate_block",
+    "extractiveindustries:silver_tungstate_block",
+    "extractiveindustries:tin_tungstate_block",
+    "extractiveindustries:titanium_tungstate_block",
+    "extractiveindustries:tungsten_tungstate_block",
+    "extractiveindustries:uranium_tungstate_block",
+    "extractiveindustries:zinc_tungstate_block",
+    "extractiveindustries:sodium_tungstate_block",
+    "extractiveindustries:potassium_tungstate_block",
+    "extractiveindustries:calcium_tungstate_block",
+    "extractiveindustries:lithium_tungstate_block",
+    "extractiveindustries:magnesium_tungstate_block",
+    "extractiveindustries:ammonium_tungstate_block"
+  ]
+}

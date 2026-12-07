@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:copper_tiny_dust"
+    "extractiveindustries:copper_tiny_dust",
+    "extractiveindustries:copper_chloride_tiny_dust",
+    "extractiveindustries:copper_fluoride_tiny_dust",
+    "extractiveindustries:copper_carbonate_tiny_dust",
+    "extractiveindustries:copper_sulfate_tiny_dust",
+    "extractiveindustries:copper_phosphate_tiny_dust",
+    "extractiveindustries:copper_nitrate_tiny_dust",
+    "extractiveindustries:copper_hydroxide_tiny_dust",
+    "extractiveindustries:copper_oxide_tiny_dust",
+    "extractiveindustries:copper_sulfide_tiny_dust",
+    "extractiveindustries:copper_borate_tiny_dust",
+    "extractiveindustries:copper_acetate_tiny_dust",
+    "extractiveindustries:copper_tungstate_tiny_dust",
+    "extractiveindustries:copper_cyanide_tiny_dust",
+    "extractiveindustries:copper_arsenate_tiny_dust"
   ]
 }

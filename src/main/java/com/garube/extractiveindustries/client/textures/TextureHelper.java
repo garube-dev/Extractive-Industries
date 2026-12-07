@@ -165,6 +165,38 @@ public final class TextureHelper {
         return (abgr >> 16) & 0xFF;
     }
 
+    public static void doubleIngot(NativeImage image) {
+        NativeImage lowerIngot = new NativeImage(image.getWidth(), image.getHeight(), true);
+        lowerIngot.copyFrom(image);
+        int shiftDown = lowerIngot.getHeight() * 2 / 16;
+        for (int x = 0; x < lowerIngot.getWidth(); x++) {
+            for (int y = lowerIngot.getHeight(); y-- > 0;) {
+                if (y >= shiftDown) {
+                    lowerIngot.setPixelRGBA(x, y, lowerIngot.getPixelRGBA(x, y - shiftDown));
+                } else {
+                    lowerIngot.setPixelRGBA(x, y, 0);
+                }
+            }
+        }
+        NativeImage upperIngot = new NativeImage(image.getWidth(), image.getHeight(), true);
+        upperIngot.copyFrom(image);
+        int shiftUp = upperIngot.getHeight() * 2 / 16;
+        for (int x = 0; x < upperIngot.getWidth(); x++) {
+            for (int y = 0; y < upperIngot.getHeight(); y++) {
+                if (y + shiftUp < upperIngot.getHeight()) {
+                    upperIngot.setPixelRGBA(x, y, upperIngot.getPixelRGBA(x, y + shiftUp));
+                } else {
+                    upperIngot.setPixelRGBA(x, y, 0);
+                }
+            }
+        }
+        NativeImage combined = blend(lowerIngot, upperIngot);
+        image.copyFrom(combined);
+        combined.close();
+        lowerIngot.close();
+        upperIngot.close();
+    }
+
     public static int fromArgb(int a, int r, int g, int b) {
         return ((a & 0xFF) << 24) | ((b & 0xFF) << 16) | ((g & 0xFF) << 8) | (r & 0xFF);
     }

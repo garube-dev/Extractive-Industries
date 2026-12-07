@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:lanthanum_tiny_dust"
+    "extractiveindustries:lanthanum_tiny_dust",
+    "extractiveindustries:lanthanum_chloride_tiny_dust",
+    "extractiveindustries:lanthanum_fluoride_tiny_dust",
+    "extractiveindustries:lanthanum_carbonate_tiny_dust",
+    "extractiveindustries:lanthanum_sulfate_tiny_dust",
+    "extractiveindustries:lanthanum_phosphate_tiny_dust",
+    "extractiveindustries:lanthanum_nitrate_tiny_dust",
+    "extractiveindustries:lanthanum_hydroxide_tiny_dust",
+    "extractiveindustries:lanthanum_oxide_tiny_dust",
+    "extractiveindustries:lanthanum_sulfide_tiny_dust",
+    "extractiveindustries:lanthanum_borate_tiny_dust",
+    "extractiveindustries:lanthanum_acetate_tiny_dust",
+    "extractiveindustries:lanthanum_tungstate_tiny_dust",
+    "extractiveindustries:lanthanum_cyanide_tiny_dust",
+    "extractiveindustries:lanthanum_arsenate_tiny_dust"
   ]
 }

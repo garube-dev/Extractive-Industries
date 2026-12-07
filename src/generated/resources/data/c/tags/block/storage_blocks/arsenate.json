@@ -1,0 +1,27 @@
+{
+  "values": [
+    "extractiveindustries:aluminum_arsenate_block",
+    "extractiveindustries:arsenic_arsenate_block",
+    "extractiveindustries:chromium_arsenate_block",
+    "extractiveindustries:cobalt_arsenate_block",
+    "extractiveindustries:copper_arsenate_block",
+    "extractiveindustries:gold_arsenate_block",
+    "extractiveindustries:iron_arsenate_block",
+    "extractiveindustries:lanthanum_arsenate_block",
+    "extractiveindustries:lead_arsenate_block",
+    "extractiveindustries:neodynium_arsenate_block",
+    "extractiveindustries:nickel_arsenate_block",
+    "extractiveindustries:silver_arsenate_block",
+    "extractiveindustries:tin_arsenate_block",
+    "extractiveindustries:titanium_arsenate_block",
+    "extractiveindustries:tungsten_arsenate_block",
+    "extractiveindustries:uranium_arsenate_block",
+    "extractiveindustries:zinc_arsenate_block",
+    "extractiveindustries:sodium_arsenate_block",
+    "extractiveindustries:potassium_arsenate_block",
+    "extractiveindustries:calcium_arsenate_block",
+    "extractiveindustries:lithium_arsenate_block",
+    "extractiveindustries:magnesium_arsenate_block",
+    "extractiveindustries:ammonium_arsenate_block"
+  ]
+}

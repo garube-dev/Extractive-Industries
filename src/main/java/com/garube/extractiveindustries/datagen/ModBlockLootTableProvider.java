@@ -33,6 +33,29 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.COKE_OVEN.get());
         dropSelf(ModBlocks.ALLOY_FOUNDRY.get());
         dropSelf(ModBlocks.BLAST_FURNACE.get());
+        for (var explosive : ModBlocks.EXPLOSIVES) {
+            dropSelf(explosive.get());
+        }
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            Block block = entry.block().get();
+            if (entry.partKey().equals(com.garube.extractiveindustries.materials.part.EiParts.ORE.key())
+                    || entry.partKey().equals(com.garube.extractiveindustries.materials.part.EiParts.ORE_DEEPSLATE.key())) {
+                var material = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(entry.materialName());
+                var dropPart = material.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.RAW_METAL);
+                if (dropPart == null) {
+                    dropPart = material.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.GEM);
+                }
+                if (dropPart != null) {
+                    var finalDropPart = dropPart;
+                    add(block, b -> createOreDrop(b, finalDropPart.asItem()));
+                } else {
+                    dropSelf(block);
+                }
+            } else {
+                dropSelf(block);
+            }
+        }
     }
 
     @Override
@@ -51,6 +74,12 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         blocks.add(ModBlocks.COKE_OVEN.get());
         blocks.add(ModBlocks.ALLOY_FOUNDRY.get());
         blocks.add(ModBlocks.BLAST_FURNACE.get());
+        for (var explosive : ModBlocks.EXPLOSIVES) {
+            blocks.add(explosive.get());
+        }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            blocks.add(entry.block().get());
+        }
         return blocks;
     }
 }

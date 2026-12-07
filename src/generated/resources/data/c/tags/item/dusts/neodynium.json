@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_monazite",
-    "extractiveindustries:neodynium_dust"
+    "extractiveindustries:neodynium_dust",
+    "extractiveindustries:neodynium_chloride_dust",
+    "extractiveindustries:neodynium_fluoride_dust",
+    "extractiveindustries:neodynium_carbonate_dust",
+    "extractiveindustries:neodynium_sulfate_dust",
+    "extractiveindustries:neodynium_phosphate_dust",
+    "extractiveindustries:neodynium_nitrate_dust",
+    "extractiveindustries:neodynium_hydroxide_dust",
+    "extractiveindustries:neodynium_oxide_dust",
+    "extractiveindustries:neodynium_sulfide_dust",
+    "extractiveindustries:neodynium_borate_dust",
+    "extractiveindustries:neodynium_acetate_dust",
+    "extractiveindustries:neodynium_tungstate_dust",
+    "extractiveindustries:neodynium_cyanide_dust",
+    "extractiveindustries:neodynium_arsenate_dust"
   ]
 }

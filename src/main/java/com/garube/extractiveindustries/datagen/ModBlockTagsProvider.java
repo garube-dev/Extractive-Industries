@@ -61,23 +61,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.SANDS).add(
                 ModBlocks.SALT_SAND.get(),
                 ModBlocks.ALKALI_SALT_SAND.get(),
-                ModBlocks.LITHIUM_SALT_SAND.get(),
-                ModBlocks.SODA_ASH.get()
+                ModBlocks.LITHIUM_SALT_SAND.get()
         );
         tag(Tags.Blocks.SANDS_COLORLESS).add(
                 ModBlocks.SALT_SAND.get(),
                 ModBlocks.ALKALI_SALT_SAND.get(),
-                ModBlocks.LITHIUM_SALT_SAND.get(),
-                ModBlocks.SODA_ASH.get()
+                ModBlocks.LITHIUM_SALT_SAND.get()
         );
         addStorageElementBlockTags(ModBlocks.SALT_SAND.get(), "sodium", "chloride");
         addStorageElementBlockTags(ModBlocks.LITHIUM_SALT_SAND.get(), "lithium", "chloride");
         addStorageElementBlockTags(ModBlocks.LIMESTONE.get(), "calcium", "carbonate");
         addStorageElementBlockTags(ModBlocks.GYPSUM.get(), "calcium", "sulfate");
-        addStorageElementBlockTags(ModBlocks.SODA_ASH.get(), "sodium", "carbonate");
         addStorageElementBlockTags(ModBlocks.HALITE.get(), "sodium", "chloride");
-        addStorageElementBlockTags(ModBlocks.POTASH.get(), "potassium", "carbonate");
-        addStorageElementBlockTags(ModBlocks.SYLVITE.get(), "potassium", "chloride");
 
         for (ModMetals metal : ModMetals.values()) {
             if (!metal.isVanillaBlock()) {
@@ -129,6 +124,13 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .add(ModBlocks.RUBBER_LEAVES.get());
         tag(BlockTags.SAPLINGS)
                 .add(ModBlocks.RUBBER_SAPLING.get());
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            Block block = entry.block().get();
+            for (TagKey<Block> blockTag : entry.blockTags()) {
+                tag(blockTag).add(block);
+            }
+        }
     }
 
     private void addStorageElementBlockTags(Block block, String... resources) {

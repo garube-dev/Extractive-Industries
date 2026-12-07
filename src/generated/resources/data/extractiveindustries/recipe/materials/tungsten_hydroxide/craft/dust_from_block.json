@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:tungsten_hydroxide_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:tungsten_hydroxide_dust"
+  }
+}

@@ -1,6 +1,8 @@
 package com.garube.extractiveindustries;
 
 import com.garube.extractiveindustries.block.ChemicalTooltips;
+import com.garube.extractiveindustries.client.datagen.ModDataGenClient;
+import com.garube.extractiveindustries.client.renderer.PrimedExplosiveRenderer;
 import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
 import com.garube.extractiveindustries.client.renderer.TunnelBorerRenderer;
 import com.garube.extractiveindustries.client.screen.FluidPumpScreen;
@@ -8,20 +10,28 @@ import com.garube.extractiveindustries.client.screen.MultiblockMachineScreen;
 import com.garube.extractiveindustries.client.screen.QuarryScreen;
 import com.garube.extractiveindustries.client.screen.TunnelBorerScreen;
 import com.garube.extractiveindustries.client.screen.WellDrillerScreen;
+import com.garube.extractiveindustries.datagen.ModDataGenServer;
+import com.garube.extractiveindustries.datagen.RuntimeDataGen;
 import com.garube.extractiveindustries.fluid.CustomFluidType;
 import com.garube.extractiveindustries.fluid.GasTooltips;
+import com.garube.extractiveindustries.fluid.SolutionHelper;
 import com.garube.extractiveindustries.registry.ModBlockEntities;
+import com.garube.extractiveindustries.registry.ModEntities;
 import com.garube.extractiveindustries.registry.ModFluidTypes;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMenus;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.item.Item;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -35,7 +45,10 @@ import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.client.model.DynamicFluidContainerModel;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.event.AddPackFindersEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import org.joml.Vector3f;
@@ -45,12 +58,32 @@ public class ExtractiveIndustriesClient {
     public ExtractiveIndustriesClient(IEventBus modEventBus, ModContainer container) {
         container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
 
+        modEventBus.addListener(ExtractiveIndustriesClient::onGatherData);
+        modEventBus.addListener(EventPriority.HIGH, ExtractiveIndustriesClient::onAddPackFinders);
         modEventBus.addListener(ExtractiveIndustriesClient::onClientSetup);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterClientExtensions);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterItemColors);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterRenderers);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterMenuScreens);
         NeoForge.EVENT_BUS.addListener(ExtractiveIndustriesClient::onItemTooltip);
+    }
+
+    private static void onGatherData(GatherDataEvent event) {
+        if (event.includeClient()) {
+            ModDataGenClient.configure(
+                    event.getGenerator(),
+                    event.getExistingFileHelper(),
+                    event.getLookupProvider(),
+                    true,
+                    false
+            );
+        }
+    }
+
+    private static void onAddPackFinders(AddPackFindersEvent event) {
+        if (event.getPackType() == PackType.CLIENT_RESOURCES && StartupConfig.DATAGEN_ON_STARTUP.getAsBoolean()) {
+            RuntimeDataGen.run(ModDataGenClient::configure, ModDataGenServer::configure);
+        }
     }
 
     private static void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
@@ -64,12 +97,20 @@ public class ExtractiveIndustriesClient {
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUNNEL_BORER.get(), TunnelBorerRenderer::new);
+        event.registerEntityRenderer(ModEntities.PRIMED_EXPLOSIVE.get(), PrimedExplosiveRenderer::new);
+        event.<net.minecraft.world.entity.vehicle.MinecartTNT>registerEntityRenderer(
+                ModEntities.EXPLOSIVE_MINECART.get(),
+                net.minecraft.client.renderer.entity.TntMinecartRenderer::new
+        );
     }
 
     private static void onItemTooltip(ItemTooltipEvent event) {
         ChemicalTooltips.appendChemicalTooltips(event.getItemStack(), event.getToolTip());
         FluidUtil.getFluidContained(event.getItemStack())
-                .ifPresent(fluidStack -> GasTooltips.appendGasTooltips(fluidStack, event.getToolTip()));
+                .ifPresent(fluidStack -> {
+                    GasTooltips.appendGasTooltips(fluidStack, event.getToolTip());
+                    SolutionHelper.getSolution(fluidStack).appendTooltips(fluidStack, event.getToolTip());
+                });
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {
@@ -80,6 +121,8 @@ public class ExtractiveIndustriesClient {
                     ItemBlockRenderTypes.setRenderLayer(entry.flowing().get(), RenderType.translucent());
                 }
             }
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.SOLUTION.get(), RenderType.translucent());
+            ItemBlockRenderTypes.setRenderLayer(ModFluids.FLOWING_SOLUTION.get(), RenderType.translucent());
         });
     }
 
@@ -87,6 +130,54 @@ public class ExtractiveIndustriesClient {
         for (DeferredHolder<net.neoforged.neoforge.fluids.FluidType, CustomFluidType> fluidType : ModFluidTypes.ALL) {
             registerFluidExtensions(event, fluidType.get());
         }
+        registerSolutionFluidExtensions(event, ModFluidTypes.SOLUTION.get());
+    }
+
+    private static void registerSolutionFluidExtensions(
+            RegisterClientExtensionsEvent event,
+            CustomFluidType fluidType
+    ) {
+        event.registerFluidType(
+                new IClientFluidTypeExtensions() {
+                    @Override
+                    public ResourceLocation getStillTexture() {
+                        return fluidType.getStillTexture();
+                    }
+
+                    @Override
+                    public ResourceLocation getFlowingTexture() {
+                        return fluidType.getFlowingTexture();
+                    }
+
+                    @Override
+                    public ResourceLocation getOverlayTexture() {
+                        return fluidType.getOverlayTexture();
+                    }
+
+                    @Override
+                    public int getTintColor() {
+                        return fluidType.getTintColor();
+                    }
+
+                    @Override
+                    public int getTintColor(FluidStack stack) {
+                        return SolutionHelper.getSolution(stack).computeTintColor();
+                    }
+
+                    @Override
+                    public Vector3f modifyFogColor(
+                            Camera camera,
+                            float partialTick,
+                            ClientLevel level,
+                            int renderDistance,
+                            float darkenWorldAmount,
+                            Vector3f fluidFogColor
+                    ) {
+                        return fluidType.getFogColor();
+                    }
+                },
+                fluidType
+        );
     }
 
     private static void registerFluidExtensions(RegisterClientExtensionsEvent event, CustomFluidType fluidType) {
@@ -129,9 +220,11 @@ public class ExtractiveIndustriesClient {
     }
 
     private static void onRegisterItemColors(RegisterColorHandlersEvent.Item event) {
-        Item[] bucketItems = ModItems.BUCKETS.stream()
-                .map(DeferredHolder::get)
-                .toArray(Item[]::new);
-        event.register(new DynamicFluidContainerModel.Colors(), bucketItems);
+        List<Item> bucketItems = new ArrayList<>(ModItems.BUCKETS.size() + 1);
+        for (var holder : ModItems.BUCKETS) {
+            bucketItems.add(holder.get());
+        }
+        bucketItems.add(ModItems.SOLUTION_BUCKET.get());
+        event.register(new DynamicFluidContainerModel.Colors(), bucketItems.toArray(Item[]::new));
     }
 }

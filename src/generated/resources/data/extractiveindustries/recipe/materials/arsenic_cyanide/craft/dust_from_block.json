@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:arsenic_cyanide_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:arsenic_cyanide_dust"
+  }
+}

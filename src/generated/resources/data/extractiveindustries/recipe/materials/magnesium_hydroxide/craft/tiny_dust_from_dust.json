@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:magnesium_hydroxide_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:magnesium_hydroxide_tiny_dust"
+  }
+}

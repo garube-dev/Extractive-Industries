@@ -3,6 +3,20 @@
     "extractiveindustries:pulverized_bauxite",
     "extractiveindustries:pulverized_spodumene",
     "extractiveindustries:pulverized_cryolite",
-    "extractiveindustries:aluminum_dust"
+    "extractiveindustries:aluminum_dust",
+    "extractiveindustries:aluminum_chloride_dust",
+    "extractiveindustries:aluminum_fluoride_dust",
+    "extractiveindustries:aluminum_carbonate_dust",
+    "extractiveindustries:aluminum_sulfate_dust",
+    "extractiveindustries:aluminum_phosphate_dust",
+    "extractiveindustries:aluminum_nitrate_dust",
+    "extractiveindustries:aluminum_hydroxide_dust",
+    "extractiveindustries:aluminum_oxide_dust",
+    "extractiveindustries:aluminum_sulfide_dust",
+    "extractiveindustries:aluminum_borate_dust",
+    "extractiveindustries:aluminum_acetate_dust",
+    "extractiveindustries:aluminum_tungstate_dust",
+    "extractiveindustries:aluminum_cyanide_dust",
+    "extractiveindustries:aluminum_arsenate_dust"
   ]
 }

@@ -44,6 +44,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             tag(commonBucketTag(entry.name())).add(bucket);
             tag(entry.gas() ? ModTags.Items.GAS : ModTags.Items.LIQUID).add(bucket);
         }
+        Item solutionBucket = ModItems.SOLUTION_BUCKET.get();
+        tag(Tags.Items.BUCKETS).add(solutionBucket);
+        tag(commonBucketTag("solution")).add(solutionBucket);
+        tag(ModTags.Items.LIQUID).add(solutionBucket);
 
         for (ModMineralBlocks def : ModMineralBlocks.values()) {
             Item item = ModItems.mineralItem(def).get();
@@ -103,12 +107,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/copper"))).add(ModItems.PULVERIZED_CHALCOCITE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/iron"))).add(ModItems.PULVERIZED_HEMATITE.get());
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"))).add(ModItems.PULVERIZED_GOLD.get());
-        addDustElementTags(ModItems.PULVERIZED_HALITE.get(), "sodium", "chloride");
-        addDustElementTags(ModItems.PULVERIZED_SYLVITE.get(), "potassium", "chloride");
         addDustElementTags(ModItems.SALT_DUST.get(), "sodium", "chloride");
         addDustElementTags(ModItems.POTASSIUM_SALT_DUST.get(), "potassium", "chloride");
-        addDustElementTags(ModItems.SODA_ASH_DUST.get(), "sodium", "carbonate");
-        addDustElementTags(ModItems.POTASH_DUST.get(), "potassium", "carbonate");
 
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
             if (compound.isChemical()) {
@@ -171,23 +171,31 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.SANDS).add(
                 ModItems.SALT_SAND.get(),
                 ModItems.ALKALI_SALT_SAND.get(),
-                ModItems.LITHIUM_SALT_SAND.get(),
-                ModItems.SODA_ASH.get()
+                ModItems.LITHIUM_SALT_SAND.get()
         );
         tag(Tags.Items.SANDS_COLORLESS).add(
                 ModItems.SALT_SAND.get(),
                 ModItems.ALKALI_SALT_SAND.get(),
-                ModItems.LITHIUM_SALT_SAND.get(),
-                ModItems.SODA_ASH.get()
+                ModItems.LITHIUM_SALT_SAND.get()
         );
         addStorageElementItemTags(ModItems.SALT_SAND.get(), "sodium", "chloride");
         addStorageElementItemTags(ModItems.LITHIUM_SALT_SAND.get(), "lithium", "chloride");
         addStorageElementItemTags(ModItems.LIMESTONE.get(), "calcium", "carbonate");
         addStorageElementItemTags(ModItems.GYPSUM.get(), "calcium", "sulfate");
-        addStorageElementItemTags(ModItems.SODA_ASH.get(), "sodium", "carbonate");
         addStorageElementItemTags(ModItems.HALITE.get(), "sodium", "chloride");
-        addStorageElementItemTags(ModItems.POTASH.get(), "potassium", "carbonate");
-        addStorageElementItemTags(ModItems.SYLVITE.get(), "potassium", "chloride");
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
+            Item item = entry.item().get();
+            for (TagKey<Item> itemTag : entry.itemTags()) {
+                tag(itemTag).add(item);
+            }
+        }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            Item item = entry.blockItem().get();
+            for (TagKey<Item> itemTag : entry.itemTags()) {
+                tag(itemTag).add(item);
+            }
+        }
     }
 
     private void addDustElementTags(Item item, String... resources) {

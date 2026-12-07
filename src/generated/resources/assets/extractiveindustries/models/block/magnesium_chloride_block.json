@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "extractiveindustries:block/magnesium_chloride_block"
+  }
+}

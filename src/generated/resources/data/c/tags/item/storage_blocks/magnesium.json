@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:magnesium_chloride_block",
+    "extractiveindustries:magnesium_fluoride_block",
+    "extractiveindustries:magnesium_carbonate_block",
+    "extractiveindustries:magnesium_sulfate_block",
+    "extractiveindustries:magnesium_phosphate_block",
+    "extractiveindustries:magnesium_nitrate_block",
+    "extractiveindustries:magnesium_hydroxide_block",
+    "extractiveindustries:magnesium_oxide_block",
+    "extractiveindustries:magnesium_sulfide_block",
+    "extractiveindustries:magnesium_borate_block",
+    "extractiveindustries:magnesium_acetate_block",
+    "extractiveindustries:magnesium_tungstate_block",
+    "extractiveindustries:magnesium_cyanide_block",
+    "extractiveindustries:magnesium_arsenate_block"
+  ]
+}

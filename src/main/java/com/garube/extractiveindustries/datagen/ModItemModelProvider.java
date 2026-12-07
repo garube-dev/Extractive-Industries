@@ -26,6 +26,12 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .flipGas(entry.gas())
                     .applyTint(true);
         }
+        withExistingParent("solution_bucket", BUCKET_PARENT.getLocation())
+                .customLoader(DynamicFluidContainerModelBuilder::begin)
+                .fluid(ModFluids.SOLUTION.get())
+                .coverIsMask(true)
+                .flipGas(false)
+                .applyTint(true);
 
         ModItems.RAW_MATERIALS.forEach(item -> basicItem(item.get()));
         ModItems.GEMSTONES.forEach(item -> basicItem(item.get()));
@@ -33,8 +39,15 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.NUGGETS.forEach(item -> basicItem(item.get()));
         ModItems.DUSTS.forEach(item -> basicItem(item.get()));
         ModItems.TINY_DUSTS.forEach(item -> basicItem(item.get()));
+        ModItems.EXPLOSIVE_MINECARTS.forEach(item -> basicItem(item.get()));
 
         withExistingParent("rubber_sapling", mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/rubber_sapling"));
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
+            if (!entry.isBlockItem()) {
+                basicItem(entry.item().get());
+            }
+        }
     }
 }

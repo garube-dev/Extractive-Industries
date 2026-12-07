@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:nickel_tiny_dust"
+    "extractiveindustries:nickel_tiny_dust",
+    "extractiveindustries:nickel_chloride_tiny_dust",
+    "extractiveindustries:nickel_fluoride_tiny_dust",
+    "extractiveindustries:nickel_carbonate_tiny_dust",
+    "extractiveindustries:nickel_sulfate_tiny_dust",
+    "extractiveindustries:nickel_phosphate_tiny_dust",
+    "extractiveindustries:nickel_nitrate_tiny_dust",
+    "extractiveindustries:nickel_hydroxide_tiny_dust",
+    "extractiveindustries:nickel_oxide_tiny_dust",
+    "extractiveindustries:nickel_sulfide_tiny_dust",
+    "extractiveindustries:nickel_borate_tiny_dust",
+    "extractiveindustries:nickel_acetate_tiny_dust",
+    "extractiveindustries:nickel_tungstate_tiny_dust",
+    "extractiveindustries:nickel_cyanide_tiny_dust",
+    "extractiveindustries:nickel_arsenate_tiny_dust"
   ]
 }

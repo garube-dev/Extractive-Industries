@@ -2,13 +2,13 @@
   "values": [
     "extractiveindustries:rutile_ore",
     "extractiveindustries:ilmenite_ore",
+    "extractiveindustries:electrum_block",
+    "extractiveindustries:deepslate_rutile_ore",
+    "extractiveindustries:deepslate_ilmenite_ore",
     "extractiveindustries:chromium_block",
     "extractiveindustries:cobalt_block",
     "extractiveindustries:titanium_block",
     "extractiveindustries:tungsten_block",
-    "extractiveindustries:uranium_block",
-    "extractiveindustries:electrum_block",
-    "extractiveindustries:deepslate_rutile_ore",
-    "extractiveindustries:deepslate_ilmenite_ore"
+    "extractiveindustries:uranium_block"
   ]
 }

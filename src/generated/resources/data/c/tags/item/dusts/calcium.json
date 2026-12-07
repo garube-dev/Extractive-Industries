@@ -2,13 +2,19 @@
   "values": [
     "extractiveindustries:pulverized_apatite",
     "extractiveindustries:pulverized_fluorite",
+    "extractiveindustries:calcium_chloride_dust",
+    "extractiveindustries:calcium_fluoride_dust",
     "extractiveindustries:calcium_carbonate_dust",
-    "extractiveindustries:calcium_oxide_dust",
-    "extractiveindustries:calcium_hydroxide_dust",
     "extractiveindustries:calcium_sulfate_dust",
     "extractiveindustries:calcium_phosphate_dust",
     "extractiveindustries:calcium_nitrate_dust",
-    "extractiveindustries:calcium_fluoride_dust",
-    "extractiveindustries:calcium_chloride_dust"
+    "extractiveindustries:calcium_hydroxide_dust",
+    "extractiveindustries:calcium_oxide_dust",
+    "extractiveindustries:calcium_sulfide_dust",
+    "extractiveindustries:calcium_borate_dust",
+    "extractiveindustries:calcium_acetate_dust",
+    "extractiveindustries:calcium_tungstate_dust",
+    "extractiveindustries:calcium_cyanide_dust",
+    "extractiveindustries:calcium_arsenate_dust"
   ]
 }

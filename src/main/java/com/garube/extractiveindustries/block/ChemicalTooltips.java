@@ -66,13 +66,12 @@ public final class ChemicalTooltips {
             built.put(Items.DEEPSLATE_GOLD_ORE, goldKey);
             built.put(Items.RAW_GOLD, goldKey);
             built.put(ModItems.PULVERIZED_GOLD.get(), goldKey);
-            built.put(ModItems.PULVERIZED_HALITE.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
-            built.put(ModItems.PULVERIZED_SYLVITE.get(), ModMineralBlocks.SYLVITE.tooltipTranslationKey());
             built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
             built.put(ModItems.ALKALI_SALT_SAND_DUST.get(), ModMineralBlocks.ALKALI_SALT_SAND.tooltipTranslationKey());
-            built.put(ModItems.POTASSIUM_SALT_DUST.get(), ModMineralBlocks.SYLVITE.tooltipTranslationKey());
-            built.put(ModItems.SODA_ASH_DUST.get(), ModMineralBlocks.SODA_ASH.tooltipTranslationKey());
-            built.put(ModItems.POTASH_DUST.get(), ModMineralBlocks.POTASH.tooltipTranslationKey());
+            built.put(
+                    ModItems.POTASSIUM_SALT_DUST.get(),
+                    com.garube.extractiveindustries.materials.MaterialRegistry.materialTooltipKey("potassium_chloride")
+            );
 
             for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
                 String key = compound.tooltipTranslationKey();
@@ -80,6 +79,8 @@ public final class ChemicalTooltips {
                 built.put(compound.tinyDust(), key);
                 built.put(compound.storageBlock().asItem(), key);
             }
+
+            built.putAll(com.garube.extractiveindustries.materials.MaterialRegistry.getChemicalTooltipKeys());
 
             map = Map.copyOf(built);
             itemTooltipKeys = map;

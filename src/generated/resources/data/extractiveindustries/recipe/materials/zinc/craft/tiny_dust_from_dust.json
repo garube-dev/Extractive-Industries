@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:zinc_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:zinc_tiny_dust"
+  }
+}

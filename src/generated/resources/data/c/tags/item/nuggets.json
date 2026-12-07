@@ -1,24 +1,24 @@
 {
   "values": [
-    "extractiveindustries:tin_nugget",
     "extractiveindustries:bronze_nugget",
     "extractiveindustries:brass_nugget",
     "extractiveindustries:electrum_nugget",
     "extractiveindustries:cupronickel_nugget",
     "extractiveindustries:invar_nugget",
-    "extractiveindustries:copper_nugget",
-    "extractiveindustries:zinc_nugget",
-    "extractiveindustries:lead_nugget",
     "extractiveindustries:aluminum_nugget",
-    "extractiveindustries:neodynium_nugget",
-    "extractiveindustries:silver_nugget",
     "extractiveindustries:arsenic_nugget",
     "extractiveindustries:chromium_nugget",
     "extractiveindustries:cobalt_nugget",
+    "extractiveindustries:copper_nugget",
     "extractiveindustries:lanthanum_nugget",
+    "extractiveindustries:lead_nugget",
+    "extractiveindustries:neodynium_nugget",
     "extractiveindustries:nickel_nugget",
+    "extractiveindustries:silver_nugget",
+    "extractiveindustries:tin_nugget",
     "extractiveindustries:titanium_nugget",
     "extractiveindustries:tungsten_nugget",
-    "extractiveindustries:uranium_nugget"
+    "extractiveindustries:uranium_nugget",
+    "extractiveindustries:zinc_nugget"
   ]
 }

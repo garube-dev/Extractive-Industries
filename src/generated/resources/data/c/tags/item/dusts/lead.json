@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_galena",
-    "extractiveindustries:lead_dust"
+    "extractiveindustries:lead_dust",
+    "extractiveindustries:lead_chloride_dust",
+    "extractiveindustries:lead_fluoride_dust",
+    "extractiveindustries:lead_carbonate_dust",
+    "extractiveindustries:lead_sulfate_dust",
+    "extractiveindustries:lead_phosphate_dust",
+    "extractiveindustries:lead_nitrate_dust",
+    "extractiveindustries:lead_hydroxide_dust",
+    "extractiveindustries:lead_oxide_dust",
+    "extractiveindustries:lead_sulfide_dust",
+    "extractiveindustries:lead_borate_dust",
+    "extractiveindustries:lead_acetate_dust",
+    "extractiveindustries:lead_tungstate_dust",
+    "extractiveindustries:lead_cyanide_dust",
+    "extractiveindustries:lead_arsenate_dust"
   ]
 }

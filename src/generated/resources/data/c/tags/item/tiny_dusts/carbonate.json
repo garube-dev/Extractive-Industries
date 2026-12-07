@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_carbonate_tiny_dust",
+    "extractiveindustries:aluminum_carbonate_tiny_dust",
+    "extractiveindustries:arsenic_carbonate_tiny_dust",
+    "extractiveindustries:chromium_carbonate_tiny_dust",
+    "extractiveindustries:cobalt_carbonate_tiny_dust",
+    "extractiveindustries:copper_carbonate_tiny_dust",
+    "extractiveindustries:gold_carbonate_tiny_dust",
+    "extractiveindustries:iron_carbonate_tiny_dust",
+    "extractiveindustries:lanthanum_carbonate_tiny_dust",
+    "extractiveindustries:lead_carbonate_tiny_dust",
+    "extractiveindustries:neodynium_carbonate_tiny_dust",
+    "extractiveindustries:nickel_carbonate_tiny_dust",
+    "extractiveindustries:silver_carbonate_tiny_dust",
+    "extractiveindustries:tin_carbonate_tiny_dust",
+    "extractiveindustries:titanium_carbonate_tiny_dust",
+    "extractiveindustries:tungsten_carbonate_tiny_dust",
+    "extractiveindustries:uranium_carbonate_tiny_dust",
+    "extractiveindustries:zinc_carbonate_tiny_dust",
     "extractiveindustries:sodium_carbonate_tiny_dust",
     "extractiveindustries:potassium_carbonate_tiny_dust",
-    "extractiveindustries:lithium_carbonate_tiny_dust"
+    "extractiveindustries:calcium_carbonate_tiny_dust",
+    "extractiveindustries:lithium_carbonate_tiny_dust",
+    "extractiveindustries:magnesium_carbonate_tiny_dust",
+    "extractiveindustries:ammonium_carbonate_tiny_dust"
   ]
 }

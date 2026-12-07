@@ -120,13 +120,9 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.PULVERIZED_SPODUMENE, "Pulverized Spodumene");
         addItem(ModItems.PULVERIZED_CRYOLITE, "Pulverized Cryolite");
         addItem(ModItems.PULVERIZED_FLUORITE, "Pulverized Fluorite");
-        addItem(ModItems.PULVERIZED_HALITE, "Pulverized Halite");
-        addItem(ModItems.PULVERIZED_SYLVITE, "Pulverized Sylvite");
         addItem(ModItems.SALT_DUST, "Salt Dust");
         addItem(ModItems.ALKALI_SALT_SAND_DUST, "Alkali Salt Sand Dust");
         addItem(ModItems.POTASSIUM_SALT_DUST, "Potassium Salt Dust");
-        addItem(ModItems.SODA_ASH_DUST, "Soda Ash");
-        addItem(ModItems.POTASH_DUST, "Potash");
         add("tooltip.extractiveindustries.chemical.silicon_dioxide", "Silicon Dioxide");
         add("tooltip.extractiveindustries.chemical.chalcocite", "Copper Sulfide");
         add("tooltip.extractiveindustries.chemical.hematite", "Iron Oxide");
@@ -142,92 +138,29 @@ public class ModLanguageProvider extends LanguageProvider {
             addItem(compound::tinyDust, compound.description() + " Tiny Dust");
         }
 
-        addItem(ModItems.TIN_INGOT, "Tin Ingot");
         addItem(ModItems.BRONZE_INGOT, "Bronze Ingot");
         addItem(ModItems.BRASS_INGOT, "Brass Ingot");
         addItem(ModItems.ELECTRUM_INGOT, "Electrum Ingot");
         addItem(ModItems.CUPRONICKEL_INGOT, "Cupronickel Ingot");
         addItem(ModItems.INVAR_INGOT, "Invar Ingot");
-        addItem(ModItems.ZINC_INGOT, "Zinc Ingot");
-        addItem(ModItems.LEAD_INGOT, "Lead Ingot");
-        addItem(ModItems.ALUMINUM_INGOT, "Aluminum Ingot");
-        addItem(ModItems.NEODYNIUM_INGOT, "Neodynium Ingot");
-        addItem(ModItems.SILVER_INGOT, "Silver Ingot");
-        addItem(ModItems.ARSENIC_INGOT, "Arsenic Ingot");
-        addItem(ModItems.CHROMIUM_INGOT, "Chromium Ingot");
-        addItem(ModItems.COBALT_INGOT, "Cobalt Ingot");
-        addItem(ModItems.LANTHANUM_INGOT, "Lanthanum Ingot");
-        addItem(ModItems.NICKEL_INGOT, "Nickel Ingot");
-        addItem(ModItems.TITANIUM_INGOT, "Titanium Ingot");
-        addItem(ModItems.TUNGSTEN_INGOT, "Tungsten Ingot");
-        addItem(ModItems.URANIUM_INGOT, "Uranium Ingot");
 
-        addItem(ModItems.TIN_NUGGET, "Tin Nugget");
         addItem(ModItems.BRONZE_NUGGET, "Bronze Nugget");
         addItem(ModItems.BRASS_NUGGET, "Brass Nugget");
         addItem(ModItems.ELECTRUM_NUGGET, "Electrum Nugget");
         addItem(ModItems.CUPRONICKEL_NUGGET, "Cupronickel Nugget");
         addItem(ModItems.INVAR_NUGGET, "Invar Nugget");
-        addItem(ModItems.COPPER_NUGGET, "Copper Nugget");
-        addItem(ModItems.ZINC_NUGGET, "Zinc Nugget");
-        addItem(ModItems.LEAD_NUGGET, "Lead Nugget");
-        addItem(ModItems.ALUMINUM_NUGGET, "Aluminum Nugget");
-        addItem(ModItems.NEODYNIUM_NUGGET, "Neodynium Nugget");
-        addItem(ModItems.SILVER_NUGGET, "Silver Nugget");
-        addItem(ModItems.ARSENIC_NUGGET, "Arsenic Nugget");
-        addItem(ModItems.CHROMIUM_NUGGET, "Chromium Nugget");
-        addItem(ModItems.COBALT_NUGGET, "Cobalt Nugget");
-        addItem(ModItems.LANTHANUM_NUGGET, "Lanthanum Nugget");
-        addItem(ModItems.NICKEL_NUGGET, "Nickel Nugget");
-        addItem(ModItems.TITANIUM_NUGGET, "Titanium Nugget");
-        addItem(ModItems.TUNGSTEN_NUGGET, "Tungsten Nugget");
-        addItem(ModItems.URANIUM_NUGGET, "Uranium Nugget");
 
-        addItem(ModItems.TIN_DUST, "Tin Dust");
         addItem(ModItems.BRONZE_DUST, "Bronze Dust");
         addItem(ModItems.BRASS_DUST, "Brass Dust");
         addItem(ModItems.ELECTRUM_DUST, "Electrum Dust");
         addItem(ModItems.CUPRONICKEL_DUST, "Cupronickel Dust");
         addItem(ModItems.INVAR_DUST, "Invar Dust");
-        addItem(ModItems.COPPER_DUST, "Copper Dust");
-        addItem(ModItems.ZINC_DUST, "Zinc Dust");
-        addItem(ModItems.LEAD_DUST, "Lead Dust");
-        addItem(ModItems.ALUMINUM_DUST, "Aluminum Dust");
-        addItem(ModItems.NEODYNIUM_DUST, "Neodynium Dust");
-        addItem(ModItems.SILVER_DUST, "Silver Dust");
-        addItem(ModItems.ARSENIC_DUST, "Arsenic Dust");
-        addItem(ModItems.CHROMIUM_DUST, "Chromium Dust");
-        addItem(ModItems.COBALT_DUST, "Cobalt Dust");
-        addItem(ModItems.GOLD_DUST, "Gold Dust");
-        addItem(ModItems.IRON_DUST, "Iron Dust");
-        addItem(ModItems.LANTHANUM_DUST, "Lanthanum Dust");
-        addItem(ModItems.NICKEL_DUST, "Nickel Dust");
-        addItem(ModItems.TITANIUM_DUST, "Titanium Dust");
-        addItem(ModItems.TUNGSTEN_DUST, "Tungsten Dust");
-        addItem(ModItems.URANIUM_DUST, "Uranium Dust");
 
-        addItem(ModItems.ALUMINUM_TINY_DUST, "Aluminum Tiny Dust");
-        addItem(ModItems.ARSENIC_TINY_DUST, "Arsenic Tiny Dust");
         addItem(ModItems.BRASS_TINY_DUST, "Brass Tiny Dust");
         addItem(ModItems.BRONZE_TINY_DUST, "Bronze Tiny Dust");
-        addItem(ModItems.CHROMIUM_TINY_DUST, "Chromium Tiny Dust");
-        addItem(ModItems.COBALT_TINY_DUST, "Cobalt Tiny Dust");
-        addItem(ModItems.COPPER_TINY_DUST, "Copper Tiny Dust");
         addItem(ModItems.CUPRONICKEL_TINY_DUST, "Cupronickel Tiny Dust");
         addItem(ModItems.ELECTRUM_TINY_DUST, "Electrum Tiny Dust");
-        addItem(ModItems.GOLD_TINY_DUST, "Gold Tiny Dust");
         addItem(ModItems.INVAR_TINY_DUST, "Invar Tiny Dust");
-        addItem(ModItems.IRON_TINY_DUST, "Iron Tiny Dust");
-        addItem(ModItems.LANTHANUM_TINY_DUST, "Lanthanum Tiny Dust");
-        addItem(ModItems.LEAD_TINY_DUST, "Lead Tiny Dust");
-        addItem(ModItems.NEODYNIUM_TINY_DUST, "Neodynium Tiny Dust");
-        addItem(ModItems.NICKEL_TINY_DUST, "Nickel Tiny Dust");
-        addItem(ModItems.SILVER_TINY_DUST, "Silver Tiny Dust");
-        addItem(ModItems.TIN_TINY_DUST, "Tin Tiny Dust");
-        addItem(ModItems.TITANIUM_TINY_DUST, "Titanium Tiny Dust");
-        addItem(ModItems.TUNGSTEN_TINY_DUST, "Tungsten Tiny Dust");
-        addItem(ModItems.URANIUM_TINY_DUST, "Uranium Tiny Dust");
-        addItem(ModItems.ZINC_TINY_DUST, "Zinc Tiny Dust");
         add("biome." + ExtractiveIndustries.MODID + ".salt_flat", "Salt Flat");
         add("biome." + ExtractiveIndustries.MODID + ".nether_salt_flat", "Nether Salt Flat");
         add("biome." + ExtractiveIndustries.MODID + ".oil_sands", "Oil Sands");
@@ -253,6 +186,14 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.COKE_OVEN, "Coke Oven");
         addBlock(ModBlocks.ALLOY_FOUNDRY, "Alloy Foundry");
         addBlock(ModBlocks.BLAST_FURNACE, "Blast Furnace");
+        for (var explosive : ModBlocks.EXPLOSIVES) {
+            addBlock(explosive, explosive.get().getExplosiveType().englishName());
+        }
+        for (var minecart : ModItems.EXPLOSIVE_MINECARTS) {
+            addItem(minecart, "Minecart with " + minecart.get().getExplosiveType().englishName());
+        }
+        addEntityType(com.garube.extractiveindustries.registry.ModEntities.PRIMED_EXPLOSIVE, "Primed Explosive");
+        addEntityType(com.garube.extractiveindustries.registry.ModEntities.EXPLOSIVE_MINECART, "Explosive Minecart");
         add("gui.extractiveindustries.multiblock_formed", "Structure: Formed (3x3x3)");
         add("gui.extractiveindustries.multiblock_incomplete", "Needs 3x3x3 %s");
 
@@ -268,6 +209,11 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.CAUSTIC_BRINE_BLOCK, "Caustic Brine");
         add("jei." + ExtractiveIndustries.MODID + ".caustic_brine.info",
                 "A scalding caustic mineral brine pooling across Nether Salt Flats that damages living entities on contact; collecting it with a bucket yields normal Brine.");
+        add("fluid." + ExtractiveIndustries.MODID + ".solution", "Salt Solution");
+        add("fluid." + ExtractiveIndustries.MODID + ".mixed_solution", "Mixed Salt Solution");
+        addBlock(ModBlocks.SOLUTION_BLOCK, "Salt Solution");
+        addItem(ModItems.SOLUTION_BUCKET, "Salt Solution Bucket");
+        add("item." + ExtractiveIndustries.MODID + ".mixed_solution_bucket", "Mixed Salt Solution Bucket");
 
         add("extractiveindustries.configuration.title", "Extractive Industries Configs");
         add("extractiveindustries.configuration.section.extractiveindustries.common.toml", "Extractive Industries Configs");
@@ -307,5 +253,23 @@ public class ModLanguageProvider extends LanguageProvider {
         add("gui.extractiveindustries.status.mining", "Status: Mining Y=%s");
         add("gui.extractiveindustries.status.drilling", "Status: Drilling Y=%s");
         add("gui.extractiveindustries.status.boring", "Status: Boring %s/%s");
+
+        add("extractiveindustries.configuration.section.extractiveindustries.startup.toml", "Extractive Industries Startup");
+        add("extractiveindustries.configuration.section.extractiveindustries.startup.toml.title", "Extractive Industries Startup");
+        add("extractiveindustries.configuration.datagenOnStartup", "Runtime Datagen On Startup");
+        add("extractiveindustries.configuration.loadRuntimeGeneratedResources", "Load Runtime Generated Resources");
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
+            addItem(entry.item(), entry.englishName());
+        }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            addBlock(entry.block(), entry.englishName());
+        }
+        for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
+            String formula = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA);
+            if (formula != null) {
+                add(com.garube.extractiveindustries.materials.MaterialRegistry.materialTooltipKey(material.name), formula);
+            }
+        }
     }
 }

@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:silver_block"
+    "extractiveindustries:silver_block",
+    "extractiveindustries:silver_chloride_block",
+    "extractiveindustries:silver_fluoride_block",
+    "extractiveindustries:silver_carbonate_block",
+    "extractiveindustries:silver_sulfate_block",
+    "extractiveindustries:silver_phosphate_block",
+    "extractiveindustries:silver_nitrate_block",
+    "extractiveindustries:silver_hydroxide_block",
+    "extractiveindustries:silver_oxide_block",
+    "extractiveindustries:silver_sulfide_block",
+    "extractiveindustries:silver_borate_block",
+    "extractiveindustries:silver_acetate_block",
+    "extractiveindustries:silver_tungstate_block",
+    "extractiveindustries:silver_cyanide_block",
+    "extractiveindustries:silver_arsenate_block"
   ]
 }

@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:titanium_block"
+    "extractiveindustries:titanium_block",
+    "extractiveindustries:titanium_chloride_block",
+    "extractiveindustries:titanium_fluoride_block",
+    "extractiveindustries:titanium_carbonate_block",
+    "extractiveindustries:titanium_sulfate_block",
+    "extractiveindustries:titanium_phosphate_block",
+    "extractiveindustries:titanium_nitrate_block",
+    "extractiveindustries:titanium_hydroxide_block",
+    "extractiveindustries:titanium_oxide_block",
+    "extractiveindustries:titanium_sulfide_block",
+    "extractiveindustries:titanium_borate_block",
+    "extractiveindustries:titanium_acetate_block",
+    "extractiveindustries:titanium_tungstate_block",
+    "extractiveindustries:titanium_cyanide_block",
+    "extractiveindustries:titanium_arsenate_block"
   ]
 }

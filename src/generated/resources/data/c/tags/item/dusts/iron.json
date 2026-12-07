@@ -6,6 +6,20 @@
     "extractiveindustries:pulverized_chromite",
     "extractiveindustries:pulverized_pentlandite",
     "extractiveindustries:pulverized_hematite",
-    "extractiveindustries:iron_dust"
+    "extractiveindustries:iron_dust",
+    "extractiveindustries:iron_chloride_dust",
+    "extractiveindustries:iron_fluoride_dust",
+    "extractiveindustries:iron_carbonate_dust",
+    "extractiveindustries:iron_sulfate_dust",
+    "extractiveindustries:iron_phosphate_dust",
+    "extractiveindustries:iron_nitrate_dust",
+    "extractiveindustries:iron_hydroxide_dust",
+    "extractiveindustries:iron_oxide_dust",
+    "extractiveindustries:iron_sulfide_dust",
+    "extractiveindustries:iron_borate_dust",
+    "extractiveindustries:iron_acetate_dust",
+    "extractiveindustries:iron_tungstate_dust",
+    "extractiveindustries:iron_cyanide_dust",
+    "extractiveindustries:iron_arsenate_dust"
   ]
 }

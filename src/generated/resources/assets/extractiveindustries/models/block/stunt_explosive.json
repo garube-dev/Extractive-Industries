@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "extractiveindustries:block/stunt_explosive_bottom",
+    "side": "extractiveindustries:block/stunt_explosive_side",
+    "top": "extractiveindustries:block/stunt_explosive_top"
+  }
+}

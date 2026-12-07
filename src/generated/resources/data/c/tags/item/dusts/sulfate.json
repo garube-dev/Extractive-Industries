@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_sulfate_dust",
+    "extractiveindustries:aluminum_sulfate_dust",
+    "extractiveindustries:arsenic_sulfate_dust",
+    "extractiveindustries:chromium_sulfate_dust",
+    "extractiveindustries:cobalt_sulfate_dust",
+    "extractiveindustries:copper_sulfate_dust",
+    "extractiveindustries:gold_sulfate_dust",
+    "extractiveindustries:iron_sulfate_dust",
+    "extractiveindustries:lanthanum_sulfate_dust",
+    "extractiveindustries:lead_sulfate_dust",
+    "extractiveindustries:neodynium_sulfate_dust",
+    "extractiveindustries:nickel_sulfate_dust",
+    "extractiveindustries:silver_sulfate_dust",
+    "extractiveindustries:tin_sulfate_dust",
+    "extractiveindustries:titanium_sulfate_dust",
+    "extractiveindustries:tungsten_sulfate_dust",
+    "extractiveindustries:uranium_sulfate_dust",
+    "extractiveindustries:zinc_sulfate_dust",
     "extractiveindustries:sodium_sulfate_dust",
     "extractiveindustries:potassium_sulfate_dust",
-    "extractiveindustries:lithium_sulfate_dust"
+    "extractiveindustries:calcium_sulfate_dust",
+    "extractiveindustries:lithium_sulfate_dust",
+    "extractiveindustries:magnesium_sulfate_dust",
+    "extractiveindustries:ammonium_sulfate_dust"
   ]
 }

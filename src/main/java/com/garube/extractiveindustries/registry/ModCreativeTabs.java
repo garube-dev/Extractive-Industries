@@ -37,7 +37,7 @@ public final class ModCreativeTabs {
         FLUIDS("fluids", () -> ModItems.BRINE_BUCKET.get().getDefaultInstance()),
         MACHINES("machines", () -> ModItems.BLAST_FURNACE.get().getDefaultInstance()),
         ORES("ores", () -> ModItems.CHALCOPYRITE_ORE.get().getDefaultInstance()),
-        SALTS("salts", () -> ModItems.SODIUM_CHLORIDE_DUST.get().getDefaultInstance());
+        SALTS("salts", () -> com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("sodium_chloride").getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance());
 
         private final String id;
         private final Supplier<ItemStack> iconSupplier;
@@ -223,6 +223,9 @@ public final class ModCreativeTabs {
 
     private static boolean isSaltCompoundItem(ItemStack stack) {
         Item item = stack.getItem();
+        if (com.garube.extractiveindustries.materials.MaterialRegistry.isSaltItem(item)) {
+            return true;
+        }
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
             if (item == compound.dust()
                     || item == compound.tinyDust()

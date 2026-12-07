@@ -2,6 +2,7 @@ package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.compat.mi.MIEnergyCompat;
 import com.garube.extractiveindustries.energy.ExtractiveEnergyStorage;
+import com.garube.extractiveindustries.fluid.SolutionBucketWrapper;
 import java.util.function.BiFunction;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.Item;
@@ -33,6 +34,11 @@ public final class ModCapabilities {
                 Capabilities.FluidHandler.ITEM,
                 (stack, ctx) -> new FluidBucketWrapper(stack),
                 bucketItems
+        );
+        event.registerItem(
+                Capabilities.FluidHandler.ITEM,
+                (stack, ctx) -> new SolutionBucketWrapper(stack),
+                ModItems.SOLUTION_BUCKET.get()
         );
 
         event.registerBlockEntity(

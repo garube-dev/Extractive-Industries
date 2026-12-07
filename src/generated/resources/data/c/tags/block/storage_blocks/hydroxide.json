@@ -1,8 +1,27 @@
 {
   "values": [
-    "extractiveindustries:calcium_hydroxide_block",
+    "extractiveindustries:aluminum_hydroxide_block",
+    "extractiveindustries:arsenic_hydroxide_block",
+    "extractiveindustries:chromium_hydroxide_block",
+    "extractiveindustries:cobalt_hydroxide_block",
+    "extractiveindustries:copper_hydroxide_block",
+    "extractiveindustries:gold_hydroxide_block",
+    "extractiveindustries:iron_hydroxide_block",
+    "extractiveindustries:lanthanum_hydroxide_block",
+    "extractiveindustries:lead_hydroxide_block",
+    "extractiveindustries:neodynium_hydroxide_block",
+    "extractiveindustries:nickel_hydroxide_block",
+    "extractiveindustries:silver_hydroxide_block",
+    "extractiveindustries:tin_hydroxide_block",
+    "extractiveindustries:titanium_hydroxide_block",
+    "extractiveindustries:tungsten_hydroxide_block",
+    "extractiveindustries:uranium_hydroxide_block",
+    "extractiveindustries:zinc_hydroxide_block",
     "extractiveindustries:sodium_hydroxide_block",
     "extractiveindustries:potassium_hydroxide_block",
-    "extractiveindustries:lithium_hydroxide_block"
+    "extractiveindustries:calcium_hydroxide_block",
+    "extractiveindustries:lithium_hydroxide_block",
+    "extractiveindustries:magnesium_hydroxide_block",
+    "extractiveindustries:ammonium_hydroxide_block"
   ]
 }

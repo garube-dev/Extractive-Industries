@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_wolframite",
-    "extractiveindustries:tungsten_dust"
+    "extractiveindustries:tungsten_dust",
+    "extractiveindustries:tungsten_chloride_dust",
+    "extractiveindustries:tungsten_fluoride_dust",
+    "extractiveindustries:tungsten_carbonate_dust",
+    "extractiveindustries:tungsten_sulfate_dust",
+    "extractiveindustries:tungsten_phosphate_dust",
+    "extractiveindustries:tungsten_nitrate_dust",
+    "extractiveindustries:tungsten_hydroxide_dust",
+    "extractiveindustries:tungsten_oxide_dust",
+    "extractiveindustries:tungsten_sulfide_dust",
+    "extractiveindustries:tungsten_borate_dust",
+    "extractiveindustries:tungsten_acetate_dust",
+    "extractiveindustries:tungsten_tungstate_dust",
+    "extractiveindustries:tungsten_cyanide_dust",
+    "extractiveindustries:tungsten_arsenate_dust"
   ]
 }

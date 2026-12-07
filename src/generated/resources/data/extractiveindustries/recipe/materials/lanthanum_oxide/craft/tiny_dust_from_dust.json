@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:lanthanum_oxide_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:lanthanum_oxide_tiny_dust"
+  }
+}

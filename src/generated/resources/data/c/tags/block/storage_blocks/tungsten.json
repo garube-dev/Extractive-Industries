@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:tungsten_block"
+    "extractiveindustries:tungsten_block",
+    "extractiveindustries:tungsten_chloride_block",
+    "extractiveindustries:tungsten_fluoride_block",
+    "extractiveindustries:tungsten_carbonate_block",
+    "extractiveindustries:tungsten_sulfate_block",
+    "extractiveindustries:tungsten_phosphate_block",
+    "extractiveindustries:tungsten_nitrate_block",
+    "extractiveindustries:tungsten_hydroxide_block",
+    "extractiveindustries:tungsten_oxide_block",
+    "extractiveindustries:tungsten_sulfide_block",
+    "extractiveindustries:tungsten_borate_block",
+    "extractiveindustries:tungsten_acetate_block",
+    "extractiveindustries:tungsten_tungstate_block",
+    "extractiveindustries:tungsten_cyanide_block",
+    "extractiveindustries:tungsten_arsenate_block"
   ]
 }

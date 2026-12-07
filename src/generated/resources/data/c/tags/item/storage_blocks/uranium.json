@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:uranium_block"
+    "extractiveindustries:uranium_block",
+    "extractiveindustries:uranium_chloride_block",
+    "extractiveindustries:uranium_fluoride_block",
+    "extractiveindustries:uranium_carbonate_block",
+    "extractiveindustries:uranium_sulfate_block",
+    "extractiveindustries:uranium_phosphate_block",
+    "extractiveindustries:uranium_nitrate_block",
+    "extractiveindustries:uranium_hydroxide_block",
+    "extractiveindustries:uranium_oxide_block",
+    "extractiveindustries:uranium_sulfide_block",
+    "extractiveindustries:uranium_borate_block",
+    "extractiveindustries:uranium_acetate_block",
+    "extractiveindustries:uranium_tungstate_block",
+    "extractiveindustries:uranium_cyanide_block",
+    "extractiveindustries:uranium_arsenate_block"
   ]
 }

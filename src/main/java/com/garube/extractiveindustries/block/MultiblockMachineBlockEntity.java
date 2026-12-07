@@ -1,5 +1,7 @@
 package com.garube.extractiveindustries.block;
 
+import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.menu.MultiblockMachineMenu;
 import com.garube.extractiveindustries.registry.ModBlockEntities;
 import com.garube.extractiveindustries.registry.ModItems;
@@ -72,32 +74,32 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
     private static final List<MachineRecipe> COKE_OVEN_RECIPES = List.of(
             new MachineRecipe(s -> s.is(ItemTags.LOGS_THAT_BURN), 1, null, 0, new ItemStack(Items.CHARCOAL, 2), 160),
             new MachineRecipe(s -> s.is(ModItems.TAR_SAND.get()), 1, null, 0, new ItemStack(Items.COAL, 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.LIMESTONE.get()) || s.is(ModItems.CALCIUM_CARBONATE_DUST.get()), 1, null, 0, new ItemStack(ModItems.CALCIUM_OXIDE_DUST.get(), 1), 200)
+            new MachineRecipe(s -> s.is(ModItems.LIMESTONE.get()) || s.is(MaterialRegistry.getMaterial("calcium_carbonate").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("calcium_oxide").getPart(EiParts.DUST).asItem(), 1), 200)
     );
 
     private static final List<MachineRecipe> ALLOY_FOUNDRY_RECIPES = List.of(
             new MachineRecipe(
-                    s -> s.is(Items.COPPER_INGOT) || s.is(ModItems.COPPER_DUST.get()), 3,
-                    s -> s.is(ModItems.TIN_INGOT.get()) || s.is(ModItems.TIN_DUST.get()), 1,
+                    s -> s.is(Items.COPPER_INGOT) || s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()), 3,
+                    s -> s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.INGOT).asItem()) || s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.DUST).asItem()), 1,
                     new ItemStack(ModItems.BRONZE_INGOT.get(), 4), 200
             ),
             new MachineRecipe(
-                    s -> s.is(Items.COPPER_INGOT) || s.is(ModItems.COPPER_DUST.get()), 3,
-                    s -> s.is(ModItems.ZINC_INGOT.get()) || s.is(ModItems.ZINC_DUST.get()), 1,
+                    s -> s.is(Items.COPPER_INGOT) || s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()), 3,
+                    s -> s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.INGOT).asItem()) || s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.DUST).asItem()), 1,
                     new ItemStack(ModItems.BRASS_INGOT.get(), 4), 200
             )
     );
 
     private static final List<MachineRecipe> BLAST_FURNACE_RECIPES = List.of(
-            new MachineRecipe(s -> s.is(ModItems.CASSITERITE_ORE.get()) || s.is(ModItems.RAW_CASSITERITE.get()) || s.is(ModItems.TIN_DUST.get()), 1, null, 0, new ItemStack(ModItems.TIN_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.BAUXITE_ORE.get()) || s.is(ModItems.RAW_BAUXITE.get()) || s.is(ModItems.ALUMINUM_DUST.get()), 1, null, 0, new ItemStack(ModItems.ALUMINUM_INGOT.get(), 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.GALENA_ORE.get()) || s.is(ModItems.RAW_GALENA.get()) || s.is(ModItems.LEAD_DUST.get()), 1, null, 0, new ItemStack(ModItems.LEAD_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.SPHALERITE_ORE.get()) || s.is(ModItems.ZINC_DUST.get()), 1, null, 0, new ItemStack(ModItems.ZINC_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.MONAZITE_ORE.get()) || s.is(ModItems.RAW_MONAZITE.get()) || s.is(ModItems.NEODYNIUM_DUST.get()), 1, null, 0, new ItemStack(ModItems.NEODYNIUM_INGOT.get(), 1), 200),
+            new MachineRecipe(s -> s.is(ModItems.CASSITERITE_ORE.get()) || s.is(ModItems.RAW_CASSITERITE.get()) || s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("tin").getPart(EiParts.INGOT).asItem(), 1), 160),
+            new MachineRecipe(s -> s.is(ModItems.BAUXITE_ORE.get()) || s.is(ModItems.RAW_BAUXITE.get()) || s.is(MaterialRegistry.getMaterial("aluminum").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("aluminum").getPart(EiParts.INGOT).asItem(), 1), 200),
+            new MachineRecipe(s -> s.is(ModItems.GALENA_ORE.get()) || s.is(ModItems.RAW_GALENA.get()) || s.is(MaterialRegistry.getMaterial("lead").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("lead").getPart(EiParts.INGOT).asItem(), 1), 160),
+            new MachineRecipe(s -> s.is(ModItems.SPHALERITE_ORE.get()) || s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("zinc").getPart(EiParts.INGOT).asItem(), 1), 160),
+            new MachineRecipe(s -> s.is(ModItems.MONAZITE_ORE.get()) || s.is(ModItems.RAW_MONAZITE.get()) || s.is(MaterialRegistry.getMaterial("neodynium").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("neodynium").getPart(EiParts.INGOT).asItem(), 1), 200),
             new MachineRecipe(s -> s.is(ModItems.BRONZE_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRONZE_INGOT.get(), 1), 160),
             new MachineRecipe(s -> s.is(ModItems.BRASS_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRASS_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.SILVER_DUST.get()), 1, null, 0, new ItemStack(ModItems.SILVER_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.COPPER_DUST.get()) || s.is(Items.RAW_COPPER) || s.is(Items.COPPER_ORE), 1, null, 0, new ItemStack(Items.COPPER_INGOT, 1), 140),
+            new MachineRecipe(s -> s.is(MaterialRegistry.getMaterial("silver").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("silver").getPart(EiParts.INGOT).asItem(), 1), 160),
+            new MachineRecipe(s -> s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()) || s.is(Items.RAW_COPPER) || s.is(Items.COPPER_ORE), 1, null, 0, new ItemStack(Items.COPPER_INGOT, 1), 140),
             new MachineRecipe(s -> s.is(Items.RAW_IRON) || s.is(Items.IRON_ORE) || s.is(Items.DEEPSLATE_IRON_ORE), 1, null, 0, new ItemStack(Items.IRON_INGOT, 1), 160),
             new MachineRecipe(s -> s.is(Items.RAW_GOLD) || s.is(Items.GOLD_ORE) || s.is(Items.DEEPSLATE_GOLD_ORE), 1, null, 0, new ItemStack(Items.GOLD_INGOT, 1), 160)
     );

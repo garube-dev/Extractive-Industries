@@ -1,0 +1,27 @@
+{
+  "values": [
+    "extractiveindustries:aluminum_cyanide_tiny_dust",
+    "extractiveindustries:arsenic_cyanide_tiny_dust",
+    "extractiveindustries:chromium_cyanide_tiny_dust",
+    "extractiveindustries:cobalt_cyanide_tiny_dust",
+    "extractiveindustries:copper_cyanide_tiny_dust",
+    "extractiveindustries:gold_cyanide_tiny_dust",
+    "extractiveindustries:iron_cyanide_tiny_dust",
+    "extractiveindustries:lanthanum_cyanide_tiny_dust",
+    "extractiveindustries:lead_cyanide_tiny_dust",
+    "extractiveindustries:neodynium_cyanide_tiny_dust",
+    "extractiveindustries:nickel_cyanide_tiny_dust",
+    "extractiveindustries:silver_cyanide_tiny_dust",
+    "extractiveindustries:tin_cyanide_tiny_dust",
+    "extractiveindustries:titanium_cyanide_tiny_dust",
+    "extractiveindustries:tungsten_cyanide_tiny_dust",
+    "extractiveindustries:uranium_cyanide_tiny_dust",
+    "extractiveindustries:zinc_cyanide_tiny_dust",
+    "extractiveindustries:sodium_cyanide_tiny_dust",
+    "extractiveindustries:potassium_cyanide_tiny_dust",
+    "extractiveindustries:calcium_cyanide_tiny_dust",
+    "extractiveindustries:lithium_cyanide_tiny_dust",
+    "extractiveindustries:magnesium_cyanide_tiny_dust",
+    "extractiveindustries:ammonium_cyanide_tiny_dust"
+  ]
+}

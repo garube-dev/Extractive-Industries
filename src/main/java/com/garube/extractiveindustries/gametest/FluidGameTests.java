@@ -8,9 +8,15 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
 import com.garube.extractiveindustries.fluid.GasTooltips;
+import com.garube.extractiveindustries.fluid.SolutionData;
+import com.garube.extractiveindustries.fluid.SolutionHelper;
+import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.menu.FluidPumpMenu;
 import com.garube.extractiveindustries.network.UpdateMachineConfigPayload;
+import com.garube.extractiveindustries.recipe.SolutionMixingRecipe;
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModFluidTypes;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMenus;
@@ -18,6 +24,7 @@ import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
@@ -25,6 +32,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.locale.Language;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -38,6 +46,9 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -49,10 +60,13 @@ import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.fluids.FluidActionResult;
 import net.neoforged.neoforge.fluids.FluidStack;
 import net.neoforged.neoforge.fluids.FluidType;
+import net.neoforged.neoforge.fluids.FluidUtil;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -1051,6 +1065,234 @@ public final class FluidGameTests {
             );
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void solutionCraftingAndRemainingItems(GameTestHelper helper) {
+        Item naclDust = MaterialRegistry.getMaterial("sodium_chloride").getPart(EiParts.DUST).asItem();
+        Item naclTiny = MaterialRegistry.getMaterial("sodium_chloride").getPart(EiParts.TINY_DUST).asItem();
+        Item kclDust = MaterialRegistry.getMaterial("potassium_chloride").getPart(EiParts.DUST).asItem();
+        Item kclTiny = MaterialRegistry.getMaterial("potassium_chloride").getPart(EiParts.TINY_DUST).asItem();
+        Item cuso4Dust = MaterialRegistry.getMaterial("copper_sulfate").getPart(EiParts.DUST).asItem();
+        Item ironDust = MaterialRegistry.getMaterial("iron").getPart(EiParts.DUST).asItem();
+
+        var level = helper.getLevel();
+        var recipes = level.getRecipeManager();
+
+        // 1. Water bucket + 1 tiny dust = 10 g/L
+        CraftingInput tinyInput = CraftingInput.of(2, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(naclTiny)
+        ));
+        var tinyRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, tinyInput, level)
+                .orElseThrow(() -> new AssertionError("Expected water bucket + tiny dust to match solution recipe"));
+        helper.assertTrue(
+                tinyRecipe.value() instanceof SolutionMixingRecipe,
+                "Expected SolutionMixingRecipe match, got " + tinyRecipe.id()
+        );
+        ItemStack tinyBucket = tinyRecipe.value().assemble(tinyInput, level.registryAccess());
+        helper.assertTrue(tinyBucket.is(ModItems.SOLUTION_BUCKET.get()), "Expected solution bucket output");
+        helper.assertTrue(
+                SolutionHelper.getSolution(tinyBucket).gramsPerLiter("sodium_chloride") == SolutionData.TINY_DUST_GRAMS,
+                "Expected 10 g/L sodium_chloride, got " + SolutionHelper.getSolution(tinyBucket)
+        );
+        for (ItemStack rem : tinyRecipe.value().getRemainingItems(tinyInput)) {
+            helper.assertTrue(rem.isEmpty(), "Expected no duplicate remaining bucket item, got " + rem);
+        }
+
+        // 2. Water bucket + 1 dust = 90 g/L
+        CraftingInput dustInput = CraftingInput.of(2, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(naclDust)
+        ));
+        var dustRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, dustInput, level)
+                .orElseThrow(() -> new AssertionError("Expected water bucket + dust to match solution recipe"));
+        ItemStack dustBucket = dustRecipe.value().assemble(dustInput, level.registryAccess());
+        helper.assertTrue(
+                SolutionHelper.getSolution(dustBucket).gramsPerLiter("sodium_chloride") == SolutionData.DUST_GRAMS,
+                "Expected 90 g/L sodium_chloride, got " + SolutionHelper.getSolution(dustBucket)
+        );
+
+        // 3. Incremental addition to existing solution bucket + second salt
+        CraftingInput incrementalInput = CraftingInput.of(3, 1, List.of(
+                dustBucket.copy(),
+                new ItemStack(naclDust),
+                new ItemStack(kclTiny)
+        ));
+        var incRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, incrementalInput, level)
+                .orElseThrow(() -> new AssertionError("Expected incremental solution mixing to match"));
+        ItemStack incBucket = incRecipe.value().assemble(incrementalInput, level.registryAccess());
+        SolutionData incData = SolutionHelper.getSolution(incBucket);
+        helper.assertTrue(
+                incData.gramsPerLiter("sodium_chloride") == 180 && incData.gramsPerLiter("potassium_chloride") == 10,
+                "Expected 180 g/L NaCl and 10 g/L KCl, got " + incData
+        );
+
+        // 4. Multi-dust + multi-tiny-dust in one grid (2*90 + 3*10 = 210 g/L)
+        CraftingInput multiInput = CraftingInput.of(3, 2, List.of(
+                new ItemStack(Items.WATER_BUCKET), new ItemStack(naclDust), new ItemStack(naclDust),
+                new ItemStack(naclTiny), new ItemStack(naclTiny), new ItemStack(naclTiny)
+        ));
+        ItemStack multiBucket = recipes.getRecipeFor(RecipeType.CRAFTING, multiInput, level)
+                .orElseThrow()
+                .value()
+                .assemble(multiInput, level.registryAccess());
+        helper.assertTrue(
+                SolutionHelper.getSolution(multiBucket).gramsPerLiter("sodium_chloride") == 210,
+                "Expected 210 g/L NaCl, got " + SolutionHelper.getSolution(multiBucket)
+        );
+
+        // 5. Metal salts from EiMaterials also dissolve
+        CraftingInput copperSaltInput = CraftingInput.of(2, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(cuso4Dust)
+        ));
+        ItemStack copperSaltBucket = recipes.getRecipeFor(RecipeType.CRAFTING, copperSaltInput, level)
+                .orElseThrow()
+                .value()
+                .assemble(copperSaltInput, level.registryAccess());
+        helper.assertTrue(
+                SolutionHelper.getSolution(copperSaltBucket).gramsPerLiter("copper_sulfate") == 90,
+                "Expected 90 g/L copper_sulfate, got " + SolutionHelper.getSolution(copperSaltBucket)
+        );
+
+        // 6. Order-independent canonical equality
+        CraftingInput orderA = CraftingInput.of(3, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(naclDust),
+                new ItemStack(kclDust)
+        ));
+        CraftingInput orderB = CraftingInput.of(3, 1, List.of(
+                new ItemStack(kclDust),
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(naclDust)
+        ));
+        ItemStack bucketA = recipes.getRecipeFor(RecipeType.CRAFTING, orderA, level).orElseThrow()
+                .value().assemble(orderA, level.registryAccess());
+        ItemStack bucketB = recipes.getRecipeFor(RecipeType.CRAFTING, orderB, level).orElseThrow()
+                .value().assemble(orderB, level.registryAccess());
+        FluidStack fluidA = FluidUtil.getFluidContained(bucketA).orElse(FluidStack.EMPTY);
+        FluidStack fluidB = FluidUtil.getFluidContained(bucketB).orElse(FluidStack.EMPTY);
+        helper.assertTrue(
+                FluidStack.isSameFluidSameComponents(fluidA, fluidB),
+                "Expected order-independent solution fluids to match: " + fluidA + " vs " + fluidB
+        );
+
+        // 7. Non-salt dust must not mix into solution
+        CraftingInput invalidInput = CraftingInput.of(2, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                new ItemStack(ironDust)
+        ));
+        helper.assertTrue(
+                recipes.getRecipeFor(RecipeType.CRAFTING, invalidInput, level)
+                        .map(r -> !(r.value() instanceof SolutionMixingRecipe))
+                        .orElse(true),
+                "Expected non-salt iron dust not to match SolutionMixingRecipe"
+        );
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void solutionTanksPipesBucketsAndPersistence(GameTestHelper helper) {
+        SolutionData expected = SolutionData.of(Map.of(
+                "sodium_chloride", 180,
+                "copper_sulfate", 90
+        ));
+        ItemStack bucket = SolutionHelper.createSolutionBucket(expected);
+
+        IFluidHandlerItem bucketCap = bucket.getCapability(Capabilities.FluidHandler.ITEM);
+        helper.assertTrue(bucketCap != null, "Expected FluidHandler capability on SOLUTION_BUCKET");
+        FluidStack inBucket = bucketCap.getFluidInTank(0);
+        helper.assertTrue(
+                inBucket.is(ModFluids.SOLUTION.get())
+                        && inBucket.getAmount() == FluidType.BUCKET_VOLUME
+                        && SolutionHelper.getSolution(inBucket).equals(expected),
+                "Expected 1000 mB solution with components in bucket, got " + inBucket
+        );
+
+        // Empty into a standard NeoForge FluidTank
+        FluidTank sourceTank = new FluidTank(4_000);
+        FluidActionResult emptied = FluidUtil.tryEmptyContainer(bucket, sourceTank, FluidType.BUCKET_VOLUME, null, true);
+        helper.assertTrue(
+                emptied.isSuccess() && emptied.getResult().is(Items.BUCKET),
+                "Expected emptying solution bucket into FluidTank to yield empty bucket, got " + emptied.getResult()
+        );
+        helper.assertTrue(
+                sourceTank.getFluidAmount() == 1_000 && SolutionHelper.getSolution(sourceTank.getFluid()).equals(expected),
+                "Expected 1000 mB stored in sourceTank with preserved SolutionData, got " + sourceTank.getFluid()
+        );
+
+        // Emptying a second matching bucket merges cleanly to 2000 mB
+        FluidActionResult emptiedSecond = FluidUtil.tryEmptyContainer(
+                SolutionHelper.createSolutionBucket(expected), sourceTank, FluidType.BUCKET_VOLUME, null, true
+        );
+        helper.assertTrue(
+                emptiedSecond.isSuccess() && sourceTank.getFluidAmount() == 2_000,
+                "Expected matching solution bucket to merge to 2000 mB, got " + sourceTank.getFluidAmount()
+        );
+
+        // Standard NeoForge pipe transfer (partial mB packets)
+        FluidTank pipeDestTank = new FluidTank(4_000);
+        FluidStack transferred1 = FluidUtil.tryFluidTransfer(pipeDestTank, sourceTank, 250, true);
+        FluidStack transferred2 = FluidUtil.tryFluidTransfer(pipeDestTank, sourceTank, 750, true);
+        helper.assertTrue(
+                transferred1.getAmount() == 250
+                        && transferred2.getAmount() == 750
+                        && pipeDestTank.getFluidAmount() == 1_000
+                        && sourceTank.getFluidAmount() == 1_000
+                        && SolutionHelper.getSolution(pipeDestTank.getFluid()).equals(expected),
+                "Expected partial NeoForge pipe transfers to preserve SolutionData"
+        );
+
+        // Mismatched solution composition stays isolated (cannot mix into tank holding different solute)
+        FluidTank mismatchTank = new FluidTank(4_000);
+        mismatchTank.fill(
+                SolutionHelper.createSolutionFluid(SolutionData.of(Map.of("sodium_chloride", 90)), 1_000),
+                IFluidHandler.FluidAction.EXECUTE
+        );
+        FluidStack rejectedTransfer = FluidUtil.tryFluidTransfer(mismatchTank, sourceTank, 500, true);
+        helper.assertTrue(
+                rejectedTransfer.isEmpty() && mismatchTank.getFluidAmount() == 1_000,
+                "Expected pipe transfer of different concentration solution not to mix, got " + rejectedTransfer
+        );
+
+        // Fill empty vanilla bucket back from tank via FluidUtil
+        FluidActionResult refilled = FluidUtil.tryFillContainer(
+                new ItemStack(Items.BUCKET), pipeDestTank, FluidType.BUCKET_VOLUME, null, true
+        );
+        helper.assertTrue(
+                refilled.isSuccess()
+                        && refilled.getResult().is(ModItems.SOLUTION_BUCKET.get())
+                        && SolutionHelper.getSolution(refilled.getResult()).equals(expected)
+                        && pipeDestTank.getFluidAmount() == 0,
+                "Expected filling empty bucket from tank to restore SOLUTION_BUCKET with SolutionData, got "
+                        + refilled.getResult()
+        );
+
+        // NBT / Codec persistence round-trip on FluidTank
+        CompoundTag savedTag = sourceTank.writeToNBT(helper.getLevel().registryAccess(), new CompoundTag());
+        FluidTank reloadedTank = new FluidTank(4_000);
+        reloadedTank.readFromNBT(helper.getLevel().registryAccess(), savedTag);
+        helper.assertTrue(
+                FluidStack.isSameFluidSameComponents(sourceTank.getFluid(), reloadedTank.getFluid())
+                        && reloadedTank.getFluidAmount() == sourceTank.getFluidAmount(),
+                "Expected FluidTank NBT round-trip to preserve solution components"
+        );
+
+        // In-world water-like physics without infinite replenishment
+        FluidType solutionType = ModFluidTypes.SOLUTION.get();
+        FluidState solutionState = ModFluids.SOLUTION.get().defaultFluidState();
+        BlockPos probePos = helper.absolutePos(new BlockPos(2, 2, 2));
+        helper.assertTrue(
+                solutionType.canSwim(null)
+                        && solutionType.getBlockPathType(solutionState, helper.getLevel(), probePos, null, false) == PathType.WATER
+                        && !solutionType.canConvertToSource(solutionState, helper.getLevel(), probePos)
+                        && !solutionState.canConvertToSource(helper.getLevel(), probePos),
+                "Expected solution fluid to behave like non-replenishing water"
+        );
+
+        helper.succeed();
     }
 
     private static void buildSealedFluidBox(

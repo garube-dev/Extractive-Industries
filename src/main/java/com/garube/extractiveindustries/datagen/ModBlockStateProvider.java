@@ -32,6 +32,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 models().getBuilder("caustic_brine")
                         .texture("particle", ModFluidTypes.CAUSTIC_BRINE.get().getStillTexture())
         );
+        simpleBlock(
+                ModBlocks.SOLUTION_BLOCK.get(),
+                models().getBuilder("solution")
+                        .texture("particle", ModFluidTypes.SOLUTION.get().getStillTexture())
+        );
 
         for (ModMineralBlocks def : ModMineralBlocks.values()) {
             Block block = ModBlocks.mineralBlock(def).get();
@@ -102,7 +107,33 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerMultiblockController(ModBlocks.ALLOY_FOUNDRY.get(), "alloy_foundry");
         registerMultiblockController(ModBlocks.BLAST_FURNACE.get(), "blast_furnace");
 
+        for (var explosiveHolder : ModBlocks.EXPLOSIVES) {
+            var explosive = explosiveHolder.get();
+            String id = explosive.getExplosiveType().id();
+            ModelFile explosiveModel = models().cubeBottomTop(
+                    id,
+                    modLoc("block/" + id + "_side"),
+                    modLoc("block/" + id + "_bottom"),
+                    modLoc("block/" + id + "_top")
+            );
+            simpleBlockWithItem(explosive, explosiveModel);
+        }
+
         registerQuarryFrameMultipart();
+
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
+            Block block = entry.block().get();
+            if (entry.isColumnBlock()) {
+                ModelFile model = models().cubeColumn(
+                        entry.path(),
+                        modLoc("block/" + entry.path() + "_side"),
+                        modLoc("block/" + entry.path() + "_top")
+                );
+                simpleBlockWithItem(block, model);
+            } else {
+                simpleBlockWithItem(block, cubeAll(block));
+            }
+        }
     }
 
     private void registerMultiblockController(Block block, String name) {

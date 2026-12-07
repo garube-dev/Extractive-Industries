@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:lanthanum_block"
+    "extractiveindustries:lanthanum_block",
+    "extractiveindustries:lanthanum_chloride_block",
+    "extractiveindustries:lanthanum_fluoride_block",
+    "extractiveindustries:lanthanum_carbonate_block",
+    "extractiveindustries:lanthanum_sulfate_block",
+    "extractiveindustries:lanthanum_phosphate_block",
+    "extractiveindustries:lanthanum_nitrate_block",
+    "extractiveindustries:lanthanum_hydroxide_block",
+    "extractiveindustries:lanthanum_oxide_block",
+    "extractiveindustries:lanthanum_sulfide_block",
+    "extractiveindustries:lanthanum_borate_block",
+    "extractiveindustries:lanthanum_acetate_block",
+    "extractiveindustries:lanthanum_tungstate_block",
+    "extractiveindustries:lanthanum_cyanide_block",
+    "extractiveindustries:lanthanum_arsenate_block"
   ]
 }

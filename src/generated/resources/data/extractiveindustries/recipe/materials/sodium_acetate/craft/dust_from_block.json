@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:sodium_acetate_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:sodium_acetate_dust"
+  }
+}

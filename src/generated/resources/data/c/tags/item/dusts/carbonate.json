@@ -1,10 +1,27 @@
 {
   "values": [
-    "extractiveindustries:soda_ash_dust",
-    "extractiveindustries:potash_dust",
-    "extractiveindustries:calcium_carbonate_dust",
+    "extractiveindustries:aluminum_carbonate_dust",
+    "extractiveindustries:arsenic_carbonate_dust",
+    "extractiveindustries:chromium_carbonate_dust",
+    "extractiveindustries:cobalt_carbonate_dust",
+    "extractiveindustries:copper_carbonate_dust",
+    "extractiveindustries:gold_carbonate_dust",
+    "extractiveindustries:iron_carbonate_dust",
+    "extractiveindustries:lanthanum_carbonate_dust",
+    "extractiveindustries:lead_carbonate_dust",
+    "extractiveindustries:neodynium_carbonate_dust",
+    "extractiveindustries:nickel_carbonate_dust",
+    "extractiveindustries:silver_carbonate_dust",
+    "extractiveindustries:tin_carbonate_dust",
+    "extractiveindustries:titanium_carbonate_dust",
+    "extractiveindustries:tungsten_carbonate_dust",
+    "extractiveindustries:uranium_carbonate_dust",
+    "extractiveindustries:zinc_carbonate_dust",
     "extractiveindustries:sodium_carbonate_dust",
     "extractiveindustries:potassium_carbonate_dust",
-    "extractiveindustries:lithium_carbonate_dust"
+    "extractiveindustries:calcium_carbonate_dust",
+    "extractiveindustries:lithium_carbonate_dust",
+    "extractiveindustries:magnesium_carbonate_dust",
+    "extractiveindustries:ammonium_carbonate_dust"
   ]
 }

@@ -2,6 +2,8 @@ package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.fluid.CustomFluidType;
+import com.garube.extractiveindustries.fluid.SolutionData;
+import com.garube.extractiveindustries.fluid.SolutionFluidType;
 import java.util.List;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
@@ -43,6 +45,32 @@ public final class ModFluidTypes {
     );
     public static final DeferredHolder<FluidType, CustomFluidType> CAUSTIC_BRINE = registerOil(
             "caustic_brine", 1320, 2400, 0xFF84E2B4
+    );
+    public static final DeferredHolder<FluidType, SolutionFluidType> SOLUTION = FLUID_TYPES.register(
+            "solution",
+            () -> new SolutionFluidType(
+                    FluidType.Properties.create()
+                            .descriptionId("fluid." + ExtractiveIndustries.MODID + ".solution")
+                            .density(1050)
+                            .viscosity(1050)
+                            .temperature(300)
+                            .fallDistanceModifier(0.0F)
+                            .canSwim(true)
+                            .canDrown(true)
+                            .canExtinguish(true)
+                            .canHydrate(false)
+                            .canConvertToSource(false)
+                            .supportsBoating(true)
+                            .pathType(PathType.WATER)
+                            .adjacentPathType(PathType.WATER_BORDER)
+                            .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                            .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY),
+                    WATER_STILL,
+                    WATER_FLOW,
+                    WATER_OVERLAY,
+                    SolutionData.BASE_WATER_TINT,
+                    argbToFogColor(SolutionData.BASE_WATER_TINT)
+            )
     );
     public static final DeferredHolder<FluidType, CustomFluidType> ETHANOL = registerLiquid(
             "ethanol", 789, 1200, 295, 0xCCE6F4FA,

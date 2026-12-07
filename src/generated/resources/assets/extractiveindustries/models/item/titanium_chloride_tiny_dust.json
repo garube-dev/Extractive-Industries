@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "extractiveindustries:item/titanium_chloride_tiny_dust"
+  }
+}

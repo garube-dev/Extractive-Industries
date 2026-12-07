@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:cobalt_block"
+    "extractiveindustries:cobalt_block",
+    "extractiveindustries:cobalt_chloride_block",
+    "extractiveindustries:cobalt_fluoride_block",
+    "extractiveindustries:cobalt_carbonate_block",
+    "extractiveindustries:cobalt_sulfate_block",
+    "extractiveindustries:cobalt_phosphate_block",
+    "extractiveindustries:cobalt_nitrate_block",
+    "extractiveindustries:cobalt_hydroxide_block",
+    "extractiveindustries:cobalt_oxide_block",
+    "extractiveindustries:cobalt_sulfide_block",
+    "extractiveindustries:cobalt_borate_block",
+    "extractiveindustries:cobalt_acetate_block",
+    "extractiveindustries:cobalt_tungstate_block",
+    "extractiveindustries:cobalt_cyanide_block",
+    "extractiveindustries:cobalt_arsenate_block"
   ]
 }

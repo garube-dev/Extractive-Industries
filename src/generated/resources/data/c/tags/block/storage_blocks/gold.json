@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:gold_chloride_block",
+    "extractiveindustries:gold_fluoride_block",
+    "extractiveindustries:gold_carbonate_block",
+    "extractiveindustries:gold_sulfate_block",
+    "extractiveindustries:gold_phosphate_block",
+    "extractiveindustries:gold_nitrate_block",
+    "extractiveindustries:gold_hydroxide_block",
+    "extractiveindustries:gold_oxide_block",
+    "extractiveindustries:gold_sulfide_block",
+    "extractiveindustries:gold_borate_block",
+    "extractiveindustries:gold_acetate_block",
+    "extractiveindustries:gold_tungstate_block",
+    "extractiveindustries:gold_cyanide_block",
+    "extractiveindustries:gold_arsenate_block"
+  ]
+}

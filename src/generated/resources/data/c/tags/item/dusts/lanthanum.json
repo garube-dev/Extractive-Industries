@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_bastnasite",
-    "extractiveindustries:lanthanum_dust"
+    "extractiveindustries:lanthanum_dust",
+    "extractiveindustries:lanthanum_chloride_dust",
+    "extractiveindustries:lanthanum_fluoride_dust",
+    "extractiveindustries:lanthanum_carbonate_dust",
+    "extractiveindustries:lanthanum_sulfate_dust",
+    "extractiveindustries:lanthanum_phosphate_dust",
+    "extractiveindustries:lanthanum_nitrate_dust",
+    "extractiveindustries:lanthanum_hydroxide_dust",
+    "extractiveindustries:lanthanum_oxide_dust",
+    "extractiveindustries:lanthanum_sulfide_dust",
+    "extractiveindustries:lanthanum_borate_dust",
+    "extractiveindustries:lanthanum_acetate_dust",
+    "extractiveindustries:lanthanum_tungstate_dust",
+    "extractiveindustries:lanthanum_cyanide_dust",
+    "extractiveindustries:lanthanum_arsenate_dust"
   ]
 }

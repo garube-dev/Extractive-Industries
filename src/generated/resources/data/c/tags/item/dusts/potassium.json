@@ -1,14 +1,19 @@
 {
   "values": [
-    "extractiveindustries:pulverized_sylvite",
     "extractiveindustries:potassium_salt_dust",
-    "extractiveindustries:potash_dust",
+    "extractiveindustries:potassium_chloride_dust",
+    "extractiveindustries:potassium_fluoride_dust",
     "extractiveindustries:potassium_carbonate_dust",
-    "extractiveindustries:potassium_hydroxide_dust",
     "extractiveindustries:potassium_sulfate_dust",
     "extractiveindustries:potassium_phosphate_dust",
     "extractiveindustries:potassium_nitrate_dust",
-    "extractiveindustries:potassium_fluoride_dust",
-    "extractiveindustries:potassium_chloride_dust"
+    "extractiveindustries:potassium_hydroxide_dust",
+    "extractiveindustries:potassium_oxide_dust",
+    "extractiveindustries:potassium_sulfide_dust",
+    "extractiveindustries:potassium_borate_dust",
+    "extractiveindustries:potassium_acetate_dust",
+    "extractiveindustries:potassium_tungstate_dust",
+    "extractiveindustries:potassium_cyanide_dust",
+    "extractiveindustries:potassium_arsenate_dust"
   ]
 }

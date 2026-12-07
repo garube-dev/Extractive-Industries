@@ -1,11 +1,28 @@
 {
   "values": [
-    "extractiveindustries:calcium_carbonate_block",
+    "extractiveindustries:limestone",
+    "extractiveindustries:aluminum_carbonate_block",
+    "extractiveindustries:arsenic_carbonate_block",
+    "extractiveindustries:chromium_carbonate_block",
+    "extractiveindustries:cobalt_carbonate_block",
+    "extractiveindustries:copper_carbonate_block",
+    "extractiveindustries:gold_carbonate_block",
+    "extractiveindustries:iron_carbonate_block",
+    "extractiveindustries:lanthanum_carbonate_block",
+    "extractiveindustries:lead_carbonate_block",
+    "extractiveindustries:neodynium_carbonate_block",
+    "extractiveindustries:nickel_carbonate_block",
+    "extractiveindustries:silver_carbonate_block",
+    "extractiveindustries:tin_carbonate_block",
+    "extractiveindustries:titanium_carbonate_block",
+    "extractiveindustries:tungsten_carbonate_block",
+    "extractiveindustries:uranium_carbonate_block",
+    "extractiveindustries:zinc_carbonate_block",
     "extractiveindustries:sodium_carbonate_block",
     "extractiveindustries:potassium_carbonate_block",
+    "extractiveindustries:calcium_carbonate_block",
     "extractiveindustries:lithium_carbonate_block",
-    "extractiveindustries:limestone",
-    "extractiveindustries:soda_ash",
-    "extractiveindustries:potash"
+    "extractiveindustries:magnesium_carbonate_block",
+    "extractiveindustries:ammonium_carbonate_block"
   ]
 }

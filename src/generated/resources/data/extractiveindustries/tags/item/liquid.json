@@ -8,6 +8,7 @@
     "extractiveindustries:nitric_acid_bucket",
     "extractiveindustries:sulfuric_acid_bucket",
     "extractiveindustries:hydrofluoric_acid_bucket",
-    "extractiveindustries:hydrochloric_acid_bucket"
+    "extractiveindustries:hydrochloric_acid_bucket",
+    "extractiveindustries:solution_bucket"
   ]
 }

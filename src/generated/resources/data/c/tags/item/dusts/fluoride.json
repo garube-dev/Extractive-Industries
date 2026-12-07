@@ -2,9 +2,28 @@
   "values": [
     "extractiveindustries:pulverized_cryolite",
     "extractiveindustries:pulverized_fluorite",
-    "extractiveindustries:calcium_fluoride_dust",
+    "extractiveindustries:aluminum_fluoride_dust",
+    "extractiveindustries:arsenic_fluoride_dust",
+    "extractiveindustries:chromium_fluoride_dust",
+    "extractiveindustries:cobalt_fluoride_dust",
+    "extractiveindustries:copper_fluoride_dust",
+    "extractiveindustries:gold_fluoride_dust",
+    "extractiveindustries:iron_fluoride_dust",
+    "extractiveindustries:lanthanum_fluoride_dust",
+    "extractiveindustries:lead_fluoride_dust",
+    "extractiveindustries:neodynium_fluoride_dust",
+    "extractiveindustries:nickel_fluoride_dust",
+    "extractiveindustries:silver_fluoride_dust",
+    "extractiveindustries:tin_fluoride_dust",
+    "extractiveindustries:titanium_fluoride_dust",
+    "extractiveindustries:tungsten_fluoride_dust",
+    "extractiveindustries:uranium_fluoride_dust",
+    "extractiveindustries:zinc_fluoride_dust",
     "extractiveindustries:sodium_fluoride_dust",
     "extractiveindustries:potassium_fluoride_dust",
-    "extractiveindustries:lithium_fluoride_dust"
+    "extractiveindustries:calcium_fluoride_dust",
+    "extractiveindustries:lithium_fluoride_dust",
+    "extractiveindustries:magnesium_fluoride_dust",
+    "extractiveindustries:ammonium_fluoride_dust"
   ]
 }

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "extractiveindustries:block/copper_sulfate_block"
+  }
+}

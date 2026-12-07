@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.recipe.SolutionMixingRecipe;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMetals;
@@ -12,6 +13,7 @@ import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
+import net.minecraft.data.recipes.SpecialRecipeBuilder;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
@@ -125,14 +127,23 @@ public class ModRecipeProvider extends RecipeProvider {
             );
         }
 
-        nineBlockStorageRecipesWithCustomPacking(
-                output,
-                RecipeCategory.MISC,
-                ModItems.COPPER_NUGGET.get(),
-                RecipeCategory.MISC,
-                Items.COPPER_INGOT,
-                ExtractiveIndustries.MODID + ":copper_ingot_from_nuggets",
-                null
-        );
+        for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
+            material.registerRecipes.accept(output);
+        }
+
+        for (var minecart : ModItems.EXPLOSIVE_MINECARTS) {
+            var type = minecart.get().getExplosiveType();
+            var block = ModBlocks.explosiveBlock(type).get();
+            ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, minecart.get())
+                    .pattern("E")
+                    .pattern("M")
+                    .define('E', block)
+                    .define('M', Items.MINECART)
+                    .unlockedBy("has_minecart", has(Items.MINECART))
+                    .save(output);
+        }
+
+        SpecialRecipeBuilder.special(SolutionMixingRecipe::new)
+                .save(output, ExtractiveIndustries.id("solution_mixing"));
     }
 }

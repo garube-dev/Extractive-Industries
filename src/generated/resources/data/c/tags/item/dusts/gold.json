@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_gold",
-    "extractiveindustries:gold_dust"
+    "extractiveindustries:gold_dust",
+    "extractiveindustries:gold_chloride_dust",
+    "extractiveindustries:gold_fluoride_dust",
+    "extractiveindustries:gold_carbonate_dust",
+    "extractiveindustries:gold_sulfate_dust",
+    "extractiveindustries:gold_phosphate_dust",
+    "extractiveindustries:gold_nitrate_dust",
+    "extractiveindustries:gold_hydroxide_dust",
+    "extractiveindustries:gold_oxide_dust",
+    "extractiveindustries:gold_sulfide_dust",
+    "extractiveindustries:gold_borate_dust",
+    "extractiveindustries:gold_acetate_dust",
+    "extractiveindustries:gold_tungstate_dust",
+    "extractiveindustries:gold_cyanide_dust",
+    "extractiveindustries:gold_arsenate_dust"
   ]
 }

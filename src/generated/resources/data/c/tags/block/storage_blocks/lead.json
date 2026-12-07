@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:lead_block"
+    "extractiveindustries:lead_block",
+    "extractiveindustries:lead_chloride_block",
+    "extractiveindustries:lead_fluoride_block",
+    "extractiveindustries:lead_carbonate_block",
+    "extractiveindustries:lead_sulfate_block",
+    "extractiveindustries:lead_phosphate_block",
+    "extractiveindustries:lead_nitrate_block",
+    "extractiveindustries:lead_hydroxide_block",
+    "extractiveindustries:lead_oxide_block",
+    "extractiveindustries:lead_sulfide_block",
+    "extractiveindustries:lead_borate_block",
+    "extractiveindustries:lead_acetate_block",
+    "extractiveindustries:lead_tungstate_block",
+    "extractiveindustries:lead_cyanide_block",
+    "extractiveindustries:lead_arsenate_block"
   ]
 }

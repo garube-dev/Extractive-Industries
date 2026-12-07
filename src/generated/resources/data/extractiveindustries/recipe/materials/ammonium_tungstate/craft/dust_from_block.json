@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:ammonium_tungstate_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:ammonium_tungstate_dust"
+  }
+}

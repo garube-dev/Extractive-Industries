@@ -48,8 +48,16 @@ public class SylvitePillarFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
-        BlockState sylvite = ModBlocks.SYLVITE.get().defaultBlockState();
-        BlockState potash = ModBlocks.POTASH.get().defaultBlockState();
+        BlockState potassiumChloride = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_chloride")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock()
+                .defaultBlockState();
+        BlockState potassiumCarbonate = com.garube.extractiveindustries.materials.MaterialRegistry
+                .getMaterial("potassium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
+                .asBlock()
+                .defaultBlockState();
         BlockState alkaliSalt = ModBlocks.ALKALI_SALT_SAND.get().defaultBlockState();
 
         for (int y = 0; y < height; y++) {
@@ -75,9 +83,9 @@ public class SylvitePillarFeature extends Feature<NoneFeatureConfiguration> {
                     }
                     BlockState existing = level.getBlockState(cursor);
                     if (existing.isAir() || existing.canBeReplaced()) {
-                        BlockState material = sylvite;
+                        BlockState material = potassiumChloride;
                         if (y <= 1 && random.nextInt(6) == 0) {
-                            material = random.nextBoolean() ? alkaliSalt : potash;
+                            material = random.nextBoolean() ? alkaliSalt : potassiumCarbonate;
                         }
                         level.setBlock(cursor, material, 2);
                     }

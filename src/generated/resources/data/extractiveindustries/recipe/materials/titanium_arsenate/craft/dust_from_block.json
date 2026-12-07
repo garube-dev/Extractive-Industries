@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:titanium_arsenate_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:titanium_arsenate_dust"
+  }
+}

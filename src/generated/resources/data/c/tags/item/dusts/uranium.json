@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_pitchblende",
-    "extractiveindustries:uranium_dust"
+    "extractiveindustries:uranium_dust",
+    "extractiveindustries:uranium_chloride_dust",
+    "extractiveindustries:uranium_fluoride_dust",
+    "extractiveindustries:uranium_carbonate_dust",
+    "extractiveindustries:uranium_sulfate_dust",
+    "extractiveindustries:uranium_phosphate_dust",
+    "extractiveindustries:uranium_nitrate_dust",
+    "extractiveindustries:uranium_hydroxide_dust",
+    "extractiveindustries:uranium_oxide_dust",
+    "extractiveindustries:uranium_sulfide_dust",
+    "extractiveindustries:uranium_borate_dust",
+    "extractiveindustries:uranium_acetate_dust",
+    "extractiveindustries:uranium_tungstate_dust",
+    "extractiveindustries:uranium_cyanide_dust",
+    "extractiveindustries:uranium_arsenate_dust"
   ]
 }

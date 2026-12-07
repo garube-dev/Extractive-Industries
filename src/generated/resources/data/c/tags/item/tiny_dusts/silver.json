@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:silver_tiny_dust"
+    "extractiveindustries:silver_tiny_dust",
+    "extractiveindustries:silver_chloride_tiny_dust",
+    "extractiveindustries:silver_fluoride_tiny_dust",
+    "extractiveindustries:silver_carbonate_tiny_dust",
+    "extractiveindustries:silver_sulfate_tiny_dust",
+    "extractiveindustries:silver_phosphate_tiny_dust",
+    "extractiveindustries:silver_nitrate_tiny_dust",
+    "extractiveindustries:silver_hydroxide_tiny_dust",
+    "extractiveindustries:silver_oxide_tiny_dust",
+    "extractiveindustries:silver_sulfide_tiny_dust",
+    "extractiveindustries:silver_borate_tiny_dust",
+    "extractiveindustries:silver_acetate_tiny_dust",
+    "extractiveindustries:silver_tungstate_tiny_dust",
+    "extractiveindustries:silver_cyanide_tiny_dust",
+    "extractiveindustries:silver_arsenate_tiny_dust"
   ]
 }

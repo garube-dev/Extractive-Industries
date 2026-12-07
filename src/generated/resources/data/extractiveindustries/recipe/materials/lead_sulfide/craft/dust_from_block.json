@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:lead_sulfide_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:lead_sulfide_dust"
+  }
+}

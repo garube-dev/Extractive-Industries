@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:arsenic_block"
+    "extractiveindustries:arsenic_block",
+    "extractiveindustries:arsenic_chloride_block",
+    "extractiveindustries:arsenic_fluoride_block",
+    "extractiveindustries:arsenic_carbonate_block",
+    "extractiveindustries:arsenic_sulfate_block",
+    "extractiveindustries:arsenic_phosphate_block",
+    "extractiveindustries:arsenic_nitrate_block",
+    "extractiveindustries:arsenic_hydroxide_block",
+    "extractiveindustries:arsenic_oxide_block",
+    "extractiveindustries:arsenic_sulfide_block",
+    "extractiveindustries:arsenic_borate_block",
+    "extractiveindustries:arsenic_acetate_block",
+    "extractiveindustries:arsenic_tungstate_block",
+    "extractiveindustries:arsenic_cyanide_block",
+    "extractiveindustries:arsenic_arsenate_block"
   ]
 }

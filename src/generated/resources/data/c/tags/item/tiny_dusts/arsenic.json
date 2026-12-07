@@ -1,5 +1,19 @@
 {
   "values": [
-    "extractiveindustries:arsenic_tiny_dust"
+    "extractiveindustries:arsenic_tiny_dust",
+    "extractiveindustries:arsenic_chloride_tiny_dust",
+    "extractiveindustries:arsenic_fluoride_tiny_dust",
+    "extractiveindustries:arsenic_carbonate_tiny_dust",
+    "extractiveindustries:arsenic_sulfate_tiny_dust",
+    "extractiveindustries:arsenic_phosphate_tiny_dust",
+    "extractiveindustries:arsenic_nitrate_tiny_dust",
+    "extractiveindustries:arsenic_hydroxide_tiny_dust",
+    "extractiveindustries:arsenic_oxide_tiny_dust",
+    "extractiveindustries:arsenic_sulfide_tiny_dust",
+    "extractiveindustries:arsenic_borate_tiny_dust",
+    "extractiveindustries:arsenic_acetate_tiny_dust",
+    "extractiveindustries:arsenic_tungstate_tiny_dust",
+    "extractiveindustries:arsenic_cyanide_tiny_dust",
+    "extractiveindustries:arsenic_arsenate_tiny_dust"
   ]
 }

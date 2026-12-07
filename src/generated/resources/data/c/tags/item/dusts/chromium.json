@@ -1,6 +1,20 @@
 {
   "values": [
     "extractiveindustries:pulverized_chromite",
-    "extractiveindustries:chromium_dust"
+    "extractiveindustries:chromium_dust",
+    "extractiveindustries:chromium_chloride_dust",
+    "extractiveindustries:chromium_fluoride_dust",
+    "extractiveindustries:chromium_carbonate_dust",
+    "extractiveindustries:chromium_sulfate_dust",
+    "extractiveindustries:chromium_phosphate_dust",
+    "extractiveindustries:chromium_nitrate_dust",
+    "extractiveindustries:chromium_hydroxide_dust",
+    "extractiveindustries:chromium_oxide_dust",
+    "extractiveindustries:chromium_sulfide_dust",
+    "extractiveindustries:chromium_borate_dust",
+    "extractiveindustries:chromium_acetate_dust",
+    "extractiveindustries:chromium_tungstate_dust",
+    "extractiveindustries:chromium_cyanide_dust",
+    "extractiveindustries:chromium_arsenate_dust"
   ]
 }
