@@ -2383,6 +2383,214 @@ public final class WorldGenGameTests {
         helper.succeed();
     }
 
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void toolAndArmorSetsAndRecipes(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        var bronze = com.garube.extractiveindustries.materials.MaterialRegistry.getToolAndArmorSet("bronze");
+        var steel = com.garube.extractiveindustries.materials.MaterialRegistry.getToolAndArmorSet("steel");
+        var titanium = com.garube.extractiveindustries.materials.MaterialRegistry.getToolAndArmorSet("titanium");
+        var tungsten = com.garube.extractiveindustries.materials.MaterialRegistry.getToolAndArmorSet("tungsten");
+
+        net.minecraft.world.item.Item titaniumIngot = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("titanium")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem();
+        net.minecraft.world.item.Item tungstenIngot = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("tungsten")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.INGOT).asItem();
+        var steelTagItems = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(
+                net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"))
+        );
+        net.minecraft.world.item.Item steelIngot = steelTagItems.isPresent() && steelTagItems.get().size() > 0
+                ? steelTagItems.get().get(0).value()
+                : null;
+
+        assertEquipmentSet(
+                helper, level, bronze, ModItems.BRONZE_INGOT.get(),
+                200, 5.5F, 1.5F, 16, net.minecraft.tags.BlockTags.INCORRECT_FOR_IRON_TOOL,
+                12, new int[]{2, 5, 4, 2}, 14, 0.0F, 0.0F
+        );
+        assertEquipmentSet(
+                helper, level, steel, steelIngot,
+                512, 7.0F, 2.5F, 14, net.minecraft.tags.BlockTags.INCORRECT_FOR_IRON_TOOL,
+                22, new int[]{2, 7, 5, 2}, 12, 1.0F, 0.0F
+        );
+        assertEquipmentSet(
+                helper, level, titanium, titaniumIngot,
+                1650, 8.5F, 3.5F, 14, net.minecraft.tags.BlockTags.INCORRECT_FOR_DIAMOND_TOOL,
+                34, new int[]{3, 8, 6, 3}, 14, 2.5F, 0.05F
+        );
+        assertEquipmentSet(
+                helper, level, tungsten, tungstenIngot,
+                2200, 9.0F, 4.0F, 12, net.minecraft.tags.BlockTags.INCORRECT_FOR_NETHERITE_TOOL,
+                40, new int[]{3, 8, 6, 3}, 12, 3.5F, 0.15F
+        );
+
+        // Equipment with handles/non-pure assemblies should not misreport pure-chemical tooltips
+        assertShiftTooltips(
+                helper,
+                titanium.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.PICKAXE).getDefaultInstance(),
+                java.util.List.of(),
+                java.util.List.of()
+        );
+
+        helper.succeed();
+    }
+
+    private static void assertEquipmentSet(
+            GameTestHelper helper,
+            ServerLevel level,
+            com.garube.extractiveindustries.materials.ToolAndArmorSet set,
+            @org.jetbrains.annotations.Nullable net.minecraft.world.item.Item repairIngot,
+            int expectedToolDurability,
+            float expectedMiningSpeed,
+            float expectedDamageBonus,
+            int expectedToolEnchantability,
+            net.minecraft.tags.TagKey<net.minecraft.world.level.block.Block> expectedIncorrectTag,
+            int expectedArmorMult,
+            int[] expectedDefense,
+            int expectedArmorEnchantability,
+            float expectedToughness,
+            float expectedKnockbackResistance
+    ) {
+        helper.assertTrue(set.hasTools() && set.hasArmor(), set.id() + " must enable both tools and armor");
+        var tier = set.tier();
+        helper.assertTrue(tier != null, set.id() + " missing Tier");
+        helper.assertTrue(
+                tier.getUses() == expectedToolDurability
+                        && Math.abs(tier.getSpeed() - expectedMiningSpeed) < 0.001F
+                        && Math.abs(tier.getAttackDamageBonus() - expectedDamageBonus) < 0.001F
+                        && tier.getEnchantmentValue() == expectedToolEnchantability
+                        && tier.getIncorrectBlocksForDrops().equals(expectedIncorrectTag),
+                "Unexpected tier stats on " + set.id()
+        );
+
+        var armorMatHolder = set.armorMaterial();
+        helper.assertTrue(armorMatHolder != null && armorMatHolder.isBound(), set.id() + " ArmorMaterial must be bound");
+        var armorMat = armorMatHolder.get();
+        helper.assertTrue(
+                armorMat.defense().get(net.minecraft.world.item.ArmorItem.Type.HELMET) == expectedDefense[0]
+                        && armorMat.defense().get(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE) == expectedDefense[1]
+                        && armorMat.defense().get(net.minecraft.world.item.ArmorItem.Type.LEGGINGS) == expectedDefense[2]
+                        && armorMat.defense().get(net.minecraft.world.item.ArmorItem.Type.BOOTS) == expectedDefense[3]
+                        && armorMat.enchantmentValue() == expectedArmorEnchantability
+                        && Math.abs(armorMat.toughness() - expectedToughness) < 0.001F
+                        && Math.abs(armorMat.knockbackResistance() - expectedKnockbackResistance) < 0.001F,
+                "Unexpected armor stats on " + set.id()
+        );
+        helper.assertTrue(
+                !armorMat.layers().isEmpty()
+                        && armorMat.layers().get(0).texture(false).equals(
+                                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        com.garube.extractiveindustries.ExtractiveIndustries.MODID,
+                                        "textures/models/armor/" + set.id() + "_layer_1.png"
+                                ))
+                        && armorMat.layers().get(0).texture(true).equals(
+                                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
+                                        com.garube.extractiveindustries.ExtractiveIndustries.MODID,
+                                        "textures/models/armor/" + set.id() + "_layer_2.png"
+                                )),
+                "Unexpected armor layer textures on " + set.id()
+        );
+
+        for (var piece : com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.values()) {
+            var item = set.getPiece(piece);
+            var stack = item.getDefaultInstance();
+            helper.assertTrue(
+                    com.garube.extractiveindustries.registry.ModCreativeTabs.classify(stack)
+                            == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.MACHINES,
+                    "Equipment item must route to MACHINES creative tab: " + item
+            );
+            if (piece.isTool()) {
+                helper.assertTrue(stack.getMaxDamage() == expectedToolDurability,
+                        "Unexpected tool durability on " + item + ": " + stack.getMaxDamage());
+                helper.assertTrue(stack.is(net.neoforged.neoforge.common.Tags.Items.TOOLS),
+                        item + " missing c:tools tag");
+            } else {
+                var armorType = switch (piece) {
+                    case HELMET -> net.minecraft.world.item.ArmorItem.Type.HELMET;
+                    case CHESTPLATE -> net.minecraft.world.item.ArmorItem.Type.CHESTPLATE;
+                    case LEGGINGS -> net.minecraft.world.item.ArmorItem.Type.LEGGINGS;
+                    case BOOTS -> net.minecraft.world.item.ArmorItem.Type.BOOTS;
+                    default -> throw new IllegalStateException("Unexpected armor piece: " + piece);
+                };
+                helper.assertTrue(stack.getMaxDamage() == armorType.getDurability(expectedArmorMult),
+                        "Unexpected armor durability on " + item + ": " + stack.getMaxDamage());
+                helper.assertTrue(stack.is(net.neoforged.neoforge.common.Tags.Items.ARMORS)
+                                && stack.is(net.minecraft.tags.ItemTags.TRIMMABLE_ARMOR),
+                        item + " missing armor/trimmable tags");
+            }
+            net.minecraft.tags.TagKey<net.minecraft.world.item.Item> pieceTag = switch (piece) {
+                case SWORD -> net.minecraft.tags.ItemTags.SWORDS;
+                case PICKAXE -> net.minecraft.tags.ItemTags.PICKAXES;
+                case AXE -> net.minecraft.tags.ItemTags.AXES;
+                case SHOVEL -> net.minecraft.tags.ItemTags.SHOVELS;
+                case HOE -> net.minecraft.tags.ItemTags.HOES;
+                case HELMET -> net.minecraft.tags.ItemTags.HEAD_ARMOR;
+                case CHESTPLATE -> net.minecraft.tags.ItemTags.CHEST_ARMOR;
+                case LEGGINGS -> net.minecraft.tags.ItemTags.LEG_ARMOR;
+                case BOOTS -> net.minecraft.tags.ItemTags.FOOT_ARMOR;
+            };
+            helper.assertTrue(stack.is(pieceTag), item + " missing vanilla tag " + pieceTag.location());
+            if (repairIngot != null) {
+                if (piece.isTool()) {
+                    helper.assertTrue(
+                            ((net.minecraft.world.item.TieredItem) item).isValidRepairItem(stack, repairIngot.getDefaultInstance()),
+                            item + " tool repair check failed"
+                    );
+                } else {
+                    helper.assertTrue(
+                            ((net.minecraft.world.item.ArmorItem) item).isValidRepairItem(stack, repairIngot.getDefaultInstance()),
+                            item + " armor repair check failed"
+                    );
+                }
+            }
+        }
+
+        if (repairIngot != null) {
+            var m = new net.minecraft.world.item.ItemStack(repairIngot);
+            var s = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK);
+            var e = net.minecraft.world.item.ItemStack.EMPTY;
+
+            assertCraftingOutput(helper, level, 1, 3, java.util.List.of(m, m, s),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.SWORD));
+            assertCraftingOutput(helper, level, 3, 3, java.util.List.of(m, m, m, e, s, e, e, s, e),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.PICKAXE));
+            assertCraftingOutput(helper, level, 2, 3, java.util.List.of(m, m, m, s, e, s),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.AXE));
+            assertCraftingOutput(helper, level, 1, 3, java.util.List.of(m, s, s),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.SHOVEL));
+            assertCraftingOutput(helper, level, 2, 3, java.util.List.of(m, m, e, s, e, s),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.HOE));
+            assertCraftingOutput(helper, level, 3, 2, java.util.List.of(m, m, m, m, e, m),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.HELMET));
+            assertCraftingOutput(helper, level, 3, 3, java.util.List.of(m, e, m, m, m, m, m, m, m),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.CHESTPLATE));
+            assertCraftingOutput(helper, level, 3, 3, java.util.List.of(m, m, m, m, e, m, m, e, m),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.LEGGINGS));
+            assertCraftingOutput(helper, level, 3, 2, java.util.List.of(m, e, m, m, e, m),
+                    set.getPiece(com.garube.extractiveindustries.materials.ToolAndArmorSet.EquipmentPiece.BOOTS));
+        }
+    }
+
+    private static void assertCraftingOutput(
+            GameTestHelper helper,
+            ServerLevel level,
+            int width,
+            int height,
+            java.util.List<net.minecraft.world.item.ItemStack> stacks,
+            @org.jetbrains.annotations.Nullable net.minecraft.world.item.Item expectedOutput
+    ) {
+        if (expectedOutput == null) {
+            return;
+        }
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(width, height, stacks);
+        var recipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+        helper.assertTrue(
+                recipe.isPresent() && recipe.get().value().assemble(input, level.registryAccess()).is(expectedOutput),
+                "Expected crafting grid (" + width + "x" + height + ") to produce " + expectedOutput
+        );
+    }
+
     private static void assertMaterialChemistry(
             GameTestHelper helper,
             String materialId,

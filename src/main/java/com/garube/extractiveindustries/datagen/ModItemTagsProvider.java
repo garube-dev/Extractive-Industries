@@ -212,6 +212,12 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 tag(itemTag).add(item);
             }
         }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredEquipmentItems()) {
+            Item item = entry.item().get();
+            for (TagKey<Item> itemTag : entry.itemTags()) {
+                tag(itemTag).add(item);
+            }
+        }
     }
 
     private void addDustElementTags(Item item, String... resources) {

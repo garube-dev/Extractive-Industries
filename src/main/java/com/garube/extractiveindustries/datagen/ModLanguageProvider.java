@@ -304,6 +304,9 @@ public class ModLanguageProvider extends LanguageProvider {
         for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
             addItem(entry.item(), entry.englishName());
         }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredEquipmentItems()) {
+            addItem(entry.item(), entry.englishName());
+        }
         for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredBlocks()) {
             addBlock(entry.block(), entry.englishName());
         }

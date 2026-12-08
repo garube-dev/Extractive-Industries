@@ -7,6 +7,7 @@ import com.garube.extractiveindustries.client.textures.coloramp.Coloramp;
 import com.garube.extractiveindustries.client.textures.coloramp.TabulatedColoramp;
 import com.garube.extractiveindustries.materials.Material;
 import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.ToolAndArmorSet;
 import com.garube.extractiveindustries.materials.part.MaterialItemPart;
 import com.garube.extractiveindustries.materials.property.MaterialProperty;
 import com.garube.extractiveindustries.registry.ModChemicalCompounds;
@@ -305,6 +306,25 @@ public final class EiTextures {
         generateHammerTexture(tm, defer, "bronze_hammer", "modern_industrialization:textures/item/iron_hammer.png", ModMetals.BRONZE.rgb());
         generateHammerTexture(tm, defer, "iron_hammer", "modern_industrialization:textures/item/iron_hammer.png", -1);
         generateHammerTexture(tm, defer, "steel_hammer", "modern_industrialization:textures/item/steel_hammer.png", -1);
+
+        for (ToolAndArmorSet set : MaterialRegistry.getToolAndArmorSets().values()) {
+            String colorampName = set.colorampName() != null ? set.colorampName() : set.id();
+            Coloramp coloramp = new TabulatedColoramp(tm, set.meanRgb(), set.gradientColors(), colorampName);
+            String templateBase = set.templateBase();
+            for (var entry : set.entries()) {
+                String outputId = ExtractiveIndustries.MODID + ":textures/item/" + entry.path() + ".png";
+                String templateId = "minecraft:textures/item/" + templateBase + "_" + entry.piece().suffix() + ".png";
+                generateNeutralColorizedTexture(tm, defer, templateId, outputId, coloramp);
+            }
+            if (set.hasArmor()) {
+                for (int layer = 1; layer <= 2; layer++) {
+                    String outputId = ExtractiveIndustries.MODID
+                            + ":textures/models/armor/" + set.id() + "_layer_" + layer + ".png";
+                    String templateId = "minecraft:textures/models/armor/" + templateBase + "_layer_" + layer + ".png";
+                    generateNeutralColorizedTexture(tm, defer, templateId, outputId, coloramp);
+                }
+            }
+        }
 
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenComposeAsync(v -> tm.doEndWork(), Util.backgroundExecutor())
@@ -985,32 +1005,54 @@ public final class EiTextures {
             try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
                 if (headRgb >= 0) {
                     Coloramp coloramp = new TabulatedColoramp(tm, headRgb, id);
-                    for (int x = 0; x < image.getWidth(); x++) {
-                        for (int y = 0; y < image.getHeight(); y++) {
-                            int abgr = image.getPixelRGBA(x, y);
-                            int alpha = TextureHelper.getA(abgr);
-                            if (alpha == 0) {
-                                continue;
-                            }
-                            int r = TextureHelper.getR(abgr);
-                            int g = TextureHelper.getG(abgr);
-                            int b = TextureHelper.getB(abgr);
-                            int maxDiff = Math.max(Math.abs(r - g), Math.max(Math.abs(g - b), Math.abs(r - b)));
-                            if (maxDiff <= 12) {
-                                int rgb = coloramp.getRGB(TextureHelper.getLuminance(abgr));
-                                image.setPixelRGBA(x, y, TextureHelper.fromArgb(
-                                        alpha,
-                                        TextureHelper.getRrgb(rgb),
-                                        TextureHelper.getGrgb(rgb),
-                                        TextureHelper.getBrgb(rgb)
-                                ));
-                            }
-                        }
-                    }
+                    recolorNeutralPixels(image, coloramp);
                 }
                 tm.addTexture(outputTextureId, image);
             }
         });
+    }
+
+    private static void generateNeutralColorizedTexture(
+            TextureManager tm,
+            Consumer<TextureManager.IORunnable> defer,
+            String templateTextureId,
+            String outputTextureId,
+            Coloramp coloramp
+    ) {
+        if (shouldSkipExisting(tm, outputTextureId)) {
+            return;
+        }
+        defer.accept(() -> {
+            try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+                recolorNeutralPixels(image, coloramp);
+                tm.addTexture(outputTextureId, image);
+            }
+        });
+    }
+
+    private static void recolorNeutralPixels(NativeImage image, Coloramp coloramp) {
+        for (int x = 0; x < image.getWidth(); x++) {
+            for (int y = 0; y < image.getHeight(); y++) {
+                int abgr = image.getPixelRGBA(x, y);
+                int alpha = TextureHelper.getA(abgr);
+                if (alpha == 0) {
+                    continue;
+                }
+                int r = TextureHelper.getR(abgr);
+                int g = TextureHelper.getG(abgr);
+                int b = TextureHelper.getB(abgr);
+                int maxDiff = Math.max(Math.abs(r - g), Math.max(Math.abs(g - b), Math.abs(r - b)));
+                if (maxDiff <= 12) {
+                    int rgb = coloramp.getRGB(TextureHelper.getLuminance(abgr));
+                    image.setPixelRGBA(x, y, TextureHelper.fromArgb(
+                            alpha,
+                            TextureHelper.getRrgb(rgb),
+                            TextureHelper.getGrgb(rgb),
+                            TextureHelper.getBrgb(rgb)
+                    ));
+                }
+            }
+        }
     }
 
     private static int toOpaqueAbgr(int rgb) {

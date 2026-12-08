@@ -51,5 +51,12 @@ public class ModItemModelProvider extends ItemModelProvider {
                 basicItem(entry.item().get());
             }
         }
+        for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredEquipmentItems()) {
+            if (entry.piece().isTool()) {
+                handheldItem(entry.item().get());
+            } else {
+                basicItem(entry.item().get());
+            }
+        }
     }
 }

@@ -26,6 +26,8 @@ public final class MaterialRegistry {
     private static final List<RegisteredItemEntry> REGISTERED_ITEMS = new ArrayList<>();
     private static final List<RegisteredBlockEntry> REGISTERED_BLOCKS = new ArrayList<>();
     private static final Map<String, OreWorldGenAccumulator> ORE_WORLDGEN = new LinkedHashMap<>();
+    private static final Map<String, ToolAndArmorSet> EQUIPMENT_SETS = new TreeMap<>();
+    private static final List<RegisteredEquipmentEntry> REGISTERED_EQUIPMENT_ITEMS = new ArrayList<>();
 
     private static boolean initialized = false;
     private static volatile @Nullable Set<Item> saltItemsCache;
@@ -42,6 +44,7 @@ public final class MaterialRegistry {
         initialized = true;
         EiMaterials.init();
         EiSalts.init();
+        EiToolsAndArmor.init();
     }
 
     public static Material addMaterial(MaterialBuilder materialBuilder) {
@@ -49,10 +52,43 @@ public final class MaterialRegistry {
         if (MATERIALS.put(material.name, material) != null) {
             throw new IllegalStateException("Duplicate registration of material " + material.name);
         }
+        ToolAndArmorBuilder toolAndArmorBuilder = materialBuilder.toToolAndArmorBuilder();
+        if (toolAndArmorBuilder != null) {
+            addToolAndArmor(toolAndArmorBuilder);
+        }
         for (MaterialBuilder saltMaterialBuilder : materialBuilder.toSaltMaterialBuilders()) {
             addMaterial(saltMaterialBuilder);
         }
         return material;
+    }
+
+    public static ToolAndArmorSet addToolAndArmor(ToolAndArmorBuilder builder) {
+        ToolAndArmorSet set = builder.build();
+        if (EQUIPMENT_SETS.put(set.id(), set) != null) {
+            throw new IllegalStateException("Duplicate registration of tool/armor set " + set.id());
+        }
+        REGISTERED_EQUIPMENT_ITEMS.addAll(set.entries());
+        return set;
+    }
+
+    public static ToolAndArmorSet getToolAndArmorSet(String id) {
+        ToolAndArmorSet set = EQUIPMENT_SETS.get(id);
+        if (set == null) {
+            throw new IllegalArgumentException("No such tool/armor set: " + id);
+        }
+        return set;
+    }
+
+    public static @Nullable ToolAndArmorSet getNullableToolAndArmorSet(String id) {
+        return EQUIPMENT_SETS.get(id);
+    }
+
+    public static Map<String, ToolAndArmorSet> getToolAndArmorSets() {
+        return Collections.unmodifiableMap(EQUIPMENT_SETS);
+    }
+
+    public static List<RegisteredEquipmentEntry> getRegisteredEquipmentItems() {
+        return Collections.unmodifiableList(REGISTERED_EQUIPMENT_ITEMS);
     }
 
     public static Material addSalt(SaltBuilder saltBuilder) {
@@ -220,6 +256,15 @@ public final class MaterialRegistry {
             boolean isBlockItem,
             boolean isSalt,
             @Nullable String chemicalName
+    ) {}
+
+    public record RegisteredEquipmentEntry(
+            DeferredItem<Item> item,
+            String path,
+            String englishName,
+            String setId,
+            ToolAndArmorSet.EquipmentPiece piece,
+            List<TagKey<Item>> itemTags
     ) {}
 
     public record RegisteredBlockEntry(

@@ -5,6 +5,7 @@ import com.garube.extractiveindustries.materials.part.MaterialItemPart;
 import com.garube.extractiveindustries.materials.recipe.StandardRecipes;
 import com.garube.extractiveindustries.materials.set.MaterialBlockSet;
 import com.garube.extractiveindustries.materials.set.MaterialSet;
+import net.minecraft.sounds.SoundEvents;
 
 /**
  * Central registration class for data-driven materials built with {@link MaterialBuilder}
@@ -12,7 +13,8 @@ import com.garube.extractiveindustries.materials.set.MaterialSet;
  *
  * <p>Materials defined here can also generate salt forms directly via
  * {@link MaterialBuilder#salt(SaltAnion)}, {@link MaterialBuilder#salts(SaltAnion...)},
- * or {@link MaterialBuilder#allSalts()}.
+ * or {@link MaterialBuilder#allSalts()}, and tool/armor equipment via
+ * {@link MaterialBuilder#toolsAndArmor(java.util.function.Consumer)}.
  */
 public final class EiMaterials {
     private EiMaterials() {
@@ -77,8 +79,36 @@ public final class EiMaterials {
         metal("Nickel", "nickel", MaterialBlockSet.COPPER, 0xCFC38A, false, 3.5F, 6.0F, 1, "Ni", 58.69, 2);
         metal("Silver", "silver", MaterialBlockSet.DIAMOND, 0xEAECF0, true, 3.5F, 6.0F, 1, "Ag", 107.87, 1);
         metal("Tin", "tin", MaterialBlockSet.COPPER, 0xC8D2DC, false, 3.0F, 6.0F, 1, "Sn", 118.71, 2);
-        metal("Titanium", "titanium", MaterialBlockSet.EMERALD, 0xB4A9C8, true, 5.0F, 6.0F, 2, "Ti", 47.87, 4);
-        metal("Tungsten", "tungsten", MaterialBlockSet.NETHERITE, 0x5E6472, false, 5.5F, 8.0F, 2, "W", 183.84, 6);
+        MaterialRegistry.addMaterial(metalBuilder("Titanium", "titanium", MaterialBlockSet.EMERALD, 0xB4A9C8, true, 5.0F, 6.0F, 2, "Ti", 47.87, 4)
+                .toolsAndArmor(eq -> eq
+                        .tools(t -> t
+                                .durability(1650)
+                                .miningSpeed(8.5F)
+                                .attackDamageBonus(3.5F)
+                                .miningLevel(3)
+                                .enchantability(14))
+                        .armor(a -> a
+                                .durabilityMultiplier(34)
+                                .defense(3, 8, 6, 3)
+                                .enchantability(14)
+                                .toughness(2.5F)
+                                .knockbackResistance(0.05F)
+                                .equipSound(SoundEvents.ARMOR_EQUIP_DIAMOND))));
+        MaterialRegistry.addMaterial(metalBuilder("Tungsten", "tungsten", MaterialBlockSet.NETHERITE, 0x5E6472, false, 5.5F, 8.0F, 2, "W", 183.84, 6)
+                .toolsAndArmor(eq -> eq
+                        .tools(t -> t
+                                .durability(2200)
+                                .miningSpeed(9.0F)
+                                .attackDamageBonus(4.0F)
+                                .miningLevel(4)
+                                .enchantability(12))
+                        .armor(a -> a
+                                .durabilityMultiplier(40)
+                                .defense(3, 8, 6, 3)
+                                .enchantability(12)
+                                .toughness(3.5F)
+                                .knockbackResistance(0.15F)
+                                .equipSound(SoundEvents.ARMOR_EQUIP_NETHERITE))));
         metal("Uranium", "uranium", MaterialBlockSet.COAL, 0x4E9E40, false, 4.5F, 6.0F, 2, "U", 238.03, 4);
         metal("Zinc", "zinc", MaterialBlockSet.COPPER, 0xBAC4B4, false, 3.0F, 6.0F, 1, "Zn", 65.38, 2);
     }
@@ -96,7 +126,25 @@ public final class EiMaterials {
             double molarMass,
             int cationCharge
     ) {
-        MaterialRegistry.addMaterial(new MaterialBuilder(englishName, id)
+        MaterialRegistry.addMaterial(metalBuilder(
+                englishName, id, blockSet, rgb, shiny, hardness, resistance, miningLevel, formula, molarMass, cationCharge
+        ));
+    }
+
+    private static MaterialBuilder metalBuilder(
+            String englishName,
+            String id,
+            MaterialBlockSet blockSet,
+            int rgb,
+            boolean shiny,
+            float hardness,
+            float resistance,
+            int miningLevel,
+            String formula,
+            double molarMass,
+            int cationCharge
+    ) {
+        return new MaterialBuilder(englishName, id)
                 .color(rgb)
                 .set(shiny ? MaterialSet.SHINY : MaterialSet.COMMON)
                 .chemicalFormula(formula)
@@ -106,6 +154,6 @@ public final class EiMaterials {
                 .addParts(EiParts.ITEM_PURE_METAL)
                 .addParts(EiParts.BLOCK.of(blockSet, hardness, resistance, miningLevel))
                 .addRecipes(StandardRecipes::apply)
-                .allSalts());
+                .allSalts();
     }
 }

@@ -14,6 +14,7 @@ import com.garube.extractiveindustries.gametest.WorldGenGameTests;
 import com.garube.extractiveindustries.guidebook.GuidebookEvents;
 import com.garube.extractiveindustries.materials.MaterialRegistry;
 import com.garube.extractiveindustries.network.ModNetworking;
+import com.garube.extractiveindustries.registry.ModArmorMaterials;
 import com.garube.extractiveindustries.registry.ModBlockEntities;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModCapabilities;
@@ -79,6 +80,7 @@ public class ExtractiveIndustries {
         ModBlockEntities.register(modEventBus);
         ModEntities.register(modEventBus);
         ModMenus.register(modEventBus);
+        ModArmorMaterials.register(modEventBus);
         ModItems.register(modEventBus);
         ModRecipes.register(modEventBus);
         ModCreativeTabs.register(modEventBus);

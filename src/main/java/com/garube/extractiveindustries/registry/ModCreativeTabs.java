@@ -12,11 +12,13 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TieredItem;
 import net.minecraft.world.level.block.EntityBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.common.Tags;
@@ -123,7 +125,13 @@ public final class ModCreativeTabs {
         if (isSaltCompoundItem(stack)) {
             return TabCategory.SALTS;
         }
-        if (isMachineItem(stack) || stack.is(ModItems.GUIDEBOOK.get()) || stack.getItem() instanceof HammerItem) {
+        if (isMachineItem(stack)
+                || stack.is(ModItems.GUIDEBOOK.get())
+                || stack.getItem() instanceof HammerItem
+                || stack.getItem() instanceof TieredItem
+                || stack.getItem() instanceof ArmorItem
+                || stack.is(Tags.Items.TOOLS)
+                || stack.is(Tags.Items.ARMORS)) {
             return TabCategory.MACHINES;
         }
         return TabCategory.BUILDING_BLOCKS;
@@ -178,6 +186,12 @@ public final class ModCreativeTabs {
             case MACHINES -> {
                 if (stack.getItem() instanceof HammerItem) {
                     yield 2;
+                }
+                if (stack.getItem() instanceof TieredItem || stack.is(Tags.Items.TOOLS)) {
+                    yield 3;
+                }
+                if (stack.getItem() instanceof ArmorItem || stack.is(Tags.Items.ARMORS)) {
+                    yield 4;
                 }
                 yield stack.is(ModItems.GUIDEBOOK.get()) ? 1 : 0;
             }

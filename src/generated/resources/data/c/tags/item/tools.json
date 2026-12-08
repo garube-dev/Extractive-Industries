@@ -3,6 +3,26 @@
     "extractiveindustries:stone_hammer",
     "extractiveindustries:bronze_hammer",
     "extractiveindustries:iron_hammer",
-    "extractiveindustries:steel_hammer"
+    "extractiveindustries:steel_hammer",
+    "extractiveindustries:titanium_sword",
+    "extractiveindustries:titanium_pickaxe",
+    "extractiveindustries:titanium_axe",
+    "extractiveindustries:titanium_shovel",
+    "extractiveindustries:titanium_hoe",
+    "extractiveindustries:tungsten_sword",
+    "extractiveindustries:tungsten_pickaxe",
+    "extractiveindustries:tungsten_axe",
+    "extractiveindustries:tungsten_shovel",
+    "extractiveindustries:tungsten_hoe",
+    "extractiveindustries:bronze_sword",
+    "extractiveindustries:bronze_pickaxe",
+    "extractiveindustries:bronze_axe",
+    "extractiveindustries:bronze_shovel",
+    "extractiveindustries:bronze_hoe",
+    "extractiveindustries:steel_sword",
+    "extractiveindustries:steel_pickaxe",
+    "extractiveindustries:steel_axe",
+    "extractiveindustries:steel_shovel",
+    "extractiveindustries:steel_hoe"
   ]
 }

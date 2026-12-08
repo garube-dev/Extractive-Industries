@@ -1,5 +1,6 @@
 package com.garube.extractiveindustries.materials;
 
+import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.materials.part.MaterialItemPart;
 import com.garube.extractiveindustries.materials.part.PartKey;
 import com.garube.extractiveindustries.materials.part.PartKeyProvider;
@@ -18,6 +19,10 @@ import java.util.Queue;
 import java.util.TreeMap;
 import java.util.function.Consumer;
 import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import org.jetbrains.annotations.Nullable;
 
 public final class MaterialBuilder {
@@ -27,6 +32,7 @@ public final class MaterialBuilder {
     private final String materialName;
     private final Queue<RecipeAction> recipesActions = new LinkedList<>();
     private @Nullable SaltBuilder saltBuilder;
+    private @Nullable ToolAndArmorBuilder toolAndArmorBuilder;
 
     public MaterialBuilder(String englishName, String materialName) {
         this.englishName = englishName;
@@ -194,6 +200,64 @@ public final class MaterialBuilder {
                 (String) properties.get(MaterialProperty.COLORAMP_NAME)
         );
         return saltBuilder.toMaterialBuilders();
+    }
+
+    public MaterialBuilder toolsAndArmor(Consumer<ToolAndArmorBuilder> configurer) {
+        configurer.accept(getOrCreateToolAndArmorBuilder());
+        return this;
+    }
+
+    public MaterialBuilder equipment(Consumer<ToolAndArmorBuilder> configurer) {
+        return toolsAndArmor(configurer);
+    }
+
+    public MaterialBuilder tools(Consumer<ToolAndArmorBuilder.ToolOptions> configurer) {
+        getOrCreateToolAndArmorBuilder().tools(configurer);
+        return this;
+    }
+
+    public MaterialBuilder armor(Consumer<ToolAndArmorBuilder.ArmorOptions> configurer) {
+        getOrCreateToolAndArmorBuilder().armor(configurer);
+        return this;
+    }
+
+    private ToolAndArmorBuilder getOrCreateToolAndArmorBuilder() {
+        if (toolAndArmorBuilder == null) {
+            toolAndArmorBuilder = ToolAndArmorBuilder.forMaterial(englishName, materialName);
+        }
+        return toolAndArmorBuilder;
+    }
+
+    public @Nullable ToolAndArmorBuilder toToolAndArmorBuilder() {
+        if (toolAndArmorBuilder == null || !toolAndArmorBuilder.isEnabled()) {
+            return null;
+        }
+        TagKey<Item> defaultRepairTag = resolveDefaultEquipmentRepairTag();
+        toolAndArmorBuilder.inheritMaterialDefaults(
+                (Integer) properties.get(MaterialProperty.MEAN_RGB),
+                (int[]) properties.get(MaterialProperty.GRADIENT_COLORS),
+                (String) properties.get(MaterialProperty.COLORAMP_NAME),
+                (MaterialSet) properties.get(MaterialProperty.SET),
+                defaultRepairTag
+        );
+        return toolAndArmorBuilder;
+    }
+
+    private TagKey<Item> resolveDefaultEquipmentRepairTag() {
+        MaterialItemPart repairPart = partsMap.get(EiParts.INGOT.key());
+        if (repairPart == null) {
+            repairPart = partsMap.get(EiParts.GEM.key());
+        }
+        if (repairPart != null) {
+            String taggedItemId = repairPart.getTaggedItemId();
+            if (taggedItemId.startsWith("#")) {
+                return ItemTags.create(ResourceLocation.parse(taggedItemId.substring(1)));
+            }
+        }
+        String prefix = partsMap.containsKey(EiParts.GEM.key()) && !partsMap.containsKey(EiParts.INGOT.key())
+                ? "gems/"
+                : "ingots/";
+        return ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", prefix + materialName));
     }
 
     public MaterialBuilder addParts(PartTemplate... providers) {

@@ -344,8 +344,82 @@ public class ModRecipeProvider extends RecipeProvider {
                 Items.RAW_GOLD
         );
 
+        for (var set : com.garube.extractiveindustries.materials.MaterialRegistry.getToolAndArmorSets().values()) {
+            addToolAndArmorRecipes(output, set);
+        }
+
         SpecialRecipeBuilder.special(SolutionMixingRecipe::new)
                 .save(output, ExtractiveIndustries.id("solution_mixing"));
+    }
+
+    private static void addToolAndArmorRecipes(
+            RecipeOutput output,
+            com.garube.extractiveindustries.materials.ToolAndArmorSet set
+    ) {
+        Ingredient material = set.craftingIngredient();
+        for (var entry : set.entries()) {
+            Item item = entry.item().get();
+            ShapedRecipeBuilder builder = switch (entry.piece()) {
+                case SWORD -> ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, item)
+                        .pattern("M")
+                        .pattern("M")
+                        .pattern("S")
+                        .define('M', material)
+                        .define('S', Items.STICK);
+                case PICKAXE -> ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, item)
+                        .pattern("MMM")
+                        .pattern(" S ")
+                        .pattern(" S ")
+                        .define('M', material)
+                        .define('S', Items.STICK);
+                case AXE -> ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, item)
+                        .pattern("MM")
+                        .pattern("MS")
+                        .pattern(" S")
+                        .define('M', material)
+                        .define('S', Items.STICK);
+                case SHOVEL -> ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, item)
+                        .pattern("M")
+                        .pattern("S")
+                        .pattern("S")
+                        .define('M', material)
+                        .define('S', Items.STICK);
+                case HOE -> ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, item)
+                        .pattern("MM")
+                        .pattern(" S")
+                        .pattern(" S")
+                        .define('M', material)
+                        .define('S', Items.STICK);
+                case HELMET -> ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, item)
+                        .pattern("MMM")
+                        .pattern("M M")
+                        .define('M', material);
+                case CHESTPLATE -> ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, item)
+                        .pattern("M M")
+                        .pattern("MMM")
+                        .pattern("MMM")
+                        .define('M', material);
+                case LEGGINGS -> ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, item)
+                        .pattern("MMM")
+                        .pattern("M M")
+                        .pattern("M M")
+                        .define('M', material);
+                case BOOTS -> ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, item)
+                        .pattern("M M")
+                        .pattern("M M")
+                        .define('M', material);
+            };
+            ItemLike unlockItem = set.craftingUnlockItem();
+            if (unlockItem != null) {
+                builder.unlockedBy("has_material", has(unlockItem));
+            } else if (set.craftingTag() != null) {
+                builder.unlockedBy("has_material", has(set.craftingTag()));
+            } else {
+                var items = material.getItems();
+                builder.unlockedBy("has_material", items.length > 0 ? has(items[0].getItem()) : has(Items.CRAFTING_TABLE));
+            }
+            builder.save(output);
+        }
     }
 
     private static void addHammerRecipe(RecipeOutput output, ItemLike hammer, TagKey<Item> headMaterial) {
