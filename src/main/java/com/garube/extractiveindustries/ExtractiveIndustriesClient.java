@@ -2,6 +2,7 @@ package com.garube.extractiveindustries;
 
 import com.garube.extractiveindustries.block.ChemicalTooltips;
 import com.garube.extractiveindustries.client.datagen.ModDataGenClient;
+import com.garube.extractiveindustries.client.model.BorosilicateTankCtmModel;
 import com.garube.extractiveindustries.client.renderer.BorosilicateTankRenderer;
 import com.garube.extractiveindustries.client.renderer.PrimedExplosiveRenderer;
 import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
@@ -39,6 +40,7 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.ModelEvent;
 import net.neoforged.neoforge.client.event.RegisterColorHandlersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
@@ -66,8 +68,13 @@ public class ExtractiveIndustriesClient {
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterClientExtensions);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterItemColors);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterRenderers);
+        modEventBus.addListener(ExtractiveIndustriesClient::onRegisterGeometryLoaders);
         modEventBus.addListener(ExtractiveIndustriesClient::onRegisterMenuScreens);
         NeoForge.EVENT_BUS.addListener(ExtractiveIndustriesClient::onItemTooltip);
+    }
+
+    private static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
+        event.register(BorosilicateTankCtmModel.LOADER_ID, BorosilicateTankCtmModel.Loader.INSTANCE);
     }
 
     private static void onGatherData(GatherDataEvent event) {

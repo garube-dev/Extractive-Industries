@@ -1417,8 +1417,10 @@
   "tooltip.extractiveindustries.chemical.sphalerite_ore": "Zinc Sulfide",
   "tooltip.extractiveindustries.chemical.spodumene_ore": "Lithium Aluminum Silicate",
   "tooltip.extractiveindustries.chemical.wolframite_ore": "Iron Tungstate",
+  "tooltip.extractiveindustries.chemical_formula": "Formula: %s",
   "tooltip.extractiveindustries.explosive": "Explosive!",
   "tooltip.extractiveindustries.flammable": "Flammable",
+  "tooltip.extractiveindustries.formal_charge": "Formal Charge: %s",
   "tooltip.extractiveindustries.guidebook": "An illustrated field manual for ores, machinery, fluids, salts, and explosives.",
   "tooltip.extractiveindustries.hammer": "Pulverizes ores and raw materials in a crafting grid.",
   "tooltip.extractiveindustries.lighter_than_air": "Lighter than air",
@@ -1743,5 +1745,6 @@
   "tooltip.extractiveindustries.material.zinc_phosphate": "Zinc Phosphate",
   "tooltip.extractiveindustries.material.zinc_sulfate": "Zinc Sulfate",
   "tooltip.extractiveindustries.material.zinc_sulfide": "Zinc Sulfide",
-  "tooltip.extractiveindustries.material.zinc_tungstate": "Zinc Tungstate"
+  "tooltip.extractiveindustries.material.zinc_tungstate": "Zinc Tungstate",
+  "tooltip.extractiveindustries.molar_mass": "Molar Mass: %s g/mol"
 }

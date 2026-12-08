@@ -2219,7 +2219,7 @@ public final class WorldGenGameTests {
         helper.succeed();
     }
 
-    @GameTest(template = "empty_1x1x1", timeoutTicks = 40)
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
     public static void chemicalPropertiesAndShiftTooltips(GameTestHelper helper) {
         // Every registered MaterialRegistry material (all 17 metals + all salts) must define formula, molar mass, and formal charge
         for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
@@ -2247,14 +2247,14 @@ public final class WorldGenGameTests {
         assertMaterialChemistry(helper, "aluminum_oxide", "Al₂O₃", 101.96, 0);
         assertMaterialChemistry(helper, "copper_sulfate", "CuSO₄", 159.61, 0);
 
-        // Salts: chemical name always visible; Formula / Molar Mass / Formal Charge hidden unless Shift is held
+        // Salts: chemical name always visible; Formula / Molar Mass hidden unless Shift is held (neutral charge omitted)
         var naclDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("sodium_chloride")
                 .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance();
         assertShiftTooltips(
                 helper,
                 naclDust,
                 java.util.List.of("Sodium Chloride"),
-                java.util.List.of("Sodium Chloride", "Formula: NaCl", "Molar Mass: 58.44 g/mol", "Formal Charge: 0")
+                java.util.List.of("Sodium Chloride", "Formula: NaCl", "Molar Mass: 58.44 g/mol")
         );
 
         // Mod metals: hidden by default, shown on Shift
@@ -2264,7 +2264,7 @@ public final class WorldGenGameTests {
                 helper,
                 ironDust,
                 java.util.List.of(),
-                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol")
         );
 
         // Vanilla metal items mapped via MaterialItemPart.external(...)
@@ -2272,31 +2272,31 @@ public final class WorldGenGameTests {
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT),
                 java.util.List.of(),
-                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_INGOT),
                 java.util.List.of(),
-                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_INGOT),
                 java.util.List.of(),
-                java.util.List.of("Formula: Cu", "Molar Mass: 63.55 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Cu", "Molar Mass: 63.55 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BLOCK),
                 java.util.List.of(),
-                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET),
                 java.util.List.of(),
-                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol", "Formal Charge: 0")
+                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol")
         );
 
         // Vanilla ores/minerals: keep existing always-visible mineral name, reveal details on Shift
@@ -2304,19 +2304,19 @@ public final class WorldGenGameTests {
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.QUARTZ),
                 java.util.List.of("Silicon Dioxide"),
-                java.util.List.of("Silicon Dioxide", "Formula: SiO₂", "Molar Mass: 60.08 g/mol", "Formal Charge: 0")
+                java.util.List.of("Silicon Dioxide", "Formula: SiO₂", "Molar Mass: 60.08 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON),
-                java.util.List.of("Hematite"),
-                java.util.List.of("Hematite", "Formula: Fe₂O₃", "Molar Mass: 159.70 g/mol", "Formal Charge: 0")
+                java.util.List.of("Iron Oxide"),
+                java.util.List.of("Iron Oxide", "Formula: Fe₂O₃", "Molar Mass: 159.70 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_COPPER),
-                java.util.List.of("Chalcocite"),
-                java.util.List.of("Chalcocite", "Formula: Cu₂S", "Molar Mass: 159.16 g/mol", "Formal Charge: 0")
+                java.util.List.of("Copper Sulfide"),
+                java.util.List.of("Copper Sulfide", "Formula: Cu₂S", "Molar Mass: 159.16 g/mol")
         );
 
         // Legacy ModMineralBlocks & ModMineralOres
@@ -2324,37 +2324,60 @@ public final class WorldGenGameTests {
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.LIMESTONE).get()),
                 java.util.List.of("Calcium Carbonate"),
-                java.util.List.of("Calcium Carbonate", "Formula: CaCO₃", "Molar Mass: 100.09 g/mol", "Formal Charge: 0")
+                java.util.List.of("Calcium Carbonate", "Formula: CaCO₃", "Molar Mass: 100.09 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.GALENA_ORE).get()),
-                java.util.List.of("Galena"),
-                java.util.List.of("Galena", "Formula: PbS", "Molar Mass: 239.26 g/mol", "Formal Charge: 0")
+                java.util.List.of("Lead Sulfide"),
+                java.util.List.of("Lead Sulfide", "Formula: PbS", "Molar Mass: 239.26 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(com.garube.extractiveindustries.registry.ModMineralOres.GALENA.rawItem()),
-                java.util.List.of("Galena"),
-                java.util.List.of("Galena", "Formula: PbS", "Molar Mass: 239.26 g/mol", "Formal Charge: 0")
+                java.util.List.of("Lead Sulfide"),
+                java.util.List.of("Lead Sulfide", "Formula: PbS", "Molar Mass: 239.26 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.CRYOLITE_ORE).get()),
-                java.util.List.of("Cryolite"),
-                java.util.List.of("Cryolite", "Formula: Na₃AlF₆", "Molar Mass: 209.95 g/mol", "Formal Charge: 0")
+                java.util.List.of("Sodium Hexafluoroaluminate"),
+                java.util.List.of("Sodium Hexafluoroaluminate", "Formula: Na₃AlF₆", "Molar Mass: 209.95 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(com.garube.extractiveindustries.registry.ModMineralOres.RUBY.gemItem()),
-                java.util.List.of("Ruby"),
-                java.util.List.of("Ruby", "Formula: Al₂O₃", "Molar Mass: 101.96 g/mol", "Formal Charge: 0")
+                java.util.List.of(),
+                java.util.List.of("Formula: Al₂O₃", "Molar Mass: 101.96 g/mol")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.PENTLANDITE_ORE).get()),
-                java.util.List.of("Pentlandite"),
-                java.util.List.of("Pentlandite", "Formula: (Fe,Ni)₉S₈", "Formal Charge: 0")
+                java.util.List.of("Nickel Sulfide / Iron Sulfide"),
+                java.util.List.of("Nickel Sulfide / Iron Sulfide", "Formula: (Fe,Ni)₉S₈")
+        );
+
+        // Nonzero formal charges must still display on Shift, while 0 is omitted
+        java.util.List<net.minecraft.network.chat.Component> positiveChargeLines = new java.util.ArrayList<>();
+        com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalDetails(
+                new com.garube.extractiveindustries.block.ChemicalTooltips.ChemicalInfo("Fe²⁺", 55.85, 2),
+                positiveChargeLines
+        );
+        helper.assertTrue(
+                java.util.List.of("Formula: Fe²⁺", "Molar Mass: 55.85 g/mol", "Formal Charge: +2")
+                        .equals(positiveChargeLines.stream().map(net.minecraft.network.chat.Component::getString).toList()),
+                "Expected positive formal charge tooltip line, got " + positiveChargeLines
+        );
+
+        java.util.List<net.minecraft.network.chat.Component> negativeChargeLines = new java.util.ArrayList<>();
+        com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalDetails(
+                new com.garube.extractiveindustries.block.ChemicalTooltips.ChemicalInfo("Cl⁻", 35.45, -1),
+                negativeChargeLines
+        );
+        helper.assertTrue(
+                java.util.List.of("Formula: Cl⁻", "Molar Mass: 35.45 g/mol", "Formal Charge: -1")
+                        .equals(negativeChargeLines.stream().map(net.minecraft.network.chat.Component::getString).toList()),
+                "Expected negative formal charge tooltip line, got " + negativeChargeLines
         );
 
         helper.succeed();

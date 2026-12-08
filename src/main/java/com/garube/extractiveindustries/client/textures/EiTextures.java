@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.client.textures;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.BorosilicateTankCtm;
 import com.garube.extractiveindustries.block.ExplosiveBlock;
 import com.garube.extractiveindustries.client.textures.coloramp.Coloramp;
 import com.garube.extractiveindustries.client.textures.coloramp.TabulatedColoramp;
@@ -289,11 +290,15 @@ public final class EiTextures {
             ));
         }
 
-        String borosilicateTankId = ExtractiveIndustries.MODID + ":textures/block/borosilicate_tank.png";
-        if (!shouldSkipExisting(tm, borosilicateTankId)) {
-            defer.accept(() -> generateBorosilicateTankTexture(
-                    tm, "minecraft:textures/block/glass.png", borosilicateTankId
-            ));
+        for (int tile = 0; tile < BorosilicateTankCtm.TILE_COUNT; tile++) {
+            String borosilicateTankId = ExtractiveIndustries.MODID
+                    + ":textures/block/" + BorosilicateTankCtm.textureNameForTile(tile) + ".png";
+            if (!shouldSkipExisting(tm, borosilicateTankId)) {
+                final int mask = BorosilicateTankCtm.canonicalMaskForTile(tile);
+                defer.accept(() -> generateBorosilicateTankCtmTexture(
+                        tm, "minecraft:textures/block/glass.png", borosilicateTankId, mask
+                ));
+            }
         }
 
         generateHammerTexture(tm, defer, "stone_hammer", "modern_industrialization:textures/item/iron_hammer.png", 0x828282);
@@ -891,11 +896,21 @@ public final class EiTextures {
         }
     }
 
-    private static void generateBorosilicateTankTexture(
+    private static void generateBorosilicateTankCtmTexture(
             TextureManager tm,
             String templateTextureId,
-            String outputTextureId
+            String outputTextureId,
+            int mask
     ) throws IOException {
+        boolean up = (mask & BorosilicateTankCtm.UP) != 0;
+        boolean right = (mask & BorosilicateTankCtm.RIGHT) != 0;
+        boolean down = (mask & BorosilicateTankCtm.DOWN) != 0;
+        boolean left = (mask & BorosilicateTankCtm.LEFT) != 0;
+        boolean upRight = (mask & BorosilicateTankCtm.UP_RIGHT) != 0;
+        boolean downRight = (mask & BorosilicateTankCtm.DOWN_RIGHT) != 0;
+        boolean downLeft = (mask & BorosilicateTankCtm.DOWN_LEFT) != 0;
+        boolean upLeft = (mask & BorosilicateTankCtm.UP_LEFT) != 0;
+
         try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
             int width = image.getWidth();
             int height = image.getHeight();
@@ -903,19 +918,46 @@ public final class EiTextures {
                 int gx = (x * 16) / width;
                 for (int y = 0; y < height; y++) {
                     int gy = (y * 16) / height;
-                    boolean outerEdge = gx == 0 || gx == 15 || gy == 0 || gy == 15;
-                    boolean cornerBracket = (gx <= 2 || gx >= 13) && (gy <= 2 || gy >= 13);
-                    boolean innerRim = gx == 1 || gx == 14 || gy == 1 || gy == 14;
-                    if (cornerBracket) {
-                        boolean highlight = gx == 0 || gy == 0 || (gx == 1 && gy == 1);
-                        boolean shadow = gx == 15 || gy == 15;
+                    boolean outerCornerBracket =
+                            (!up && !left && gx <= 2 && gy <= 2)
+                                    || (!up && !right && gx >= 13 && gy <= 2)
+                                    || (!down && !left && gx <= 2 && gy >= 13)
+                                    || (!down && !right && gx >= 13 && gy >= 13);
+                    boolean outerEdge =
+                            (!up && gy == 0)
+                                    || (!right && gx == 15)
+                                    || (!down && gy == 15)
+                                    || (!left && gx == 0);
+                    boolean innerCornerSteel =
+                            (up && right && !upRight && gx == 15 && gy == 0)
+                                    || (down && right && !downRight && gx == 15 && gy == 15)
+                                    || (down && left && !downLeft && gx == 0 && gy == 15)
+                                    || (up && left && !upLeft && gx == 0 && gy == 0);
+                    boolean innerRim =
+                            (!up && gy == 1)
+                                    || (!right && gx == 14)
+                                    || (!down && gy == 14)
+                                    || (!left && gx == 1);
+                    boolean innerCornerRim =
+                            (up && right && !upRight && ((gx == 14 && gy == 0) || (gx == 15 && gy == 1) || (gx == 14 && gy == 1)))
+                                    || (down && right && !downRight && ((gx == 14 && gy == 15) || (gx == 15 && gy == 14) || (gx == 14 && gy == 14)))
+                                    || (down && left && !downLeft && ((gx == 1 && gy == 15) || (gx == 0 && gy == 14) || (gx == 1 && gy == 14)))
+                                    || (up && left && !upLeft && ((gx == 1 && gy == 0) || (gx == 0 && gy == 1) || (gx == 1 && gy == 1)));
+
+                    if (outerCornerBracket) {
+                        boolean shadow = (!right && gx == 15) || (!down && gy == 15);
+                        boolean highlight = (!up && gy == 0) || (!left && gx == 0) || (!up && !left && gx == 1 && gy == 1);
                         int rgb = shadow ? 0x222830 : (highlight ? 0x6D7B8D : 0x3D4754);
                         image.setPixelRGBA(x, y, toOpaqueAbgr(rgb));
                     } else if (outerEdge) {
-                        boolean shadow = gx == 15 || gy == 15;
+                        boolean shadow = (!right && gx == 15) || (!down && gy == 15);
                         image.setPixelRGBA(x, y, toOpaqueAbgr(shadow ? 0x2B333E : 0x4E5B6B));
-                    } else if (innerRim) {
+                    } else if (innerCornerSteel) {
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(0x3D4754));
+                    } else if (innerRim || innerCornerRim) {
                         image.setPixelRGBA(x, y, toOpaqueAbgr(0x9BCBE6));
+                    } else if (gx == 0 || gx == 15 || gy == 0 || gy == 15) {
+                        image.setPixelRGBA(x, y, 0);
                     } else {
                         int abgr = image.getPixelRGBA(x, y);
                         if (TextureHelper.getA(abgr) != 0) {

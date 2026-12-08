@@ -237,6 +237,7 @@ public final class QuarryGameTests {
             helper.assertTrue(quarry.getDiameter() == QuarryBlockEntity.MIN_DIAMETER, "Expected min diameter clamp");
             quarry.setDiameter(99);
             helper.assertTrue(quarry.getDiameter() == QuarryBlockEntity.MAX_DIAMETER, "Expected max diameter clamp");
+            helper.setBlock(quarryPos, Blocks.AIR);
             helper.succeed();
         });
     }
@@ -472,6 +473,7 @@ public final class QuarryGameTests {
             helper.assertTrue(borer.getDiameter() == TunnelBorerBlockEntity.MIN_DIAMETER, "Expected min diameter clamp");
             borer.setDiameter(99);
             helper.assertTrue(borer.getDiameter() == TunnelBorerBlockEntity.MAX_DIAMETER, "Expected max diameter clamp");
+            helper.setBlock(borerPos, Blocks.AIR);
             helper.succeed();
         });
     }

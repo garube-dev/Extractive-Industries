@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.BorosilicateTankCtm;
 import com.garube.extractiveindustries.block.QuarryFrameBlock;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModFluidTypes;
@@ -8,7 +9,9 @@ import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModMineralBlocks;
 import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.block.Block;
+import net.neoforged.neoforge.client.model.generators.BlockModelBuilder;
 import net.neoforged.neoforge.client.model.generators.BlockStateProvider;
+import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.MultiPartBlockStateBuilder;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
@@ -115,7 +118,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         );
         simpleBlockWithItem(
                 ModBlocks.BOROSILICATE_TANK.get(),
-                models().cubeAll("borosilicate_tank", modLoc("block/borosilicate_tank")).renderType("cutout")
+                models()
+                        .withExistingParent("borosilicate_tank", mcLoc("block/block"))
+                        .texture("particle", modLoc("block/borosilicate_tank"))
+                        .renderType("cutout")
+                        .customLoader((parent, efh) -> new CustomLoaderBuilder<BlockModelBuilder>(
+                                modLoc(BorosilicateTankCtm.LOADER_NAME), parent, efh, false
+                        ) {})
+                        .end()
         );
 
         for (var valveHolder : ModBlocks.VALVES) {

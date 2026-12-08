@@ -21,7 +21,7 @@ import org.jetbrains.annotations.Nullable;
  * Lookup and construction helpers for dissolving salts into 1L aqueous solution stacks and buckets.
  */
 public final class SolutionHelper {
-    public record SaltSolute(String saltId, int grams) {}
+    public record SaltSolute(String saltId, int millimolar) {}
 
     private static volatile @Nullable Map<Item, SaltSolute> saltItemCache;
 
@@ -48,13 +48,13 @@ public final class SolutionHelper {
                     continue;
                 }
                 if (entry.partKey().equals(EiParts.DUST.key())) {
-                    built.put(entry.item().get(), new SaltSolute(entry.materialName(), SolutionData.DUST_GRAMS));
+                    built.put(entry.item().get(), new SaltSolute(entry.materialName(), SolutionData.DUST_MILLIMOLAR));
                 } else if (entry.partKey().equals(EiParts.TINY_DUST.key())) {
-                    built.put(entry.item().get(), new SaltSolute(entry.materialName(), SolutionData.TINY_DUST_GRAMS));
+                    built.put(entry.item().get(), new SaltSolute(entry.materialName(), SolutionData.TINY_DUST_MILLIMOLAR));
                 }
             }
-            built.put(ModItems.SALT_DUST.get(), new SaltSolute("sodium_chloride", SolutionData.DUST_GRAMS));
-            built.put(ModItems.POTASSIUM_SALT_DUST.get(), new SaltSolute("potassium_chloride", SolutionData.DUST_GRAMS));
+            built.put(ModItems.SALT_DUST.get(), new SaltSolute("sodium_chloride", SolutionData.DUST_MILLIMOLAR));
+            built.put(ModItems.POTASSIUM_SALT_DUST.get(), new SaltSolute("potassium_chloride", SolutionData.DUST_MILLIMOLAR));
             cache = Map.copyOf(built);
             saltItemCache = cache;
         }

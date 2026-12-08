@@ -7,6 +7,7 @@ import com.garube.extractiveindustries.Config;
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.BorosilicateTankBlock;
 import com.garube.extractiveindustries.block.BorosilicateTankBlockEntity;
+import com.garube.extractiveindustries.block.BorosilicateTankCtm;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
 import com.garube.extractiveindustries.block.MultiblockMachineType;
@@ -1088,7 +1089,7 @@ public final class FluidGameTests {
         var level = helper.getLevel();
         var recipes = level.getRecipeManager();
 
-        // 1. Water bucket + 1 tiny dust = 10 g/L
+        // 1. Water bucket + 1 tiny dust = 100 mM
         CraftingInput tinyInput = CraftingInput.of(2, 1, List.of(
                 new ItemStack(Items.WATER_BUCKET),
                 new ItemStack(naclTiny)
@@ -1102,14 +1103,32 @@ public final class FluidGameTests {
         ItemStack tinyBucket = tinyRecipe.value().assemble(tinyInput, level.registryAccess());
         helper.assertTrue(tinyBucket.is(ModItems.SOLUTION_BUCKET.get()), "Expected solution bucket output");
         helper.assertTrue(
-                SolutionHelper.getSolution(tinyBucket).gramsPerLiter("sodium_chloride") == SolutionData.TINY_DUST_GRAMS,
-                "Expected 10 g/L sodium_chloride, got " + SolutionHelper.getSolution(tinyBucket)
+                SolutionHelper.getSolution(tinyBucket).millimolar("sodium_chloride") == SolutionData.TINY_DUST_MILLIMOLAR,
+                "Expected 100 mM sodium_chloride, got " + SolutionHelper.getSolution(tinyBucket)
+        );
+        List<Component> tinyTooltip = new ArrayList<>();
+        SolutionHelper.getSolution(tinyBucket).appendTooltips(
+                FluidUtil.getFluidContained(tinyBucket).orElse(FluidStack.EMPTY),
+                tinyTooltip
+        );
+        helper.assertTrue(
+                tinyTooltip.size() == 1 && "Sodium Chloride (NaCl): 100 mM".equals(tinyTooltip.get(0).getString()),
+                "Expected 'Sodium Chloride (NaCl): 100 mM' tooltip, got " + tinyTooltip
+        );
+        List<Component> halfBucketTooltip = new ArrayList<>();
+        SolutionHelper.getSolution(tinyBucket).appendTooltips(
+                SolutionHelper.createSolutionFluid(SolutionHelper.getSolution(tinyBucket), 500),
+                halfBucketTooltip
+        );
+        helper.assertTrue(
+                halfBucketTooltip.size() == 1 && "Sodium Chloride (NaCl): 50 mmol (100 mM)".equals(halfBucketTooltip.get(0).getString()),
+                "Expected 'Sodium Chloride (NaCl): 50 mmol (100 mM)' tooltip, got " + halfBucketTooltip
         );
         for (ItemStack rem : tinyRecipe.value().getRemainingItems(tinyInput)) {
             helper.assertTrue(rem.isEmpty(), "Expected no duplicate remaining bucket item, got " + rem);
         }
 
-        // 2. Water bucket + 1 dust = 90 g/L
+        // 2. Water bucket + 1 dust = 900 mM
         CraftingInput dustInput = CraftingInput.of(2, 1, List.of(
                 new ItemStack(Items.WATER_BUCKET),
                 new ItemStack(naclDust)
@@ -1118,8 +1137,8 @@ public final class FluidGameTests {
                 .orElseThrow(() -> new AssertionError("Expected water bucket + dust to match solution recipe"));
         ItemStack dustBucket = dustRecipe.value().assemble(dustInput, level.registryAccess());
         helper.assertTrue(
-                SolutionHelper.getSolution(dustBucket).gramsPerLiter("sodium_chloride") == SolutionData.DUST_GRAMS,
-                "Expected 90 g/L sodium_chloride, got " + SolutionHelper.getSolution(dustBucket)
+                SolutionHelper.getSolution(dustBucket).millimolar("sodium_chloride") == SolutionData.DUST_MILLIMOLAR,
+                "Expected 900 mM sodium_chloride, got " + SolutionHelper.getSolution(dustBucket)
         );
 
         // 3. Incremental addition to existing solution bucket + second salt
@@ -1133,11 +1152,11 @@ public final class FluidGameTests {
         ItemStack incBucket = incRecipe.value().assemble(incrementalInput, level.registryAccess());
         SolutionData incData = SolutionHelper.getSolution(incBucket);
         helper.assertTrue(
-                incData.gramsPerLiter("sodium_chloride") == 180 && incData.gramsPerLiter("potassium_chloride") == 10,
-                "Expected 180 g/L NaCl and 10 g/L KCl, got " + incData
+                incData.millimolar("sodium_chloride") == 1_800 && incData.millimolar("potassium_chloride") == 100,
+                "Expected 1800 mM NaCl and 100 mM KCl, got " + incData
         );
 
-        // 4. Multi-dust + multi-tiny-dust in one grid (2*90 + 3*10 = 210 g/L)
+        // 4. Multi-dust + multi-tiny-dust in one grid (2*900 + 3*100 = 2100 mM)
         CraftingInput multiInput = CraftingInput.of(3, 2, List.of(
                 new ItemStack(Items.WATER_BUCKET), new ItemStack(naclDust), new ItemStack(naclDust),
                 new ItemStack(naclTiny), new ItemStack(naclTiny), new ItemStack(naclTiny)
@@ -1147,8 +1166,8 @@ public final class FluidGameTests {
                 .value()
                 .assemble(multiInput, level.registryAccess());
         helper.assertTrue(
-                SolutionHelper.getSolution(multiBucket).gramsPerLiter("sodium_chloride") == 210,
-                "Expected 210 g/L NaCl, got " + SolutionHelper.getSolution(multiBucket)
+                SolutionHelper.getSolution(multiBucket).millimolar("sodium_chloride") == 2_100,
+                "Expected 2100 mM NaCl, got " + SolutionHelper.getSolution(multiBucket)
         );
 
         // 5. Metal salts from EiMaterials also dissolve
@@ -1161,8 +1180,8 @@ public final class FluidGameTests {
                 .value()
                 .assemble(copperSaltInput, level.registryAccess());
         helper.assertTrue(
-                SolutionHelper.getSolution(copperSaltBucket).gramsPerLiter("copper_sulfate") == 90,
-                "Expected 90 g/L copper_sulfate, got " + SolutionHelper.getSolution(copperSaltBucket)
+                SolutionHelper.getSolution(copperSaltBucket).millimolar("copper_sulfate") == 900,
+                "Expected 900 mM copper_sulfate, got " + SolutionHelper.getSolution(copperSaltBucket)
         );
 
         // 6. Order-independent canonical equality
@@ -1205,8 +1224,8 @@ public final class FluidGameTests {
     @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
     public static void solutionTanksPipesBucketsAndPersistence(GameTestHelper helper) {
         SolutionData expected = SolutionData.of(Map.of(
-                "sodium_chloride", 180,
-                "copper_sulfate", 90
+                "sodium_chloride", 1_800,
+                "copper_sulfate", 900
         ));
         ItemStack bucket = SolutionHelper.createSolutionBucket(expected);
 
@@ -1257,7 +1276,7 @@ public final class FluidGameTests {
         // Mismatched solution composition stays isolated (cannot mix into tank holding different solute)
         FluidTank mismatchTank = new FluidTank(4_000);
         mismatchTank.fill(
-                SolutionHelper.createSolutionFluid(SolutionData.of(Map.of("sodium_chloride", 90)), 1_000),
+                SolutionHelper.createSolutionFluid(SolutionData.of(Map.of("sodium_chloride", 900)), 1_000),
                 IFluidHandler.FluidAction.EXECUTE
         );
         FluidStack rejectedTransfer = FluidUtil.tryFluidTransfer(mismatchTank, sourceTank, 500, true);
@@ -1532,6 +1551,102 @@ public final class FluidGameTests {
             );
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void borosilicateTankConnectedTextures(GameTestHelper helper) {
+        helper.assertTrue(
+                BorosilicateTankCtm.TILE_COUNT == 47
+                        && BorosilicateTankCtm.canonicalMaskForTile(0) == 0
+                        && BorosilicateTankCtm.canonicalMaskForTile(46) == 0xFF,
+                "Expected 47 canonical CTM states spanning 0..255"
+        );
+
+        var level = helper.getLevel();
+        BlockPos isolatedPos = new BlockPos(0, 2, 3);
+        helper.setBlock(isolatedPos, ModBlocks.BOROSILICATE_TANK.get());
+        BlockPos absIsolated = helper.absolutePos(isolatedPos);
+        BlockState isolatedState = level.getBlockState(absIsolated);
+        for (Direction face : Direction.values()) {
+            helper.assertTrue(
+                    BorosilicateTankCtm.computeTileIndex(level, absIsolated, isolatedState, face) == 0,
+                    "Expected isolated tank face " + face + " to use tile 0"
+            );
+        }
+
+        // Build a 3x3 vertical wall of connected tanks at z = 1 (x = 1..3, y = 2..4)
+        for (int x = 1; x <= 3; x++) {
+            for (int y = 2; y <= 4; y++) {
+                helper.setBlock(new BlockPos(x, y, 1), ModBlocks.BOROSILICATE_TANK.get());
+            }
+        }
+
+        BlockPos wallCenter = helper.absolutePos(new BlockPos(2, 3, 1));
+        BlockState centerState = level.getBlockState(wallCenter);
+        helper.assertTrue(
+                BorosilicateTankCtm.computeFaceMask(level, wallCenter, centerState, Direction.SOUTH) == 0xFF
+                        && BorosilicateTankCtm.computeTileIndex(level, wallCenter, centerState, Direction.SOUTH) == 46
+                        && BorosilicateTankCtm.computeFaceMask(level, wallCenter, centerState, Direction.NORTH) == 0xFF
+                        && BorosilicateTankCtm.computeTileIndex(level, wallCenter, centerState, Direction.NORTH) == 46,
+                "Expected 3x3 wall center to have full borderless CTM state (tile 46)"
+        );
+
+        BlockPos wallTopWest = helper.absolutePos(new BlockPos(1, 4, 1));
+        BlockState topWestState = level.getBlockState(wallTopWest);
+        int southTopWestMask = BorosilicateTankCtm.computeFaceMask(level, wallTopWest, topWestState, Direction.SOUTH);
+        int northTopWestMask = BorosilicateTankCtm.computeFaceMask(level, wallTopWest, topWestState, Direction.NORTH);
+        helper.assertTrue(
+                southTopWestMask == (BorosilicateTankCtm.RIGHT | BorosilicateTankCtm.DOWN | BorosilicateTankCtm.DOWN_RIGHT),
+                "Expected SOUTH top-west corner mask RIGHT|DOWN|DOWN_RIGHT, got " + southTopWestMask
+        );
+        helper.assertTrue(
+                northTopWestMask == (BorosilicateTankCtm.LEFT | BorosilicateTankCtm.DOWN | BorosilicateTankCtm.DOWN_LEFT),
+                "Expected NORTH top-west corner mask LEFT|DOWN|DOWN_LEFT, got " + northTopWestMask
+        );
+
+        // Put Water in the wall, then carve out (3, 4, 1) to create an L-shape concave corner at (2, 3, 1)
+        IFluidHandler wallHandler = level.getCapability(Capabilities.FluidHandler.BLOCK, wallCenter, Direction.SOUTH);
+        helper.assertTrue(wallHandler != null, "Expected FluidHandler on wall center");
+        wallHandler.fill(new FluidStack(Fluids.WATER, 5_000), IFluidHandler.FluidAction.EXECUTE);
+
+        BlockPos topEastCorner = new BlockPos(3, 4, 1);
+        helper.setBlock(topEastCorner, Blocks.AIR);
+
+        int lShapeCenterMask = BorosilicateTankCtm.computeFaceMask(level, wallCenter, centerState, Direction.SOUTH);
+        int expectedWithoutTopRight = 0xFF & ~BorosilicateTankCtm.UP_RIGHT;
+        helper.assertTrue(
+                lShapeCenterMask == expectedWithoutTopRight,
+                "Expected L-shape concave corner at wallCenter to clear UP_RIGHT, got " + lShapeCenterMask
+        );
+
+        // Place an incompatible Lava tank at (4, 4, 1) while (3, 4, 1) is still empty, then restore (3, 4, 1)
+        BlockPos adjacentLavaPos = new BlockPos(4, 4, 1);
+        BlockPos absLavaPos = helper.absolutePos(adjacentLavaPos);
+        helper.setBlock(adjacentLavaPos, ModBlocks.BOROSILICATE_TANK.get());
+        IFluidHandler lavaHandler = level.getCapability(Capabilities.FluidHandler.BLOCK, absLavaPos, Direction.UP);
+        helper.assertTrue(lavaHandler != null, "Expected FluidHandler on lava tank");
+        lavaHandler.fill(new FluidStack(Fluids.LAVA, 2_000), IFluidHandler.FluidAction.EXECUTE);
+        // Restoring (3, 4, 1) touches both the Water wall (more blocks/fluid) and Lava tank, so it joins Water
+        helper.setBlock(topEastCorner, ModBlocks.BOROSILICATE_TANK.get());
+
+        BlockPos absTopEast = helper.absolutePos(topEastCorner);
+        BlockState topEastState = level.getBlockState(absTopEast);
+        int topEastSouthMask = BorosilicateTankCtm.computeFaceMask(level, absTopEast, topEastState, Direction.SOUTH);
+        helper.assertTrue(
+                (topEastSouthMask & BorosilicateTankCtm.RIGHT) == 0
+                        && (topEastSouthMask & BorosilicateTankCtm.LEFT) != 0
+                        && (topEastSouthMask & BorosilicateTankCtm.DOWN) != 0,
+                "Expected Water wall corner to connect LEFT and DOWN within Water cluster, but NOT RIGHT to Lava cluster; got "
+                        + topEastSouthMask
+        );
+
+        BlockState lavaState = level.getBlockState(absLavaPos);
+        helper.assertTrue(
+                BorosilicateTankCtm.computeTileIndex(level, absLavaPos, lavaState, Direction.SOUTH) == 0,
+                "Expected incompatible Lava tank next to Water wall to remain disconnected (tile 0)"
+        );
+
+        helper.succeed();
     }
 
     private static void buildSealedFluidBox(

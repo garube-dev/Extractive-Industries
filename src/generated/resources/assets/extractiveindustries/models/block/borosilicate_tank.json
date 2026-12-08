@@ -1,7 +1,8 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "extractiveindustries:borosilicate_tank_ctm",
   "render_type": "minecraft:cutout",
   "textures": {
-    "all": "extractiveindustries:block/borosilicate_tank"
+    "particle": "extractiveindustries:block/borosilicate_tank"
   }
 }

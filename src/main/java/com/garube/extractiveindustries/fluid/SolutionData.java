@@ -19,11 +19,11 @@ import net.neoforged.neoforge.fluids.FluidType;
 
 /**
  * Immutable solute composition attached to aqueous solution {@link FluidStack}s and solution buckets.
- * Concentrations are stored in grams per liter (1000 mB), matching a 1L water bucket.
+ * Concentrations are stored in millimolar (mM, i.e. mmol/L), normalized to a 1L (1000 mB) water bucket.
  */
 public record SolutionData(Map<String, Integer> solutes) {
-    public static final int TINY_DUST_GRAMS = 10;
-    public static final int DUST_GRAMS = 90;
+    public static final int TINY_DUST_MILLIMOLAR = 100;
+    public static final int DUST_MILLIMOLAR = 900;
     public static final int BASE_WATER_TINT = 0xFF3F76E4;
 
     public static final SolutionData EMPTY = new SolutionData(Map.of());
@@ -38,16 +38,16 @@ public record SolutionData(Map<String, Integer> solutes) {
                     ByteBufCodecs.VAR_INT
             ).map(SolutionData::of, data -> new TreeMap<>(data.solutes()));
 
-    private static final DecimalFormat MASS_FORMAT = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
+    private static final DecimalFormat AMOUNT_FORMAT = new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ROOT));
 
     public SolutionData {
         TreeMap<String, Integer> normalized = new TreeMap<>();
         if (solutes != null) {
             for (Map.Entry<String, Integer> entry : solutes.entrySet()) {
                 String saltId = entry.getKey();
-                Integer grams = entry.getValue();
-                if (saltId != null && !saltId.isBlank() && grams != null && grams > 0) {
-                    normalized.merge(saltId, grams, SolutionData::safeAdd);
+                Integer millimolar = entry.getValue();
+                if (saltId != null && !saltId.isBlank() && millimolar != null && millimolar > 0) {
+                    normalized.merge(saltId, millimolar, SolutionData::safeAdd);
                 }
             }
         }
@@ -66,28 +66,28 @@ public record SolutionData(Map<String, Integer> solutes) {
         return solutes.isEmpty();
     }
 
-    public int gramsPerLiter(String saltId) {
+    public int millimolar(String saltId) {
         return solutes.getOrDefault(saltId, 0);
     }
 
-    public int totalGramsPerLiter() {
+    public int totalMillimolar() {
         int total = 0;
-        for (int grams : solutes.values()) {
-            total = safeAdd(total, grams);
+        for (int millimolar : solutes.values()) {
+            total = safeAdd(total, millimolar);
         }
         return total;
     }
 
-    public double gramsInVolume(String saltId, int millibuckets) {
-        return gramsPerLiter(saltId) * (millibuckets / (double) FluidType.BUCKET_VOLUME);
+    public double millimolesInVolume(String saltId, int millibuckets) {
+        return millimolar(saltId) * (millibuckets / (double) FluidType.BUCKET_VOLUME);
     }
 
-    public SolutionData withAdded(String saltId, int grams) {
-        if (grams <= 0 || saltId == null || saltId.isBlank()) {
+    public SolutionData withAdded(String saltId, int millimolar) {
+        if (millimolar <= 0 || saltId == null || saltId.isBlank()) {
             return this;
         }
         TreeMap<String, Integer> next = new TreeMap<>(solutes);
-        next.merge(saltId, grams, SolutionData::safeAdd);
+        next.merge(saltId, millimolar, SolutionData::safeAdd);
         return new SolutionData(next);
     }
 
@@ -114,11 +114,11 @@ public record SolutionData(Map<String, Integer> solutes) {
         long totalWeight = 0;
         for (Map.Entry<String, Integer> entry : solutes.entrySet()) {
             int saltRgb = SolutionHelper.getSaltRgb(entry.getKey());
-            int grams = entry.getValue();
-            weightedR += (long) ((saltRgb >> 16) & 0xFF) * grams;
-            weightedG += (long) ((saltRgb >> 8) & 0xFF) * grams;
-            weightedB += (long) (saltRgb & 0xFF) * grams;
-            totalWeight += grams;
+            int millimolar = entry.getValue();
+            weightedR += (long) ((saltRgb >> 16) & 0xFF) * millimolar;
+            weightedG += (long) ((saltRgb >> 8) & 0xFF) * millimolar;
+            weightedB += (long) (saltRgb & 0xFF) * millimolar;
+            totalWeight += millimolar;
         }
         if (totalWeight <= 0) {
             return BASE_WATER_TINT;
@@ -127,8 +127,8 @@ public record SolutionData(Map<String, Integer> solutes) {
         double soluteG = weightedG / (double) totalWeight;
         double soluteB = weightedB / (double) totalWeight;
 
-        // Stronger visual tint as concentration grows toward 360 g/L, while staying recognizably aqueous.
-        double blend = Math.min(0.65, 0.15 + (totalWeight / 360.0) * 0.50);
+        // Stronger visual tint as concentration grows toward 3600 mM, while staying recognizably aqueous.
+        double blend = Math.min(0.65, 0.15 + (totalWeight / 3600.0) * 0.50);
         int baseR = (BASE_WATER_TINT >> 16) & 0xFF;
         int baseG = (BASE_WATER_TINT >> 8) & 0xFF;
         int baseB = BASE_WATER_TINT & 0xFF;
@@ -180,15 +180,15 @@ public record SolutionData(Map<String, Integer> solutes) {
         int volume = stack.isEmpty() ? FluidType.BUCKET_VOLUME : stack.getAmount();
         for (Map.Entry<String, Integer> entry : solutes.entrySet()) {
             String saltId = entry.getKey();
-            int gramsPerLiter = entry.getValue();
+            int millimolar = entry.getValue();
             String saltName = SolutionHelper.formatSaltName(saltId);
             String formula = SolutionHelper.getChemicalFormula(saltId);
             String label = formula != null && !formula.equals(saltName)
                     ? saltName + " (" + formula + ")"
                     : saltName;
             String amountText = volume == FluidType.BUCKET_VOLUME
-                    ? gramsPerLiter + " g/L"
-                    : MASS_FORMAT.format(gramsInVolume(saltId, volume)) + " g (" + gramsPerLiter + " g/L)";
+                    ? millimolar + " mM"
+                    : AMOUNT_FORMAT.format(millimolesInVolume(saltId, volume)) + " mmol (" + millimolar + " mM)";
             tooltip.add(Component.literal(label + ": " + amountText).withStyle(ChatFormatting.AQUA));
         }
     }

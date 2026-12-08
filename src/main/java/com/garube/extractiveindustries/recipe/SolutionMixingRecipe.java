@@ -17,7 +17,7 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * Shapeless crafting recipe mixing one or more salt dusts (90 g) or tiny dusts (10 g)
+ * Shapeless crafting recipe mixing one or more salt dusts (900 mM) or tiny dusts (100 mM)
  * into a 1L water bucket or an existing solution bucket.
  */
 public class SolutionMixingRecipe extends CustomRecipe {
@@ -77,7 +77,7 @@ public class SolutionMixingRecipe extends CustomRecipe {
                 }
                 saltCount++;
                 var solute = soluteOpt.get();
-                additions.merge(solute.saltId(), solute.grams(), SolutionMixingRecipe::safeAdd);
+                additions.merge(solute.saltId(), solute.millimolar(), SolutionMixingRecipe::safeAdd);
             }
             if (bucketCount > 1) {
                 return null;

@@ -231,9 +231,12 @@ public final class ChemicalTooltips {
             return;
         }
         ChemicalInfo info = getChemicalInfo(stack.getItem());
-        if (info == null || info.isEmpty()) {
-            return;
+        if (info != null && !info.isEmpty()) {
+            appendChemicalDetails(info, tooltip);
         }
+    }
+
+    public static void appendChemicalDetails(ChemicalInfo info, List<Component> tooltip) {
         if (info.formula() != null) {
             tooltip.add(
                     Component.translatable(
@@ -252,7 +255,7 @@ public final class ChemicalTooltips {
                             .withStyle(ChatFormatting.GRAY)
             );
         }
-        if (info.formalCharge() != null) {
+        if (info.formalCharge() != null && info.formalCharge() != 0) {
             tooltip.add(
                     Component.translatable(
                                     "tooltip.extractiveindustries.formal_charge",

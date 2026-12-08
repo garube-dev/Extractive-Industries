@@ -614,17 +614,52 @@ public class BorosilicateTankBlockEntity extends BlockEntity {
 
     @Override
     public void handleUpdateTag(CompoundTag tag, HolderLookup.Provider registries) {
+        BlockPos oldMaster = this.masterPos;
+        int oldClusterSize = this.clusterSize;
         super.handleUpdateTag(tag, registries);
         if (level != null && level.isClientSide) {
             refreshClientLighting();
+            if (!oldMaster.equals(this.masterPos) || oldClusterSize != this.clusterSize) {
+                refreshClientModelData();
+            }
         }
     }
 
     @Override
     public void onDataPacket(net.minecraft.network.Connection net, ClientboundBlockEntityDataPacket pkt, HolderLookup.Provider registries) {
+        BlockPos oldMaster = this.masterPos;
+        int oldClusterSize = this.clusterSize;
         super.onDataPacket(net, pkt, registries);
         if (level != null && level.isClientSide) {
             refreshClientLighting();
+            if (!oldMaster.equals(this.masterPos) || oldClusterSize != this.clusterSize) {
+                refreshClientModelData();
+            }
+        }
+    }
+
+    private void refreshClientModelData() {
+        if (level == null || !level.isClientSide) {
+            return;
+        }
+        requestModelDataUpdate();
+        BlockState state = getBlockState();
+        level.sendBlockUpdated(worldPosition, state, state, Block.UPDATE_CLIENTS);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    if (dx == 0 && dy == 0 && dz == 0) {
+                        continue;
+                    }
+                    BlockPos neighborPos = worldPosition.offset(dx, dy, dz);
+                    if (level.isLoaded(neighborPos)
+                            && level.getBlockEntity(neighborPos) instanceof BorosilicateTankBlockEntity neighbor) {
+                        neighbor.requestModelDataUpdate();
+                        BlockState neighborState = neighbor.getBlockState();
+                        level.sendBlockUpdated(neighborPos, neighborState, neighborState, Block.UPDATE_CLIENTS);
+                    }
+                }
+            }
         }
     }
 
