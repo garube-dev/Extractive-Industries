@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "bottom": "extractiveindustries:block/advanced_nuclear_weapon_bottom",
+    "side": "extractiveindustries:block/advanced_nuclear_weapon_side",
+    "top": "extractiveindustries:block/advanced_nuclear_weapon_top"
+  }
+}

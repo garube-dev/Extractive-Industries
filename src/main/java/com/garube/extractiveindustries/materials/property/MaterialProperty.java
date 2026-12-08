@@ -16,7 +16,10 @@ public final class MaterialProperty<T> {
     public static final MaterialProperty<MaterialSet> SET = new MaterialProperty<>(MaterialSet.METALLIC);
     public static final MaterialProperty<MaterialHardness> HARDNESS = new MaterialProperty<>(MaterialHardness.AVERAGE);
     public static final MaterialProperty<Boolean> IS_SALT = new MaterialProperty<>(false);
+    public static final MaterialProperty<@Nullable String> CHEMICAL_NAME = new MaterialProperty<>(null);
     public static final MaterialProperty<@Nullable String> CHEMICAL_FORMULA = new MaterialProperty<>(null);
+    public static final MaterialProperty<@Nullable Double> MOLAR_MASS = new MaterialProperty<>(null);
+    public static final MaterialProperty<@Nullable Integer> FORMAL_CHARGE = new MaterialProperty<>(null);
     public static final MaterialProperty<List<String>> RESOURCE_TAGS = new MaterialProperty<>(List.of());
 
     public final T defaultValue;

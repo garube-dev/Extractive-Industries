@@ -48,7 +48,7 @@ public final class EiParts {
                         List.copyOf(itemTags),
                         false,
                         Boolean.TRUE.equals(partContext.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
-                        partContext.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA)
+                        partContext.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME)
                 ));
             })
             .withTexture(new TextureGenParams.Gem())

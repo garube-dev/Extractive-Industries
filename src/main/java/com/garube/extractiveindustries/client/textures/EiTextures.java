@@ -545,6 +545,10 @@ public final class EiTextures {
                     primaryRgb = 0x2EC42E;
                     secondaryRgb = 0x2EC42E;
                 }
+                case ADVANCED_NUCLEAR_WEAPON -> {
+                    primaryRgb = 0x1EC8D6;
+                    secondaryRgb = 0x1EC8D6;
+                }
                 case THERMONUCLEAR_WEAPON -> {
                     primaryRgb = 0x2E7CF6;
                     secondaryRgb = 0x2E7CF6;

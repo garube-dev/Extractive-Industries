@@ -109,7 +109,11 @@ public class ExtractiveIndustriesClient {
     }
 
     private static void onItemTooltip(ItemTooltipEvent event) {
-        ChemicalTooltips.appendChemicalTooltips(event.getItemStack(), event.getToolTip());
+        ChemicalTooltips.appendChemicalTooltips(
+                event.getItemStack(),
+                event.getToolTip(),
+                net.minecraft.client.gui.screens.Screen.hasShiftDown()
+        );
         FluidUtil.getFluidContained(event.getItemStack())
                 .ifPresent(fluidStack -> {
                     GasTooltips.appendGasTooltips(fluidStack, event.getToolTip());

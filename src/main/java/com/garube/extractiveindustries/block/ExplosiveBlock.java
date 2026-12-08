@@ -84,6 +84,7 @@ public class ExplosiveBlock extends Block {
     public enum ExplosiveType {
         NITROGLYCERIN("nitroglycerin", "Nitroglycerin", 2.0F, DEFAULT_FUSE_TICKS, true, true, false, false, true, false, MapColor.COLOR_YELLOW),
         NUCLEAR_WEAPON("nuclear_weapon", "Nuclear Weapon", 5.0F, DEFAULT_FUSE_TICKS, true, true, true, true, true, true, MapColor.COLOR_GREEN),
+        ADVANCED_NUCLEAR_WEAPON("advanced_nuclear_weapon", "Advanced Nuclear Weapon", 7.5F, DEFAULT_FUSE_TICKS, true, true, true, true, true, true, MapColor.COLOR_CYAN),
         THERMONUCLEAR_WEAPON("thermonuclear_weapon", "Thermonuclear Weapon", 22.5F, DEFAULT_FUSE_TICKS, true, true, true, true, true, true, MapColor.COLOR_BLUE),
         DYNAMITE("dynamite", "Dynamite", 1.5F, 0, true, false, true, false, true, false, MapColor.COLOR_RED),
         MINING_NUKE("mining_nuke", "Mining Nuke", 3.0F, 0, true, false, true, false, true, false, MapColor.COLOR_LIGHT_GREEN),

@@ -21,13 +21,20 @@ public final class SaltBuilder {
     private final @Nullable String defaultSaltName;
     private @Nullable String cationEnglishName;
     private @Nullable String cationId;
+    private @Nullable String cationFormula;
+    private boolean cationPolyatomic = false;
+    private @Nullable Double cationMolarMass;
+    private @Nullable Integer cationCharge;
 
     private @Nullable Integer meanRgb;
     private int @Nullable [] gradientColors;
     private @Nullable String colorampName;
     private MaterialSet materialSet = MaterialSet.COMMON;
     private MaterialHardness hardness = MaterialHardness.SOFT;
+    private @Nullable String chemicalName;
     private @Nullable String chemicalFormula;
+    private @Nullable Double molarMass;
+    private @Nullable Integer formalCharge;
     private final List<String> extraResourceTags = new ArrayList<>();
     private @Nullable MaterialBlockSet blockSet = MaterialBlockSet.REDSTONE;
     private boolean includeStandardParts = true;
@@ -373,9 +380,46 @@ public final class SaltBuilder {
         return this;
     }
 
+    public SaltBuilder cationChemical(String formula, double molarMass, int cationCharge) {
+        return cationChemical(formula, false, molarMass, cationCharge);
+    }
+
+    public SaltBuilder cationChemical(String formula, boolean polyatomic, double molarMass, int cationCharge) {
+        if (formula.isBlank()) {
+            throw new IllegalArgumentException("Cation formula must not be blank");
+        }
+        if (cationCharge <= 0) {
+            throw new IllegalArgumentException("Cation charge must be positive: " + cationCharge);
+        }
+        this.cationFormula = formula;
+        this.cationPolyatomic = polyatomic;
+        this.cationMolarMass = molarMass;
+        this.cationCharge = cationCharge;
+        return this;
+    }
+
+    public SaltBuilder chemicalName(String chemicalName) {
+        this.chemicalName = chemicalName;
+        return this;
+    }
+
     public SaltBuilder chemicalFormula(String formula) {
         this.chemicalFormula = formula;
         return this;
+    }
+
+    public SaltBuilder molarMass(double molarMass) {
+        this.molarMass = molarMass;
+        return this;
+    }
+
+    public SaltBuilder formalCharge(int formalCharge) {
+        this.formalCharge = formalCharge;
+        return this;
+    }
+
+    public SaltBuilder charge(int charge) {
+        return formalCharge(charge);
     }
 
     public SaltBuilder resourceTags(String... tags) {
@@ -476,11 +520,50 @@ public final class SaltBuilder {
             builder.coloramp(effColoramp);
         }
 
+        String effChemicalName = opts != null && opts.chemicalName != null
+                ? opts.chemicalName
+                : (this.chemicalName != null ? this.chemicalName : (anion != null ? defaultGeneratedEnglishName : null));
+        if (effChemicalName != null) {
+            builder.chemicalName(effChemicalName);
+        }
+
+        String computedFormula = null;
+        Double computedMolarMass = null;
+        Integer computedFormalCharge = null;
+        if (anion != null
+                && this.cationFormula != null
+                && this.cationMolarMass != null
+                && this.cationCharge != null
+                && this.cationCharge > 0) {
+            int anionAbsCharge = Math.abs(anion.formalCharge());
+            int gcd = gcd(this.cationCharge, anionAbsCharge);
+            int cationCount = anionAbsCharge / gcd;
+            int anionCount = this.cationCharge / gcd;
+            computedFormula = formatIonCount(this.cationFormula, this.cationPolyatomic, cationCount)
+                    + formatIonCount(anion.formula(), anion.polyatomic(), anionCount);
+            computedMolarMass = Math.round((cationCount * this.cationMolarMass + anionCount * anion.molarMass()) * 100.0) / 100.0;
+            computedFormalCharge = 0;
+        }
+
         String effFormula = opts != null && opts.chemicalFormula != null
                 ? opts.chemicalFormula
-                : (this.chemicalFormula != null ? this.chemicalFormula : (anion != null ? defaultGeneratedEnglishName : null));
+                : (this.chemicalFormula != null ? this.chemicalFormula : computedFormula);
         if (effFormula != null) {
             builder.chemicalFormula(effFormula);
+        }
+
+        Double effMolarMass = opts != null && opts.molarMass != null
+                ? opts.molarMass
+                : (this.molarMass != null ? this.molarMass : computedMolarMass);
+        if (effMolarMass != null) {
+            builder.molarMass(effMolarMass);
+        }
+
+        Integer effFormalCharge = opts != null && opts.formalCharge != null
+                ? opts.formalCharge
+                : (this.formalCharge != null ? this.formalCharge : computedFormalCharge);
+        if (effFormalCharge != null) {
+            builder.formalCharge(effFormalCharge);
         }
 
         Set<String> tags = new LinkedHashSet<>();
@@ -532,6 +615,33 @@ public final class SaltBuilder {
         return builder;
     }
 
+    private static int gcd(int a, int b) {
+        while (b != 0) {
+            int tmp = a % b;
+            a = b;
+            b = tmp;
+        }
+        return Math.max(1, a);
+    }
+
+    private static String formatIonCount(String formula, boolean polyatomic, int count) {
+        if (count <= 1) {
+            return formula;
+        }
+        String sub = toSubscript(count);
+        return polyatomic ? "(" + formula + ")" + sub : formula + sub;
+    }
+
+    private static String toSubscript(int count) {
+        String digits = Integer.toString(count);
+        StringBuilder sb = new StringBuilder(digits.length());
+        for (int i = 0; i < digits.length(); i++) {
+            char c = digits.charAt(i);
+            sb.append((char) ('₀' + (c - '0')));
+        }
+        return sb.toString();
+    }
+
     boolean hasAnyAnions() {
         return !selectedAnions.isEmpty();
     }
@@ -581,7 +691,10 @@ public final class SaltBuilder {
         private @Nullable String colorampName;
         private @Nullable MaterialSet materialSet;
         private @Nullable MaterialHardness hardness;
+        private @Nullable String chemicalName;
         private @Nullable String chemicalFormula;
+        private @Nullable Double molarMass;
+        private @Nullable Integer formalCharge;
         private final List<String> extraResourceTags = new ArrayList<>();
         private @Nullable MaterialBlockSet blockSet;
         private boolean blockSetOverridden = false;
@@ -652,9 +765,28 @@ public final class SaltBuilder {
             return this;
         }
 
+        public SaltAnionOptions chemicalName(String chemicalName) {
+            this.chemicalName = chemicalName;
+            return this;
+        }
+
         public SaltAnionOptions chemicalFormula(String formula) {
             this.chemicalFormula = formula;
             return this;
+        }
+
+        public SaltAnionOptions molarMass(double molarMass) {
+            this.molarMass = molarMass;
+            return this;
+        }
+
+        public SaltAnionOptions formalCharge(int formalCharge) {
+            this.formalCharge = formalCharge;
+            return this;
+        }
+
+        public SaltAnionOptions charge(int charge) {
+            return formalCharge(charge);
         }
 
         public SaltAnionOptions resourceTags(String... tags) {

@@ -89,8 +89,34 @@ public final class MaterialBuilder {
         return set(MaterialProperty.HARDNESS, hardness);
     }
 
+    public MaterialBuilder chemicalName(String chemicalName) {
+        return set(MaterialProperty.CHEMICAL_NAME, chemicalName);
+    }
+
     public MaterialBuilder chemicalFormula(String formula) {
         return set(MaterialProperty.CHEMICAL_FORMULA, formula);
+    }
+
+    public MaterialBuilder molarMass(double molarMass) {
+        return set(MaterialProperty.MOLAR_MASS, molarMass);
+    }
+
+    public MaterialBuilder formalCharge(int formalCharge) {
+        return set(MaterialProperty.FORMAL_CHARGE, formalCharge);
+    }
+
+    public MaterialBuilder charge(int charge) {
+        return formalCharge(charge);
+    }
+
+    public MaterialBuilder saltCation(String formula, double molarMass, int cationCharge) {
+        getOrCreateSaltBuilder().cationChemical(formula, molarMass, cationCharge);
+        return this;
+    }
+
+    public MaterialBuilder saltCation(String formula, boolean polyatomic, double molarMass, int cationCharge) {
+        getOrCreateSaltBuilder().cationChemical(formula, polyatomic, molarMass, cationCharge);
+        return this;
     }
 
     public MaterialBuilder resourceTags(String... tags) {

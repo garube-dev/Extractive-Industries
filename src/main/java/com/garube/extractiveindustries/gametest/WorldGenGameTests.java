@@ -1339,7 +1339,7 @@ public final class WorldGenGameTests {
                 helper.assertTrue(blockItem.is(blockItemTag), material.name + " block item missing " + blockItemTag.location());
             }
 
-            String expectedTooltip = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA);
+            String expectedTooltip = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME);
             for (var variantStack : java.util.List.of(dustStack, tinyDustStack, blockItem)) {
                 helper.assertTrue(
                         com.garube.extractiveindustries.registry.ModCreativeTabs.classify(variantStack)
@@ -1491,8 +1491,8 @@ public final class WorldGenGameTests {
         helper.assertTrue(
                 customSulfate != null
                         && "Blue Vitriol".equals(customSulfate.getEnglishName())
-                        && "All Salt Metal Sulfate".equals(customSulfate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA)),
-                "Expected custom salt name with preserved registry id and default chemical formula tooltip"
+                        && "All Salt Metal Sulfate".equals(customSulfate.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME)),
+                "Expected custom salt name with preserved registry id and default chemical name tooltip"
         );
         helper.assertTrue(
                 customAcetate != null
@@ -1519,10 +1519,10 @@ public final class WorldGenGameTests {
         helper.assertTrue(
                 customSaltMap.containsKey("sample_oxide")
                         && "Quicklime".equals(customSaltMap.get("sample_oxide").getEnglishName())
-                        && "Sample Oxide".equals(customSaltMap.get("sample_oxide").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA))
+                        && "Sample Oxide".equals(customSaltMap.get("sample_oxide").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME))
                         && customSaltMap.containsKey("slaked_lime")
                         && "Slaked Lime".equals(customSaltMap.get("slaked_lime").getEnglishName())
-                        && "Sample Hydroxide".equals(customSaltMap.get("slaked_lime").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA)),
+                        && "Sample Hydroxide".equals(customSaltMap.get("slaked_lime").get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME)),
                 "Expected SaltBuilder custom salt name options to apply per-anion"
         );
         helper.succeed();
@@ -1534,6 +1534,7 @@ public final class WorldGenGameTests {
 
         var nitro = ModBlocks.NITROGLYCERIN.get();
         var nuke = ModBlocks.NUCLEAR_WEAPON.get();
+        var advNuke = ModBlocks.ADVANCED_NUCLEAR_WEAPON.get();
         var thermo = ModBlocks.THERMONUCLEAR_WEAPON.get();
         var dynamite = ModBlocks.DYNAMITE.get();
         var miningNuke = ModBlocks.MINING_NUKE.get();
@@ -1551,6 +1552,15 @@ public final class WorldGenGameTests {
                         && nuke.getExplosiveType().damagesEntities()
                         && nuke.getExplosiveType().sphericalBlast(),
                 "Nuclear Weapon must be 5x TNT (20.0F), fused, stone-piercing, fire-spreading, spherical, and drop blocks");
+        helper.assertTrue(advNuke.getExplosiveType().radius() == 30.0F
+                        && advNuke.getExplosiveType().radius() > nuke.getExplosiveType().radius()
+                        && advNuke.getExplosiveType().radius() < thermo.getExplosiveType().radius()
+                        && !advNuke.getExplosiveType().isInstant()
+                        && advNuke.getExplosiveType().damagesBlocks() && advNuke.getExplosiveType().dropsBlocks()
+                        && advNuke.getExplosiveType().piercesStone() && advNuke.getExplosiveType().setsFire()
+                        && advNuke.getExplosiveType().damagesEntities()
+                        && advNuke.getExplosiveType().sphericalBlast(),
+                "Advanced Nuclear Weapon must be 7.5x TNT (30.0F), larger than Nuclear Weapon, smaller than Thermonuclear Weapon, fused, stone-piercing, fire-spreading, spherical, and drop blocks");
         helper.assertTrue(thermo.getExplosiveType().radius() == 90.0F && !thermo.getExplosiveType().isInstant()
                         && thermo.getExplosiveType().damagesBlocks() && thermo.getExplosiveType().dropsBlocks()
                         && thermo.getExplosiveType().piercesStone() && thermo.getExplosiveType().setsFire()
@@ -1593,8 +1603,8 @@ public final class WorldGenGameTests {
             );
         }
 
-        // Verify priming spawns PrimedExplosiveEntity for Nuclear Weapon and Thermonuclear Weapon without blowing up neighboring tests
-        for (var fusedExplosive : java.util.List.of(nuke, thermo)) {
+        // Verify priming spawns PrimedExplosiveEntity for Nuclear, Advanced Nuclear, and Thermonuclear blocks without blowing up neighboring tests
+        for (var fusedExplosive : java.util.List.of(nuke, advNuke, thermo)) {
             BlockPos pos = new BlockPos(2, 2, 2);
             BlockPos powerPos = new BlockPos(2, 3, 2);
             helper.setBlock(pos, fusedExplosive);
@@ -1671,69 +1681,71 @@ public final class WorldGenGameTests {
         helper.setBlock(new BlockPos(6, 4, 6), Blocks.AIR);
         stuntPig.discard();
 
-        // Test Nuclear Weapon stone piercing, spherical diagonal symmetry, and fire spread inside bedrock chamber
-        for (int x = 2; x <= 10; x++) {
-            for (int y = 2; y <= 6; y++) {
-                for (int z = 2; z <= 10; z++) {
-                    helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+        // Test Nuclear Weapon and Advanced Nuclear Weapon stone piercing, spherical diagonal symmetry, and fire spread inside bedrock chamber
+        for (var sphericalCharge : java.util.List.of(nuke, advNuke)) {
+            for (int x = 2; x <= 10; x++) {
+                for (int y = 2; y <= 6; y++) {
+                    for (int z = 2; z <= 10; z++) {
+                        helper.setBlock(new BlockPos(x, y, z), Blocks.AIR);
+                    }
                 }
             }
-        }
-        java.util.List<BlockPos> sphericalSampleStones = java.util.List.of(
-                new BlockPos(4, 2, 6),
-                new BlockPos(5, 2, 6),
-                new BlockPos(2, 2, 6),
-                new BlockPos(10, 2, 6),
-                new BlockPos(6, 6, 6),
-                new BlockPos(3, 5, 3),
-                new BlockPos(9, 5, 3),
-                new BlockPos(3, 5, 9),
-                new BlockPos(9, 5, 9)
-        );
-        for (BlockPos stonePos : sphericalSampleStones) {
-            helper.setBlock(stonePos, Blocks.STONE);
-        }
-        com.garube.extractiveindustries.block.ExplosiveBlock.detonate(
-                level, null, null,
-                helper.absolutePos(new BlockPos(6, 2, 6)).getX() + 0.5,
-                helper.absolutePos(new BlockPos(6, 2, 6)).getY() + 0.5,
-                helper.absolutePos(new BlockPos(6, 2, 6)).getZ() + 0.5,
-                nuke.getExplosiveType().radius(),
-                nuke.getExplosiveType()
-        );
-        for (BlockPos stonePos : sphericalSampleStones) {
-            var destroyedState = helper.getBlockState(stonePos);
-            helper.assertTrue(
-                    destroyedState.isAir() || destroyedState.is(net.minecraft.tags.BlockTags.FIRE),
-                    "Nuclear Weapon spherical blast must clear stone at " + stonePos + " (found " + destroyedState + ")"
+            java.util.List<BlockPos> sphericalSampleStones = java.util.List.of(
+                    new BlockPos(4, 2, 6),
+                    new BlockPos(5, 2, 6),
+                    new BlockPos(2, 2, 6),
+                    new BlockPos(10, 2, 6),
+                    new BlockPos(6, 6, 6),
+                    new BlockPos(3, 5, 3),
+                    new BlockPos(9, 5, 3),
+                    new BlockPos(3, 5, 9),
+                    new BlockPos(9, 5, 9)
             );
-        }
-        helper.assertTrue(
-                helper.getBlockState(new BlockPos(1, 2, 6)).is(Blocks.BEDROCK)
-                        && helper.getBlockState(new BlockPos(6, 1, 6)).is(Blocks.BEDROCK)
-                        && helper.getBlockState(new BlockPos(6, 7, 6)).is(Blocks.BEDROCK),
-                "Nuclear Weapon must remain blocked by bedrock walls"
-        );
-        int fireCount = 0;
-        for (int x = 2; x <= 10; x++) {
-            for (int z = 2; z <= 10; z++) {
-                if (helper.getBlockState(new BlockPos(x, 2, z)).is(net.minecraft.tags.BlockTags.FIRE)) {
-                    fireCount++;
+            for (BlockPos stonePos : sphericalSampleStones) {
+                helper.setBlock(stonePos, Blocks.STONE);
+            }
+            com.garube.extractiveindustries.block.ExplosiveBlock.detonate(
+                    level, null, null,
+                    helper.absolutePos(new BlockPos(6, 2, 6)).getX() + 0.5,
+                    helper.absolutePos(new BlockPos(6, 2, 6)).getY() + 0.5,
+                    helper.absolutePos(new BlockPos(6, 2, 6)).getZ() + 0.5,
+                    sphericalCharge.getExplosiveType().radius(),
+                    sphericalCharge.getExplosiveType()
+            );
+            for (BlockPos stonePos : sphericalSampleStones) {
+                var destroyedState = helper.getBlockState(stonePos);
+                helper.assertTrue(
+                        destroyedState.isAir() || destroyedState.is(net.minecraft.tags.BlockTags.FIRE),
+                        sphericalCharge.getExplosiveType().id() + " spherical blast must clear stone at " + stonePos + " (found " + destroyedState + ")"
+                );
+            }
+            helper.assertTrue(
+                    helper.getBlockState(new BlockPos(1, 2, 6)).is(Blocks.BEDROCK)
+                            && helper.getBlockState(new BlockPos(6, 1, 6)).is(Blocks.BEDROCK)
+                            && helper.getBlockState(new BlockPos(6, 7, 6)).is(Blocks.BEDROCK),
+                    sphericalCharge.getExplosiveType().id() + " must remain blocked by bedrock walls"
+            );
+            int fireCount = 0;
+            for (int x = 2; x <= 10; x++) {
+                for (int z = 2; z <= 10; z++) {
+                    if (helper.getBlockState(new BlockPos(x, 2, z)).is(net.minecraft.tags.BlockTags.FIRE)) {
+                        fireCount++;
+                    }
+                }
+            }
+            helper.assertTrue(fireCount > 0, sphericalCharge.getExplosiveType().id() + " must spread fire outwards on detonation");
+            level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds())
+                    .forEach(net.minecraft.world.entity.Entity::discard);
+
+            // Clear fires before next test
+            for (int x = 2; x <= 10; x++) {
+                for (int z = 2; z <= 10; z++) {
+                    helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
                 }
             }
         }
-        helper.assertTrue(fireCount > 0, "Nuclear Weapon must spread fire outwards on detonation");
-        level.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, helper.getBounds())
-                .forEach(net.minecraft.world.entity.Entity::discard);
 
-        // Clear fires before Nitroglycerin test
-        for (int x = 2; x <= 10; x++) {
-            for (int z = 2; z <= 10; z++) {
-                helper.setBlock(new BlockPos(x, 2, z), Blocks.AIR);
-            }
-        }
-
-        // Test all 6 minecart variants (display state, drop/pick item, NBT round-trip, activator rail behavior)
+        // Test all 7 minecart variants (display state, drop/pick item, NBT round-trip, activator rail behavior)
         BlockPos railPos = new BlockPos(3, 2, 3);
         helper.setBlock(railPos, Blocks.ACTIVATOR_RAIL);
         for (var type : com.garube.extractiveindustries.block.ExplosiveBlock.ExplosiveType.values()) {
@@ -2205,6 +2217,190 @@ public final class WorldGenGameTests {
         );
 
         helper.succeed();
+    }
+
+    @GameTest(template = "empty_1x1x1", timeoutTicks = 40)
+    public static void chemicalPropertiesAndShiftTooltips(GameTestHelper helper) {
+        // Every registered MaterialRegistry material (all 17 metals + all salts) must define formula, molar mass, and formal charge
+        for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
+            helper.assertTrue(
+                    material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA) != null
+                            && material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.MOLAR_MASS) != null
+                            && material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.FORMAL_CHARGE) != null,
+                    material.name + " must define CHEMICAL_FORMULA, MOLAR_MASS, and FORMAL_CHARGE"
+            );
+        }
+
+        // Verify representative metal properties from CSV
+        assertMaterialChemistry(helper, "iron", "Fe", 55.85, 0);
+        assertMaterialChemistry(helper, "copper", "Cu", 63.55, 0);
+        assertMaterialChemistry(helper, "gold", "Au", 196.97, 0);
+        assertMaterialChemistry(helper, "aluminum", "Al", 26.98, 0);
+        assertMaterialChemistry(helper, "lead", "Pb", 207.2, 0);
+        assertMaterialChemistry(helper, "uranium", "U", 238.03, 0);
+
+        // Verify computed balanced salt stoichiometries, molar masses, and neutral charges
+        assertMaterialChemistry(helper, "sodium_chloride", "NaCl", 58.44, 0);
+        assertMaterialChemistry(helper, "calcium_carbonate", "CaCO₃", 100.09, 0);
+        assertMaterialChemistry(helper, "calcium_chloride", "CaCl₂", 110.98, 0);
+        assertMaterialChemistry(helper, "ammonium_sulfate", "(NH₄)₂SO₄", 132.14, 0);
+        assertMaterialChemistry(helper, "aluminum_oxide", "Al₂O₃", 101.96, 0);
+        assertMaterialChemistry(helper, "copper_sulfate", "CuSO₄", 159.61, 0);
+
+        // Salts: chemical name always visible; Formula / Molar Mass / Formal Charge hidden unless Shift is held
+        var naclDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("sodium_chloride")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance();
+        assertShiftTooltips(
+                helper,
+                naclDust,
+                java.util.List.of("Sodium Chloride"),
+                java.util.List.of("Sodium Chloride", "Formula: NaCl", "Molar Mass: 58.44 g/mol", "Formal Charge: 0")
+        );
+
+        // Mod metals: hidden by default, shown on Shift
+        var ironDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem().getDefaultInstance();
+        assertShiftTooltips(
+                helper,
+                ironDust,
+                java.util.List.of(),
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+        );
+
+        // Vanilla metal items mapped via MaterialItemPart.external(...)
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT),
+                java.util.List.of(),
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_INGOT),
+                java.util.List.of(),
+                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_INGOT),
+                java.util.List.of(),
+                java.util.List.of("Formula: Cu", "Molar Mass: 63.55 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_BLOCK),
+                java.util.List.of(),
+                java.util.List.of("Formula: Fe", "Molar Mass: 55.85 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET),
+                java.util.List.of(),
+                java.util.List.of("Formula: Au", "Molar Mass: 196.97 g/mol", "Formal Charge: 0")
+        );
+
+        // Vanilla ores/minerals: keep existing always-visible mineral name, reveal details on Shift
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.QUARTZ),
+                java.util.List.of("Silicon Dioxide"),
+                java.util.List.of("Silicon Dioxide", "Formula: SiO₂", "Molar Mass: 60.08 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON),
+                java.util.List.of("Hematite"),
+                java.util.List.of("Hematite", "Formula: Fe₂O₃", "Molar Mass: 159.70 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_COPPER),
+                java.util.List.of("Chalcocite"),
+                java.util.List.of("Chalcocite", "Formula: Cu₂S", "Molar Mass: 159.16 g/mol", "Formal Charge: 0")
+        );
+
+        // Legacy ModMineralBlocks & ModMineralOres
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.LIMESTONE).get()),
+                java.util.List.of("Calcium Carbonate"),
+                java.util.List.of("Calcium Carbonate", "Formula: CaCO₃", "Molar Mass: 100.09 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.GALENA_ORE).get()),
+                java.util.List.of("Galena"),
+                java.util.List.of("Galena", "Formula: PbS", "Molar Mass: 239.26 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(com.garube.extractiveindustries.registry.ModMineralOres.GALENA.rawItem()),
+                java.util.List.of("Galena"),
+                java.util.List.of("Galena", "Formula: PbS", "Molar Mass: 239.26 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.CRYOLITE_ORE).get()),
+                java.util.List.of("Cryolite"),
+                java.util.List.of("Cryolite", "Formula: Na₃AlF₆", "Molar Mass: 209.95 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(com.garube.extractiveindustries.registry.ModMineralOres.RUBY.gemItem()),
+                java.util.List.of("Ruby"),
+                java.util.List.of("Ruby", "Formula: Al₂O₃", "Molar Mass: 101.96 g/mol", "Formal Charge: 0")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.PENTLANDITE_ORE).get()),
+                java.util.List.of("Pentlandite"),
+                java.util.List.of("Pentlandite", "Formula: (Fe,Ni)₉S₈", "Formal Charge: 0")
+        );
+
+        helper.succeed();
+    }
+
+    private static void assertMaterialChemistry(
+            GameTestHelper helper,
+            String materialId,
+            String expectedFormula,
+            double expectedMolarMass,
+            int expectedCharge
+    ) {
+        var mat = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(materialId);
+        String actualFormula = mat.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA);
+        Double actualMass = mat.get(com.garube.extractiveindustries.materials.property.MaterialProperty.MOLAR_MASS);
+        Integer actualCharge = mat.get(com.garube.extractiveindustries.materials.property.MaterialProperty.FORMAL_CHARGE);
+        helper.assertTrue(
+                expectedFormula.equals(actualFormula)
+                        && actualMass != null && Math.abs(actualMass - expectedMolarMass) < 0.001
+                        && Integer.valueOf(expectedCharge).equals(actualCharge),
+                "Unexpected chemistry for " + materialId + ": formula=" + actualFormula
+                        + ", molarMass=" + actualMass + ", charge=" + actualCharge
+        );
+    }
+
+    private static void assertShiftTooltips(
+            GameTestHelper helper,
+            net.minecraft.world.item.ItemStack stack,
+            java.util.List<String> expectedHiddenLines,
+            java.util.List<String> expectedShiftLines
+    ) {
+        java.util.List<net.minecraft.network.chat.Component> hidden = new java.util.ArrayList<>();
+        com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(stack, hidden, false);
+        java.util.List<String> actualHidden = hidden.stream().map(net.minecraft.network.chat.Component::getString).toList();
+        helper.assertTrue(
+                expectedHiddenLines.equals(actualHidden),
+                "Unexpected default tooltips for " + stack.getItem() + ": expected " + expectedHiddenLines + " but got " + actualHidden
+        );
+
+        java.util.List<net.minecraft.network.chat.Component> shift = new java.util.ArrayList<>();
+        com.garube.extractiveindustries.block.ChemicalTooltips.appendChemicalTooltips(stack, shift, true);
+        java.util.List<String> actualShift = shift.stream().map(net.minecraft.network.chat.Component::getString).toList();
+        helper.assertTrue(
+                expectedShiftLines.equals(actualShift),
+                "Unexpected Shift tooltips for " + stack.getItem() + ": expected " + expectedShiftLines + " but got " + actualShift
+        );
     }
 
     private static void assertHammerCrafted(

@@ -30,6 +30,7 @@ public final class MaterialRegistry {
     private static boolean initialized = false;
     private static volatile @Nullable Set<Item> saltItemsCache;
     private static volatile @Nullable Map<Item, String> chemicalTooltipKeysCache;
+    private static volatile @Nullable Map<Item, Material> itemMaterialsCache;
 
     private MaterialRegistry() {
     }
@@ -87,12 +88,14 @@ public final class MaterialRegistry {
         REGISTERED_ITEMS.add(entry);
         saltItemsCache = null;
         chemicalTooltipKeysCache = null;
+        itemMaterialsCache = null;
     }
 
     public static void recordBlock(RegisteredBlockEntry entry) {
         REGISTERED_BLOCKS.add(entry);
         saltItemsCache = null;
         chemicalTooltipKeysCache = null;
+        itemMaterialsCache = null;
     }
 
     public static void recordOreWorldGen(
@@ -153,12 +156,12 @@ public final class MaterialRegistry {
         if (cache == null) {
             Map<Item, String> built = new HashMap<>();
             for (RegisteredItemEntry entry : REGISTERED_ITEMS) {
-                if (entry.chemicalFormula() != null) {
+                if (entry.chemicalName() != null) {
                     built.put(entry.item().get(), materialTooltipKey(entry.materialName()));
                 }
             }
             for (RegisteredBlockEntry entry : REGISTERED_BLOCKS) {
-                if (entry.chemicalFormula() != null) {
+                if (entry.chemicalName() != null) {
                     built.put(entry.blockItem().get(), materialTooltipKey(entry.materialName()));
                 }
             }
@@ -166,6 +169,41 @@ public final class MaterialRegistry {
             chemicalTooltipKeysCache = cache;
         }
         return cache;
+    }
+
+    public static @Nullable Material getMaterialForItem(Item item) {
+        Map<Item, Material> cache = itemMaterialsCache;
+        if (cache == null) {
+            Map<Item, Material> built = new HashMap<>();
+            for (RegisteredItemEntry entry : REGISTERED_ITEMS) {
+                Material mat = MATERIALS.get(entry.materialName());
+                if (mat != null) {
+                    built.put(entry.item().get(), mat);
+                }
+            }
+            for (RegisteredBlockEntry entry : REGISTERED_BLOCKS) {
+                Material mat = MATERIALS.get(entry.materialName());
+                if (mat != null) {
+                    built.put(entry.blockItem().get(), mat);
+                }
+            }
+            for (Material material : MATERIALS.values()) {
+                for (var part : material.getParts().values()) {
+                    if (!part.isInternal()) {
+                        net.minecraft.resources.ResourceLocation id = net.minecraft.resources.ResourceLocation.tryParse(part.getItemId());
+                        if (id != null) {
+                            Item externalItem = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(id);
+                            if (externalItem != net.minecraft.world.item.Items.AIR) {
+                                built.putIfAbsent(externalItem, material);
+                            }
+                        }
+                    }
+                }
+            }
+            cache = Map.copyOf(built);
+            itemMaterialsCache = cache;
+        }
+        return cache.get(item);
     }
 
     public static String materialTooltipKey(String materialName) {
@@ -181,7 +219,7 @@ public final class MaterialRegistry {
             List<TagKey<Item>> itemTags,
             boolean isBlockItem,
             boolean isSalt,
-            @Nullable String chemicalFormula
+            @Nullable String chemicalName
     ) {}
 
     public record RegisteredBlockEntry(
@@ -197,7 +235,7 @@ public final class MaterialRegistry {
             @Nullable UniformInt oreXpDropped,
             @Nullable DeferredItem<Item> fortuneDropItem,
             boolean isSalt,
-            @Nullable String chemicalFormula
+            @Nullable String chemicalName
     ) {}
 
     public record WorldGenOreEntry(

@@ -373,6 +373,8 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("nitroglycerin", ModBlocks.NITROGLYCERIN);
     public static final DeferredItem<BlockItem> NUCLEAR_WEAPON =
             ITEMS.registerSimpleBlockItem("nuclear_weapon", ModBlocks.NUCLEAR_WEAPON);
+    public static final DeferredItem<BlockItem> ADVANCED_NUCLEAR_WEAPON =
+            ITEMS.registerSimpleBlockItem("advanced_nuclear_weapon", ModBlocks.ADVANCED_NUCLEAR_WEAPON);
     public static final DeferredItem<BlockItem> THERMONUCLEAR_WEAPON =
             ITEMS.registerSimpleBlockItem("thermonuclear_weapon", ModBlocks.THERMONUCLEAR_WEAPON);
     public static final DeferredItem<BlockItem> DYNAMITE =
@@ -385,6 +387,7 @@ public final class ModItems {
     public static final List<DeferredItem<BlockItem>> EXPLOSIVES = List.of(
             NITROGLYCERIN,
             NUCLEAR_WEAPON,
+            ADVANCED_NUCLEAR_WEAPON,
             THERMONUCLEAR_WEAPON,
             DYNAMITE,
             MINING_NUKE,
@@ -395,6 +398,8 @@ public final class ModItems {
             registerExplosiveMinecart(ExplosiveType.NITROGLYCERIN);
     public static final DeferredItem<ExplosiveMinecartItem> NUCLEAR_WEAPON_MINECART =
             registerExplosiveMinecart(ExplosiveType.NUCLEAR_WEAPON);
+    public static final DeferredItem<ExplosiveMinecartItem> ADVANCED_NUCLEAR_WEAPON_MINECART =
+            registerExplosiveMinecart(ExplosiveType.ADVANCED_NUCLEAR_WEAPON);
     public static final DeferredItem<ExplosiveMinecartItem> THERMONUCLEAR_WEAPON_MINECART =
             registerExplosiveMinecart(ExplosiveType.THERMONUCLEAR_WEAPON);
     public static final DeferredItem<ExplosiveMinecartItem> DYNAMITE_MINECART =
@@ -407,6 +412,7 @@ public final class ModItems {
     public static final List<DeferredItem<ExplosiveMinecartItem>> EXPLOSIVE_MINECARTS = List.of(
             NITROGLYCERIN_MINECART,
             NUCLEAR_WEAPON_MINECART,
+            ADVANCED_NUCLEAR_WEAPON_MINECART,
             THERMONUCLEAR_WEAPON_MINECART,
             DYNAMITE_MINECART,
             MINING_NUKE_MINECART,
@@ -417,6 +423,7 @@ public final class ModItems {
         return switch (type) {
             case NITROGLYCERIN -> NITROGLYCERIN_MINECART;
             case NUCLEAR_WEAPON -> NUCLEAR_WEAPON_MINECART;
+            case ADVANCED_NUCLEAR_WEAPON -> ADVANCED_NUCLEAR_WEAPON_MINECART;
             case THERMONUCLEAR_WEAPON -> THERMONUCLEAR_WEAPON_MINECART;
             case DYNAMITE -> DYNAMITE_MINECART;
             case MINING_NUKE -> MINING_NUKE_MINECART;

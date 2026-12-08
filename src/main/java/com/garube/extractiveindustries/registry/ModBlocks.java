@@ -362,6 +362,8 @@ public final class ModBlocks {
             registerExplosive(ExplosiveType.NITROGLYCERIN);
     public static final DeferredBlock<ExplosiveBlock> NUCLEAR_WEAPON =
             registerExplosive(ExplosiveType.NUCLEAR_WEAPON);
+    public static final DeferredBlock<ExplosiveBlock> ADVANCED_NUCLEAR_WEAPON =
+            registerExplosive(ExplosiveType.ADVANCED_NUCLEAR_WEAPON);
     public static final DeferredBlock<ExplosiveBlock> THERMONUCLEAR_WEAPON =
             registerExplosive(ExplosiveType.THERMONUCLEAR_WEAPON);
     public static final DeferredBlock<ExplosiveBlock> DYNAMITE =
@@ -374,6 +376,7 @@ public final class ModBlocks {
     public static final List<DeferredBlock<ExplosiveBlock>> EXPLOSIVES = List.of(
             NITROGLYCERIN,
             NUCLEAR_WEAPON,
+            ADVANCED_NUCLEAR_WEAPON,
             THERMONUCLEAR_WEAPON,
             DYNAMITE,
             MINING_NUKE,
@@ -384,6 +387,7 @@ public final class ModBlocks {
         return switch (type) {
             case NITROGLYCERIN -> NITROGLYCERIN;
             case NUCLEAR_WEAPON -> NUCLEAR_WEAPON;
+            case ADVANCED_NUCLEAR_WEAPON -> ADVANCED_NUCLEAR_WEAPON;
             case THERMONUCLEAR_WEAPON -> THERMONUCLEAR_WEAPON;
             case DYNAMITE -> DYNAMITE;
             case MINING_NUKE -> MINING_NUKE;

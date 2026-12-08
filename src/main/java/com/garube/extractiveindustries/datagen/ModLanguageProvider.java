@@ -297,6 +297,10 @@ public class ModLanguageProvider extends LanguageProvider {
         add("extractiveindustries.configuration.datagenOnStartup", "Runtime Datagen On Startup");
         add("extractiveindustries.configuration.loadRuntimeGeneratedResources", "Load Runtime Generated Resources");
 
+        add("tooltip.extractiveindustries.chemical_formula", "Formula: %s");
+        add("tooltip.extractiveindustries.molar_mass", "Molar Mass: %s g/mol");
+        add("tooltip.extractiveindustries.formal_charge", "Formal Charge: %s");
+
         for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
             addItem(entry.item(), entry.englishName());
         }
@@ -304,9 +308,9 @@ public class ModLanguageProvider extends LanguageProvider {
             addBlock(entry.block(), entry.englishName());
         }
         for (var material : com.garube.extractiveindustries.materials.MaterialRegistry.getMaterials().values()) {
-            String formula = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_FORMULA);
-            if (formula != null) {
-                add(com.garube.extractiveindustries.materials.MaterialRegistry.materialTooltipKey(material.name), formula);
+            String chemicalName = material.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME);
+            if (chemicalName != null) {
+                add(com.garube.extractiveindustries.materials.MaterialRegistry.materialTooltipKey(material.name), chemicalName);
             }
         }
     }

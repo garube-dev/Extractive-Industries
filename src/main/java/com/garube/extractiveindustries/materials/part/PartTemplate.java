@@ -90,7 +90,7 @@ public final class PartTemplate implements PartKeyProvider {
                 itemTags,
                 false,
                 Boolean.TRUE.equals(partContext.get(MaterialProperty.IS_SALT)),
-                partContext.get(MaterialProperty.CHEMICAL_FORMULA)
+                partContext.get(MaterialProperty.CHEMICAL_NAME)
         ));
         return item;
     }
@@ -218,7 +218,7 @@ public final class PartTemplate implements PartKeyProvider {
                 oreXpDropped,
                 fortuneDropItem,
                 Boolean.TRUE.equals(partContext.get(MaterialProperty.IS_SALT)),
-                partContext.get(MaterialProperty.CHEMICAL_FORMULA)
+                partContext.get(MaterialProperty.CHEMICAL_NAME)
         ));
     }
 
