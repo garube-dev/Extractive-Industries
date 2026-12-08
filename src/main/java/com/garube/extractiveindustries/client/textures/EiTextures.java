@@ -248,6 +248,59 @@ public final class EiTextures {
             }
         }
 
+        for (String face : List.of("front", "side", "top")) {
+            String templateId = ExtractiveIndustries.MODID + ":textures/block/coke_oven_" + face + ".png";
+            String kilnTextureId = ExtractiveIndustries.MODID + ":textures/block/kiln_" + face + ".png";
+            if (!shouldSkipExisting(tm, kilnTextureId)) {
+                defer.accept(() -> generateBrickMachineTexture(tm, templateId, kilnTextureId, 0xDF7A44));
+            }
+            String charcoalTextureId = ExtractiveIndustries.MODID + ":textures/block/charcoal_furnace_" + face + ".png";
+            if (!shouldSkipExisting(tm, charcoalTextureId)) {
+                defer.accept(() -> generateBrickMachineTexture(tm, templateId, charcoalTextureId, 0x6E5D53));
+            }
+        }
+
+        String guidebookTextureId = ExtractiveIndustries.MODID + ":textures/item/guidebook.png";
+        if (!shouldSkipExisting(tm, guidebookTextureId)) {
+            defer.accept(() -> generateGuidebookTexture(
+                    tm, "minecraft:textures/item/book.png", guidebookTextureId, 0x2F9E44
+            ));
+        }
+
+        String valveSideId = ExtractiveIndustries.MODID + ":textures/block/valve_side.png";
+        if (!shouldSkipExisting(tm, valveSideId)) {
+            defer.accept(() -> generateValveSideTexture(
+                    tm, ExtractiveIndustries.MODID + ":textures/block/bronze_casing.png", valveSideId
+            ));
+        }
+        for (com.garube.extractiveindustries.block.ValveKind kind : com.garube.extractiveindustries.block.ValveKind.values()) {
+            String frontId = ExtractiveIndustries.MODID + ":textures/block/" + kind.id() + "_front.png";
+            if (!shouldSkipExisting(tm, frontId)) {
+                defer.accept(() -> generateValveFrontTexture(
+                        tm, ExtractiveIndustries.MODID + ":textures/block/bronze_casing.png", frontId, kind
+                ));
+            }
+        }
+
+        String borosilicateGlassId = ExtractiveIndustries.MODID + ":textures/block/borosilicate_glass.png";
+        if (!shouldSkipExisting(tm, borosilicateGlassId)) {
+            defer.accept(() -> generateBorosilicateGlassTexture(
+                    tm, "minecraft:textures/block/glass.png", borosilicateGlassId
+            ));
+        }
+
+        String borosilicateTankId = ExtractiveIndustries.MODID + ":textures/block/borosilicate_tank.png";
+        if (!shouldSkipExisting(tm, borosilicateTankId)) {
+            defer.accept(() -> generateBorosilicateTankTexture(
+                    tm, "minecraft:textures/block/glass.png", borosilicateTankId
+            ));
+        }
+
+        generateHammerTexture(tm, defer, "stone_hammer", "modern_industrialization:textures/item/iron_hammer.png", 0x828282);
+        generateHammerTexture(tm, defer, "bronze_hammer", "modern_industrialization:textures/item/iron_hammer.png", ModMetals.BRONZE.rgb());
+        generateHammerTexture(tm, defer, "iron_hammer", "modern_industrialization:textures/item/iron_hammer.png", -1);
+        generateHammerTexture(tm, defer, "steel_hammer", "modern_industrialization:textures/item/steel_hammer.png", -1);
+
         return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]))
                 .thenComposeAsync(v -> tm.doEndWork(), Util.backgroundExecutor())
                 .thenRun(() -> tm.markTexturesAsGenerated(fileHelper))
@@ -593,5 +646,333 @@ public final class EiTextures {
         int g = TextureHelper.getG(abgr);
         int b = TextureHelper.getB(abgr);
         return r >= 80 && r > g * 1.45 && r > b * 1.45;
+    }
+
+    private static void generateBrickMachineTexture(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId,
+            int tintRgb
+    ) throws IOException {
+        int baseR = TextureHelper.getRrgb(tintRgb);
+        int baseG = TextureHelper.getGrgb(tintRgb);
+        int baseB = TextureHelper.getBrgb(tintRgb);
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    int alpha = TextureHelper.getA(abgr);
+                    if (alpha == 0) {
+                        continue;
+                    }
+                    int r = TextureHelper.getR(abgr);
+                    int g = TextureHelper.getG(abgr);
+                    int b = TextureHelper.getB(abgr);
+                    if (Math.max(r, Math.max(g, b)) <= 45) {
+                        continue;
+                    }
+                    double lum = TextureHelper.getLuminance(abgr);
+                    double shade = Math.clamp(0.45 + 0.85 * lum, 0.35, 1.15);
+                    int newR = Math.clamp((int) Math.round(baseR * shade), 0, 255);
+                    int newG = Math.clamp((int) Math.round(baseG * shade), 0, 255);
+                    int newB = Math.clamp((int) Math.round(baseB * shade), 0, 255);
+                    image.setPixelRGBA(x, y, TextureHelper.fromArgb(alpha, newR, newG, newB));
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static void generateGuidebookTexture(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId,
+            int coverRgb
+    ) throws IOException {
+        int baseR = TextureHelper.getRrgb(coverRgb);
+        int baseG = TextureHelper.getGrgb(coverRgb);
+        int baseB = TextureHelper.getBrgb(coverRgb);
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            double minLum = 1.0;
+            double maxLum = 0.0;
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    if (isBookCoverPixel(abgr)) {
+                        double lum = TextureHelper.getLuminance(abgr);
+                        minLum = Math.min(minLum, lum);
+                        maxLum = Math.max(maxLum, lum);
+                    }
+                }
+            }
+            for (int x = 0; x < image.getWidth(); x++) {
+                for (int y = 0; y < image.getHeight(); y++) {
+                    int abgr = image.getPixelRGBA(x, y);
+                    if (!isBookCoverPixel(abgr)) {
+                        continue;
+                    }
+                    int alpha = TextureHelper.getA(abgr);
+                    double lum = TextureHelper.getLuminance(abgr);
+                    double normalized = maxLum > minLum ? 0.52 + 0.56 * ((lum - minLum) / (maxLum - minLum)) : 0.90;
+                    int newR = Math.clamp((int) Math.round(baseR * normalized), 0, 255);
+                    int newG = Math.clamp((int) Math.round(baseG * normalized), 0, 255);
+                    int newB = Math.clamp((int) Math.round(baseB * normalized), 0, 255);
+                    image.setPixelRGBA(x, y, TextureHelper.fromArgb(alpha, newR, newG, newB));
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static boolean isBookCoverPixel(int abgr) {
+        if (TextureHelper.getA(abgr) == 0) {
+            return false;
+        }
+        int r = TextureHelper.getR(abgr);
+        int g = TextureHelper.getG(abgr);
+        int b = TextureHelper.getB(abgr);
+        return r >= 45 && r > g * 1.15 && r > b * 1.35;
+    }
+
+    private static void generateValveSideTexture(
+            TextureManager tm,
+            String baseTextureId,
+            String outputTextureId
+    ) throws IOException {
+        try (NativeImage image = tm.getAssetAsTexture(baseTextureId)) {
+            tintAsDarkSteel(image);
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static void generateValveFrontTexture(
+            TextureManager tm,
+            String baseTextureId,
+            String outputTextureId,
+            com.garube.extractiveindustries.block.ValveKind kind
+    ) throws IOException {
+        try (NativeImage image = tm.getAssetAsTexture(baseTextureId)) {
+            tintAsDarkSteel(image);
+            int width = image.getWidth();
+            int height = image.getHeight();
+            int ringRgb;
+            int arrowRgb;
+            int darkRgb;
+            switch (kind.ioType()) {
+                case ITEM -> {
+                    ringRgb = 0xE89B2D;
+                    arrowRgb = kind.isInlet() ? 0xFFD875 : 0xFF9C47;
+                    darkRgb = 0x7A470E;
+                }
+                case FLUID -> {
+                    ringRgb = 0x2D8EE8;
+                    arrowRgb = kind.isInlet() ? 0x70D2FF : 0x4DA6FF;
+                    darkRgb = 0x134275;
+                }
+                case ENERGY -> {
+                    ringRgb = 0x44D644;
+                    arrowRgb = kind.isInlet() ? 0xA6FF7A : 0xFF6B52;
+                    darkRgb = 0x185B20;
+                }
+                default -> throw new IllegalStateException("Unexpected IOType: " + kind.ioType());
+            }
+
+            for (int x = 0; x < width; x++) {
+                int gx = (x * 16) / width;
+                for (int y = 0; y < height; y++) {
+                    int gy = (y * 16) / height;
+                    if (gx < 2 || gx > 13 || gy < 2 || gy > 13) {
+                        continue;
+                    }
+                    if (gx == 2 || gx == 13 || gy == 2 || gy == 13) {
+                        int shadeRgb = (gx == 13 || gy == 13) ? darkRgb : ringRgb;
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(shadeRgb));
+                    } else {
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(0x20242A));
+                    }
+                }
+            }
+
+            // Draw clean directional port icon in 16x16 grid coordinates [4..11, 4..11]
+            boolean[][] icon = new boolean[16][16];
+            if (kind.isInlet()) {
+                // Downward arrow into lower port tray
+                for (int gy = 4; gy <= 8; gy++) {
+                    icon[7][gy] = true;
+                    icon[8][gy] = true;
+                }
+                icon[5][7] = true;
+                icon[6][8] = true;
+                icon[9][8] = true;
+                icon[10][7] = true;
+                icon[6][7] = true;
+                icon[9][7] = true;
+                for (int gx = 5; gx <= 10; gx++) {
+                    icon[gx][11] = true;
+                }
+            } else {
+                // Upward arrow out of lower port tray
+                for (int gy = 5; gy <= 9; gy++) {
+                    icon[7][gy] = true;
+                    icon[8][gy] = true;
+                }
+                icon[5][6] = true;
+                icon[6][5] = true;
+                icon[9][5] = true;
+                icon[10][6] = true;
+                icon[6][6] = true;
+                icon[9][6] = true;
+                for (int gx = 5; gx <= 10; gx++) {
+                    icon[gx][11] = true;
+                }
+            }
+
+            for (int x = 0; x < width; x++) {
+                int gx = (x * 16) / width;
+                for (int y = 0; y < height; y++) {
+                    int gy = (y * 16) / height;
+                    if (icon[gx][gy]) {
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(arrowRgb));
+                    }
+                }
+            }
+
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static void tintAsDarkSteel(NativeImage image) {
+        int width = image.getWidth();
+        int height = image.getHeight();
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                int abgr = image.getPixelRGBA(x, y);
+                int alpha = TextureHelper.getA(abgr);
+                if (alpha == 0) {
+                    continue;
+                }
+                double lum = TextureHelper.getLuminance(abgr);
+                int shade = Math.clamp((int) Math.round(74 + lum * 96), 44, 180);
+                int r = Math.clamp(shade - 4, 0, 255);
+                int g = Math.clamp(shade, 0, 255);
+                int b = Math.clamp(shade + 8, 0, 255);
+                image.setPixelRGBA(x, y, TextureHelper.fromArgb(alpha, r, g, b));
+            }
+        }
+    }
+
+    private static void generateBorosilicateGlassTexture(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId
+    ) throws IOException {
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            int width = image.getWidth();
+            int height = image.getHeight();
+            for (int x = 0; x < width; x++) {
+                int gx = (x * 16) / width;
+                for (int y = 0; y < height; y++) {
+                    int gy = (y * 16) / height;
+                    int abgr = image.getPixelRGBA(x, y);
+                    int alpha = TextureHelper.getA(abgr);
+                    if (alpha == 0) {
+                        continue;
+                    }
+                    boolean border = gx == 0 || gx == 15 || gy == 0 || gy == 15;
+                    int rgb = border ? 0xB8DCF0 : 0xE6F7FF;
+                    image.setPixelRGBA(x, y, toOpaqueAbgr(rgb));
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static void generateBorosilicateTankTexture(
+            TextureManager tm,
+            String templateTextureId,
+            String outputTextureId
+    ) throws IOException {
+        try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+            int width = image.getWidth();
+            int height = image.getHeight();
+            for (int x = 0; x < width; x++) {
+                int gx = (x * 16) / width;
+                for (int y = 0; y < height; y++) {
+                    int gy = (y * 16) / height;
+                    boolean outerEdge = gx == 0 || gx == 15 || gy == 0 || gy == 15;
+                    boolean cornerBracket = (gx <= 2 || gx >= 13) && (gy <= 2 || gy >= 13);
+                    boolean innerRim = gx == 1 || gx == 14 || gy == 1 || gy == 14;
+                    if (cornerBracket) {
+                        boolean highlight = gx == 0 || gy == 0 || (gx == 1 && gy == 1);
+                        boolean shadow = gx == 15 || gy == 15;
+                        int rgb = shadow ? 0x222830 : (highlight ? 0x6D7B8D : 0x3D4754);
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(rgb));
+                    } else if (outerEdge) {
+                        boolean shadow = gx == 15 || gy == 15;
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(shadow ? 0x2B333E : 0x4E5B6B));
+                    } else if (innerRim) {
+                        image.setPixelRGBA(x, y, toOpaqueAbgr(0x9BCBE6));
+                    } else {
+                        int abgr = image.getPixelRGBA(x, y);
+                        if (TextureHelper.getA(abgr) != 0) {
+                            image.setPixelRGBA(x, y, toOpaqueAbgr(0xE0F4FF));
+                        }
+                    }
+                }
+            }
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static void generateHammerTexture(
+            TextureManager tm,
+            Consumer<TextureManager.IORunnable> defer,
+            String id,
+            String templateTextureId,
+            int headRgb
+    ) {
+        String outputTextureId = ExtractiveIndustries.MODID + ":textures/item/" + id + ".png";
+        if (shouldSkipExisting(tm, outputTextureId)) {
+            return;
+        }
+        defer.accept(() -> {
+            try (NativeImage image = tm.getAssetAsTexture(templateTextureId)) {
+                if (headRgb >= 0) {
+                    Coloramp coloramp = new TabulatedColoramp(tm, headRgb, id);
+                    for (int x = 0; x < image.getWidth(); x++) {
+                        for (int y = 0; y < image.getHeight(); y++) {
+                            int abgr = image.getPixelRGBA(x, y);
+                            int alpha = TextureHelper.getA(abgr);
+                            if (alpha == 0) {
+                                continue;
+                            }
+                            int r = TextureHelper.getR(abgr);
+                            int g = TextureHelper.getG(abgr);
+                            int b = TextureHelper.getB(abgr);
+                            int maxDiff = Math.max(Math.abs(r - g), Math.max(Math.abs(g - b), Math.abs(r - b)));
+                            if (maxDiff <= 12) {
+                                int rgb = coloramp.getRGB(TextureHelper.getLuminance(abgr));
+                                image.setPixelRGBA(x, y, TextureHelper.fromArgb(
+                                        alpha,
+                                        TextureHelper.getRrgb(rgb),
+                                        TextureHelper.getGrgb(rgb),
+                                        TextureHelper.getBrgb(rgb)
+                                ));
+                            }
+                        }
+                    }
+                }
+                tm.addTexture(outputTextureId, image);
+            }
+        });
+    }
+
+    private static int toOpaqueAbgr(int rgb) {
+        return TextureHelper.fromArgb(
+                255,
+                TextureHelper.getRrgb(rgb),
+                TextureHelper.getGrgb(rgb),
+                TextureHelper.getBrgb(rgb)
+        );
     }
 }

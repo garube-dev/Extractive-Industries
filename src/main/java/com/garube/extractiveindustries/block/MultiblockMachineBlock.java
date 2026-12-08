@@ -134,6 +134,7 @@ public class MultiblockMachineBlock extends BaseEntityBlock {
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && !level.isClientSide) {
             if (level.getBlockEntity(pos) instanceof MultiblockMachineBlockEntity machine) {
+                machine.unlinkValves(level);
                 machine.dropContents(level, pos);
             }
         }

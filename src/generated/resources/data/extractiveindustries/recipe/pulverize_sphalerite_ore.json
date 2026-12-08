@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "extractiveindustries:hammers"
+    },
+    [
+      {
+        "item": "extractiveindustries:sphalerite_ore"
+      },
+      {
+        "item": "extractiveindustries:deepslate_sphalerite_ore"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:pulverized_sphalerite"
+  }
+}

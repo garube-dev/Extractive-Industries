@@ -106,6 +106,30 @@ public class ModBlockStateProvider extends BlockStateProvider {
         registerMultiblockController(ModBlocks.COKE_OVEN.get(), "coke_oven");
         registerMultiblockController(ModBlocks.ALLOY_FOUNDRY.get(), "alloy_foundry");
         registerMultiblockController(ModBlocks.BLAST_FURNACE.get(), "blast_furnace");
+        registerMultiblockController(ModBlocks.KILN.get(), "kiln");
+        registerMultiblockController(ModBlocks.CHARCOAL_FURNACE.get(), "charcoal_furnace");
+
+        simpleBlockWithItem(
+                ModBlocks.BOROSILICATE_GLASS.get(),
+                models().cubeAll("borosilicate_glass", modLoc("block/borosilicate_glass")).renderType("cutout")
+        );
+        simpleBlockWithItem(
+                ModBlocks.BOROSILICATE_TANK.get(),
+                models().cubeAll("borosilicate_tank", modLoc("block/borosilicate_tank")).renderType("cutout")
+        );
+
+        for (var valveHolder : ModBlocks.VALVES) {
+            var valve = valveHolder.get();
+            String id = valve.getValveKind().id();
+            ModelFile valveModel = models().orientable(
+                    id,
+                    modLoc("block/valve_side"),
+                    modLoc("block/" + id + "_front"),
+                    modLoc("block/valve_side")
+            );
+            directionalBlock(valve, valveModel);
+            simpleBlockItem(valve, valveModel);
+        }
 
         for (var explosiveHolder : ModBlocks.EXPLOSIVES) {
             var explosive = explosiveHolder.get();

@@ -20,10 +20,10 @@ import net.neoforged.neoforge.fluids.FluidStack;
  * on the left side, fluid tank readout, pipe depth, and a configurable speed input box.
  */
 public class FluidPumpScreen extends MachineScreen<FluidPumpMenu> {
-    private static final int TANK_BAR_X = 34;
-    private static final int TANK_BAR_Y = EU_BAR_Y;
-    private static final int TANK_BAR_WIDTH = 16;
-    private static final int TANK_BAR_HEIGHT = EU_BAR_HEIGHT;
+    public static final int TANK_BAR_X = 34;
+    public static final int TANK_BAR_Y = EU_BAR_Y;
+    public static final int TANK_BAR_WIDTH = 16;
+    public static final int TANK_BAR_HEIGHT = EU_BAR_HEIGHT;
     private static final int CONTENT_X = 60;
 
     private EditBox speedBox;

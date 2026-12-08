@@ -5,8 +5,11 @@ import aztech.modern_industrialization.api.energy.EnergyApi;
 import aztech.modern_industrialization.api.energy.MIEnergyStorage;
 import com.garube.extractiveindustries.Config;
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.BorosilicateTankBlock;
+import com.garube.extractiveindustries.block.BorosilicateTankBlockEntity;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
+import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.fluid.GasTooltips;
 import com.garube.extractiveindustries.fluid.SolutionData;
 import com.garube.extractiveindustries.fluid.SolutionHelper;
@@ -14,12 +17,15 @@ import com.garube.extractiveindustries.materials.MaterialRegistry;
 import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.menu.FluidPumpMenu;
 import com.garube.extractiveindustries.network.UpdateMachineConfigPayload;
+import com.garube.extractiveindustries.recipe.MultiblockRecipes;
 import com.garube.extractiveindustries.recipe.SolutionMixingRecipe;
 import com.garube.extractiveindustries.registry.ModBlocks;
+import com.garube.extractiveindustries.registry.ModCreativeTabs;
 import com.garube.extractiveindustries.registry.ModFluidTypes;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMenus;
+import com.garube.extractiveindustries.registry.ModTags;
 import com.mojang.authlib.GameProfile;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayList;
@@ -53,10 +59,13 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LiquidBlock;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathType;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.network.connection.ConnectionType;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.RegisterGameTestsEvent;
@@ -1293,6 +1302,236 @@ public final class FluidGameTests {
         );
 
         helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void borosilicateGlassAndTankTagsTabsAndRecipes(GameTestHelper helper) {
+        Block glassBlock = ModBlocks.BOROSILICATE_GLASS.get();
+        Block tankBlock = ModBlocks.BOROSILICATE_TANK.get();
+        helper.assertTrue(glassBlock instanceof TransparentBlock, "Expected Borosilicate Glass to be TransparentBlock");
+        helper.assertTrue(tankBlock instanceof BorosilicateTankBlock, "Expected Borosilicate Tank block instance");
+
+        BlockState glassState = glassBlock.defaultBlockState();
+        BlockState tankState = tankBlock.defaultBlockState();
+        helper.assertTrue(glassState.is(Tags.Blocks.GLASS_BLOCKS), "Expected Borosilicate Glass to have c:glass_blocks");
+        helper.assertTrue(glassState.is(ModTags.Blocks.BUILDING), "Expected Borosilicate Glass to have building tag");
+        helper.assertTrue(glassState.is(BlockTags.IMPERMEABLE), "Expected Borosilicate Glass to have impermeable tag");
+        helper.assertTrue(tankState.is(ModTags.Blocks.MACHINE), "Expected Borosilicate Tank to have machine tag");
+        helper.assertTrue(tankState.is(BlockTags.IMPERMEABLE), "Expected Borosilicate Tank to have impermeable tag");
+
+        ItemStack glassItem = new ItemStack(ModItems.BOROSILICATE_GLASS.get());
+        ItemStack tankItem = new ItemStack(ModItems.BOROSILICATE_TANK.get());
+        helper.assertTrue(glassItem.is(Tags.Items.GLASS_BLOCKS), "Expected Borosilicate Glass item to have c:glass_blocks");
+        helper.assertTrue(
+                ModCreativeTabs.classify(glassItem) == ModCreativeTabs.TabCategory.BUILDING_BLOCKS,
+                "Expected Borosilicate Glass to route to BUILDING_BLOCKS tab"
+        );
+        helper.assertTrue(
+                ModCreativeTabs.classify(tankItem) == ModCreativeTabs.TabCategory.MACHINES,
+                "Expected Borosilicate Tank to route to MACHINES tab"
+        );
+
+        var level = helper.getLevel();
+        var recipes = level.getRecipeManager();
+
+        CraftingInput glassCraft = CraftingInput.of(3, 3, List.of(
+                new ItemStack(Items.GLASS), new ItemStack(Items.QUARTZ), new ItemStack(Items.GLASS),
+                new ItemStack(Items.QUARTZ), new ItemStack(ModItems.LIMESTONE.get()), new ItemStack(Items.QUARTZ),
+                new ItemStack(Items.GLASS), new ItemStack(Items.QUARTZ), new ItemStack(Items.GLASS)
+        ));
+        var glassRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, glassCraft, level)
+                .orElseThrow(() -> new AssertionError("Expected crafting recipe for Borosilicate Glass"));
+        ItemStack glassResult = glassRecipe.value().assemble(glassCraft, level.registryAccess());
+        helper.assertTrue(
+                glassResult.is(ModItems.BOROSILICATE_GLASS.get()) && glassResult.getCount() == 4,
+                "Expected 4x Borosilicate Glass from crafting recipe, got " + glassResult
+        );
+
+        CraftingInput tankCraft = CraftingInput.of(3, 3, List.of(
+                glassItem.copy(), new ItemStack(Items.IRON_INGOT), glassItem.copy(),
+                new ItemStack(Items.IRON_INGOT), ItemStack.EMPTY, new ItemStack(Items.IRON_INGOT),
+                glassItem.copy(), new ItemStack(Items.IRON_INGOT), glassItem.copy()
+        ));
+        var tankRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, tankCraft, level)
+                .orElseThrow(() -> new AssertionError("Expected crafting recipe for Borosilicate Tank"));
+        ItemStack tankResult = tankRecipe.value().assemble(tankCraft, level.registryAccess());
+        helper.assertTrue(
+                tankResult.is(ModItems.BOROSILICATE_TANK.get()) && tankResult.getCount() == 2,
+                "Expected 2x Borosilicate Tank from crafting recipe, got " + tankResult
+        );
+
+        boolean hasKilnGlassRecipe = MultiblockRecipes.getRecipes(MultiblockMachineType.KILN).stream()
+                .anyMatch(r -> r.outputA().is(ModItems.BOROSILICATE_GLASS.get()));
+        helper.assertTrue(hasKilnGlassRecipe, "Expected Kiln recipe for Borosilicate Glass");
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void borosilicateTankMultiblockMergingAndTransfer(GameTestHelper helper) {
+        BlockPos cornerA = new BlockPos(1, 2, 1);
+        helper.setBlock(cornerA, ModBlocks.BOROSILICATE_TANK.get());
+
+        BlockPos absCornerA = helper.absolutePos(cornerA);
+        IFluidHandler singleHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absCornerA, Direction.NORTH);
+        helper.assertTrue(singleHandler != null, "Expected FluidHandler capability on Borosilicate Tank");
+        helper.assertTrue(
+                singleHandler.getTankCapacity(0) == 10_000,
+                "Expected single Borosilicate Tank block to hold 10 buckets (10,000 mB), got "
+                        + singleHandler.getTankCapacity(0)
+        );
+
+        int filledSingle = singleHandler.fill(new FluidStack(Fluids.WATER, 12_000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(filledSingle == 10_000, "Expected single block fill capped at 10,000 mB, got " + filledSingle);
+        helper.assertTrue(
+                helper.getBlockState(cornerA).getAnalogOutputSignal(helper.getLevel(), absCornerA) == 15,
+                "Expected comparator signal 15 on full tank"
+        );
+
+        // Expand into a 2x2x2 multiblock (8 blocks -> 80,000 mB) while retaining existing 10,000 mB Water
+        for (int x = 1; x <= 2; x++) {
+            for (int y = 2; y <= 3; y++) {
+                for (int z = 1; z <= 2; z++) {
+                    if (x == 1 && y == 2 && z == 1) {
+                        continue;
+                    }
+                    helper.setBlock(new BlockPos(x, y, z), ModBlocks.BOROSILICATE_TANK.get());
+                }
+            }
+        }
+
+        BlockPos topFar = new BlockPos(2, 3, 2);
+        BlockPos topNear = new BlockPos(1, 3, 2);
+        BlockPos absTopFar = helper.absolutePos(topFar);
+        BlockPos absTopNear = helper.absolutePos(topNear);
+
+        IFluidHandler topFarHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absTopFar, Direction.UP);
+        IFluidHandler topNearHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absTopNear, Direction.WEST);
+        helper.assertTrue(topFarHandler != null && topNearHandler != null, "Expected FluidHandler on all multiblock faces");
+        helper.assertTrue(
+                topFarHandler.getTankCapacity(0) == 80_000
+                        && topFarHandler.getFluidInTank(0).getAmount() == 10_000
+                        && topFarHandler.getFluidInTank(0).getFluid().isSame(Fluids.WATER),
+                "Expected 2x2x2 multiblock capacity 80,000 mB retaining 10,000 mB Water, got "
+                        + topFarHandler.getFluidInTank(0) + " cap=" + topFarHandler.getTankCapacity(0)
+        );
+
+        int filledMore = topFarHandler.fill(new FluidStack(Fluids.WATER, 50_000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(filledMore == 50_000, "Expected filling 50,000 mB through top-far corner, got " + filledMore);
+
+        BorosilicateTankBlockEntity master = ((BorosilicateTankBlockEntity) helper.getBlockEntity(topFar)).resolveMaster();
+        helper.assertTrue(master != null && master.getClusterSize() == 8, "Expected 8-block cluster");
+        helper.assertTrue(
+                Math.abs(master.getLayerFillFraction(absCornerA.getY()) - 1.0F) < 0.001F
+                        && Math.abs(master.getLayerFillFraction(absTopFar.getY()) - 0.5F) < 0.001F,
+                "Expected bottom layer 1.0 full and top layer 0.5 full for 60,000 / 80,000 mB"
+        );
+
+        FluidStack drained = topNearHandler.drain(25_000, IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(
+                drained.getAmount() == 25_000 && singleHandler.getFluidInTank(0).getAmount() == 35_000,
+                "Expected draining 25,000 mB from another block to leave 35,000 mB shared, got "
+                        + singleHandler.getFluidInTank(0).getAmount()
+        );
+
+        // Verify Lava light emission
+        BlockPos lavaTankPos = new BlockPos(4, 2, 1);
+        helper.setBlock(lavaTankPos, ModBlocks.BOROSILICATE_TANK.get());
+        BlockPos absLavaPos = helper.absolutePos(lavaTankPos);
+        IFluidHandler lavaHandler = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, absLavaPos, Direction.NORTH);
+        helper.assertTrue(lavaHandler != null, "Expected FluidHandler on lava tank");
+        lavaHandler.fill(new FluidStack(Fluids.LAVA, 1_000), IFluidHandler.FluidAction.EXECUTE);
+        helper.assertTrue(
+                helper.getBlockState(lavaTankPos).getLightEmission(helper.getLevel(), absLavaPos) == 15,
+                "Expected Lava inside Borosilicate Tank to emit light level 15"
+        );
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void borosilicateTankConflictIsolationAndSplitting(GameTestHelper helper) {
+        BlockPos waterPosA = new BlockPos(0, 2, 1);
+        BlockPos bridgePos = new BlockPos(1, 2, 1);
+        BlockPos waterPosB = new BlockPos(2, 2, 1);
+        BlockPos lavaPos = new BlockPos(1, 2, 2);
+
+        helper.setBlock(waterPosA, ModBlocks.BOROSILICATE_TANK.get());
+        helper.setBlock(waterPosB, ModBlocks.BOROSILICATE_TANK.get());
+        helper.setBlock(lavaPos, ModBlocks.BOROSILICATE_TANK.get());
+
+        IFluidHandler handlerA = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(waterPosA), Direction.UP);
+        IFluidHandler handlerB = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(waterPosB), Direction.UP);
+        IFluidHandler handlerLava = helper.getLevel().getCapability(Capabilities.FluidHandler.BLOCK, helper.absolutePos(lavaPos), Direction.UP);
+        helper.assertTrue(handlerA != null && handlerB != null && handlerLava != null, "Expected tank handlers");
+
+        handlerA.fill(new FluidStack(Fluids.WATER, 8_000), IFluidHandler.FluidAction.EXECUTE);
+        handlerB.fill(new FluidStack(Fluids.WATER, 6_000), IFluidHandler.FluidAction.EXECUTE);
+        handlerLava.fill(new FluidStack(Fluids.LAVA, 2_000), IFluidHandler.FluidAction.EXECUTE);
+
+        // Place empty bridge between A (Water), B (Water), and lavaPos (Lava): must merge Water A+B+bridge to 14,000 mB and keep Lava isolated
+        helper.setBlock(bridgePos, ModBlocks.BOROSILICATE_TANK.get());
+        helper.assertTrue(
+                handlerA.getTankCapacity(0) == 30_000
+                        && handlerA.getFluidInTank(0).getFluid().isSame(Fluids.WATER)
+                        && handlerA.getFluidInTank(0).getAmount() == 14_000,
+                "Expected Water A+Bridge+B to merge into 30,000 mB / 14,000 mB Water, got "
+                        + handlerA.getFluidInTank(0) + " cap=" + handlerA.getTankCapacity(0)
+        );
+        helper.assertTrue(
+                handlerLava.getTankCapacity(0) == 10_000
+                        && handlerLava.getFluidInTank(0).getFluid().isSame(Fluids.LAVA)
+                        && handlerLava.getFluidInTank(0).getAmount() == 2_000,
+                "Expected adjacent Lava tank to stay isolated from Water bridge, got "
+                        + handlerLava.getFluidInTank(0) + " cap=" + handlerLava.getTankCapacity(0)
+        );
+
+        // Break the bridge block: 14,000 mB Water must split without fluid loss (10,000 mB + 4,000 mB)
+        helper.setBlock(bridgePos, Blocks.AIR);
+        helper.assertTrue(
+                handlerA.getTankCapacity(0) == 10_000
+                        && handlerB.getTankCapacity(0) == 10_000
+                        && (handlerA.getFluidInTank(0).getAmount() + handlerB.getFluidInTank(0).getAmount()) == 14_000,
+                "Expected breaking bridge to preserve all 14,000 mB across A (" + handlerA.getFluidInTank(0).getAmount()
+                        + ") and B (" + handlerB.getFluidInTank(0).getAmount() + ")"
+        );
+
+        // Adjacent empty tank merges with Lava tank when a Water tank next to it is completely drained
+        BlockPos waterHelperPos = new BlockPos(2, 2, 3);
+        BlockPos waterAdjacentToLava = new BlockPos(1, 2, 3);
+        helper.setBlock(waterHelperPos, ModBlocks.BOROSILICATE_TANK.get());
+        IFluidHandler helperHandler = helper.getLevel().getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(waterHelperPos), Direction.UP
+        );
+        helper.assertTrue(helperHandler != null, "Expected FluidHandler on waterHelperPos");
+        helperHandler.fill(new FluidStack(Fluids.WATER, 3_000), IFluidHandler.FluidAction.EXECUTE);
+        helper.setBlock(waterAdjacentToLava, ModBlocks.BOROSILICATE_TANK.get());
+        helper.setBlock(waterHelperPos, Blocks.AIR);
+
+        IFluidHandler adjacentHandler = helper.getLevel().getCapability(
+                Capabilities.FluidHandler.BLOCK, helper.absolutePos(waterAdjacentToLava), Direction.UP
+        );
+        helper.assertTrue(adjacentHandler != null, "Expected FluidHandler on waterAdjacentToLava");
+        helper.assertTrue(
+                adjacentHandler.getTankCapacity(0) == 10_000
+                        && adjacentHandler.getFluidInTank(0).getFluid().isSame(Fluids.WATER)
+                        && adjacentHandler.getFluidInTank(0).getAmount() == 3_000
+                        && handlerLava.getTankCapacity(0) == 10_000,
+                "Expected Water and Lava tanks adjacent to stay unmerged"
+        );
+        adjacentHandler.drain(3_000, IFluidHandler.FluidAction.EXECUTE);
+
+        helper.runAfterDelay(3, () -> {
+            helper.assertTrue(
+                    handlerLava.getTankCapacity(0) == 20_000
+                            && handlerLava.getFluidInTank(0).getFluid().isSame(Fluids.LAVA)
+                            && handlerLava.getFluidInTank(0).getAmount() == 2_000
+                            && adjacentHandler.getTankCapacity(0) == 20_000,
+                    "Expected drained adjacent tank to merge with neighboring Lava tank, got cap="
+                            + handlerLava.getTankCapacity(0)
+            );
+            helper.succeed();
+        });
     }
 
     private static void buildSealedFluidBox(

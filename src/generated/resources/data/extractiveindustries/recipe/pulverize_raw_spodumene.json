@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "extractiveindustries:hammers"
+    },
+    {
+      "item": "extractiveindustries:raw_spodumene"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:pulverized_spodumene"
+  }
+}

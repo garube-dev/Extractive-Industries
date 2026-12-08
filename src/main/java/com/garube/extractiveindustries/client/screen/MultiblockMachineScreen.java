@@ -2,18 +2,25 @@ package com.garube.extractiveindustries.client.screen;
 
 import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.menu.MultiblockMachineMenu;
+import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.neoforged.fml.ModList;
 
 /**
- * Shared GUI screen for 3x3x3 multiblock machines (Coke Oven, Alloy Foundry, Blast Furnace).
+ * Shared GUI screen for 3x3x3 multiblock machines (Coke Oven, Alloy Foundry, Blast Furnace, Kiln, Charcoal Furnace).
  */
 public class MultiblockMachineScreen extends AbstractContainerScreen<MultiblockMachineMenu> {
     private static final int GUI_WIDTH = 176;
     private static final int GUI_HEIGHT = 174;
+
+    public static final int ARROW_X = 88;
+    public static final int ARROW_Y = 44;
+    public static final int ARROW_WIDTH = 26;
+    public static final int ARROW_HEIGHT = 16;
 
     public MultiblockMachineScreen(MultiblockMachineMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -52,15 +59,23 @@ public class MultiblockMachineScreen extends AbstractContainerScreen<MultiblockM
             guiGraphics.fill(flameX + 1, flameY + 13 - burnHeight, flameX + 13, flameY + 13, 0xFFFF8C00);
         }
 
-        // Progress bar arrow
-        int arrowX = x + 88;
-        int arrowY = y + 44;
-        guiGraphics.fill(arrowX, arrowY, arrowX + 26, arrowY + 16, 0xFF373737);
-        guiGraphics.fill(arrowX + 1, arrowY + 1, arrowX + 25, arrowY + 15, 0xFF1E1E1E);
+        // Clickable progress bar arrow (click opens recipes when JEI is present)
+        int arrowX = x + ARROW_X;
+        int arrowY = y + ARROW_Y;
+        boolean hovered = isHovering(ARROW_X, ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT, mouseX, mouseY);
+        int borderColor = hovered ? 0xFFFFFFFF : 0xFF373737;
+        guiGraphics.fill(arrowX, arrowY, arrowX + ARROW_WIDTH, arrowY + ARROW_HEIGHT, borderColor);
+        guiGraphics.fill(arrowX + 1, arrowY + 1, arrowX + ARROW_WIDTH - 1, arrowY + ARROW_HEIGHT - 1, 0xFF1E1E1E);
         if (menu.getProgress() > 0) {
-            int progWidth = Math.max(1, (menu.getProgress() * 24) / menu.getMaxProgress());
-            guiGraphics.fill(arrowX + 1, arrowY + 1, arrowX + 1 + progWidth, arrowY + 15, 0xFF4CAF50);
+            int progWidth = Math.max(1, (menu.getProgress() * (ARROW_WIDTH - 2)) / menu.getMaxProgress());
+            guiGraphics.fill(arrowX + 1, arrowY + 1, arrowX + 1 + progWidth, arrowY + ARROW_HEIGHT - 1, 0xFF4CAF50);
         }
+        // Subtle arrow chevron inside the indicator bar
+        int chevronColor = hovered ? 0xFFFFFFFF : 0x88CCCCCC;
+        guiGraphics.fill(arrowX + 7, arrowY + 7, arrowX + 17, arrowY + 9, chevronColor);
+        guiGraphics.fill(arrowX + 14, arrowY + 5, arrowX + 16, arrowY + 11, chevronColor);
+        guiGraphics.fill(arrowX + 16, arrowY + 6, arrowX + 18, arrowY + 10, chevronColor);
+        guiGraphics.fill(arrowX + 18, arrowY + 7, arrowX + 19, arrowY + 9, chevronColor);
     }
 
     @Override
@@ -69,8 +84,8 @@ public class MultiblockMachineScreen extends AbstractContainerScreen<MultiblockM
 
         MultiblockMachineType type = menu.getMachineType();
         Component status = menu.isFormed()
-                ? Component.translatable("gui.extractiveindustries.multiblock_formed")
-                : Component.translatable("gui.extractiveindustries.multiblock_incomplete", type.casingBlock().getName());
+                ? Component.translatable("gui.extractiveindustries.multiblock_formed", type.dimensionsLabel())
+                : Component.translatable("gui.extractiveindustries.multiblock_incomplete", type.dimensionsLabel(), type.casingBlock().getName());
         int color = menu.isFormed() ? 0x2E7D32 : 0xB71C1C;
         guiGraphics.drawString(font, status, 8, 16, color, false);
 
@@ -81,5 +96,19 @@ public class MultiblockMachineScreen extends AbstractContainerScreen<MultiblockM
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         renderTooltip(guiGraphics, mouseX, mouseY);
+        if (!ModList.get().isLoaded("jei")
+                && isHovering(ARROW_X, ARROW_Y, ARROW_WIDTH, ARROW_HEIGHT, mouseX, mouseY)) {
+            guiGraphics.renderTooltip(
+                    font,
+                    java.util.List.of(Component.translatable(
+                            "gui.extractiveindustries.multiblock_progress",
+                            menu.getProgress(),
+                            menu.getMaxProgress()
+                    )),
+                    Optional.empty(),
+                    mouseX,
+                    mouseY
+            );
+        }
     }
 }

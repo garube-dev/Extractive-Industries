@@ -33,6 +33,13 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.COKE_OVEN.get());
         dropSelf(ModBlocks.ALLOY_FOUNDRY.get());
         dropSelf(ModBlocks.BLAST_FURNACE.get());
+        dropSelf(ModBlocks.KILN.get());
+        dropSelf(ModBlocks.CHARCOAL_FURNACE.get());
+        dropSelf(ModBlocks.BOROSILICATE_GLASS.get());
+        dropSelf(ModBlocks.BOROSILICATE_TANK.get());
+        for (var valve : ModBlocks.VALVES) {
+            dropSelf(valve.get());
+        }
         for (var explosive : ModBlocks.EXPLOSIVES) {
             dropSelf(explosive.get());
         }
@@ -74,6 +81,13 @@ public class ModBlockLootTableProvider extends BlockLootSubProvider {
         blocks.add(ModBlocks.COKE_OVEN.get());
         blocks.add(ModBlocks.ALLOY_FOUNDRY.get());
         blocks.add(ModBlocks.BLAST_FURNACE.get());
+        blocks.add(ModBlocks.KILN.get());
+        blocks.add(ModBlocks.CHARCOAL_FURNACE.get());
+        blocks.add(ModBlocks.BOROSILICATE_GLASS.get());
+        blocks.add(ModBlocks.BOROSILICATE_TANK.get());
+        for (var valve : ModBlocks.VALVES) {
+            blocks.add(valve.get());
+        }
         for (var explosive : ModBlocks.EXPLOSIVES) {
             blocks.add(explosive.get());
         }

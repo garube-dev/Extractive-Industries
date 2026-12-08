@@ -81,7 +81,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             }
         }
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE)
+        var pickaxeTag = tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .add(
                         ModBlocks.FLUID_PUMP.get(),
                         ModBlocks.WELL_DRILLER.get(),
@@ -91,10 +91,14 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.QUARRY_FRAME.get(),
                         ModBlocks.COKE_OVEN.get(),
                         ModBlocks.ALLOY_FOUNDRY.get(),
-                        ModBlocks.BLAST_FURNACE.get()
+                        ModBlocks.BLAST_FURNACE.get(),
+                        ModBlocks.KILN.get(),
+                        ModBlocks.CHARCOAL_FURNACE.get(),
+                        ModBlocks.BOROSILICATE_GLASS.get(),
+                        ModBlocks.BOROSILICATE_TANK.get()
                 );
 
-        tag(ModTags.Blocks.MACHINE)
+        var machineBlockTag = tag(ModTags.Blocks.MACHINE)
                 .add(
                         ModBlocks.FLUID_PUMP.get(),
                         ModBlocks.WELL_DRILLER.get(),
@@ -102,8 +106,19 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.TUNNEL_BORER.get(),
                         ModBlocks.COKE_OVEN.get(),
                         ModBlocks.ALLOY_FOUNDRY.get(),
-                        ModBlocks.BLAST_FURNACE.get()
+                        ModBlocks.BLAST_FURNACE.get(),
+                        ModBlocks.KILN.get(),
+                        ModBlocks.CHARCOAL_FURNACE.get(),
+                        ModBlocks.BOROSILICATE_TANK.get()
                 );
+        for (var valve : ModBlocks.VALVES) {
+            pickaxeTag.add(valve.get());
+            machineBlockTag.add(valve.get());
+        }
+
+        tag(ModTags.Blocks.BUILDING).add(ModBlocks.BOROSILICATE_GLASS.get());
+        tag(Tags.Blocks.GLASS_BLOCKS).add(ModBlocks.BOROSILICATE_GLASS.get());
+        tag(BlockTags.IMPERMEABLE).add(ModBlocks.BOROSILICATE_GLASS.get(), ModBlocks.BOROSILICATE_TANK.get());
 
         tag(ModTags.Blocks.PLANT)
                 .add(

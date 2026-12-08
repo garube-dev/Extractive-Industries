@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:bricks"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    },
+    "T": {
+      "item": "minecraft:terracotta"
+    }
+  },
+  "pattern": [
+    "TTT",
+    "TFT",
+    "TBT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:kiln"
+  }
+}

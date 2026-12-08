@@ -18,6 +18,7 @@ public class PrimedExplosiveEntity extends PrimedTnt {
     private static final String TAG_PIERCES_STONE = "pierces_stone";
     private static final String TAG_SETS_FIRE = "sets_fire";
     private static final String TAG_DAMAGES_ENTITIES = "damages_entities";
+    private static final String TAG_SPHERICAL_BLAST = "spherical_blast";
 
     private @Nullable LivingEntity explosiveOwner;
     private float explosionRadius = 8.0F;
@@ -26,6 +27,7 @@ public class PrimedExplosiveEntity extends PrimedTnt {
     private boolean piercesStone = false;
     private boolean setsFire = false;
     private boolean damagesEntities = true;
+    private boolean sphericalBlast = false;
 
     public PrimedExplosiveEntity(EntityType<? extends PrimedExplosiveEntity> entityType, Level level) {
         super(entityType, level);
@@ -56,6 +58,7 @@ public class PrimedExplosiveEntity extends PrimedTnt {
         this.piercesStone = type.piercesStone();
         this.setsFire = type.setsFire();
         this.damagesEntities = type.damagesEntities();
+        this.sphericalBlast = type.sphericalBlast();
         this.setBlockState(blockState);
         this.setFuse(fuseTicks);
     }
@@ -74,7 +77,8 @@ public class PrimedExplosiveEntity extends PrimedTnt {
                 this.dropBlocks,
                 this.piercesStone,
                 this.setsFire,
-                this.damagesEntities
+                this.damagesEntities,
+                this.sphericalBlast
         );
     }
 
@@ -94,6 +98,7 @@ public class PrimedExplosiveEntity extends PrimedTnt {
             this.piercesStone = other.piercesStone;
             this.setsFire = other.setsFire;
             this.damagesEntities = other.damagesEntities;
+            this.sphericalBlast = other.sphericalBlast;
         }
     }
 
@@ -106,6 +111,7 @@ public class PrimedExplosiveEntity extends PrimedTnt {
         compound.putBoolean(TAG_PIERCES_STONE, this.piercesStone);
         compound.putBoolean(TAG_SETS_FIRE, this.setsFire);
         compound.putBoolean(TAG_DAMAGES_ENTITIES, this.damagesEntities);
+        compound.putBoolean(TAG_SPHERICAL_BLAST, this.sphericalBlast);
     }
 
     @Override
@@ -128,6 +134,9 @@ public class PrimedExplosiveEntity extends PrimedTnt {
         }
         if (compound.contains(TAG_DAMAGES_ENTITIES)) {
             this.damagesEntities = compound.getBoolean(TAG_DAMAGES_ENTITIES);
+        }
+        if (compound.contains(TAG_SPHERICAL_BLAST)) {
+            this.sphericalBlast = compound.getBoolean(TAG_SPHERICAL_BLAST);
         }
     }
 }

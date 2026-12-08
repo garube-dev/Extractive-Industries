@@ -17,11 +17,14 @@ public final class EiSalts {
         MaterialRegistry.addSalts(SaltBuilder.forCation("Potassium")
                 .gradient(0x1A1012, 0x9A747C, 0xFCD8E0, 0xFFFFFF)
                 .allAnions()
+                .saltName(SaltAnion.CARBONATE, "Potash", "potassium_carbonate")
                 .chloride(SaltBuilder.SaltAnionOptions::shiny));
 
         MaterialRegistry.addSalts(SaltBuilder.forCation("Calcium")
                 .gradient(0x161616, 0x8E8E8E, 0xF6F6F6, 0xFFFFFF)
                 .allAnions()
+                .saltName(SaltAnion.CARBONATE, "Limestone", "calcium_carbonate")
+                .saltName(SaltAnion.HYDROXIDE, "Slaked Lime", "calcium_hydroxide")
                 .fluoride(SaltBuilder.SaltAnionOptions::shiny));
 
         MaterialRegistry.addSalts(SaltBuilder.forCation("Lithium")

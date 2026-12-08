@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "extractiveindustries:hammers"
+    },
+    [
+      {
+        "item": "extractiveindustries:rutile_ore"
+      },
+      {
+        "item": "extractiveindustries:deepslate_rutile_ore"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:pulverized_rutile"
+  }
+}

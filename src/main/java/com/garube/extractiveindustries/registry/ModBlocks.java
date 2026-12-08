@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.BorosilicateTankBlock;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock.CombustionProperties;
 import com.garube.extractiveindustries.block.ExplosiveBlock;
@@ -12,6 +13,8 @@ import com.garube.extractiveindustries.block.PumpPipeBlock;
 import com.garube.extractiveindustries.block.QuarryBlock;
 import com.garube.extractiveindustries.block.QuarryFrameBlock;
 import com.garube.extractiveindustries.block.TunnelBorerBlock;
+import com.garube.extractiveindustries.block.ValveBlock;
+import com.garube.extractiveindustries.block.ValveKind;
 import com.garube.extractiveindustries.block.WellDrillerBlock;
 import com.garube.extractiveindustries.datagen.ModWorldGenProvider;
 import java.util.EnumMap;
@@ -30,8 +33,10 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.MapColor;
@@ -286,6 +291,72 @@ public final class ModBlocks {
     public static final DeferredBlock<MultiblockMachineBlock> BLAST_FURNACE = registerMultiblockMachine(
             MultiblockMachineType.BLAST_FURNACE, MapColor.TERRACOTTA_RED
     );
+    public static final DeferredBlock<MultiblockMachineBlock> KILN = registerMultiblockMachine(
+            MultiblockMachineType.KILN, MapColor.TERRACOTTA_ORANGE
+    );
+    public static final DeferredBlock<MultiblockMachineBlock> CHARCOAL_FURNACE = registerMultiblockMachine(
+            MultiblockMachineType.CHARCOAL_FURNACE, MapColor.TERRACOTTA_BROWN
+    );
+
+    public static final DeferredBlock<TransparentBlock> BOROSILICATE_GLASS = BLOCKS.register(
+            "borosilicate_glass",
+            () -> new TransparentBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.NONE)
+                            .instrument(NoteBlockInstrument.HAT)
+                            .strength(0.5F, 3.0F)
+                            .sound(SoundType.GLASS)
+                            .noOcclusion()
+                            .isValidSpawn((state, level, pos, entityType) -> false)
+                            .isRedstoneConductor((state, level, pos) -> false)
+                            .isSuffocating((state, level, pos) -> false)
+                            .isViewBlocking((state, level, pos) -> false)
+            )
+    );
+
+    public static final DeferredBlock<BorosilicateTankBlock> BOROSILICATE_TANK = BLOCKS.register(
+            "borosilicate_tank",
+            () -> new BorosilicateTankBlock(
+                    BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.NONE)
+                            .instrument(NoteBlockInstrument.HAT)
+                            .strength(1.5F, 5.0F)
+                            .sound(SoundType.GLASS)
+                            .requiresCorrectToolForDrops()
+                            .noOcclusion()
+                            .isValidSpawn((state, level, pos, entityType) -> false)
+                            .isRedstoneConductor((state, level, pos) -> false)
+                            .isSuffocating((state, level, pos) -> false)
+                            .isViewBlocking((state, level, pos) -> false)
+            )
+    );
+
+    public static final DeferredBlock<ValveBlock> ITEM_INLET_VALVE = registerValve(ValveKind.ITEM_INLET);
+    public static final DeferredBlock<ValveBlock> ITEM_OUTLET_VALVE = registerValve(ValveKind.ITEM_OUTLET);
+    public static final DeferredBlock<ValveBlock> FLUID_INLET_VALVE = registerValve(ValveKind.FLUID_INLET);
+    public static final DeferredBlock<ValveBlock> FLUID_OUTLET_VALVE = registerValve(ValveKind.FLUID_OUTLET);
+    public static final DeferredBlock<ValveBlock> ENERGY_INLET_VALVE = registerValve(ValveKind.ENERGY_INLET);
+    public static final DeferredBlock<ValveBlock> ENERGY_OUTLET_VALVE = registerValve(ValveKind.ENERGY_OUTLET);
+
+    public static final List<DeferredBlock<ValveBlock>> VALVES = List.of(
+            ITEM_INLET_VALVE,
+            ITEM_OUTLET_VALVE,
+            FLUID_INLET_VALVE,
+            FLUID_OUTLET_VALVE,
+            ENERGY_INLET_VALVE,
+            ENERGY_OUTLET_VALVE
+    );
+
+    public static DeferredBlock<ValveBlock> valveBlock(ValveKind kind) {
+        return switch (kind) {
+            case ITEM_INLET -> ITEM_INLET_VALVE;
+            case ITEM_OUTLET -> ITEM_OUTLET_VALVE;
+            case FLUID_INLET -> FLUID_INLET_VALVE;
+            case FLUID_OUTLET -> FLUID_OUTLET_VALVE;
+            case ENERGY_INLET -> ENERGY_INLET_VALVE;
+            case ENERGY_OUTLET -> ENERGY_OUTLET_VALVE;
+        };
+    }
 
     public static final DeferredBlock<ExplosiveBlock> NITROGLYCERIN =
             registerExplosive(ExplosiveType.NITROGLYCERIN);
@@ -347,6 +418,20 @@ public final class ModBlocks {
                                 .mapColor(mapColor)
                                 .strength(3.5F, 6.0F)
                                 .sound(SoundType.STONE)
+                                .requiresCorrectToolForDrops()
+                )
+        );
+    }
+
+    private static DeferredBlock<ValveBlock> registerValve(ValveKind kind) {
+        return BLOCKS.register(
+                kind.id(),
+                () -> new ValveBlock(
+                        kind,
+                        BlockBehaviour.Properties.of()
+                                .mapColor(MapColor.METAL)
+                                .strength(3.5F, 6.0F)
+                                .sound(SoundType.METAL)
                                 .requiresCorrectToolForDrops()
                 )
         );

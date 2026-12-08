@@ -6,6 +6,15 @@
     "extractiveindustries:tunnel_borer",
     "extractiveindustries:coke_oven",
     "extractiveindustries:alloy_foundry",
-    "extractiveindustries:blast_furnace"
+    "extractiveindustries:blast_furnace",
+    "extractiveindustries:kiln",
+    "extractiveindustries:charcoal_furnace",
+    "extractiveindustries:borosilicate_tank",
+    "extractiveindustries:item_inlet_valve",
+    "extractiveindustries:item_outlet_valve",
+    "extractiveindustries:fluid_inlet_valve",
+    "extractiveindustries:fluid_outlet_valve",
+    "extractiveindustries:energy_inlet_valve",
+    "extractiveindustries:energy_outlet_valve"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:fluid_outlet_valve"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:fluid_inlet_valve"
+  }
+}

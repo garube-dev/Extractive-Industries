@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "bottom": "extractiveindustries:block/kiln_top",
+    "front": "extractiveindustries:block/kiln_front",
+    "side": "extractiveindustries:block/kiln_side",
+    "top": "extractiveindustries:block/kiln_top"
+  }
+}

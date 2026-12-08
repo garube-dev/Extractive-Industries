@@ -6,7 +6,9 @@ import aztech.modern_industrialization.api.energy.MIEnergyStorage;
 import com.garube.extractiveindustries.energy.EnergyTier;
 import com.garube.extractiveindustries.energy.ExtractiveEnergyStorage;
 import java.util.function.BiFunction;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
@@ -32,6 +34,36 @@ public final class MIEnergyCompat {
                     return storage == null ? null : wrap(storage);
                 }
         );
+    }
+
+    public static long tryPushEu(
+            Level level,
+            BlockPos neighborPos,
+            Direction neighborSide,
+            ExtractiveEnergyStorage source,
+            long maxTransferEu
+    ) {
+        if (source.getEuStored() <= 0 || maxTransferEu <= 0) {
+            return 0L;
+        }
+        MIEnergyStorage target = level.getCapability(EnergyApi.SIDED, neighborPos, neighborSide);
+        if (target == null || !target.canReceive()) {
+            return 0L;
+        }
+        long available = source.extractEu(maxTransferEu, true);
+        if (available <= 0) {
+            return 0L;
+        }
+        long accepted = target.receive(available, false);
+        if (accepted > 0) {
+            source.extractEu(accepted, false);
+        }
+        return accepted;
+    }
+
+    public static boolean canReceive(Level level, BlockPos pos, Direction side) {
+        MIEnergyStorage target = level.getCapability(EnergyApi.SIDED, pos, side);
+        return target != null && target.canReceive();
     }
 
     public static MIEnergyStorage wrap(ExtractiveEnergyStorage storage) {

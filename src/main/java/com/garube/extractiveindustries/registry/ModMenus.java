@@ -5,6 +5,7 @@ import com.garube.extractiveindustries.menu.FluidPumpMenu;
 import com.garube.extractiveindustries.menu.MultiblockMachineMenu;
 import com.garube.extractiveindustries.menu.QuarryMenu;
 import com.garube.extractiveindustries.menu.TunnelBorerMenu;
+import com.garube.extractiveindustries.menu.ValveMenu;
 import com.garube.extractiveindustries.menu.WellDrillerMenu;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.inventory.MenuType;
@@ -31,6 +32,9 @@ public final class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<MultiblockMachineMenu>> MULTIBLOCK_MACHINE =
             MENUS.register("multiblock_machine", () -> IMenuTypeExtension.create(MultiblockMachineMenu::new));
+
+    public static final DeferredHolder<MenuType<?>, MenuType<ValveMenu>> VALVE =
+            MENUS.register("valve", () -> IMenuTypeExtension.create(ValveMenu::new));
 
     private ModMenus() {
     }

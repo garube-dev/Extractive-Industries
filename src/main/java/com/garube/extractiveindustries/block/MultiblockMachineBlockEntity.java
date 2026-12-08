@@ -1,19 +1,21 @@
 package com.garube.extractiveindustries.block;
 
-import com.garube.extractiveindustries.materials.MaterialRegistry;
-import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.menu.MultiblockMachineMenu;
+import com.garube.extractiveindustries.recipe.MultiblockRecipes;
+import com.garube.extractiveindustries.recipe.MultiblockRecipes.MultiblockRecipe;
 import com.garube.extractiveindustries.registry.ModBlockEntities;
-import com.garube.extractiveindustries.registry.ModItems;
+import com.garube.extractiveindustries.registry.ModFluids;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
-import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,27 +23,34 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.fluids.FluidStack;
+import net.neoforged.neoforge.fluids.capability.IFluidHandler;
+import net.neoforged.neoforge.fluids.capability.templates.FluidTank;
 import net.neoforged.neoforge.items.IItemHandler;
+import net.neoforged.neoforge.items.ItemHandlerHelper;
 import net.neoforged.neoforge.items.ItemStackHandler;
 import org.jetbrains.annotations.Nullable;
 
 /**
  * Block entity for 3x3x3 brick multiblock machines. Only operates when all 26 surrounding
- * positions of the 3x3x3 cube match the required casing block.
+ * positions of the 3x3x3 cube match the required casing block or a {@link ValveBlock}.
  */
 public class MultiblockMachineBlockEntity extends BlockEntity implements MenuProvider {
     public static final int SLOT_INPUT_A = 0;
     public static final int SLOT_INPUT_B = 1;
     public static final int SLOT_FUEL = 2;
     public static final int SLOT_OUTPUT = 3;
-    public static final int INVENTORY_SIZE = 4;
+    public static final int SLOT_OUTPUT_A = 3;
+    public static final int SLOT_OUTPUT_B = 4;
+    public static final int INVENTORY_SIZE = 5;
+
+    public static final long MULTIBLOCK_EU_PER_TICK = 4L;
 
     public static final int DATA_FORMED = 0;
     public static final int DATA_PROGRESS = 1;
@@ -52,58 +61,6 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
 
     private static final int STRUCTURE_CHECK_INTERVAL = 20;
 
-    private record MachineRecipe(
-            Predicate<ItemStack> inputA,
-            int countA,
-            @Nullable Predicate<ItemStack> inputB,
-            int countB,
-            ItemStack output,
-            int processTicks
-    ) {
-        boolean matches(ItemStack stackA, ItemStack stackB) {
-            if (!inputA.test(stackA) || stackA.getCount() < countA) {
-                return false;
-            }
-            if (inputB == null) {
-                return true;
-            }
-            return inputB.test(stackB) && stackB.getCount() >= countB;
-        }
-    }
-
-    private static final List<MachineRecipe> COKE_OVEN_RECIPES = List.of(
-            new MachineRecipe(s -> s.is(ItemTags.LOGS_THAT_BURN), 1, null, 0, new ItemStack(Items.CHARCOAL, 2), 160),
-            new MachineRecipe(s -> s.is(ModItems.TAR_SAND.get()), 1, null, 0, new ItemStack(Items.COAL, 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.LIMESTONE.get()) || s.is(MaterialRegistry.getMaterial("calcium_carbonate").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("calcium_oxide").getPart(EiParts.DUST).asItem(), 1), 200)
-    );
-
-    private static final List<MachineRecipe> ALLOY_FOUNDRY_RECIPES = List.of(
-            new MachineRecipe(
-                    s -> s.is(Items.COPPER_INGOT) || s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()), 3,
-                    s -> s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.INGOT).asItem()) || s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.DUST).asItem()), 1,
-                    new ItemStack(ModItems.BRONZE_INGOT.get(), 4), 200
-            ),
-            new MachineRecipe(
-                    s -> s.is(Items.COPPER_INGOT) || s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()), 3,
-                    s -> s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.INGOT).asItem()) || s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.DUST).asItem()), 1,
-                    new ItemStack(ModItems.BRASS_INGOT.get(), 4), 200
-            )
-    );
-
-    private static final List<MachineRecipe> BLAST_FURNACE_RECIPES = List.of(
-            new MachineRecipe(s -> s.is(ModItems.CASSITERITE_ORE.get()) || s.is(ModItems.RAW_CASSITERITE.get()) || s.is(MaterialRegistry.getMaterial("tin").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("tin").getPart(EiParts.INGOT).asItem(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.BAUXITE_ORE.get()) || s.is(ModItems.RAW_BAUXITE.get()) || s.is(MaterialRegistry.getMaterial("aluminum").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("aluminum").getPart(EiParts.INGOT).asItem(), 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.GALENA_ORE.get()) || s.is(ModItems.RAW_GALENA.get()) || s.is(MaterialRegistry.getMaterial("lead").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("lead").getPart(EiParts.INGOT).asItem(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.SPHALERITE_ORE.get()) || s.is(MaterialRegistry.getMaterial("zinc").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("zinc").getPart(EiParts.INGOT).asItem(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.MONAZITE_ORE.get()) || s.is(ModItems.RAW_MONAZITE.get()) || s.is(MaterialRegistry.getMaterial("neodynium").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("neodynium").getPart(EiParts.INGOT).asItem(), 1), 200),
-            new MachineRecipe(s -> s.is(ModItems.BRONZE_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRONZE_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(ModItems.BRASS_DUST.get()), 1, null, 0, new ItemStack(ModItems.BRASS_INGOT.get(), 1), 160),
-            new MachineRecipe(s -> s.is(MaterialRegistry.getMaterial("silver").getPart(EiParts.DUST).asItem()), 1, null, 0, new ItemStack(MaterialRegistry.getMaterial("silver").getPart(EiParts.INGOT).asItem(), 1), 160),
-            new MachineRecipe(s -> s.is(MaterialRegistry.getMaterial("copper").getPart(EiParts.DUST).asItem()) || s.is(Items.RAW_COPPER) || s.is(Items.COPPER_ORE), 1, null, 0, new ItemStack(Items.COPPER_INGOT, 1), 140),
-            new MachineRecipe(s -> s.is(Items.RAW_IRON) || s.is(Items.IRON_ORE) || s.is(Items.DEEPSLATE_IRON_ORE), 1, null, 0, new ItemStack(Items.IRON_INGOT, 1), 160),
-            new MachineRecipe(s -> s.is(Items.RAW_GOLD) || s.is(Items.GOLD_ORE) || s.is(Items.DEEPSLATE_GOLD_ORE), 1, null, 0, new ItemStack(Items.GOLD_INGOT, 1), 160)
-    );
-
     private final MultiblockMachineType machineType;
     private final ItemStackHandler inventory = new ItemStackHandler(INVENTORY_SIZE) {
         @Override
@@ -113,7 +70,7 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
 
         @Override
         public boolean isItemValid(int slot, ItemStack stack) {
-            if (slot == SLOT_OUTPUT) {
+            if (slot == SLOT_OUTPUT_A || slot == SLOT_OUTPUT_B) {
                 return false;
             }
             if (slot == SLOT_FUEL) {
@@ -126,6 +83,7 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
         }
     };
 
+    private final List<BlockPos> linkedValves = new ArrayList<>();
     private boolean formed = false;
     private int progress = 0;
     private int maxProgress = 200;
@@ -175,6 +133,8 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
             case COKE_OVEN -> ModBlockEntities.COKE_OVEN.get();
             case ALLOY_FOUNDRY -> ModBlockEntities.ALLOY_FOUNDRY.get();
             case BLAST_FURNACE -> ModBlockEntities.BLAST_FURNACE.get();
+            case KILN -> ModBlockEntities.KILN.get();
+            case CHARCOAL_FURNACE -> ModBlockEntities.CHARCOAL_FURNACE.get();
         };
     }
 
@@ -198,16 +158,93 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
         return formed;
     }
 
+    public List<BlockPos> getLinkedValves() {
+        return List.copyOf(linkedValves);
+    }
+
     public void refreshFormation(Level level) {
-        formed = checkStructure(level, worldPosition, getBlockState().getValue(MultiblockMachineBlock.FACING), machineType.casingBlock());
+        Direction facing = getBlockState().getValue(MultiblockMachineBlock.FACING);
+        List<BlockPos> foundValves = new ArrayList<>();
+        boolean isComplete = checkStructure(level, worldPosition, facing, machineType, foundValves);
+        formed = isComplete;
+
+        if (!isComplete) {
+            unlinkValves(level);
+            return;
+        }
+
+        Set<BlockPos> newSet = new HashSet<>(foundValves);
+        for (BlockPos oldPos : linkedValves) {
+            if (!newSet.contains(oldPos) && level.getBlockEntity(oldPos) instanceof ValveBlockEntity oldValve) {
+                if (worldPosition.equals(oldValve.getLinkedControllerPos())) {
+                    oldValve.setLinkedControllerPos(null);
+                }
+            }
+        }
+        linkedValves.clear();
+        linkedValves.addAll(foundValves);
+        for (BlockPos valvePos : linkedValves) {
+            if (level.getBlockEntity(valvePos) instanceof ValveBlockEntity valve) {
+                valve.setLinkedControllerPos(worldPosition);
+            }
+        }
+    }
+
+    public void unlinkValves(Level level) {
+        for (BlockPos oldPos : linkedValves) {
+            if (level.getBlockEntity(oldPos) instanceof ValveBlockEntity oldValve
+                    && worldPosition.equals(oldValve.getLinkedControllerPos())) {
+                oldValve.setLinkedControllerPos(null);
+            }
+        }
+        linkedValves.clear();
+    }
+
+    public static boolean checkStructure(
+            Level level,
+            BlockPos controllerPos,
+            Direction facing,
+            MultiblockMachineType machineType
+    ) {
+        return checkStructure(level, controllerPos, facing, machineType, null);
     }
 
     public static boolean checkStructure(Level level, BlockPos controllerPos, Direction facing, Block requiredCasing) {
+        return checkStructure(level, controllerPos, facing, requiredCasing, -1, 1, null);
+    }
+
+    private static boolean checkStructure(
+            Level level,
+            BlockPos controllerPos,
+            Direction facing,
+            MultiblockMachineType machineType,
+            @Nullable List<BlockPos> foundValves
+    ) {
+        return checkStructure(
+                level,
+                controllerPos,
+                facing,
+                machineType.casingBlock(),
+                machineType.minHeight(),
+                machineType.maxHeight(),
+                foundValves
+        );
+    }
+
+    private static boolean checkStructure(
+            Level level,
+            BlockPos controllerPos,
+            Direction facing,
+            Block requiredCasing,
+            int minHeight,
+            int maxHeight,
+            @Nullable List<BlockPos> foundValves
+    ) {
         Direction back = facing.getOpposite();
         Direction right = facing.getClockWise();
         for (int depth = 0; depth <= 2; depth++) {
             for (int width = -1; width <= 1; width++) {
-                for (int height = -1; height <= 1; height++) {
+                for (int height = minHeight; height <= maxHeight; height++) {
                     if (depth == 0 && width == 0 && height == 0) {
                         continue;
                     }
@@ -215,9 +252,24 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
                             .relative(back, depth)
                             .relative(right, width)
                             .relative(Direction.UP, height);
-                    if (!level.getBlockState(checkPos).is(requiredCasing)) {
-                        return false;
+                    BlockState state = level.getBlockState(checkPos);
+                    boolean isCenter = depth == 1 && width == 0 && height > minHeight && height < maxHeight;
+                    if (isCenter) {
+                        if (!state.isAir()) {
+                            return false;
+                        }
+                        continue;
                     }
+                    if (state.is(requiredCasing)) {
+                        continue;
+                    }
+                    if (state.getBlock() instanceof ValveBlock) {
+                        if (foundValves != null) {
+                            foundValves.add(checkPos.immutable());
+                        }
+                        continue;
+                    }
+                    return false;
                 }
             }
         }
@@ -243,26 +295,46 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
                 dirty = true;
             }
         } else {
+            if (machine.pullFromItemInletValves(level)) {
+                dirty = true;
+            }
+            if (machine.pushToItemOutletValves(level)) {
+                dirty = true;
+            }
+
             if (machine.burnTime > 0) {
                 machine.burnTime--;
                 dirty = true;
             }
 
-            MachineRecipe recipe = machine.findMatchingRecipe();
-            if (recipe != null && machine.canAcceptOutput(recipe.output())) {
+            MultiblockRecipe recipe = machine.findMatchingRecipe();
+            if (recipe != null && machine.canAcceptOutputs(recipe)) {
                 machine.maxProgress = recipe.processTicks();
                 if (machine.burnTime <= 0) {
-                    ItemStack fuelStack = machine.inventory.getStackInSlot(SLOT_FUEL);
-                    int fuelTicks = fuelStack.getBurnTime(RecipeType.SMELTING);
-                    if (fuelTicks > 0) {
-                        machine.burnTime = fuelTicks;
-                        machine.burnDuration = fuelTicks;
-                        if (fuelStack.hasCraftingRemainingItem()) {
-                            machine.inventory.setStackInSlot(SLOT_FUEL, fuelStack.getCraftingRemainingItem());
-                        } else {
-                            fuelStack.shrink(1);
-                        }
+                    if (machine.tryConsumeEnergyFromValves(level, MULTIBLOCK_EU_PER_TICK)) {
+                        machine.burnTime = 1;
+                        machine.burnDuration = 1;
                         dirty = true;
+                    } else {
+                        ItemStack fuelStack = machine.inventory.getStackInSlot(SLOT_FUEL);
+                        int fuelTicks = fuelStack.getBurnTime(RecipeType.SMELTING);
+                        if (fuelTicks > 0) {
+                            machine.burnTime = fuelTicks;
+                            machine.burnDuration = fuelTicks;
+                            if (fuelStack.hasCraftingRemainingItem()) {
+                                machine.inventory.setStackInSlot(SLOT_FUEL, fuelStack.getCraftingRemainingItem());
+                            } else {
+                                fuelStack.shrink(1);
+                            }
+                            dirty = true;
+                        } else {
+                            int fluidFuelTicks = machine.tryConsumeFluidFuelFromValves(level);
+                            if (fluidFuelTicks > 0) {
+                                machine.burnTime = fluidFuelTicks;
+                                machine.burnDuration = fluidFuelTicks;
+                                dirty = true;
+                            }
+                        }
                     }
                 }
 
@@ -272,6 +344,7 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
                     if (machine.progress >= machine.maxProgress) {
                         machine.craftRecipe(recipe);
                         machine.progress = 0;
+                        machine.pushToItemOutletValves(level);
                     }
                 } else if (machine.progress > 0) {
                     machine.progress = Math.max(0, machine.progress - 2);
@@ -293,36 +366,210 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
         }
     }
 
+    private boolean pullFromItemInletValves(Level level) {
+        if (linkedValves.isEmpty()) {
+            return false;
+        }
+        boolean movedAny = false;
+        for (BlockPos valvePos : linkedValves) {
+            if (!(level.getBlockEntity(valvePos) instanceof ValveBlockEntity valve)
+                    || valve.getValveKind() != ValveKind.ITEM_INLET) {
+                continue;
+            }
+            ItemStackHandler valveInv = valve.getItemInventory();
+            for (int slot = 0; slot < valveInv.getSlots(); slot++) {
+                ItemStack stack = valveInv.getStackInSlot(slot);
+                if (stack.isEmpty()) {
+                    continue;
+                }
+                boolean isRecipeInput = MultiblockRecipes.acceptsAsRecipeInput(machineType, stack);
+                boolean isFuel = stack.getBurnTime(RecipeType.SMELTING) > 0;
+
+                if (isRecipeInput) {
+                    ItemStack remaining = insertIntoControllerInputs(stack.copy());
+                    int moved = stack.getCount() - remaining.getCount();
+                    if (moved > 0) {
+                        valveInv.extractItem(slot, moved, false);
+                        movedAny = true;
+                        continue;
+                    }
+                }
+                if (isFuel && !isRecipeInput) {
+                    ItemStack remaining = inventory.insertItem(SLOT_FUEL, stack.copy(), false);
+                    int moved = stack.getCount() - remaining.getCount();
+                    if (moved > 0) {
+                        valveInv.extractItem(slot, moved, false);
+                        movedAny = true;
+                    }
+                }
+            }
+        }
+        return movedAny;
+    }
+
+    private ItemStack insertIntoControllerInputs(ItemStack stack) {
+        ItemStack slotA = inventory.getStackInSlot(SLOT_INPUT_A);
+        ItemStack slotB = inventory.getStackInSlot(SLOT_INPUT_B);
+
+        if (!machineType.dualInput()) {
+            return inventory.insertItem(SLOT_INPUT_A, stack, false);
+        }
+
+        if (!slotA.isEmpty() && ItemStack.isSameItemSameComponents(slotA, stack)) {
+            return inventory.insertItem(SLOT_INPUT_A, stack, false);
+        }
+        if (!slotB.isEmpty() && ItemStack.isSameItemSameComponents(slotB, stack)) {
+            return inventory.insertItem(SLOT_INPUT_B, stack, false);
+        }
+        if (slotA.isEmpty()) {
+            return inventory.insertItem(SLOT_INPUT_A, stack, false);
+        }
+        return inventory.insertItem(SLOT_INPUT_B, stack, false);
+    }
+
+    private boolean pushToItemOutletValves(Level level) {
+        if (linkedValves.isEmpty()) {
+            return false;
+        }
+        boolean movedAny = false;
+        int[] outputSlots = machineType.dualOutput()
+                ? new int[]{SLOT_OUTPUT_A, SLOT_OUTPUT_B}
+                : new int[]{SLOT_OUTPUT_A};
+
+        for (int outSlot : outputSlots) {
+            ItemStack inSlot = inventory.getStackInSlot(outSlot);
+            if (inSlot.isEmpty()) {
+                continue;
+            }
+            for (BlockPos valvePos : linkedValves) {
+                if (!(level.getBlockEntity(valvePos) instanceof ValveBlockEntity valve)
+                        || valve.getValveKind() != ValveKind.ITEM_OUTLET) {
+                    continue;
+                }
+                ItemStack remainder = ItemHandlerHelper.insertItemStacked(valve.getItemInventory(), inSlot.copy(), false);
+                int moved = inSlot.getCount() - remainder.getCount();
+                if (moved > 0) {
+                    inventory.extractItem(outSlot, moved, false);
+                    inSlot = inventory.getStackInSlot(outSlot);
+                    movedAny = true;
+                    if (inSlot.isEmpty()) {
+                        break;
+                    }
+                }
+            }
+        }
+        return movedAny;
+    }
+
+    private boolean tryConsumeEnergyFromValves(Level level, long euNeeded) {
+        for (BlockPos valvePos : linkedValves) {
+            if (level.getBlockEntity(valvePos) instanceof ValveBlockEntity valve
+                    && valve.getValveKind() == ValveKind.ENERGY_INLET
+                    && valve.consumeEu(euNeeded)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int tryConsumeFluidFuelFromValves(Level level) {
+        for (BlockPos valvePos : linkedValves) {
+            if (!(level.getBlockEntity(valvePos) instanceof ValveBlockEntity valve)
+                    || valve.getValveKind() != ValveKind.FLUID_INLET) {
+                continue;
+            }
+            FluidTank tank = valve.getFluidTank();
+            FluidStack fluid = tank.getFluid();
+            if (fluid.getAmount() < 10) {
+                continue;
+            }
+            int burnPer10Mb = getFluidFuelBurnTicksPer10Mb(fluid);
+            if (burnPer10Mb > 0) {
+                FluidStack drained = tank.drain(10, IFluidHandler.FluidAction.EXECUTE);
+                if (drained.getAmount() == 10) {
+                    return burnPer10Mb;
+                }
+            }
+        }
+        return 0;
+    }
+
+    private static int getFluidFuelBurnTicksPer10Mb(FluidStack fluid) {
+        if (fluid.is(FluidTags.LAVA)) {
+            return 200;
+        }
+        if (fluid.is(ModFluids.ETHANOL.get()) || fluid.is(ModFluids.LIGHT_CRUDE_OIL.get())) {
+            return 120;
+        }
+        if (fluid.is(ModFluids.SOUR_CRUDE_OIL.get()) || fluid.is(ModFluids.HEAVY_CRUDE_OIL.get())) {
+            return 90;
+        }
+        return 0;
+    }
+
     @Nullable
-    private MachineRecipe findMatchingRecipe() {
+    private MultiblockRecipe findMatchingRecipe() {
         ItemStack stackA = inventory.getStackInSlot(SLOT_INPUT_A);
         ItemStack stackB = inventory.getStackInSlot(SLOT_INPUT_B);
-        List<MachineRecipe> recipes = switch (machineType) {
-            case COKE_OVEN -> COKE_OVEN_RECIPES;
-            case ALLOY_FOUNDRY -> ALLOY_FOUNDRY_RECIPES;
-            case BLAST_FURNACE -> BLAST_FURNACE_RECIPES;
-        };
-        for (MachineRecipe recipe : recipes) {
-            if (recipe.matches(stackA, stackB)) {
-                return recipe;
-            }
-            if (machineType.dualInput() && recipe.matches(stackB, stackA)) {
-                return recipe;
+        List<MultiblockRecipe> recipes = MultiblockRecipes.getRecipes(machineType);
+        for (boolean dualPass : new boolean[]{true, false}) {
+            for (MultiblockRecipe recipe : recipes) {
+                if ((recipe.inputB() != null) != dualPass) {
+                    continue;
+                }
+                if (recipe.matches(stackA, stackB)) {
+                    return recipe;
+                }
+                if (machineType.dualInput() && recipe.matches(stackB, stackA)) {
+                    return recipe;
+                }
             }
         }
         return null;
     }
 
-    private boolean canAcceptOutput(ItemStack result) {
-        ItemStack existing = inventory.getStackInSlot(SLOT_OUTPUT);
-        if (existing.isEmpty()) {
-            return true;
+    private boolean canAcceptOutputs(MultiblockRecipe recipe) {
+        ItemStack outA = recipe.outputA();
+        ItemStack outB = recipe.outputB();
+        if (outB.isEmpty()) {
+            if (!machineType.dualOutput()) {
+                return canInsertIntoSlot(SLOT_OUTPUT_A, outA);
+            }
+            return canInsertIntoSlot(SLOT_OUTPUT_A, outA) || canInsertIntoSlot(SLOT_OUTPUT_B, outA);
         }
-        return ItemStack.isSameItemSameComponents(existing, result)
-                && existing.getCount() + result.getCount() <= existing.getMaxStackSize();
+        if (!machineType.dualOutput()) {
+            return false;
+        }
+        return (canInsertIntoSlot(SLOT_OUTPUT_A, outA) && canInsertIntoSlot(SLOT_OUTPUT_B, outB))
+                || (canInsertIntoSlot(SLOT_OUTPUT_A, outB) && canInsertIntoSlot(SLOT_OUTPUT_B, outA));
     }
 
-    private void craftRecipe(MachineRecipe recipe) {
+    private boolean canInsertIntoSlot(int slot, ItemStack result) {
+        if (result.isEmpty()) {
+            return true;
+        }
+        ItemStack existing = inventory.getStackInSlot(slot);
+        int limit = Math.min(inventory.getSlotLimit(slot), result.getMaxStackSize());
+        if (existing.isEmpty()) {
+            return result.getCount() <= limit;
+        }
+        return ItemStack.isSameItemSameComponents(existing, result)
+                && existing.getCount() + result.getCount() <= Math.min(limit, existing.getMaxStackSize());
+    }
+
+    private void insertIntoSlot(int slot, ItemStack result) {
+        if (result.isEmpty()) {
+            return;
+        }
+        ItemStack existing = inventory.getStackInSlot(slot);
+        if (existing.isEmpty()) {
+            inventory.setStackInSlot(slot, result.copy());
+        } else {
+            existing.grow(result.getCount());
+        }
+    }
+
+    private void craftRecipe(MultiblockRecipe recipe) {
         ItemStack stackA = inventory.getStackInSlot(SLOT_INPUT_A);
         ItemStack stackB = inventory.getStackInSlot(SLOT_INPUT_B);
         if (recipe.matches(stackA, stackB)) {
@@ -337,11 +584,41 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
             }
         }
 
-        ItemStack existing = inventory.getStackInSlot(SLOT_OUTPUT);
-        if (existing.isEmpty()) {
-            inventory.setStackInSlot(SLOT_OUTPUT, recipe.output().copy());
+        ItemStack outA = recipe.outputA();
+        ItemStack outB = recipe.outputB();
+        if (outB.isEmpty()) {
+            if (!machineType.dualOutput()) {
+                insertIntoSlot(SLOT_OUTPUT_A, outA);
+            } else {
+                ItemStack existingA = inventory.getStackInSlot(SLOT_OUTPUT_A);
+                ItemStack existingB = inventory.getStackInSlot(SLOT_OUTPUT_B);
+                if (!existingA.isEmpty() && canInsertIntoSlot(SLOT_OUTPUT_A, outA)) {
+                    insertIntoSlot(SLOT_OUTPUT_A, outA);
+                } else if (!existingB.isEmpty() && canInsertIntoSlot(SLOT_OUTPUT_B, outA)) {
+                    insertIntoSlot(SLOT_OUTPUT_B, outA);
+                } else if (canInsertIntoSlot(SLOT_OUTPUT_A, outA)) {
+                    insertIntoSlot(SLOT_OUTPUT_A, outA);
+                } else {
+                    insertIntoSlot(SLOT_OUTPUT_B, outA);
+                }
+            }
+            return;
+        }
+
+        ItemStack existingA = inventory.getStackInSlot(SLOT_OUTPUT_A);
+        ItemStack existingB = inventory.getStackInSlot(SLOT_OUTPUT_B);
+        boolean directFits = canInsertIntoSlot(SLOT_OUTPUT_A, outA) && canInsertIntoSlot(SLOT_OUTPUT_B, outB);
+        boolean swappedFits = canInsertIntoSlot(SLOT_OUTPUT_A, outB) && canInsertIntoSlot(SLOT_OUTPUT_B, outA);
+        boolean preferSwapped = swappedFits && (
+                (!existingA.isEmpty() && ItemStack.isSameItemSameComponents(existingA, outB))
+                        || (!existingB.isEmpty() && ItemStack.isSameItemSameComponents(existingB, outA))
+        );
+        if (!directFits || preferSwapped) {
+            insertIntoSlot(SLOT_OUTPUT_A, outB);
+            insertIntoSlot(SLOT_OUTPUT_B, outA);
         } else {
-            existing.grow(recipe.output().getCount());
+            insertIntoSlot(SLOT_OUTPUT_A, outA);
+            insertIntoSlot(SLOT_OUTPUT_B, outB);
         }
     }
 
@@ -385,6 +662,17 @@ public class MultiblockMachineBlockEntity extends BlockEntity implements MenuPro
         super.loadAdditional(tag, registries);
         if (tag.contains("Inventory")) {
             inventory.deserializeNBT(registries, tag.getCompound("Inventory"));
+            if (inventory.getSlots() != INVENTORY_SIZE) {
+                List<ItemStack> saved = new ArrayList<>(INVENTORY_SIZE);
+                int copyCount = Math.min(inventory.getSlots(), INVENTORY_SIZE);
+                for (int i = 0; i < copyCount; i++) {
+                    saved.add(inventory.getStackInSlot(i));
+                }
+                inventory.setSize(INVENTORY_SIZE);
+                for (int i = 0; i < saved.size(); i++) {
+                    inventory.setStackInSlot(i, saved.get(i));
+                }
+            }
         }
         progress = tag.getInt("Progress");
         maxProgress = Math.max(1, tag.getInt("MaxProgress"));

@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "P": {
+      "item": "extractiveindustries:bronze_ingot"
+    }
+  },
+  "pattern": [
+    "IPI",
+    "ICI",
+    "IBI"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:fluid_outlet_valve"
+  }
+}

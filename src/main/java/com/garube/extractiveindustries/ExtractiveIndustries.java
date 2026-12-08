@@ -2,13 +2,16 @@ package com.garube.extractiveindustries;
 
 import com.garube.extractiveindustries.block.CombustibleEvents;
 import com.garube.extractiveindustries.block.ExplosiveBlock;
+import com.garube.extractiveindustries.compat.guideme.EiGuideCompat;
 import com.garube.extractiveindustries.datagen.DataGenerators;
 import com.garube.extractiveindustries.datagen.ModDataGenServer;
 import com.garube.extractiveindustries.datagen.RuntimeDataGen;
 import com.garube.extractiveindustries.entity.PrimedExplosiveEntity;
 import com.garube.extractiveindustries.gametest.FluidGameTests;
 import com.garube.extractiveindustries.gametest.QuarryGameTests;
+import com.garube.extractiveindustries.gametest.ValveGameTests;
 import com.garube.extractiveindustries.gametest.WorldGenGameTests;
+import com.garube.extractiveindustries.guidebook.GuidebookEvents;
 import com.garube.extractiveindustries.materials.MaterialRegistry;
 import com.garube.extractiveindustries.network.ModNetworking;
 import com.garube.extractiveindustries.registry.ModBlockEntities;
@@ -67,6 +70,7 @@ public class ExtractiveIndustries {
         modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
 
         MaterialRegistry.init();
+        EiGuideCompat.init();
 
         ModDataComponents.register(modEventBus);
         ModFluidTypes.register(modEventBus);
@@ -86,9 +90,11 @@ public class ExtractiveIndustries {
         modEventBus.addListener(ModNetworking::registerPayloads);
         modEventBus.addListener(FluidGameTests::registerGameTests);
         modEventBus.addListener(QuarryGameTests::registerGameTests);
+        modEventBus.addListener(ValveGameTests::registerGameTests);
         modEventBus.addListener(WorldGenGameTests::registerGameTests);
         NeoForge.EVENT_BUS.addListener(CombustibleEvents::onRightClickBlock);
         NeoForge.EVENT_BUS.addListener(SaltFlatWorldGen::onServerAboutToStart);
+        NeoForge.EVENT_BUS.addListener(GuidebookEvents::onPlayerLoggedIn);
     }
 
     private static void onCommonSetup(FMLCommonSetupEvent event) {

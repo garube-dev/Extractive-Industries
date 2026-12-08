@@ -149,9 +149,10 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
     localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
-    // GrandPower & Modern Industrialization: compile against API, load MI + GuideME in dev runtime
+    // GrandPower, Modern Industrialization & GuideME: compile against API, load in dev runtime
     compileOnly "dev.technici4n:GrandPower:${grandpower_version}"
     compileOnly "maven.modrinth:modern-industrialization:${mi_version}"
+    compileOnly "maven.modrinth:guideme:${guideme_version}"
     localRuntime "dev.technici4n:GrandPower:${grandpower_version}"
     localRuntime "maven.modrinth:modern-industrialization:${mi_version}"
     localRuntime "maven.modrinth:guideme:${guideme_version}"

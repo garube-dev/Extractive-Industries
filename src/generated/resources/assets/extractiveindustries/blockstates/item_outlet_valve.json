@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "extractiveindustries:block/item_outlet_valve",
+      "x": 180
+    },
+    "facing=east": {
+      "model": "extractiveindustries:block/item_outlet_valve",
+      "x": 90,
+      "y": 90
+    },
+    "facing=north": {
+      "model": "extractiveindustries:block/item_outlet_valve",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "extractiveindustries:block/item_outlet_valve",
+      "x": 90,
+      "y": 180
+    },
+    "facing=up": {
+      "model": "extractiveindustries:block/item_outlet_valve"
+    },
+    "facing=west": {
+      "model": "extractiveindustries:block/item_outlet_valve",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

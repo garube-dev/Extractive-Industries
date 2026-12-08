@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "B": {
+      "item": "extractiveindustries:firebrick"
+    },
+    "C": {
+      "item": "minecraft:campfire"
+    },
+    "F": {
+      "item": "minecraft:furnace"
+    }
+  },
+  "pattern": [
+    "BBB",
+    "BFB",
+    "BCB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:charcoal_furnace"
+  }
+}

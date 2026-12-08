@@ -186,6 +186,25 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.COKE_OVEN, "Coke Oven");
         addBlock(ModBlocks.ALLOY_FOUNDRY, "Alloy Foundry");
         addBlock(ModBlocks.BLAST_FURNACE, "Blast Furnace");
+        addBlock(ModBlocks.KILN, "Kiln");
+        addBlock(ModBlocks.CHARCOAL_FURNACE, "Charcoal Furnace");
+        addBlock(ModBlocks.BOROSILICATE_GLASS, "Borosilicate Glass");
+        addBlock(ModBlocks.BOROSILICATE_TANK, "Borosilicate Tank");
+        add("jei." + ExtractiveIndustries.MODID + ".borosilicate_glass.info",
+                "Heat- and chemical-resistant borosilicate glass used to craft Borosilicate Tanks and build clear industrial observation walls.");
+        add("jei." + ExtractiveIndustries.MODID + ".borosilicate_tank.info",
+                "A multiblock fluid tank storing 10 buckets (10,000 mB) per block. Place adjacent Borosilicate Tank blocks to merge them into a larger shared tank accessible from any face.");
+        add("message.extractiveindustries.borosilicate_tank.empty",
+                "Borosilicate Tank: Empty (0 / %s mB, %s blocks)");
+        add("message.extractiveindustries.borosilicate_tank.status",
+                "Borosilicate Tank: %s (%s / %s mB, %s blocks)");
+        for (var valve : ModBlocks.VALVES) {
+            addBlock(valve, valve.get().getValveKind().englishName());
+        }
+        add("jei." + ExtractiveIndustries.MODID + ".valve.info",
+                "Place in place of any casing block in a multiblock shell to automate item, fluid, or energy transfer on its port face. Shift-right-click or use the GUI button to rotate the port, or craft an Inlet/Outlet solo to swap it.");
+        add("jei." + ExtractiveIndustries.MODID + ".recipe_ticks", "%s s (%s t)");
+        add("jei." + ExtractiveIndustries.MODID + ".show_recipes", "Show Recipes");
         for (var explosive : ModBlocks.EXPLOSIVES) {
             addBlock(explosive, explosive.get().getExplosiveType().englishName());
         }
@@ -194,8 +213,27 @@ public class ModLanguageProvider extends LanguageProvider {
         }
         addEntityType(com.garube.extractiveindustries.registry.ModEntities.PRIMED_EXPLOSIVE, "Primed Explosive");
         addEntityType(com.garube.extractiveindustries.registry.ModEntities.EXPLOSIVE_MINECART, "Explosive Minecart");
-        add("gui.extractiveindustries.multiblock_formed", "Structure: Formed (3x3x3)");
-        add("gui.extractiveindustries.multiblock_incomplete", "Needs 3x3x3 %s");
+        addItem(ModItems.GUIDEBOOK, "Resource Extraction and You");
+        add("tooltip.extractiveindustries.guidebook", "An illustrated field manual for ores, machinery, fluids, salts, and explosives.");
+        add("message.extractiveindustries.guidebook_requires_guideme", "Install GuideME to read \"Resource Extraction and You\".");
+        addItem(ModItems.STONE_HAMMER, "Stone Hammer");
+        addItem(ModItems.BRONZE_HAMMER, "Bronze Hammer");
+        addItem(ModItems.IRON_HAMMER, "Iron Hammer");
+        addItem(ModItems.STEEL_HAMMER, "Steel Hammer");
+        add("tooltip.extractiveindustries.hammer", "Pulverizes ores and raw materials in a crafting grid.");
+        add("jei." + ExtractiveIndustries.MODID + ".hammer.info",
+                "Craft with any ore or raw material to create its pulverized dust. Loses 1 durability per craft (Stone: 64, Bronze: 128, Iron: 256, Steel: 512).");
+        add("gui.extractiveindustries.multiblock_formed", "Structure: Formed (%s)");
+        add("gui.extractiveindustries.multiblock_incomplete", "Needs %s %s");
+        add("gui.extractiveindustries.multiblock_progress", "Progress: %s / %s t");
+        add("gui.extractiveindustries.valve_pull_on", "Pull: ON");
+        add("gui.extractiveindustries.valve_pull_off", "Pull: OFF");
+        add("gui.extractiveindustries.valve_push_on", "Push: ON");
+        add("gui.extractiveindustries.valve_push_off", "Push: OFF");
+        add("gui.extractiveindustries.valve_port", "Port: %s");
+        add("gui.extractiveindustries.valve_linked", "Linked to Multiblock");
+        add("gui.extractiveindustries.valve_standalone", "Not Linked");
+        add("gui.extractiveindustries.valve_fe_buffer", "FE Buffer: %s / %s FE");
 
         for (ModFluids.FluidEntry entry : ModFluids.entries()) {
             String name = entry.name();

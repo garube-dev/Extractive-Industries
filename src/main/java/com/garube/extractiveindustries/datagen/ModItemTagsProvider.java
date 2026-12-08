@@ -144,7 +144,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             }
         }
 
-        tag(ModTags.Items.MACHINE)
+        var machineItemTag = tag(ModTags.Items.MACHINE)
                 .add(
                         ModItems.FLUID_PUMP.get(),
                         ModItems.WELL_DRILLER.get(),
@@ -152,8 +152,24 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                         ModItems.TUNNEL_BORER.get(),
                         ModItems.COKE_OVEN.get(),
                         ModItems.ALLOY_FOUNDRY.get(),
-                        ModItems.BLAST_FURNACE.get()
+                        ModItems.BLAST_FURNACE.get(),
+                        ModItems.KILN.get(),
+                        ModItems.CHARCOAL_FURNACE.get(),
+                        ModItems.BOROSILICATE_TANK.get()
                 );
+        for (var valve : ModItems.VALVES) {
+            machineItemTag.add(valve.get());
+        }
+
+        tag(ModTags.Items.BUILDING).add(ModItems.BOROSILICATE_GLASS.get());
+        tag(Tags.Items.GLASS_BLOCKS).add(ModItems.BOROSILICATE_GLASS.get());
+
+        var hammerTag = tag(ModTags.Items.HAMMERS);
+        var toolTag = tag(Tags.Items.TOOLS);
+        for (var hammer : ModItems.HAMMERS) {
+            hammerTag.add(hammer.get());
+            toolTag.add(hammer.get());
+        }
 
         tag(ModTags.Items.PLANT)
                 .add(

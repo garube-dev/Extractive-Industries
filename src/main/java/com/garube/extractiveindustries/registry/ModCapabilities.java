@@ -100,6 +100,52 @@ public final class ModCapabilities {
                 ModBlockEntities.BLAST_FURNACE.get(),
                 (machine, side) -> machine.getItemHandler()
         );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.KILN.get(),
+                (machine, side) -> machine.getItemHandler()
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.CHARCOAL_FURNACE.get(),
+                (machine, side) -> machine.getItemHandler()
+        );
+
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.ITEM_INLET_VALVE.get(),
+                (valve, side) -> valve.getExternalItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.ItemHandler.BLOCK,
+                ModBlockEntities.ITEM_OUTLET_VALVE.get(),
+                (valve, side) -> valve.getExternalItemHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.FLUID_INLET_VALVE.get(),
+                (valve, side) -> valve.getExternalFluidHandler(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.FLUID_OUTLET_VALVE.get(),
+                (valve, side) -> valve.getExternalFluidHandler(side)
+        );
+        registerEnergyBlockEntity(
+                event,
+                ModBlockEntities.ENERGY_INLET_VALVE.get(),
+                (valve, side) -> valve.getExternalEnergyStorage(side)
+        );
+        registerEnergyBlockEntity(
+                event,
+                ModBlockEntities.ENERGY_OUTLET_VALVE.get(),
+                (valve, side) -> valve.getExternalEnergyStorage(side)
+        );
+        event.registerBlockEntity(
+                Capabilities.FluidHandler.BLOCK,
+                ModBlockEntities.BOROSILICATE_TANK.get(),
+                (tank, side) -> tank.getFluidHandler()
+        );
     }
 
     /**

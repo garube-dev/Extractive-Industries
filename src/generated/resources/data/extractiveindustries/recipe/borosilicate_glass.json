@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "extractiveindustries:limestone"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "GQG",
+    "QLQ",
+    "GQG"
+  ],
+  "result": {
+    "count": 4,
+    "id": "extractiveindustries:borosilicate_glass"
+  }
+}

@@ -1,11 +1,14 @@
 package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.block.BorosilicateTankBlockEntity;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
 import com.garube.extractiveindustries.block.MultiblockMachineBlockEntity;
 import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.block.QuarryBlockEntity;
 import com.garube.extractiveindustries.block.TunnelBorerBlockEntity;
+import com.garube.extractiveindustries.block.ValveBlockEntity;
+import com.garube.extractiveindustries.block.ValveKind;
 import com.garube.extractiveindustries.block.WellDrillerBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -77,6 +80,87 @@ public final class ModBlockEntities {
                     () -> BlockEntityType.Builder.of(
                             (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.BLAST_FURNACE, pos, state),
                             ModBlocks.BLAST_FURNACE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockMachineBlockEntity>> KILN =
+            BLOCK_ENTITIES.register(
+                    "kiln",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.KILN, pos, state),
+                            ModBlocks.KILN.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<MultiblockMachineBlockEntity>> CHARCOAL_FURNACE =
+            BLOCK_ENTITIES.register(
+                    "charcoal_furnace",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new MultiblockMachineBlockEntity(MultiblockMachineType.CHARCOAL_FURNACE, pos, state),
+                            ModBlocks.CHARCOAL_FURNACE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> ITEM_INLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "item_inlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.ITEM_INLET, pos, state),
+                            ModBlocks.ITEM_INLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> ITEM_OUTLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "item_outlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.ITEM_OUTLET, pos, state),
+                            ModBlocks.ITEM_OUTLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> FLUID_INLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "fluid_inlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.FLUID_INLET, pos, state),
+                            ModBlocks.FLUID_INLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> FLUID_OUTLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "fluid_outlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.FLUID_OUTLET, pos, state),
+                            ModBlocks.FLUID_OUTLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> ENERGY_INLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "energy_inlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.ENERGY_INLET, pos, state),
+                            ModBlocks.ENERGY_INLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ValveBlockEntity>> ENERGY_OUTLET_VALVE =
+            BLOCK_ENTITIES.register(
+                    "energy_outlet_valve",
+                    () -> BlockEntityType.Builder.of(
+                            (pos, state) -> new ValveBlockEntity(ValveKind.ENERGY_OUTLET, pos, state),
+                            ModBlocks.ENERGY_OUTLET_VALVE.get()
+                    ).build(null)
+            );
+
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BorosilicateTankBlockEntity>> BOROSILICATE_TANK =
+            BLOCK_ENTITIES.register(
+                    "borosilicate_tank",
+                    () -> BlockEntityType.Builder.of(
+                            BorosilicateTankBlockEntity::new,
+                            ModBlocks.BOROSILICATE_TANK.get()
                     ).build(null)
             );
 

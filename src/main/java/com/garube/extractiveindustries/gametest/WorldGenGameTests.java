@@ -1542,31 +1542,37 @@ public final class WorldGenGameTests {
         helper.assertTrue(nitro.getExplosiveType().radius() == 8.0F && !nitro.getExplosiveType().isInstant()
                         && nitro.getExplosiveType().damagesBlocks() && nitro.getExplosiveType().dropsBlocks()
                         && !nitro.getExplosiveType().piercesStone() && !nitro.getExplosiveType().setsFire()
-                        && nitro.getExplosiveType().damagesEntities(),
-                "Nitroglycerin must be 2x TNT (8.0F), fused, and drop blocks");
+                        && nitro.getExplosiveType().damagesEntities()
+                        && !nitro.getExplosiveType().sphericalBlast(),
+                "Nitroglycerin must be 2x TNT (8.0F), fused, non-spherical, and drop blocks");
         helper.assertTrue(nuke.getExplosiveType().radius() == 20.0F && !nuke.getExplosiveType().isInstant()
                         && nuke.getExplosiveType().damagesBlocks() && nuke.getExplosiveType().dropsBlocks()
                         && nuke.getExplosiveType().piercesStone() && nuke.getExplosiveType().setsFire()
-                        && nuke.getExplosiveType().damagesEntities(),
-                "Nuclear Weapon must be 5x TNT (20.0F), fused, stone-piercing, fire-spreading, and drop blocks");
-        helper.assertTrue(thermo.getExplosiveType().radius() == 60.0F && !thermo.getExplosiveType().isInstant()
+                        && nuke.getExplosiveType().damagesEntities()
+                        && nuke.getExplosiveType().sphericalBlast(),
+                "Nuclear Weapon must be 5x TNT (20.0F), fused, stone-piercing, fire-spreading, spherical, and drop blocks");
+        helper.assertTrue(thermo.getExplosiveType().radius() == 90.0F && !thermo.getExplosiveType().isInstant()
                         && thermo.getExplosiveType().damagesBlocks() && thermo.getExplosiveType().dropsBlocks()
                         && thermo.getExplosiveType().piercesStone() && thermo.getExplosiveType().setsFire()
-                        && thermo.getExplosiveType().damagesEntities(),
-                "Thermonuclear Weapon must be 15x TNT (60.0F), fused, stone-piercing, fire-spreading, and drop blocks");
-        helper.assertTrue(dynamite.getExplosiveType().radius() == 8.0F && dynamite.getExplosiveType().isInstant()
+                        && thermo.getExplosiveType().damagesEntities()
+                        && thermo.getExplosiveType().sphericalBlast(),
+                "Thermonuclear Weapon must be 22.5x TNT (90.0F), fused, stone-piercing, fire-spreading, spherical, and drop blocks");
+        helper.assertTrue(dynamite.getExplosiveType().radius() == 6.0F && dynamite.getExplosiveType().isInstant()
                         && dynamite.getExplosiveType().damagesBlocks() && !dynamite.getExplosiveType().dropsBlocks()
                         && dynamite.getExplosiveType().piercesStone() && !dynamite.getExplosiveType().setsFire()
-                        && dynamite.getExplosiveType().damagesEntities(),
-                "Dynamite must be 2x TNT (8.0F), instant, stone-piercing, and drop no blocks");
-        helper.assertTrue(miningNuke.getExplosiveType().radius() == 20.0F && miningNuke.getExplosiveType().isInstant()
+                        && dynamite.getExplosiveType().damagesEntities()
+                        && !dynamite.getExplosiveType().sphericalBlast(),
+                "Dynamite must be 1.5x TNT (6.0F), instant, stone-piercing, and drop no blocks");
+        helper.assertTrue(miningNuke.getExplosiveType().radius() == 12.0F && miningNuke.getExplosiveType().isInstant()
                         && miningNuke.getExplosiveType().damagesBlocks() && !miningNuke.getExplosiveType().dropsBlocks()
                         && miningNuke.getExplosiveType().piercesStone() && !miningNuke.getExplosiveType().setsFire()
-                        && miningNuke.getExplosiveType().damagesEntities(),
-                "Mining Nuke must be 5x TNT (20.0F), instant, stone-piercing, and drop no blocks");
+                        && miningNuke.getExplosiveType().damagesEntities()
+                        && !miningNuke.getExplosiveType().sphericalBlast(),
+                "Mining Nuke must be 3x TNT (12.0F), instant, stone-piercing, and drop no blocks");
         helper.assertTrue(stunt.getExplosiveType().radius() == 20.0F && stunt.getExplosiveType().isInstant()
                         && !stunt.getExplosiveType().damagesBlocks() && !stunt.getExplosiveType().dropsBlocks()
-                        && !stunt.getExplosiveType().damagesEntities(),
+                        && !stunt.getExplosiveType().damagesEntities()
+                        && !stunt.getExplosiveType().sphericalBlast(),
                 "Stunt Explosive must be 5x TNT (20.0F), instant, and deal no block or entity damage");
 
         for (var explosiveHolder : ModBlocks.EXPLOSIVES) {
@@ -1601,6 +1607,10 @@ public final class WorldGenGameTests {
             helper.assertTrue(primedList.size() == 1, "Expected 1 PrimedExplosiveEntity for " + fusedExplosive.getExplosiveType().id());
             helper.assertTrue(primedList.get(0).getFuse() == com.garube.extractiveindustries.block.ExplosiveBlock.DEFAULT_FUSE_TICKS,
                     "Expected default TNT fuse for " + fusedExplosive.getExplosiveType().id());
+            net.minecraft.nbt.CompoundTag primedTag = new net.minecraft.nbt.CompoundTag();
+            primedList.get(0).saveWithoutId(primedTag);
+            helper.assertTrue(primedTag.getBoolean("spherical_blast"),
+                    "Expected spherical_blast NBT on primed " + fusedExplosive.getExplosiveType().id());
             primedList.forEach(net.minecraft.world.entity.Entity::discard);
             helper.setBlock(powerPos, Blocks.AIR);
         }
@@ -1661,7 +1671,7 @@ public final class WorldGenGameTests {
         helper.setBlock(new BlockPos(6, 4, 6), Blocks.AIR);
         stuntPig.discard();
 
-        // Test Nuclear Weapon stone piercing + fire spread inside obsidian chamber (after clearing chamber interior)
+        // Test Nuclear Weapon stone piercing, spherical diagonal symmetry, and fire spread inside bedrock chamber
         for (int x = 2; x <= 10; x++) {
             for (int y = 2; y <= 6; y++) {
                 for (int z = 2; z <= 10; z++) {
@@ -1669,8 +1679,20 @@ public final class WorldGenGameTests {
                 }
             }
         }
-        helper.setBlock(new BlockPos(4, 2, 6), Blocks.STONE);
-        helper.setBlock(new BlockPos(5, 2, 6), Blocks.STONE);
+        java.util.List<BlockPos> sphericalSampleStones = java.util.List.of(
+                new BlockPos(4, 2, 6),
+                new BlockPos(5, 2, 6),
+                new BlockPos(2, 2, 6),
+                new BlockPos(10, 2, 6),
+                new BlockPos(6, 6, 6),
+                new BlockPos(3, 5, 3),
+                new BlockPos(9, 5, 3),
+                new BlockPos(3, 5, 9),
+                new BlockPos(9, 5, 9)
+        );
+        for (BlockPos stonePos : sphericalSampleStones) {
+            helper.setBlock(stonePos, Blocks.STONE);
+        }
         com.garube.extractiveindustries.block.ExplosiveBlock.detonate(
                 level, null, null,
                 helper.absolutePos(new BlockPos(6, 2, 6)).getX() + 0.5,
@@ -1679,12 +1701,18 @@ public final class WorldGenGameTests {
                 nuke.getExplosiveType().radius(),
                 nuke.getExplosiveType()
         );
-        var destroyed4 = helper.getBlockState(new BlockPos(4, 2, 6));
-        var destroyed5 = helper.getBlockState(new BlockPos(5, 2, 6));
+        for (BlockPos stonePos : sphericalSampleStones) {
+            var destroyedState = helper.getBlockState(stonePos);
+            helper.assertTrue(
+                    destroyedState.isAir() || destroyedState.is(net.minecraft.tags.BlockTags.FIRE),
+                    "Nuclear Weapon spherical blast must clear stone at " + stonePos + " (found " + destroyedState + ")"
+            );
+        }
         helper.assertTrue(
-                (destroyed4.isAir() || destroyed4.is(net.minecraft.tags.BlockTags.FIRE))
-                        && (destroyed5.isAir() || destroyed5.is(net.minecraft.tags.BlockTags.FIRE)),
-                "Nuclear Weapon must cut through stone (found " + destroyed4 + ", " + destroyed5 + ")"
+                helper.getBlockState(new BlockPos(1, 2, 6)).is(Blocks.BEDROCK)
+                        && helper.getBlockState(new BlockPos(6, 1, 6)).is(Blocks.BEDROCK)
+                        && helper.getBlockState(new BlockPos(6, 7, 6)).is(Blocks.BEDROCK),
+                "Nuclear Weapon must remain blocked by bedrock walls"
         );
         int fireCount = 0;
         for (int x = 2; x <= 10; x++) {
@@ -1766,6 +1794,489 @@ public final class WorldGenGameTests {
             helper.assertTrue(!drops.isEmpty(), "Nitroglycerin must drop destroyed blocks normally");
             helper.succeed();
         });
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 260)
+    public static void kilnAndCharcoalFurnaceMultiblocksOperateWithDualInputsAndOutputs(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        var kilnBlock = ModBlocks.KILN.get();
+        var charcoalBlock = ModBlocks.CHARCOAL_FURNACE.get();
+        helper.assertTrue(
+                kilnBlock.getMachineType().dualInput()
+                        && kilnBlock.getMachineType().dualOutput()
+                        && kilnBlock.getMachineType().casingBlock() == Blocks.TERRACOTTA
+                        && kilnBlock.getMachineType().height() == 4,
+                "Kiln must be 3x3x4 with Terracotta casing and support 2 inputs and 2 outputs"
+        );
+        helper.assertTrue(
+                charcoalBlock.getMachineType().dualInput()
+                        && charcoalBlock.getMachineType().dualOutput()
+                        && charcoalBlock.getMachineType().casingBlock() == ModBlocks.FIREBRICK.get()
+                        && charcoalBlock.getMachineType().height() == 3,
+                "Charcoal Furnace must be 3x3x3 with Firebrick Block casing and support 2 inputs and 2 outputs"
+        );
+        helper.assertTrue(
+                kilnBlock.defaultBlockState().is(com.garube.extractiveindustries.registry.ModTags.Blocks.MACHINE)
+                        && charcoalBlock.defaultBlockState().is(com.garube.extractiveindustries.registry.ModTags.Blocks.MACHINE)
+                        && ModItems.KILN.get().getDefaultInstance().is(com.garube.extractiveindustries.registry.ModTags.Items.MACHINE)
+                        && ModItems.CHARCOAL_FURNACE.get().getDefaultInstance().is(com.garube.extractiveindustries.registry.ModTags.Items.MACHINE),
+                "Kiln and Charcoal Furnace must have machine tags"
+        );
+        helper.assertTrue(
+                com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.KILN.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.MACHINES
+                        && com.garube.extractiveindustries.registry.ModCreativeTabs.classify(ModItems.CHARCOAL_FURNACE.get().getDefaultInstance())
+                        == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.MACHINES,
+                "Kiln and Charcoal Furnace must belong to MACHINES creative tab"
+        );
+
+        // Verify Kiln controller recipe uses Terracotta + Furnace + Bricks
+        var kilnRecipeInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                3, 3,
+                java.util.List.of(
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.FURNACE),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BRICKS),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.TERRACOTTA)
+                )
+        );
+        var kilnCraftRecipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, kilnRecipeInput, level);
+        helper.assertTrue(
+                kilnCraftRecipe.isPresent()
+                        && kilnCraftRecipe.get().value().assemble(kilnRecipeInput, level.registryAccess()).is(ModItems.KILN.get()),
+                "Expected Terracotta + Furnace + Bricks crafting recipe for Kiln"
+        );
+
+        // Build 3x3x4 Terracotta Kiln at controller (3, 2, 2) facing NORTH (cube z=2..4, y=1..4)
+        BlockPos kilnPos = new BlockPos(3, 2, 2);
+        buildMultiblock(helper, kilnPos, kilnBlock);
+        // Build 3x3x3 Firebrick Charcoal Furnace at controller (9, 2, 2) facing NORTH (cube z=2..4, y=1..3)
+        BlockPos charcoalPos = new BlockPos(9, 2, 2);
+        buildMultiblock(helper, charcoalPos, charcoalBlock);
+
+        var kilnBe = (com.garube.extractiveindustries.block.MultiblockMachineBlockEntity) helper.getBlockEntity(kilnPos);
+        var charcoalBe = (com.garube.extractiveindustries.block.MultiblockMachineBlockEntity) helper.getBlockEntity(charcoalPos);
+
+        // Verify non-empty center prevents formation for both 3x3x4 Kiln and 3x3x3 Charcoal Furnace
+        BlockPos kilnUpperCenter = new BlockPos(3, 3, 3);
+        BlockPos charcoalCenter = new BlockPos(9, 2, 3);
+        helper.setBlock(kilnUpperCenter, Blocks.TERRACOTTA);
+        helper.setBlock(charcoalCenter, ModBlocks.FIREBRICK.get());
+        kilnBe.refreshFormation(level);
+        charcoalBe.refreshFormation(level);
+        helper.assertFalse(kilnBe.isFormed(), "Kiln must not form when its hollow center contains blocks");
+        helper.assertFalse(charcoalBe.isFormed(), "Charcoal Furnace must not form when its hollow center contains blocks");
+
+        helper.setBlock(kilnUpperCenter, Blocks.AIR);
+        helper.setBlock(charcoalCenter, Blocks.AIR);
+        kilnBe.refreshFormation(level);
+        charcoalBe.refreshFormation(level);
+        helper.assertTrue(kilnBe.isFormed(), "Kiln 3x3x4 terracotta structure with hollow center must form");
+        helper.assertTrue(charcoalBe.isFormed(), "Charcoal Furnace 3x3x3 firebrick structure with hollow center must form");
+
+        var kilnCap = level.getCapability(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                helper.absolutePos(kilnPos),
+                net.minecraft.core.Direction.NORTH
+        );
+        var charcoalCap = level.getCapability(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                helper.absolutePos(charcoalPos),
+                net.minecraft.core.Direction.NORTH
+        );
+        helper.assertTrue(kilnCap != null && charcoalCap != null, "Expected ItemHandler capabilities on both multiblocks");
+        helper.assertTrue(
+                !kilnCap.isItemValid(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BRICK))
+                        && !kilnCap.isItemValid(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BRICK))
+                        && !kilnCap.isItemValid(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SAND))
+                        && kilnCap.isItemValid(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL)),
+                "Expected output slots to reject items and fuel slot to accept only solid fuel"
+        );
+
+        // Verify 5-slot menu layout + stillValid for Kiln
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "multiblock-test");
+        var player = new net.minecraft.server.level.ServerPlayer(
+                level.getServer(), level, profile, net.minecraft.server.level.ClientInformation.createDefault()
+        );
+        var absKiln = helper.absolutePos(kilnPos);
+        player.setPos(absKiln.getX() + 0.5, absKiln.getY(), absKiln.getZ() + 0.5);
+        var kilnMenu = (com.garube.extractiveindustries.menu.MultiblockMachineMenu) kilnBe.createMenu(1, player.getInventory(), player);
+        helper.assertTrue(kilnMenu != null && kilnMenu.stillValid(player), "Expected valid Kiln MultiblockMachineMenu");
+        helper.assertTrue(kilnMenu.slots.size() == 41, "Expected 5 machine slots + 36 player slots (41 total), got " + kilnMenu.slots.size());
+
+        // Queue Kiln 2-input -> 2-output recipe: Sand + Limestone -> 2 Glass + 1 Calcium Oxide Tiny Dust
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_A, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.SAND, 1));
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_B, new net.minecraft.world.item.ItemStack(ModItems.LIMESTONE.get(), 1));
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2));
+
+        // Queue Charcoal Furnace 2-input -> 2-output recipe: Oak Log + Tar Sand -> 3 Charcoal + 1 Coal
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_A, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 1));
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_B, new net.minecraft.world.item.ItemStack(ModItems.TAR_SAND.get(), 1));
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2));
+
+        var calciumOxideTiny = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("calcium_oxide")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST).asItem();
+        helper.runAfterDelay(220, () -> {
+            var kilnOutA = kilnBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A);
+            var kilnOutB = kilnBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B);
+            helper.assertTrue(
+                    kilnOutA.is(net.minecraft.world.item.Items.GLASS) && kilnOutA.getCount() == 2
+                            && kilnOutB.is(calciumOxideTiny) && kilnOutB.getCount() == 1,
+                    "Expected Kiln outputs (2 Glass, 1 Calcium Oxide Tiny Dust), got A=" + kilnOutA + ", B=" + kilnOutB
+            );
+
+            var charcoalOutA = charcoalBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A);
+            var charcoalOutB = charcoalBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B);
+            helper.assertTrue(
+                    charcoalOutA.is(net.minecraft.world.item.Items.CHARCOAL) && charcoalOutA.getCount() == 3
+                            && charcoalOutB.is(net.minecraft.world.item.Items.COAL) && charcoalOutB.getCount() == 1,
+                    "Expected Charcoal Furnace outputs (3 Charcoal, 1 Coal), got A=" + charcoalOutA + ", B=" + charcoalOutB
+            );
+
+            // Verify quickMoveStack extracts from SLOT_OUTPUT_B into player inventory
+            var moved = kilnMenu.quickMoveStack(player, com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B);
+            helper.assertTrue(moved.is(calciumOxideTiny), "Expected shift-click on SLOT_OUTPUT_B to extract item");
+            helper.assertTrue(
+                    kilnBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B).isEmpty(),
+                    "Expected SLOT_OUTPUT_B empty after quickMoveStack"
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_13x8x13", timeoutTicks = 280)
+    public static void kilnAndCharcoalFurnaceRequireCompleteStructureAndSupportSpillover(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        BlockPos kilnPos = new BlockPos(3, 2, 2);
+        buildMultiblock(helper, kilnPos, ModBlocks.KILN.get());
+        // Break one top-layer terracotta corner (height +2 -> y=4) to verify incomplete 3x3x4 structure halts operation
+        BlockPos missingCorner = new BlockPos(4, 4, 4);
+        helper.setBlock(missingCorner, Blocks.AIR);
+
+        var kilnBe = (com.garube.extractiveindustries.block.MultiblockMachineBlockEntity) helper.getBlockEntity(kilnPos);
+        kilnBe.refreshFormation(level);
+        helper.assertFalse(kilnBe.isFormed(), "Kiln must not form when a Terracotta block is missing");
+
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_A, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BRICKS, 1));
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_B, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CLAY, 1));
+        kilnBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COAL, 2));
+
+        // Build complete Charcoal Furnace at (9, 2, 2) and run 2x Oak Log -> 4 Charcoal + 2 Potassium Carbonate Tiny Dust
+        BlockPos charcoalPos = new BlockPos(9, 2, 2);
+        buildMultiblock(helper, charcoalPos, ModBlocks.CHARCOAL_FURNACE.get());
+        var charcoalBe = (com.garube.extractiveindustries.block.MultiblockMachineBlockEntity) helper.getBlockEntity(charcoalPos);
+        charcoalBe.refreshFormation(level);
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_A, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 1));
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_INPUT_B, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.OAK_LOG, 1));
+        charcoalBe.getInventory().setStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_FUEL, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.CHARCOAL, 2));
+
+        var potashTiny = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("potassium_carbonate")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST).asItem();
+
+        helper.runAfterDelay(25, () -> {
+            helper.assertTrue(
+                    kilnBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A).isEmpty(),
+                    "Incomplete Kiln must not process items"
+            );
+            // Restore corner so Kiln starts firing 2-input Bricks + Clay -> 2 Firebrick Block (200 ticks)
+            helper.setBlock(missingCorner, Blocks.TERRACOTTA);
+            kilnBe.refreshFormation(level);
+            helper.assertTrue(kilnBe.isFormed(), "Kiln must form once missing Terracotta block is placed");
+        });
+
+        helper.runAfterDelay(245, () -> {
+            var kilnOutA = kilnBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A);
+            helper.assertTrue(
+                    kilnOutA.is(ModItems.FIREBRICK.get()) && kilnOutA.getCount() == 2,
+                    "Expected Kiln 2-input firing recipe (Bricks + Clay) to produce 2 Firebrick Block, got " + kilnOutA
+            );
+
+            var charcoalOutA = charcoalBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_A);
+            var charcoalOutB = charcoalBe.getInventory().getStackInSlot(com.garube.extractiveindustries.block.MultiblockMachineBlockEntity.SLOT_OUTPUT_B);
+            helper.assertTrue(
+                    charcoalOutA.is(net.minecraft.world.item.Items.CHARCOAL) && charcoalOutA.getCount() == 4
+                            && charcoalOutB.is(potashTiny) && charcoalOutB.getCount() == 2,
+                    "Expected Charcoal Furnace 2-log recipe to produce 4 Charcoal + 2 Potassium Carbonate Tiny Dust, got A="
+                            + charcoalOutA + ", B=" + charcoalOutB
+            );
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void guidebookRegistrationRecipeAndFirstJoinGrant(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+        var guidebookItem = ModItems.GUIDEBOOK.get();
+        helper.assertTrue(
+                guidebookItem.getDefaultInstance().getMaxStackSize() == 1,
+                "Guidebook must have max stack size 1"
+        );
+        helper.assertTrue(
+                "Resource Extraction and You".equals(net.minecraft.network.chat.Component.translatable(guidebookItem.getDescriptionId()).getString()),
+                "Expected guidebook display name 'Resource Extraction and You', got '"
+                        + net.minecraft.network.chat.Component.translatable(guidebookItem.getDescriptionId()).getString() + "'"
+        );
+        helper.assertTrue(
+                com.garube.extractiveindustries.compat.guideme.EiGuideCompat.isLoaded()
+                        && com.garube.extractiveindustries.compat.guideme.EiGuideCompat.isGuideRegistered(),
+                "Expected GuideME guide extractiveindustries:guide to be registered"
+        );
+        helper.assertTrue(
+                ExtractiveIndustries.class.getClassLoader().getResource("assets/extractiveindustries/guidebook/index.md") != null,
+                "Missing guidebook index.md asset"
+        );
+
+        var ironDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem();
+        var craftingInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(
+                        new net.minecraft.world.item.ItemStack(ironDust),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOOK)
+                )
+        );
+        var recipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, craftingInput, level);
+        helper.assertTrue(
+                recipe.isPresent()
+                        && recipe.get().value().assemble(craftingInput, level.registryAccess()).is(guidebookItem),
+                "Expected Iron Dust + Book shapeless recipe to craft Resource Extraction and You"
+        );
+
+        var ironChlorideDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron_chloride")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST).asItem();
+        var saltInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(
+                        new net.minecraft.world.item.ItemStack(ironChlorideDust),
+                        new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.BOOK)
+                )
+        );
+        helper.assertFalse(
+                level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, saltInput, level).isPresent(),
+                "Iron Chloride Dust + Book must not craft Resource Extraction and You"
+        );
+
+        var profile = new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "guidebook-test");
+        var player = new net.minecraft.server.level.ServerPlayer(
+                level.getServer(), level, profile, net.minecraft.server.level.ClientInformation.createDefault()
+        );
+        boolean firstJoin = com.garube.extractiveindustries.guidebook.GuidebookEvents.giveGuidebookIfFirstJoin(player);
+        helper.assertTrue(firstJoin, "First world login must grant the guidebook");
+        helper.assertTrue(
+                player.getInventory().countItem(guidebookItem) == 1,
+                "Expected exactly 1 guidebook in player inventory after first login"
+        );
+        helper.assertTrue(
+                com.garube.extractiveindustries.guidebook.GuidebookSavedData.get(level.getServer())
+                        .hasPlayerReceivedGuidebook(player),
+                "GuidebookSavedData must record player UUID after first login"
+        );
+
+        boolean secondJoin = com.garube.extractiveindustries.guidebook.GuidebookEvents.giveGuidebookIfFirstJoin(player);
+        helper.assertFalse(secondJoin, "Second world login must not grant a duplicate guidebook");
+        helper.assertTrue(
+                player.getInventory().countItem(guidebookItem) == 1,
+                "Expected guidebook count to remain 1 after second login"
+        );
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 20)
+    public static void hammersPulverizeOresAndConsumeDurability(GameTestHelper helper) {
+        ServerLevel level = helper.getLevel();
+
+        var stone = ModItems.STONE_HAMMER.get().getDefaultInstance();
+        var bronze = ModItems.BRONZE_HAMMER.get().getDefaultInstance();
+        var iron = ModItems.IRON_HAMMER.get().getDefaultInstance();
+        var steel = ModItems.STEEL_HAMMER.get().getDefaultInstance();
+
+        helper.assertTrue(stone.getMaxDamage() == 64 && stone.getMaxStackSize() == 1, "Stone Hammer durability must be 64");
+        helper.assertTrue(bronze.getMaxDamage() == 128 && bronze.getMaxStackSize() == 1, "Bronze Hammer durability must be 128");
+        helper.assertTrue(iron.getMaxDamage() == 256 && iron.getMaxStackSize() == 1, "Iron Hammer durability must be 256");
+        helper.assertTrue(steel.getMaxDamage() == 512 && steel.getMaxStackSize() == 1, "Steel Hammer durability must be 512");
+
+        for (var hammer : ModItems.HAMMERS) {
+            var stack = hammer.get().getDefaultInstance();
+            helper.assertTrue(
+                    stack.is(com.garube.extractiveindustries.registry.ModTags.Items.HAMMERS),
+                    "Hammer missing extractiveindustries:hammers tag: " + hammer.getId()
+            );
+            helper.assertTrue(
+                    com.garube.extractiveindustries.registry.ModCreativeTabs.classify(stack)
+                            == com.garube.extractiveindustries.registry.ModCreativeTabs.TabCategory.MACHINES,
+                    "Hammer must classify into MACHINES creative tab: " + hammer.getId()
+            );
+        }
+
+        // Verify hammer crafting recipes
+        assertHammerCrafted(helper, level, net.minecraft.world.item.Items.COBBLESTONE, ModItems.STONE_HAMMER.get());
+        assertHammerCrafted(helper, level, ModItems.BRONZE_INGOT.get(), ModItems.BRONZE_HAMMER.get());
+        assertHammerCrafted(helper, level, net.minecraft.world.item.Items.IRON_INGOT, ModItems.IRON_HAMMER.get());
+        var steelIngots = net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(
+                net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ingots/steel"))
+        );
+        if (steelIngots.isPresent() && steelIngots.get().size() > 0) {
+            assertHammerCrafted(helper, level, steelIngots.get().get(0).value(), ModItems.STEEL_HAMMER.get());
+        }
+
+        // Verify every ModMineralOres ore, deepslate ore, and raw material crafts into its pulverized output
+        int hammerIdx = 0;
+        for (var ore : com.garube.extractiveindustries.registry.ModMineralOres.values()) {
+            var pulverized = ore.pulverizedItem();
+            if (pulverized == null) {
+                continue;
+            }
+            var hammerItem = ModItems.HAMMERS.get(hammerIdx % ModItems.HAMMERS.size()).get();
+            hammerIdx++;
+            assertPulverizeRecipe(helper, level, hammerItem.getDefaultInstance(), new net.minecraft.world.item.ItemStack(ModItems.mineralItem(ore.oreBlock()).get()), pulverized);
+            assertPulverizeRecipe(helper, level, hammerItem.getDefaultInstance(), new net.minecraft.world.item.ItemStack(ModItems.mineralItem(ore.deepslateOreBlock()).get()), pulverized);
+            if (ore.rawItem() != null) {
+                assertPulverizeRecipe(helper, level, hammerItem.getDefaultInstance(), new net.minecraft.world.item.ItemStack(ore.rawItem()), pulverized);
+            }
+        }
+
+        // Verify vanilla Copper, Iron, and Gold ores/deepslate ores/raw materials
+        assertPulverizeRecipe(helper, level, stone.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_ORE), ModItems.PULVERIZED_CHALCOCITE.get());
+        assertPulverizeRecipe(helper, level, bronze.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DEEPSLATE_COPPER_ORE), ModItems.PULVERIZED_CHALCOCITE.get());
+        assertPulverizeRecipe(helper, level, iron.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_COPPER), ModItems.PULVERIZED_CHALCOCITE.get());
+        assertPulverizeRecipe(helper, level, steel.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_ORE), ModItems.PULVERIZED_HEMATITE.get());
+        assertPulverizeRecipe(helper, level, stone.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DEEPSLATE_IRON_ORE), ModItems.PULVERIZED_HEMATITE.get());
+        assertPulverizeRecipe(helper, level, bronze.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON), ModItems.PULVERIZED_HEMATITE.get());
+        assertPulverizeRecipe(helper, level, iron.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_ORE), ModItems.PULVERIZED_GOLD.get());
+        assertPulverizeRecipe(helper, level, steel.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DEEPSLATE_GOLD_ORE), ModItems.PULVERIZED_GOLD.get());
+        assertPulverizeRecipe(helper, level, stone.copy(), new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_GOLD), ModItems.PULVERIZED_GOLD.get());
+
+        // Verify durability loss: 0 -> 1 on craft, and breaks cleanly on final durability point (63 -> EMPTY)
+        var freshHammer = ModItems.STONE_HAMMER.get().getDefaultInstance();
+        var freshInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(freshHammer, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON))
+        );
+        var freshRecipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, freshInput, level)
+                .orElseThrow();
+        var freshRemaining = freshRecipe.value().getRemainingItems(freshInput);
+        helper.assertTrue(
+                freshRemaining.get(0).is(ModItems.STONE_HAMMER.get()) && freshRemaining.get(0).getDamageValue() == 1,
+                "Expected hammer remaining item to lose 1 durability (damage=1), got " + freshRemaining.get(0)
+        );
+        helper.assertTrue(freshRemaining.get(1).isEmpty(), "Expected raw ore slot to have no remainder");
+
+        var nearlyBrokenHammer = ModItems.STONE_HAMMER.get().getDefaultInstance();
+        nearlyBrokenHammer.setDamageValue(63);
+        var breakInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(nearlyBrokenHammer, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON))
+        );
+        var breakRecipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, breakInput, level)
+                .orElseThrow();
+        helper.assertTrue(
+                breakRecipe.value().assemble(breakInput, level.registryAccess()).is(ModItems.PULVERIZED_HEMATITE.get()),
+                "Damaged hammer with 1 durability left must still craft pulverized item"
+        );
+        var breakRemaining = breakRecipe.value().getRemainingItems(breakInput);
+        helper.assertTrue(
+                breakRemaining.get(0).isEmpty(),
+                "Expected hammer with 1 durability left to break on craft, got " + breakRemaining.get(0)
+        );
+
+        // Verify two damaged hammers do not combine via RepairItemRecipe (no duplication exploit)
+        var damagedA = ModItems.STONE_HAMMER.get().getDefaultInstance();
+        damagedA.setDamageValue(10);
+        var damagedB = ModItems.STONE_HAMMER.get().getDefaultInstance();
+        damagedB.setDamageValue(20);
+        var repairInput = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(damagedA, damagedB)
+        );
+        helper.assertFalse(
+                level.getRecipeManager().getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, repairInput, level).isPresent(),
+                "Two damaged hammers must not combine via RepairItemRecipe"
+        );
+
+        helper.succeed();
+    }
+
+    private static void assertHammerCrafted(
+            GameTestHelper helper,
+            ServerLevel level,
+            net.minecraft.world.item.Item material,
+            net.minecraft.world.item.Item expectedHammer
+    ) {
+        var m = new net.minecraft.world.item.ItemStack(material);
+        var s = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.STICK);
+        var e = net.minecraft.world.item.ItemStack.EMPTY;
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(
+                3, 3,
+                java.util.List.of(
+                        m, m, m,
+                        m, s, m,
+                        e, s, e
+                )
+        );
+        var recipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+        helper.assertTrue(
+                recipe.isPresent() && recipe.get().value().assemble(input, level.registryAccess()).is(expectedHammer),
+                "Expected hammer recipe for " + expectedHammer + " with material " + material
+        );
+    }
+
+    private static void assertPulverizeRecipe(
+            GameTestHelper helper,
+            ServerLevel level,
+            net.minecraft.world.item.ItemStack hammer,
+            net.minecraft.world.item.ItemStack oreOrRaw,
+            net.minecraft.world.item.Item expectedPulverized
+    ) {
+        var input = net.minecraft.world.item.crafting.CraftingInput.of(
+                2, 1,
+                java.util.List.of(hammer, oreOrRaw)
+        );
+        var recipe = level.getRecipeManager()
+                .getRecipeFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING, input, level);
+        helper.assertTrue(
+                recipe.isPresent() && recipe.get().value().assemble(input, level.registryAccess()).is(expectedPulverized),
+                "Expected " + oreOrRaw.getItem() + " + " + hammer.getItem() + " to craft " + expectedPulverized
+        );
+    }
+
+    private static void buildMultiblock(
+            GameTestHelper helper,
+            BlockPos controllerPos,
+            com.garube.extractiveindustries.block.MultiblockMachineBlock controllerBlock
+    ) {
+        var machineType = controllerBlock.getMachineType();
+        net.minecraft.core.Direction facing = net.minecraft.core.Direction.NORTH;
+        net.minecraft.core.Direction back = facing.getOpposite();
+        net.minecraft.core.Direction right = facing.getClockWise();
+        int minHeight = machineType.minHeight();
+        int maxHeight = machineType.maxHeight();
+        net.minecraft.world.level.block.Block casing = machineType.casingBlock();
+        for (int depth = 0; depth <= 2; depth++) {
+            for (int width = -1; width <= 1; width++) {
+                for (int height = minHeight; height <= maxHeight; height++) {
+                    BlockPos pos = controllerPos.relative(back, depth).relative(right, width).relative(net.minecraft.core.Direction.UP, height);
+                    if (depth == 0 && width == 0 && height == 0) {
+                        helper.setBlock(pos, controllerBlock.defaultBlockState().setValue(com.garube.extractiveindustries.block.MultiblockMachineBlock.FACING, facing));
+                    } else if (depth == 1 && width == 0 && height > minHeight && height < maxHeight) {
+                        helper.setBlock(pos, Blocks.AIR);
+                    } else {
+                        helper.setBlock(pos, casing);
+                    }
+                }
+            }
+        }
     }
 
     private static int extractRarityChance(net.minecraft.world.level.levelgen.placement.PlacedFeature placedFeature) {

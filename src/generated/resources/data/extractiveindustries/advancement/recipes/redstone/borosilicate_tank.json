@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_borosilicate_glass": {
+      "conditions": {
+        "items": [
+          {
+            "items": "extractiveindustries:borosilicate_glass"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "extractiveindustries:borosilicate_tank"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "has_borosilicate_glass"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "extractiveindustries:borosilicate_tank"
+    ]
+  }
+}

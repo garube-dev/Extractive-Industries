@@ -61,6 +61,7 @@ public final class ModTags {
         public static final TagKey<Item> BUILDING = ItemTags.create(ExtractiveIndustries.id("building"));
         public static final TagKey<Item> NATURAL_BLOCKS = ItemTags.create(ExtractiveIndustries.id("natural_blocks"));
         public static final TagKey<Item> FLUIDS = ItemTags.create(ExtractiveIndustries.id("fluids"));
+        public static final TagKey<Item> HAMMERS = ItemTags.create(ExtractiveIndustries.id("hammers"));
 
         private Items() {
         }

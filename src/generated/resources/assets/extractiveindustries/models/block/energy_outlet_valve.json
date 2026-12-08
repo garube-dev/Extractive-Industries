@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "extractiveindustries:block/energy_outlet_valve_front",
+    "side": "extractiveindustries:block/valve_side",
+    "top": "extractiveindustries:block/valve_side"
+  }
+}

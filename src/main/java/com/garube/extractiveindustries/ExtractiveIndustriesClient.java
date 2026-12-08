@@ -2,6 +2,7 @@ package com.garube.extractiveindustries;
 
 import com.garube.extractiveindustries.block.ChemicalTooltips;
 import com.garube.extractiveindustries.client.datagen.ModDataGenClient;
+import com.garube.extractiveindustries.client.renderer.BorosilicateTankRenderer;
 import com.garube.extractiveindustries.client.renderer.PrimedExplosiveRenderer;
 import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
 import com.garube.extractiveindustries.client.renderer.TunnelBorerRenderer;
@@ -9,6 +10,7 @@ import com.garube.extractiveindustries.client.screen.FluidPumpScreen;
 import com.garube.extractiveindustries.client.screen.MultiblockMachineScreen;
 import com.garube.extractiveindustries.client.screen.QuarryScreen;
 import com.garube.extractiveindustries.client.screen.TunnelBorerScreen;
+import com.garube.extractiveindustries.client.screen.ValveScreen;
 import com.garube.extractiveindustries.client.screen.WellDrillerScreen;
 import com.garube.extractiveindustries.datagen.ModDataGenServer;
 import com.garube.extractiveindustries.datagen.RuntimeDataGen;
@@ -92,11 +94,13 @@ public class ExtractiveIndustriesClient {
         event.register(ModMenus.WELL_DRILLER.get(), WellDrillerScreen::new);
         event.register(ModMenus.TUNNEL_BORER.get(), TunnelBorerScreen::new);
         event.register(ModMenus.MULTIBLOCK_MACHINE.get(), MultiblockMachineScreen::new);
+        event.register(ModMenus.VALVE.get(), ValveScreen::new);
     }
 
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.QUARRY.get(), QuarryRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUNNEL_BORER.get(), TunnelBorerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BOROSILICATE_TANK.get(), BorosilicateTankRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMED_EXPLOSIVE.get(), PrimedExplosiveRenderer::new);
         event.<net.minecraft.world.entity.vehicle.MinecartTNT>registerEntityRenderer(
                 ModEntities.EXPLOSIVE_MINECART.get(),

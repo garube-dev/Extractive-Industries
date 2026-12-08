@@ -40,6 +40,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.DUSTS.forEach(item -> basicItem(item.get()));
         ModItems.TINY_DUSTS.forEach(item -> basicItem(item.get()));
         ModItems.EXPLOSIVE_MINECARTS.forEach(item -> basicItem(item.get()));
+        basicItem(ModItems.GUIDEBOOK.get());
+        ModItems.HAMMERS.forEach(item -> handheldItem(item.get()));
 
         withExistingParent("rubber_sapling", mcLoc("item/generated"))
                 .texture("layer0", modLoc("block/rubber_sapling"));

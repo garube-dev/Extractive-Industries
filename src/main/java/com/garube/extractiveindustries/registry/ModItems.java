@@ -4,6 +4,8 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.ExplosiveBlock.ExplosiveType;
 import com.garube.extractiveindustries.fluid.SolutionBucketItem;
 import com.garube.extractiveindustries.item.ExplosiveMinecartItem;
+import com.garube.extractiveindustries.item.GuidebookItem;
+import com.garube.extractiveindustries.item.HammerItem;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +35,32 @@ public final class ModItems {
     public static final DeferredItem<BucketItem> SOLUTION_BUCKET = ITEMS.register(
             "solution_bucket",
             () -> new SolutionBucketItem(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
+    );
+    public static final DeferredItem<GuidebookItem> GUIDEBOOK = ITEMS.register(
+            "guidebook",
+            () -> new GuidebookItem(new Item.Properties().stacksTo(1))
+    );
+    public static final DeferredItem<HammerItem> STONE_HAMMER = ITEMS.register(
+            "stone_hammer",
+            () -> new HammerItem(new Item.Properties().durability(64))
+    );
+    public static final DeferredItem<HammerItem> BRONZE_HAMMER = ITEMS.register(
+            "bronze_hammer",
+            () -> new HammerItem(new Item.Properties().durability(128))
+    );
+    public static final DeferredItem<HammerItem> IRON_HAMMER = ITEMS.register(
+            "iron_hammer",
+            () -> new HammerItem(new Item.Properties().durability(256))
+    );
+    public static final DeferredItem<HammerItem> STEEL_HAMMER = ITEMS.register(
+            "steel_hammer",
+            () -> new HammerItem(new Item.Properties().durability(512))
+    );
+    public static final List<DeferredItem<HammerItem>> HAMMERS = List.of(
+            STONE_HAMMER,
+            BRONZE_HAMMER,
+            IRON_HAMMER,
+            STEEL_HAMMER
     );
     public static final DeferredItem<BucketItem> ETHANOL_BUCKET =
             registerBucket("ethanol_bucket", ModFluids.ETHANOL);
@@ -310,6 +338,36 @@ public final class ModItems {
             ITEMS.registerSimpleBlockItem("alloy_foundry", ModBlocks.ALLOY_FOUNDRY);
     public static final DeferredItem<BlockItem> BLAST_FURNACE =
             ITEMS.registerSimpleBlockItem("blast_furnace", ModBlocks.BLAST_FURNACE);
+    public static final DeferredItem<BlockItem> KILN =
+            ITEMS.registerSimpleBlockItem("kiln", ModBlocks.KILN);
+    public static final DeferredItem<BlockItem> CHARCOAL_FURNACE =
+            ITEMS.registerSimpleBlockItem("charcoal_furnace", ModBlocks.CHARCOAL_FURNACE);
+    public static final DeferredItem<BlockItem> BOROSILICATE_GLASS =
+            ITEMS.registerSimpleBlockItem("borosilicate_glass", ModBlocks.BOROSILICATE_GLASS);
+    public static final DeferredItem<BlockItem> BOROSILICATE_TANK =
+            ITEMS.registerSimpleBlockItem("borosilicate_tank", ModBlocks.BOROSILICATE_TANK);
+
+    public static final DeferredItem<BlockItem> ITEM_INLET_VALVE =
+            ITEMS.registerSimpleBlockItem("item_inlet_valve", ModBlocks.ITEM_INLET_VALVE);
+    public static final DeferredItem<BlockItem> ITEM_OUTLET_VALVE =
+            ITEMS.registerSimpleBlockItem("item_outlet_valve", ModBlocks.ITEM_OUTLET_VALVE);
+    public static final DeferredItem<BlockItem> FLUID_INLET_VALVE =
+            ITEMS.registerSimpleBlockItem("fluid_inlet_valve", ModBlocks.FLUID_INLET_VALVE);
+    public static final DeferredItem<BlockItem> FLUID_OUTLET_VALVE =
+            ITEMS.registerSimpleBlockItem("fluid_outlet_valve", ModBlocks.FLUID_OUTLET_VALVE);
+    public static final DeferredItem<BlockItem> ENERGY_INLET_VALVE =
+            ITEMS.registerSimpleBlockItem("energy_inlet_valve", ModBlocks.ENERGY_INLET_VALVE);
+    public static final DeferredItem<BlockItem> ENERGY_OUTLET_VALVE =
+            ITEMS.registerSimpleBlockItem("energy_outlet_valve", ModBlocks.ENERGY_OUTLET_VALVE);
+
+    public static final List<DeferredItem<BlockItem>> VALVES = List.of(
+            ITEM_INLET_VALVE,
+            ITEM_OUTLET_VALVE,
+            FLUID_INLET_VALVE,
+            FLUID_OUTLET_VALVE,
+            ENERGY_INLET_VALVE,
+            ENERGY_OUTLET_VALVE
+    );
 
     public static final DeferredItem<BlockItem> NITROGLYCERIN =
             ITEMS.registerSimpleBlockItem("nitroglycerin", ModBlocks.NITROGLYCERIN);

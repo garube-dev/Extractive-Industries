@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.item.HammerItem;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -122,7 +123,7 @@ public final class ModCreativeTabs {
         if (isSaltCompoundItem(stack)) {
             return TabCategory.SALTS;
         }
-        if (isMachineItem(stack)) {
+        if (isMachineItem(stack) || stack.is(ModItems.GUIDEBOOK.get()) || stack.getItem() instanceof HammerItem) {
             return TabCategory.MACHINES;
         }
         return TabCategory.BUILDING_BLOCKS;
@@ -174,7 +175,12 @@ public final class ModCreativeTabs {
                 }
                 yield 1;
             }
-            case MACHINES -> 0;
+            case MACHINES -> {
+                if (stack.getItem() instanceof HammerItem) {
+                    yield 2;
+                }
+                yield stack.is(ModItems.GUIDEBOOK.get()) ? 1 : 0;
+            }
             case BUILDING_BLOCKS -> {
                 if (stack.is(ModTags.Items.NATURAL_BLOCKS)) {
                     yield 0;

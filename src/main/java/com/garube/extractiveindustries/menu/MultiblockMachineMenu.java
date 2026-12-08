@@ -21,13 +21,15 @@ import net.neoforged.neoforge.items.ItemStackHandler;
 import net.neoforged.neoforge.items.SlotItemHandler;
 
 /**
- * Shared container menu for 3x3x3 multiblock machines (Coke Oven, Alloy Foundry, Blast Furnace).
+ * Shared container menu for 3x3x3 multiblock machines.
  */
 public class MultiblockMachineMenu extends AbstractContainerMenu {
     private final MultiblockMachineType machineType;
     private final ContainerLevelAccess access;
     private final ContainerData data;
     private final int machineSlotCount;
+    private final int fuelSlotIndex;
+    private final int outputStartIndex;
 
     public MultiblockMachineMenu(int containerId, Inventory playerInventory, RegistryFriendlyByteBuf buf) {
         this(
@@ -64,16 +66,29 @@ public class MultiblockMachineMenu extends AbstractContainerMenu {
         this.access = ContainerLevelAccess.create(playerInventory.player.level(), pos);
         this.data = data;
 
-        if (machineType.dualInput()) {
+        if (machineType.dualInput() && machineType.dualOutput()) {
             addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_INPUT_A, 44, 26));
             addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_INPUT_B, 66, 26));
             addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_FUEL, 55, 62));
-            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT, 124, 44));
+            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT_A, 120, 44));
+            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT_B, 142, 44));
+            this.fuelSlotIndex = 2;
+            this.outputStartIndex = 3;
+            this.machineSlotCount = 5;
+        } else if (machineType.dualInput()) {
+            addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_INPUT_A, 44, 26));
+            addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_INPUT_B, 66, 26));
+            addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_FUEL, 55, 62));
+            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT_A, 124, 44));
+            this.fuelSlotIndex = 2;
+            this.outputStartIndex = 3;
             this.machineSlotCount = 4;
         } else {
             addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_INPUT_A, 55, 26));
             addSlot(new SlotItemHandler(inventory, MultiblockMachineBlockEntity.SLOT_FUEL, 55, 62));
-            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT, 124, 44));
+            addSlot(new OutputSlot(inventory, MultiblockMachineBlockEntity.SLOT_OUTPUT_A, 124, 44));
+            this.fuelSlotIndex = 1;
+            this.outputStartIndex = 2;
             this.machineSlotCount = 3;
         }
 
@@ -122,12 +137,10 @@ public class MultiblockMachineMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack copy = stack.copy();
 
-        int outputIndex = machineSlotCount - 1;
-        int fuelIndex = machineSlotCount - 2;
         int invStart = machineSlotCount;
         int invEnd = slots.size();
 
-        if (index == outputIndex) {
+        if (index >= outputStartIndex && index < machineSlotCount) {
             if (!moveItemStackTo(stack, invStart, invEnd, true)) {
                 return ItemStack.EMPTY;
             }
@@ -138,11 +151,11 @@ public class MultiblockMachineMenu extends AbstractContainerMenu {
             }
         } else {
             if (stack.getBurnTime(RecipeType.SMELTING) > 0) {
-                if (!moveItemStackTo(stack, fuelIndex, fuelIndex + 1, false)
-                        && !moveItemStackTo(stack, 0, fuelIndex, false)) {
+                if (!moveItemStackTo(stack, fuelSlotIndex, fuelSlotIndex + 1, false)
+                        && !moveItemStackTo(stack, 0, fuelSlotIndex, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (!moveItemStackTo(stack, 0, fuelIndex, false)) {
+            } else if (!moveItemStackTo(stack, 0, fuelSlotIndex, false)) {
                 return ItemStack.EMPTY;
             }
         }
@@ -161,6 +174,8 @@ public class MultiblockMachineMenu extends AbstractContainerMenu {
             case COKE_OVEN -> ModBlocks.COKE_OVEN.get();
             case ALLOY_FOUNDRY -> ModBlocks.ALLOY_FOUNDRY.get();
             case BLAST_FURNACE -> ModBlocks.BLAST_FURNACE.get();
+            case KILN -> ModBlocks.KILN.get();
+            case CHARCOAL_FURNACE -> ModBlocks.CHARCOAL_FURNACE.get();
         };
         return stillValid(access, player, expected);
     }

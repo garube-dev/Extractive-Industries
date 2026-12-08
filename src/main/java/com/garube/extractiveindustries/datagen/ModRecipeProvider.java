@@ -5,6 +5,9 @@ import com.garube.extractiveindustries.recipe.SolutionMixingRecipe;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModItems;
 import com.garube.extractiveindustries.registry.ModMetals;
+import com.garube.extractiveindustries.registry.ModMineralOres;
+import com.garube.extractiveindustries.registry.ModTags;
+import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
@@ -14,7 +17,12 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
@@ -98,6 +106,96 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_blast_furnace_bricks", has(ModItems.BLAST_FURNACE_BRICKS.get()))
                 .save(output);
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.KILN.get())
+                .pattern("TTT")
+                .pattern("TFT")
+                .pattern("TBT")
+                .define('T', Items.TERRACOTTA)
+                .define('F', Items.FURNACE)
+                .define('B', Items.BRICKS)
+                .unlockedBy("has_terracotta", has(Items.TERRACOTTA))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.CHARCOAL_FURNACE.get())
+                .pattern("BBB")
+                .pattern("BFB")
+                .pattern("BCB")
+                .define('B', ModItems.FIREBRICK.get())
+                .define('F', Items.FURNACE)
+                .define('C', Items.CAMPFIRE)
+                .unlockedBy("has_firebrick", has(ModItems.FIREBRICK.get()))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ITEM_INLET_VALVE.get())
+                .pattern("IHI")
+                .pattern("ICI")
+                .pattern("IPI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('H', Items.HOPPER)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_hopper", has(Items.HOPPER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ITEM_OUTLET_VALVE.get())
+                .pattern("IPI")
+                .pattern("ICI")
+                .pattern("IHI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('H', Items.HOPPER)
+                .define('C', Tags.Items.CHESTS_WOODEN)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_hopper", has(Items.HOPPER))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.FLUID_INLET_VALVE.get())
+                .pattern("IBI")
+                .pattern("ICI")
+                .pattern("IPI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .define('C', Items.COPPER_INGOT)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_bucket", has(Items.BUCKET))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.FLUID_OUTLET_VALVE.get())
+                .pattern("IPI")
+                .pattern("ICI")
+                .pattern("IBI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('B', Items.BUCKET)
+                .define('C', Items.COPPER_INGOT)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_bucket", has(Items.BUCKET))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ENERGY_INLET_VALVE.get())
+                .pattern("IRI")
+                .pattern("ICI")
+                .pattern("IPI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('C', Tags.Items.INGOTS_GOLD)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ENERGY_OUTLET_VALVE.get())
+                .pattern("IPI")
+                .pattern("ICI")
+                .pattern("IRI")
+                .define('I', Tags.Items.INGOTS_IRON)
+                .define('R', Tags.Items.DUSTS_REDSTONE)
+                .define('C', Tags.Items.INGOTS_GOLD)
+                .define('P', ModItems.BRONZE_INGOT.get())
+                .unlockedBy("has_redstone", has(Tags.Items.DUSTS_REDSTONE))
+                .save(output);
+
+        addValveSwapRecipes(output, ModBlocks.ITEM_INLET_VALVE.get(), ModBlocks.ITEM_OUTLET_VALVE.get());
+        addValveSwapRecipes(output, ModBlocks.FLUID_INLET_VALVE.get(), ModBlocks.FLUID_OUTLET_VALVE.get());
+        addValveSwapRecipes(output, ModBlocks.ENERGY_INLET_VALVE.get(), ModBlocks.ENERGY_OUTLET_VALVE.get());
+
         ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, Blocks.OAK_PLANKS, 4)
                 .requires(ModItems.RUBBER_LOG.get())
                 .unlockedBy("has_rubber_log", has(ModItems.RUBBER_LOG.get()))
@@ -143,7 +241,149 @@ public class ModRecipeProvider extends RecipeProvider {
                     .save(output);
         }
 
+        ItemLike ironDust = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial("iron")
+                .getPart(com.garube.extractiveindustries.materials.part.EiParts.DUST)
+                .asItem();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.GUIDEBOOK.get())
+                .requires(ironDust)
+                .requires(Items.BOOK)
+                .unlockedBy("has_book", has(Items.BOOK))
+                .unlockedBy("has_iron_dust", has(ironDust))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.BOROSILICATE_GLASS.get(), 4)
+                .pattern("GQG")
+                .pattern("QLQ")
+                .pattern("GQG")
+                .define('G', Items.GLASS)
+                .define('Q', Items.QUARTZ)
+                .define('L', ModItems.LIMESTONE.get())
+                .unlockedBy("has_glass", has(Items.GLASS))
+                .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.BOROSILICATE_TANK.get(), 2)
+                .pattern("BIB")
+                .pattern("I I")
+                .pattern("BIB")
+                .define('B', ModBlocks.BOROSILICATE_GLASS.get())
+                .define('I', Tags.Items.INGOTS_IRON)
+                .unlockedBy("has_borosilicate_glass", has(ModBlocks.BOROSILICATE_GLASS.get()))
+                .save(output);
+
+        addHammerRecipe(output, ModItems.STONE_HAMMER.get(), ItemTags.STONE_TOOL_MATERIALS);
+        addHammerRecipe(output, ModItems.BRONZE_HAMMER.get(), ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/bronze")));
+        addHammerRecipe(output, ModItems.IRON_HAMMER.get(), Tags.Items.INGOTS_IRON);
+        addHammerRecipe(output, ModItems.STEEL_HAMMER.get(), ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "ingots/steel")));
+
+        for (ModMineralOres ore : ModMineralOres.values()) {
+            Item pulverized = ore.pulverizedItem();
+            if (pulverized == null) {
+                continue;
+            }
+            String name = ore.name().toLowerCase(Locale.ROOT);
+            Item stoneOre = ModItems.mineralItem(ore.oreBlock()).get();
+            Item deepslateOre = ModItems.mineralItem(ore.deepslateOreBlock()).get();
+            addHammerPulverizeRecipe(
+                    output,
+                    "pulverize_" + name + "_ore",
+                    Ingredient.of(stoneOre, deepslateOre),
+                    pulverized,
+                    stoneOre
+            );
+            if (ore.rawItem() != null) {
+                addHammerPulverizeRecipe(
+                        output,
+                        "pulverize_raw_" + name,
+                        Ingredient.of(ore.rawItem()),
+                        pulverized,
+                        ore.rawItem()
+                );
+            }
+        }
+
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_copper_ore",
+                Ingredient.of(Items.COPPER_ORE, Items.DEEPSLATE_COPPER_ORE),
+                ModItems.PULVERIZED_CHALCOCITE.get(),
+                Items.COPPER_ORE
+        );
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_raw_copper",
+                Ingredient.of(Items.RAW_COPPER),
+                ModItems.PULVERIZED_CHALCOCITE.get(),
+                Items.RAW_COPPER
+        );
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_iron_ore",
+                Ingredient.of(Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE),
+                ModItems.PULVERIZED_HEMATITE.get(),
+                Items.IRON_ORE
+        );
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_raw_iron",
+                Ingredient.of(Items.RAW_IRON),
+                ModItems.PULVERIZED_HEMATITE.get(),
+                Items.RAW_IRON
+        );
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_gold_ore",
+                Ingredient.of(Items.GOLD_ORE, Items.DEEPSLATE_GOLD_ORE),
+                ModItems.PULVERIZED_GOLD.get(),
+                Items.GOLD_ORE
+        );
+        addHammerPulverizeRecipe(
+                output,
+                "pulverize_raw_gold",
+                Ingredient.of(Items.RAW_GOLD),
+                ModItems.PULVERIZED_GOLD.get(),
+                Items.RAW_GOLD
+        );
+
         SpecialRecipeBuilder.special(SolutionMixingRecipe::new)
                 .save(output, ExtractiveIndustries.id("solution_mixing"));
+    }
+
+    private static void addHammerRecipe(RecipeOutput output, ItemLike hammer, TagKey<Item> headMaterial) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, hammer)
+                .pattern("MMM")
+                .pattern("MSM")
+                .pattern(" S ")
+                .define('M', headMaterial)
+                .define('S', Items.STICK)
+                .unlockedBy("has_material", has(headMaterial))
+                .save(output);
+    }
+
+    private static void addHammerPulverizeRecipe(
+            RecipeOutput output,
+            String recipeName,
+            Ingredient input,
+            ItemLike result,
+            ItemLike unlockItem
+    ) {
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result)
+                .requires(ModTags.Items.HAMMERS)
+                .requires(input)
+                .unlockedBy("has_hammer", has(ModTags.Items.HAMMERS))
+                .unlockedBy("has_input", has(unlockItem))
+                .save(output, ExtractiveIndustries.id(recipeName));
+    }
+
+    private static void addValveSwapRecipes(RecipeOutput output, com.garube.extractiveindustries.block.ValveBlock inlet, com.garube.extractiveindustries.block.ValveBlock outlet) {
+        String inletId = inlet.getValveKind().id();
+        String outletId = outlet.getValveKind().id();
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, inlet)
+                .requires(outlet)
+                .unlockedBy("has_" + outletId, has(outlet))
+                .save(output, ExtractiveIndustries.id(inletId + "_from_outlet"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, outlet)
+                .requires(inlet)
+                .unlockedBy("has_" + inletId, has(inlet))
+                .save(output, ExtractiveIndustries.id(outletId + "_from_inlet"));
     }
 }
