@@ -3,8 +3,13 @@ Extractive Industries
 =======
 Extractive Industries is a WIP mod that aims to add interesting resource extraction to Minecraft 1.21.1. The mod takes heavy inspiration from chemical engineering, but there are plans to take creative liberties with the more fantastical elements of Minecraft. The mod is being made to integrate well with Destroy https://github.com/Petrolpark-Mods/Destroy.
 
-Features (Planned and Implemented):
+Features (TODO):
 ============
+Solubility rules
+Molar masses
+Destroy support
+
+Bronze Age Multiblocks: Kiln, Oven
 
 Credits: 
 ==========
