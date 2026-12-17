@@ -5,6 +5,14 @@
     "extractiveindustries:spodumene_ore",
     "extractiveindustries:deepslate_spodumene_ore",
     "extractiveindustries:cryolite_ore",
-    "extractiveindustries:deepslate_cryolite_ore"
+    "extractiveindustries:deepslate_cryolite_ore",
+    "extractiveindustries:beryl_ore",
+    "extractiveindustries:deepslate_beryl_ore",
+    "extractiveindustries:pollucite_ore",
+    "extractiveindustries:deepslate_pollucite_ore",
+    "extractiveindustries:petalite_ore",
+    "extractiveindustries:deepslate_petalite_ore",
+    "extractiveindustries:lepidolite_ore",
+    "extractiveindustries:deepslate_lepidolite_ore"
   ]
 }

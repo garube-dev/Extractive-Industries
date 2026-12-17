@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:cadmium_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:cadmium_tiny_dust"
+  }
+}

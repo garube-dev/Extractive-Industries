@@ -4,6 +4,14 @@
     "extractiveindustries:raw_chalcopyrite",
     "extractiveindustries:raw_ilmenite",
     "extractiveindustries:raw_chromite",
-    "extractiveindustries:raw_pentlandite"
+    "extractiveindustries:raw_pentlandite",
+    "extractiveindustries:raw_arsenopyrite",
+    "extractiveindustries:raw_germanite",
+    "extractiveindustries:raw_indite",
+    "extractiveindustries:raw_columbite",
+    "extractiveindustries:raw_tantalite",
+    "extractiveindustries:raw_siderite",
+    "extractiveindustries:raw_samarskite",
+    "extractiveindustries:raw_gadolinite"
   ]
 }

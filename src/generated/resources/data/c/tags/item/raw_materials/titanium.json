@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:raw_rutile",
-    "extractiveindustries:raw_ilmenite"
+    "extractiveindustries:raw_ilmenite",
+    "extractiveindustries:raw_loparite",
+    "extractiveindustries:raw_samarskite"
   ]
 }

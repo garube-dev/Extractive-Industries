@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "x": {
+      "tag": "c:tiny_dusts/cesium_oxide"
+    },
+    "y": {
+      "item": "extractiveindustries:cesium_oxide_tiny_dust"
+    }
+  },
+  "pattern": [
+    "xxx",
+    "xyx",
+    "xxx"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:cesium_oxide_dust"
+  }
+}

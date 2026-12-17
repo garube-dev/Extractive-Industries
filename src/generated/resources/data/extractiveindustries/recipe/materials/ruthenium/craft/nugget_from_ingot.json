@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:ruthenium_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:ruthenium_nugget"
+  }
+}

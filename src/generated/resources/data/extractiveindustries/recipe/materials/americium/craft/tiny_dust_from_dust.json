@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:americium_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:americium_tiny_dust"
+  }
+}

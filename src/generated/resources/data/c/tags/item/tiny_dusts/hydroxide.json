@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_hydroxide_tiny_dust",
     "extractiveindustries:arsenic_hydroxide_tiny_dust",
+    "extractiveindustries:calcium_hydroxide_tiny_dust",
     "extractiveindustries:chromium_hydroxide_tiny_dust",
     "extractiveindustries:cobalt_hydroxide_tiny_dust",
     "extractiveindustries:copper_hydroxide_tiny_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_hydroxide_tiny_dust",
     "extractiveindustries:lanthanum_hydroxide_tiny_dust",
     "extractiveindustries:lead_hydroxide_tiny_dust",
+    "extractiveindustries:magnesium_hydroxide_tiny_dust",
     "extractiveindustries:neodynium_hydroxide_tiny_dust",
     "extractiveindustries:nickel_hydroxide_tiny_dust",
     "extractiveindustries:silver_hydroxide_tiny_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_hydroxide_tiny_dust",
     "extractiveindustries:uranium_hydroxide_tiny_dust",
     "extractiveindustries:zinc_hydroxide_tiny_dust",
+    "extractiveindustries:lithium_hydroxide_tiny_dust",
     "extractiveindustries:sodium_hydroxide_tiny_dust",
     "extractiveindustries:potassium_hydroxide_tiny_dust",
-    "extractiveindustries:calcium_hydroxide_tiny_dust",
-    "extractiveindustries:lithium_hydroxide_tiny_dust",
-    "extractiveindustries:magnesium_hydroxide_tiny_dust",
+    "extractiveindustries:rubidium_hydroxide_tiny_dust",
+    "extractiveindustries:cesium_hydroxide_tiny_dust",
+    "extractiveindustries:francium_hydroxide_tiny_dust",
     "extractiveindustries:ammonium_hydroxide_tiny_dust"
   ]
 }

@@ -1,6 +1,14 @@
 {
   "values": [
     "extractiveindustries:erythrite_ore",
-    "extractiveindustries:deepslate_erythrite_ore"
+    "extractiveindustries:deepslate_erythrite_ore",
+    "extractiveindustries:arsenopyrite_ore",
+    "extractiveindustries:deepslate_arsenopyrite_ore",
+    "extractiveindustries:cobaltite_ore",
+    "extractiveindustries:deepslate_cobaltite_ore",
+    "extractiveindustries:sperrylite_ore",
+    "extractiveindustries:deepslate_sperrylite_ore",
+    "extractiveindustries:lorandite_ore",
+    "extractiveindustries:deepslate_lorandite_ore"
   ]
 }

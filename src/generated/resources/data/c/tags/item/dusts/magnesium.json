@@ -1,5 +1,8 @@
 {
   "values": [
+    "extractiveindustries:pulverized_magnesite",
+    "extractiveindustries:pulverized_carnallite",
+    "extractiveindustries:magnesium_dust",
     "extractiveindustries:magnesium_chloride_dust",
     "extractiveindustries:magnesium_fluoride_dust",
     "extractiveindustries:magnesium_carbonate_dust",

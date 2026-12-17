@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_sulfate_tiny_dust",
     "extractiveindustries:arsenic_sulfate_tiny_dust",
+    "extractiveindustries:calcium_sulfate_tiny_dust",
     "extractiveindustries:chromium_sulfate_tiny_dust",
     "extractiveindustries:cobalt_sulfate_tiny_dust",
     "extractiveindustries:copper_sulfate_tiny_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_sulfate_tiny_dust",
     "extractiveindustries:lanthanum_sulfate_tiny_dust",
     "extractiveindustries:lead_sulfate_tiny_dust",
+    "extractiveindustries:magnesium_sulfate_tiny_dust",
     "extractiveindustries:neodynium_sulfate_tiny_dust",
     "extractiveindustries:nickel_sulfate_tiny_dust",
     "extractiveindustries:silver_sulfate_tiny_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_sulfate_tiny_dust",
     "extractiveindustries:uranium_sulfate_tiny_dust",
     "extractiveindustries:zinc_sulfate_tiny_dust",
+    "extractiveindustries:lithium_sulfate_tiny_dust",
     "extractiveindustries:sodium_sulfate_tiny_dust",
     "extractiveindustries:potassium_sulfate_tiny_dust",
-    "extractiveindustries:calcium_sulfate_tiny_dust",
-    "extractiveindustries:lithium_sulfate_tiny_dust",
-    "extractiveindustries:magnesium_sulfate_tiny_dust",
+    "extractiveindustries:rubidium_sulfate_tiny_dust",
+    "extractiveindustries:cesium_sulfate_tiny_dust",
+    "extractiveindustries:francium_sulfate_tiny_dust",
     "extractiveindustries:ammonium_sulfate_tiny_dust"
   ]
 }

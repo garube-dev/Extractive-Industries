@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "tag": "extractiveindustries:hammers"
+    },
+    [
+      {
+        "item": "extractiveindustries:stibnite_ore"
+      },
+      {
+        "item": "extractiveindustries:deepslate_stibnite_ore"
+      }
+    ]
+  ],
+  "result": {
+    "count": 1,
+    "id": "extractiveindustries:pulverized_stibnite"
+  }
+}

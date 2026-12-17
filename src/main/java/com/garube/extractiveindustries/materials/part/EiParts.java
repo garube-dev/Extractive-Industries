@@ -71,8 +71,12 @@ public final class EiParts {
     public static final PartTemplate TINY_DUST = new PartTemplate("Tiny Dust", "tiny_dust");
     public static final PartTemplate WIRE = new PartTemplate("Wire", "wire");
     public static final PartTemplate WIRE_MAGNETIC = new PartTemplate("Magnetic %s Wire", "wire_magnetic").withOverlay(WIRE, "magnetic");
+    public static final PartTemplate ATOMIC_SYMBOL = new PartTemplate("%s", "atomic_symbol")
+            .withTexture(new TextureGenParams.AtomicSymbol())
+            .withCustomPath("%s", "%s");
 
     public static final PartTemplate[] ITEM_PURE_NON_METAL = new PartTemplate[] { TINY_DUST, DUST, CRUSHED_DUST };
+    public static final PartTemplate[] ITEM_PURE_SOLID = new PartTemplate[] { TINY_DUST, DUST };
     public static final PartTemplate[] ITEM_PURE_METAL = new PartTemplate[] { INGOT, NUGGET, TINY_DUST, DUST };
     public static final PartTemplate[] SALT_PARTS = new PartTemplate[] { TINY_DUST, DUST };
 

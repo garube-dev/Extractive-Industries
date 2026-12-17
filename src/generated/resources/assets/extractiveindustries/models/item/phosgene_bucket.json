@@ -2,7 +2,6 @@
   "parent": "neoforge:item/bucket_drip",
   "apply_tint": true,
   "cover_is_mask": true,
-  "flip_gas": true,
   "fluid": "extractiveindustries:phosgene",
-  "loader": "neoforge:fluid_container"
+  "loader": "extractiveindustries:gas_bucket"
 }

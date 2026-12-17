@@ -2,6 +2,7 @@ package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.ExplosiveBlock.ExplosiveType;
+import com.garube.extractiveindustries.chemistry.ChemicalSaltItem;
 import com.garube.extractiveindustries.fluid.SolutionBucketItem;
 import com.garube.extractiveindustries.item.ExplosiveMinecartItem;
 import com.garube.extractiveindustries.item.GuidebookItem;
@@ -35,6 +36,14 @@ public final class ModItems {
     public static final DeferredItem<BucketItem> SOLUTION_BUCKET = ITEMS.register(
             "solution_bucket",
             () -> new SolutionBucketItem(new Item.Properties().craftRemainder(Items.BUCKET).stacksTo(1))
+    );
+    public static final DeferredItem<ChemicalSaltItem> CHEMICAL_SALT = ITEMS.register(
+            "chemical_salt",
+            () -> new ChemicalSaltItem(new Item.Properties(), false)
+    );
+    public static final DeferredItem<ChemicalSaltItem> TINY_CHEMICAL_SALT = ITEMS.register(
+            "tiny_chemical_salt",
+            () -> new ChemicalSaltItem(new Item.Properties(), true)
     );
     public static final DeferredItem<GuidebookItem> GUIDEBOOK = ITEMS.register(
             "guidebook",
@@ -94,6 +103,22 @@ public final class ModItems {
             registerBucket("chlorine_bucket", ModFluids.CHLORINE);
     public static final DeferredItem<BucketItem> PHOSGENE_BUCKET =
             registerBucket("phosgene_bucket", ModFluids.PHOSGENE);
+    public static final DeferredItem<BucketItem> OXYGEN_BUCKET =
+            registerBucket("oxygen_bucket", ModFluids.OXYGEN);
+    public static final DeferredItem<BucketItem> NEON_BUCKET =
+            registerBucket("neon_bucket", ModFluids.NEON);
+    public static final DeferredItem<BucketItem> ARGON_BUCKET =
+            registerBucket("argon_bucket", ModFluids.ARGON);
+    public static final DeferredItem<BucketItem> BROMINE_BUCKET =
+            registerBucket("bromine_bucket", ModFluids.BROMINE);
+    public static final DeferredItem<BucketItem> KRYPTON_BUCKET =
+            registerBucket("krypton_bucket", ModFluids.KRYPTON);
+    public static final DeferredItem<BucketItem> XENON_BUCKET =
+            registerBucket("xenon_bucket", ModFluids.XENON);
+    public static final DeferredItem<BucketItem> MERCURY_BUCKET =
+            registerBucket("mercury_bucket", ModFluids.MERCURY);
+    public static final DeferredItem<BucketItem> RADON_BUCKET =
+            registerBucket("radon_bucket", ModFluids.RADON);
 
     private static final Map<ModMineralBlocks, DeferredItem<BlockItem>> MINERAL_ITEMS = registerMineralItems();
 
@@ -177,6 +202,56 @@ public final class ModItems {
     public static final DeferredItem<Item> RAW_APATITE = registerSimpleItem("raw_apatite");
     public static final DeferredItem<Item> RAW_SPODUMENE = registerSimpleItem("raw_spodumene");
     public static final DeferredItem<Item> RAW_CRYOLITE = registerSimpleItem("raw_cryolite");
+    public static final DeferredItem<Item> RAW_PLATINUM = registerSimpleItem("raw_platinum");
+    public static final DeferredItem<Item> RAW_ARGENTITE = registerSimpleItem("raw_argentite");
+    public static final DeferredItem<Item> RAW_STIBNITE = registerSimpleItem("raw_stibnite");
+    public static final DeferredItem<Item> RAW_ARSENOPYRITE = registerSimpleItem("raw_arsenopyrite");
+    public static final DeferredItem<Item> RAW_BISMUTHINITE = registerSimpleItem("raw_bismuthinite");
+    public static final DeferredItem<Item> RAW_GREENOCKITE = registerSimpleItem("raw_greenockite");
+    public static final DeferredItem<Item> RAW_COBALTITE = registerSimpleItem("raw_cobaltite");
+    public static final DeferredItem<Item> RAW_GERMANITE = registerSimpleItem("raw_germanite");
+    public static final DeferredItem<Item> RAW_INDITE = registerSimpleItem("raw_indite");
+    public static final DeferredItem<Item> RAW_OSMIRIDIUM = registerSimpleItem("raw_osmiridium");
+    public static final DeferredItem<Item> RAW_CINNABAR = registerSimpleItem("raw_cinnabar");
+    public static final DeferredItem<Item> RAW_MOLYBDENITE = registerSimpleItem("raw_molybdenite");
+    public static final DeferredItem<Item> RAW_BRAGGITE = registerSimpleItem("raw_braggite");
+    public static final DeferredItem<Item> RAW_SPERRYLITE = registerSimpleItem("raw_sperrylite");
+    public static final DeferredItem<Item> RAW_RHENIITE = registerSimpleItem("raw_rheniite");
+    public static final DeferredItem<Item> RAW_BOWIEITE = registerSimpleItem("raw_bowieite");
+    public static final DeferredItem<Item> RAW_LAURITE = registerSimpleItem("raw_laurite");
+    public static final DeferredItem<Item> RAW_CLAUSTHALITE = registerSimpleItem("raw_clausthalite");
+    public static final DeferredItem<Item> RAW_CALAVERITE = registerSimpleItem("raw_calaverite");
+    public static final DeferredItem<Item> RAW_LORANDITE = registerSimpleItem("raw_lorandite");
+    public static final DeferredItem<Item> RAW_LOPARITE = registerSimpleItem("raw_loparite");
+    public static final DeferredItem<Item> RAW_ZIRCON = registerSimpleItem("raw_zircon");
+    public static final DeferredItem<Item> RAW_PYROLUSITE = registerSimpleItem("raw_pyrolusite");
+    public static final DeferredItem<Item> RAW_COLUMBITE = registerSimpleItem("raw_columbite");
+    public static final DeferredItem<Item> RAW_TANTALITE = registerSimpleItem("raw_tantalite");
+    public static final DeferredItem<Item> RAW_URANINITE = registerSimpleItem("raw_uraninite");
+    public static final DeferredItem<Item> RAW_VANADINITE = registerSimpleItem("raw_vanadinite");
+    public static final DeferredItem<Item> RAW_WITHERITE = registerSimpleItem("raw_witherite");
+    public static final DeferredItem<Item> RAW_SIDERITE = registerSimpleItem("raw_siderite");
+    public static final DeferredItem<Item> RAW_MAGNESITE = registerSimpleItem("raw_magnesite");
+    public static final DeferredItem<Item> RAW_SAMARSKITE = registerSimpleItem("raw_samarskite");
+    public static final DeferredItem<Item> RAW_XENOTIME = registerSimpleItem("raw_xenotime");
+    public static final DeferredItem<Item> RAW_BERYL = registerSimpleItem("raw_beryl");
+    public static final DeferredItem<Item> RAW_BERTRANDITE = registerSimpleItem("raw_bertrandite");
+    public static final DeferredItem<Item> RAW_POLLUCITE = registerSimpleItem("raw_pollucite");
+    public static final DeferredItem<Item> RAW_PETALITE = registerSimpleItem("raw_petalite");
+    public static final DeferredItem<Item> RAW_LEPIDOLITE = registerSimpleItem("raw_lepidolite");
+    public static final DeferredItem<Item> RAW_BADDELEYITE = registerSimpleItem("raw_baddeleyite");
+    public static final DeferredItem<Item> RAW_COLEMANITE = registerSimpleItem("raw_colemanite");
+    public static final DeferredItem<Item> RAW_ULEXITE = registerSimpleItem("raw_ulexite");
+    public static final DeferredItem<Item> RAW_BARITE = registerSimpleItem("raw_barite");
+    public static final DeferredItem<Item> RAW_ANHYDRITE = registerSimpleItem("raw_anhydrite");
+    public static final DeferredItem<Item> RAW_CELESTITE = registerSimpleItem("raw_celestite");
+    public static final DeferredItem<Item> RAW_CARNALLITE = registerSimpleItem("raw_carnallite");
+    public static final DeferredItem<Item> RAW_SYLVITE = registerSimpleItem("raw_sylvite");
+    public static final DeferredItem<Item> RAW_LAUTARITE = registerSimpleItem("raw_lautarite");
+    public static final DeferredItem<Item> RAW_DIETZEITE = registerSimpleItem("raw_dietzeite");
+    public static final DeferredItem<Item> RAW_ZABUYITE = registerSimpleItem("raw_zabuyite");
+    public static final DeferredItem<Item> RAW_TRONA = registerSimpleItem("raw_trona");
+    public static final DeferredItem<Item> RAW_GADOLINITE = registerSimpleItem("raw_gadolinite");
 
     public static final DeferredItem<Item> PULVERIZED_BASTNASITE = registerSimpleItem("pulverized_bastnasite");
     public static final DeferredItem<Item> PULVERIZED_BAUXITE = registerSimpleItem("pulverized_bauxite");
@@ -200,6 +275,56 @@ public final class ModItems {
     public static final DeferredItem<Item> PULVERIZED_SPODUMENE = registerSimpleItem("pulverized_spodumene");
     public static final DeferredItem<Item> PULVERIZED_CRYOLITE = registerSimpleItem("pulverized_cryolite");
     public static final DeferredItem<Item> PULVERIZED_FLUORITE = registerSimpleItem("pulverized_fluorite");
+    public static final DeferredItem<Item> PULVERIZED_PLATINUM = registerSimpleItem("pulverized_platinum");
+    public static final DeferredItem<Item> PULVERIZED_ARGENTITE = registerSimpleItem("pulverized_argentite");
+    public static final DeferredItem<Item> PULVERIZED_STIBNITE = registerSimpleItem("pulverized_stibnite");
+    public static final DeferredItem<Item> PULVERIZED_ARSENOPYRITE = registerSimpleItem("pulverized_arsenopyrite");
+    public static final DeferredItem<Item> PULVERIZED_BISMUTHINITE = registerSimpleItem("pulverized_bismuthinite");
+    public static final DeferredItem<Item> PULVERIZED_GREENOCKITE = registerSimpleItem("pulverized_greenockite");
+    public static final DeferredItem<Item> PULVERIZED_COBALTITE = registerSimpleItem("pulverized_cobaltite");
+    public static final DeferredItem<Item> PULVERIZED_GERMANITE = registerSimpleItem("pulverized_germanite");
+    public static final DeferredItem<Item> PULVERIZED_INDITE = registerSimpleItem("pulverized_indite");
+    public static final DeferredItem<Item> PULVERIZED_OSMIRIDIUM = registerSimpleItem("pulverized_osmiridium");
+    public static final DeferredItem<Item> PULVERIZED_CINNABAR = registerSimpleItem("pulverized_cinnabar");
+    public static final DeferredItem<Item> PULVERIZED_MOLYBDENITE = registerSimpleItem("pulverized_molybdenite");
+    public static final DeferredItem<Item> PULVERIZED_BRAGGITE = registerSimpleItem("pulverized_braggite");
+    public static final DeferredItem<Item> PULVERIZED_SPERRYLITE = registerSimpleItem("pulverized_sperrylite");
+    public static final DeferredItem<Item> PULVERIZED_RHENIITE = registerSimpleItem("pulverized_rheniite");
+    public static final DeferredItem<Item> PULVERIZED_BOWIEITE = registerSimpleItem("pulverized_bowieite");
+    public static final DeferredItem<Item> PULVERIZED_LAURITE = registerSimpleItem("pulverized_laurite");
+    public static final DeferredItem<Item> PULVERIZED_CLAUSTHALITE = registerSimpleItem("pulverized_clausthalite");
+    public static final DeferredItem<Item> PULVERIZED_CALAVERITE = registerSimpleItem("pulverized_calaverite");
+    public static final DeferredItem<Item> PULVERIZED_LORANDITE = registerSimpleItem("pulverized_lorandite");
+    public static final DeferredItem<Item> PULVERIZED_LOPARITE = registerSimpleItem("pulverized_loparite");
+    public static final DeferredItem<Item> PULVERIZED_ZIRCON = registerSimpleItem("pulverized_zircon");
+    public static final DeferredItem<Item> PULVERIZED_PYROLUSITE = registerSimpleItem("pulverized_pyrolusite");
+    public static final DeferredItem<Item> PULVERIZED_COLUMBITE = registerSimpleItem("pulverized_columbite");
+    public static final DeferredItem<Item> PULVERIZED_TANTALITE = registerSimpleItem("pulverized_tantalite");
+    public static final DeferredItem<Item> PULVERIZED_URANINITE = registerSimpleItem("pulverized_uraninite");
+    public static final DeferredItem<Item> PULVERIZED_VANADINITE = registerSimpleItem("pulverized_vanadinite");
+    public static final DeferredItem<Item> PULVERIZED_WITHERITE = registerSimpleItem("pulverized_witherite");
+    public static final DeferredItem<Item> PULVERIZED_SIDERITE = registerSimpleItem("pulverized_siderite");
+    public static final DeferredItem<Item> PULVERIZED_MAGNESITE = registerSimpleItem("pulverized_magnesite");
+    public static final DeferredItem<Item> PULVERIZED_SAMARSKITE = registerSimpleItem("pulverized_samarskite");
+    public static final DeferredItem<Item> PULVERIZED_XENOTIME = registerSimpleItem("pulverized_xenotime");
+    public static final DeferredItem<Item> PULVERIZED_BERYL = registerSimpleItem("pulverized_beryl");
+    public static final DeferredItem<Item> PULVERIZED_BERTRANDITE = registerSimpleItem("pulverized_bertrandite");
+    public static final DeferredItem<Item> PULVERIZED_POLLUCITE = registerSimpleItem("pulverized_pollucite");
+    public static final DeferredItem<Item> PULVERIZED_PETALITE = registerSimpleItem("pulverized_petalite");
+    public static final DeferredItem<Item> PULVERIZED_LEPIDOLITE = registerSimpleItem("pulverized_lepidolite");
+    public static final DeferredItem<Item> PULVERIZED_BADDELEYITE = registerSimpleItem("pulverized_baddeleyite");
+    public static final DeferredItem<Item> PULVERIZED_COLEMANITE = registerSimpleItem("pulverized_colemanite");
+    public static final DeferredItem<Item> PULVERIZED_ULEXITE = registerSimpleItem("pulverized_ulexite");
+    public static final DeferredItem<Item> PULVERIZED_BARITE = registerSimpleItem("pulverized_barite");
+    public static final DeferredItem<Item> PULVERIZED_ANHYDRITE = registerSimpleItem("pulverized_anhydrite");
+    public static final DeferredItem<Item> PULVERIZED_CELESTITE = registerSimpleItem("pulverized_celestite");
+    public static final DeferredItem<Item> PULVERIZED_CARNALLITE = registerSimpleItem("pulverized_carnallite");
+    public static final DeferredItem<Item> PULVERIZED_SYLVITE = registerSimpleItem("pulverized_sylvite");
+    public static final DeferredItem<Item> PULVERIZED_LAUTARITE = registerSimpleItem("pulverized_lautarite");
+    public static final DeferredItem<Item> PULVERIZED_DIETZEITE = registerSimpleItem("pulverized_dietzeite");
+    public static final DeferredItem<Item> PULVERIZED_ZABUYITE = registerSimpleItem("pulverized_zabuyite");
+    public static final DeferredItem<Item> PULVERIZED_TRONA = registerSimpleItem("pulverized_trona");
+    public static final DeferredItem<Item> PULVERIZED_GADOLINITE = registerSimpleItem("pulverized_gadolinite");
 
     public static final DeferredItem<Item> SALT_DUST = registerSimpleItem("salt_dust");
     public static final DeferredItem<Item> ALKALI_SALT_SAND_DUST = registerSimpleItem("alkali_salt_sand_dust");
@@ -251,7 +376,57 @@ public final class ModItems {
             RAW_PENTLANDITE,
             RAW_APATITE,
             RAW_SPODUMENE,
-            RAW_CRYOLITE
+            RAW_CRYOLITE,
+            RAW_PLATINUM,
+            RAW_ARGENTITE,
+            RAW_STIBNITE,
+            RAW_ARSENOPYRITE,
+            RAW_BISMUTHINITE,
+            RAW_GREENOCKITE,
+            RAW_COBALTITE,
+            RAW_GERMANITE,
+            RAW_INDITE,
+            RAW_OSMIRIDIUM,
+            RAW_CINNABAR,
+            RAW_MOLYBDENITE,
+            RAW_BRAGGITE,
+            RAW_SPERRYLITE,
+            RAW_RHENIITE,
+            RAW_BOWIEITE,
+            RAW_LAURITE,
+            RAW_CLAUSTHALITE,
+            RAW_CALAVERITE,
+            RAW_LORANDITE,
+            RAW_LOPARITE,
+            RAW_ZIRCON,
+            RAW_PYROLUSITE,
+            RAW_COLUMBITE,
+            RAW_TANTALITE,
+            RAW_URANINITE,
+            RAW_VANADINITE,
+            RAW_WITHERITE,
+            RAW_SIDERITE,
+            RAW_MAGNESITE,
+            RAW_SAMARSKITE,
+            RAW_XENOTIME,
+            RAW_BERYL,
+            RAW_BERTRANDITE,
+            RAW_POLLUCITE,
+            RAW_PETALITE,
+            RAW_LEPIDOLITE,
+            RAW_BADDELEYITE,
+            RAW_COLEMANITE,
+            RAW_ULEXITE,
+            RAW_BARITE,
+            RAW_ANHYDRITE,
+            RAW_CELESTITE,
+            RAW_CARNALLITE,
+            RAW_SYLVITE,
+            RAW_LAUTARITE,
+            RAW_DIETZEITE,
+            RAW_ZABUYITE,
+            RAW_TRONA,
+            RAW_GADOLINITE
     );
 
     public static final List<DeferredItem<Item>> GEMSTONES = List.of(
@@ -288,6 +463,56 @@ public final class ModItems {
             PULVERIZED_SPODUMENE,
             PULVERIZED_CRYOLITE,
             PULVERIZED_FLUORITE,
+            PULVERIZED_PLATINUM,
+            PULVERIZED_ARGENTITE,
+            PULVERIZED_STIBNITE,
+            PULVERIZED_ARSENOPYRITE,
+            PULVERIZED_BISMUTHINITE,
+            PULVERIZED_GREENOCKITE,
+            PULVERIZED_COBALTITE,
+            PULVERIZED_GERMANITE,
+            PULVERIZED_INDITE,
+            PULVERIZED_OSMIRIDIUM,
+            PULVERIZED_CINNABAR,
+            PULVERIZED_MOLYBDENITE,
+            PULVERIZED_BRAGGITE,
+            PULVERIZED_SPERRYLITE,
+            PULVERIZED_RHENIITE,
+            PULVERIZED_BOWIEITE,
+            PULVERIZED_LAURITE,
+            PULVERIZED_CLAUSTHALITE,
+            PULVERIZED_CALAVERITE,
+            PULVERIZED_LORANDITE,
+            PULVERIZED_LOPARITE,
+            PULVERIZED_ZIRCON,
+            PULVERIZED_PYROLUSITE,
+            PULVERIZED_COLUMBITE,
+            PULVERIZED_TANTALITE,
+            PULVERIZED_URANINITE,
+            PULVERIZED_VANADINITE,
+            PULVERIZED_WITHERITE,
+            PULVERIZED_SIDERITE,
+            PULVERIZED_MAGNESITE,
+            PULVERIZED_SAMARSKITE,
+            PULVERIZED_XENOTIME,
+            PULVERIZED_BERYL,
+            PULVERIZED_BERTRANDITE,
+            PULVERIZED_POLLUCITE,
+            PULVERIZED_PETALITE,
+            PULVERIZED_LEPIDOLITE,
+            PULVERIZED_BADDELEYITE,
+            PULVERIZED_COLEMANITE,
+            PULVERIZED_ULEXITE,
+            PULVERIZED_BARITE,
+            PULVERIZED_ANHYDRITE,
+            PULVERIZED_CELESTITE,
+            PULVERIZED_CARNALLITE,
+            PULVERIZED_SYLVITE,
+            PULVERIZED_LAUTARITE,
+            PULVERIZED_DIETZEITE,
+            PULVERIZED_ZABUYITE,
+            PULVERIZED_TRONA,
+            PULVERIZED_GADOLINITE,
             SALT_DUST,
             ALKALI_SALT_SAND_DUST,
             POTASSIUM_SALT_DUST
@@ -458,7 +683,15 @@ public final class ModItems {
             STEAM_BUCKET,
             FLUORINE_BUCKET,
             CHLORINE_BUCKET,
-            PHOSGENE_BUCKET
+            PHOSGENE_BUCKET,
+            OXYGEN_BUCKET,
+            NEON_BUCKET,
+            ARGON_BUCKET,
+            BROMINE_BUCKET,
+            KRYPTON_BUCKET,
+            XENON_BUCKET,
+            MERCURY_BUCKET,
+            RADON_BUCKET
     );
 
     private static DeferredItem<Item> registerSimpleItem(String name) {

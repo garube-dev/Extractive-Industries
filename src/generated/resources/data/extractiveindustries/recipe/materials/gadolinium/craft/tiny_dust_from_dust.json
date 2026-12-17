@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:gadolinium_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:gadolinium_tiny_dust"
+  }
+}

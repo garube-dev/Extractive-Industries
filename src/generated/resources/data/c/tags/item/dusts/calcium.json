@@ -2,6 +2,13 @@
   "values": [
     "extractiveindustries:pulverized_apatite",
     "extractiveindustries:pulverized_fluorite",
+    "extractiveindustries:pulverized_loparite",
+    "extractiveindustries:pulverized_colemanite",
+    "extractiveindustries:pulverized_ulexite",
+    "extractiveindustries:pulverized_anhydrite",
+    "extractiveindustries:pulverized_lautarite",
+    "extractiveindustries:pulverized_dietzeite",
+    "extractiveindustries:calcium_dust",
     "extractiveindustries:calcium_chloride_dust",
     "extractiveindustries:calcium_fluoride_dust",
     "extractiveindustries:calcium_carbonate_dust",

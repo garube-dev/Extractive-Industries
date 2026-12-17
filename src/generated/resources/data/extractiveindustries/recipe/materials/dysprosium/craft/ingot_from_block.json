@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:dysprosium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:dysprosium_ingot"
+  }
+}

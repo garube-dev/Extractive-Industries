@@ -9,6 +9,8 @@
     "extractiveindustries:sulfuric_acid_bucket",
     "extractiveindustries:hydrofluoric_acid_bucket",
     "extractiveindustries:hydrochloric_acid_bucket",
+    "extractiveindustries:bromine_bucket",
+    "extractiveindustries:mercury_bucket",
     "extractiveindustries:solution_bucket"
   ]
 }

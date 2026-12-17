@@ -1,8 +1,10 @@
 package com.garube.extractiveindustries;
 
 import com.garube.extractiveindustries.block.ChemicalTooltips;
+import com.garube.extractiveindustries.chemistry.ChemicalSaltItem;
 import com.garube.extractiveindustries.client.datagen.ModDataGenClient;
 import com.garube.extractiveindustries.client.model.BorosilicateTankCtmModel;
+import com.garube.extractiveindustries.client.model.GasBucketModel;
 import com.garube.extractiveindustries.client.renderer.BorosilicateTankRenderer;
 import com.garube.extractiveindustries.client.renderer.PrimedExplosiveRenderer;
 import com.garube.extractiveindustries.client.renderer.QuarryRenderer;
@@ -75,6 +77,7 @@ public class ExtractiveIndustriesClient {
 
     private static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
         event.register(BorosilicateTankCtmModel.LOADER_ID, BorosilicateTankCtmModel.Loader.INSTANCE);
+        event.register(GasBucketModel.LOADER_ID, GasBucketModel.Loader.INSTANCE);
     }
 
     private static void onGatherData(GatherDataEvent event) {
@@ -241,5 +244,10 @@ public class ExtractiveIndustriesClient {
         }
         bucketItems.add(ModItems.SOLUTION_BUCKET.get());
         event.register(new DynamicFluidContainerModel.Colors(), bucketItems.toArray(Item[]::new));
+        event.register(
+                (stack, tintIndex) -> tintIndex == 0 ? ChemicalSaltItem.getSaltData(stack).getTintColor() : 0xFFFFFFFF,
+                ModItems.CHEMICAL_SALT.get(),
+                ModItems.TINY_CHEMICAL_SALT.get()
+        );
     }
 }

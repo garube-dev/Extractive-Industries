@@ -1,5 +1,8 @@
 {
   "values": [
-    "extractiveindustries:raw_spodumene"
+    "extractiveindustries:raw_spodumene",
+    "extractiveindustries:raw_petalite",
+    "extractiveindustries:raw_lepidolite",
+    "extractiveindustries:raw_zabuyite"
   ]
 }

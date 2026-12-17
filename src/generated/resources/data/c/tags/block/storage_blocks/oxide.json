@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_oxide_block",
     "extractiveindustries:arsenic_oxide_block",
+    "extractiveindustries:calcium_oxide_block",
     "extractiveindustries:chromium_oxide_block",
     "extractiveindustries:cobalt_oxide_block",
     "extractiveindustries:copper_oxide_block",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_oxide_block",
     "extractiveindustries:lanthanum_oxide_block",
     "extractiveindustries:lead_oxide_block",
+    "extractiveindustries:magnesium_oxide_block",
     "extractiveindustries:neodynium_oxide_block",
     "extractiveindustries:nickel_oxide_block",
     "extractiveindustries:silver_oxide_block",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_oxide_block",
     "extractiveindustries:uranium_oxide_block",
     "extractiveindustries:zinc_oxide_block",
+    "extractiveindustries:lithium_oxide_block",
     "extractiveindustries:sodium_oxide_block",
     "extractiveindustries:potassium_oxide_block",
-    "extractiveindustries:calcium_oxide_block",
-    "extractiveindustries:lithium_oxide_block",
-    "extractiveindustries:magnesium_oxide_block",
+    "extractiveindustries:rubidium_oxide_block",
+    "extractiveindustries:cesium_oxide_block",
+    "extractiveindustries:francium_oxide_block",
     "extractiveindustries:ammonium_oxide_block"
   ]
 }

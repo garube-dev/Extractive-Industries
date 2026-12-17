@@ -2,6 +2,10 @@
   "values": [
     "extractiveindustries:raw_bauxite",
     "extractiveindustries:raw_spodumene",
-    "extractiveindustries:raw_cryolite"
+    "extractiveindustries:raw_cryolite",
+    "extractiveindustries:raw_beryl",
+    "extractiveindustries:raw_pollucite",
+    "extractiveindustries:raw_petalite",
+    "extractiveindustries:raw_lepidolite"
   ]
 }

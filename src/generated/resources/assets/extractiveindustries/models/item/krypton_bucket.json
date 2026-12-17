@@ -1,0 +1,7 @@
+{
+  "parent": "neoforge:item/bucket_drip",
+  "apply_tint": true,
+  "cover_is_mask": true,
+  "fluid": "extractiveindustries:krypton",
+  "loader": "extractiveindustries:gas_bucket"
+}

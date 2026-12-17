@@ -1,5 +1,7 @@
 {
   "values": [
-    "extractiveindustries:raw_galena"
+    "extractiveindustries:raw_galena",
+    "extractiveindustries:raw_clausthalite",
+    "extractiveindustries:raw_vanadinite"
   ]
 }

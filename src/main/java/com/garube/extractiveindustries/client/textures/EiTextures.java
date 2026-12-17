@@ -44,7 +44,7 @@ public final class EiTextures {
 
     public record OreStyle(String oreTemplate, String rawTemplate, int meanRgb, boolean shiny) {}
 
-    public record ItemStyle(DeferredItem<Item> item, String template, String materialSet, int rgb) {}
+    public record ItemStyle(DeferredItem<? extends Item> item, String template, String materialSet, int rgb) {}
 
     private static final Map<ModMineralBlocks, OreStyle> ORE_STYLES = buildOreStyles();
     private static final List<ItemStyle> EXTRA_ITEM_STYLES = List.of(
@@ -53,7 +53,9 @@ public final class EiTextures {
             new ItemStyle(ModItems.PULVERIZED_GOLD, "crushed_dust", "shiny", 0xF2CA38),
             new ItemStyle(ModItems.SALT_DUST, "dust", "shiny", 0xEAE6E7),
             new ItemStyle(ModItems.ALKALI_SALT_SAND_DUST, "dust", "shiny", 0xDCD6CE),
-            new ItemStyle(ModItems.POTASSIUM_SALT_DUST, "dust", "shiny", 0xF0BCA4)
+            new ItemStyle(ModItems.POTASSIUM_SALT_DUST, "dust", "shiny", 0xF0BCA4),
+            new ItemStyle(ModItems.CHEMICAL_SALT, "dust", "shiny", 0xFFFFFF),
+            new ItemStyle(ModItems.TINY_CHEMICAL_SALT, "tiny_dust", "shiny", 0xFFFFFF)
     );
     private static final Map<ModChemicalCompounds, Integer> COMPOUND_COLORS = buildCompoundColors();
 
@@ -83,6 +85,56 @@ public final class EiTextures {
         registerOrePair(map, ModMineralBlocks.SPODUMENE_ORE, ModMineralBlocks.DEEPSLATE_SPODUMENE_ORE, "gold", "iridium", 0xDF88BD, true);
         registerOrePair(map, ModMineralBlocks.CRYOLITE_ORE, ModMineralBlocks.DEEPSLATE_CRYOLITE_ORE, "diamond", "iridium", 0xD2EAFA, true);
         registerOrePair(map, ModMineralBlocks.FLUORITE_ORE, ModMineralBlocks.DEEPSLATE_FLUORITE_ORE, "quartz", "iridium", 0x9452E0, true);
+        registerOrePair(map, ModMineralBlocks.PLATINUM_ORE, ModMineralBlocks.DEEPSLATE_PLATINUM_ORE, "iron", "iridium", 0xDCE6F2, true);
+        registerOrePair(map, ModMineralBlocks.ARGENTITE_ORE, ModMineralBlocks.DEEPSLATE_ARGENTITE_ORE, "gold", "iron", 0xB8C2CC, true);
+        registerOrePair(map, ModMineralBlocks.STIBNITE_ORE, ModMineralBlocks.DEEPSLATE_STIBNITE_ORE, "iron", "iron", 0x7A7E8E, true);
+        registerOrePair(map, ModMineralBlocks.ARSENOPYRITE_ORE, ModMineralBlocks.DEEPSLATE_ARSENOPYRITE_ORE, "iron", "copper", 0x9EA8A0, true);
+        registerOrePair(map, ModMineralBlocks.BISMUTHINITE_ORE, ModMineralBlocks.DEEPSLATE_BISMUTHINITE_ORE, "copper", "iron", 0xB69EB8, true);
+        registerOrePair(map, ModMineralBlocks.GREENOCKITE_ORE, ModMineralBlocks.DEEPSLATE_GREENOCKITE_ORE, "redstone", "gold", 0xE6C83E, false);
+        registerOrePair(map, ModMineralBlocks.COBALTITE_ORE, ModMineralBlocks.DEEPSLATE_COBALTITE_ORE, "diamond", "iron", 0x5282DF, true);
+        registerOrePair(map, ModMineralBlocks.GERMANITE_ORE, ModMineralBlocks.DEEPSLATE_GERMANITE_ORE, "copper", "copper", 0x946E8E, false);
+        registerOrePair(map, ModMineralBlocks.INDITE_ORE, ModMineralBlocks.DEEPSLATE_INDITE_ORE, "iron", "iron", 0x7A849A, false);
+        registerOrePair(map, ModMineralBlocks.OSMIRIDIUM_ORE, ModMineralBlocks.DEEPSLATE_OSMIRIDIUM_ORE, "diamond", "iridium", 0x8AA6C4, true);
+        registerOrePair(map, ModMineralBlocks.CINNABAR_ORE, ModMineralBlocks.DEEPSLATE_CINNABAR_ORE, "redstone", "copper", 0xD43228, false);
+        registerOrePair(map, ModMineralBlocks.MOLYBDENITE_ORE, ModMineralBlocks.DEEPSLATE_MOLYBDENITE_ORE, "coal", "iron", 0x6A7288, true);
+        registerOrePair(map, ModMineralBlocks.BRAGGITE_ORE, ModMineralBlocks.DEEPSLATE_BRAGGITE_ORE, "iron", "iridium", 0xB8C2C8, true);
+        registerOrePair(map, ModMineralBlocks.SPERRYLITE_ORE, ModMineralBlocks.DEEPSLATE_SPERRYLITE_ORE, "diamond", "iridium", 0xCED8E2, true);
+        registerOrePair(map, ModMineralBlocks.RHENIITE_ORE, ModMineralBlocks.DEEPSLATE_RHENIITE_ORE, "iron", "iron", 0x74869A, true);
+        registerOrePair(map, ModMineralBlocks.BOWIEITE_ORE, ModMineralBlocks.DEEPSLATE_BOWIEITE_ORE, "iron", "iridium", 0xB2BAC6, true);
+        registerOrePair(map, ModMineralBlocks.LAURITE_ORE, ModMineralBlocks.DEEPSLATE_LAURITE_ORE, "coal", "iridium", 0x4A525C, true);
+        registerOrePair(map, ModMineralBlocks.CLAUSTHALITE_ORE, ModMineralBlocks.DEEPSLATE_CLAUSTHALITE_ORE, "iron", "iron", 0x887886, true);
+        registerOrePair(map, ModMineralBlocks.CALAVERITE_ORE, ModMineralBlocks.DEEPSLATE_CALAVERITE_ORE, "gold", "gold", 0xDCC668, true);
+        registerOrePair(map, ModMineralBlocks.LORANDITE_ORE, ModMineralBlocks.DEEPSLATE_LORANDITE_ORE, "redstone", "copper", 0xB83A44, false);
+        registerOrePair(map, ModMineralBlocks.LOPARITE_ORE, ModMineralBlocks.DEEPSLATE_LOPARITE_ORE, "diamond", "uranium", 0x5C5248, true);
+        registerOrePair(map, ModMineralBlocks.ZIRCON_ORE, ModMineralBlocks.DEEPSLATE_ZIRCON_ORE, "emerald", "iridium", 0xB86E4E, true);
+        registerOrePair(map, ModMineralBlocks.PYROLUSITE_ORE, ModMineralBlocks.DEEPSLATE_PYROLUSITE_ORE, "coal", "iron", 0x4E4A52, false);
+        registerOrePair(map, ModMineralBlocks.COLUMBITE_ORE, ModMineralBlocks.DEEPSLATE_COLUMBITE_ORE, "iron", "iron", 0x585E6C, false);
+        registerOrePair(map, ModMineralBlocks.TANTALITE_ORE, ModMineralBlocks.DEEPSLATE_TANTALITE_ORE, "iron", "iron", 0x4A4E5A, false);
+        registerOrePair(map, ModMineralBlocks.URANINITE_ORE, ModMineralBlocks.DEEPSLATE_URANINITE_ORE, "gold", "uranium", 0x488838, false);
+        registerOrePair(map, ModMineralBlocks.VANADINITE_ORE, ModMineralBlocks.DEEPSLATE_VANADINITE_ORE, "emerald", "copper", 0xD8522E, true);
+        registerOrePair(map, ModMineralBlocks.WITHERITE_ORE, ModMineralBlocks.DEEPSLATE_WITHERITE_ORE, "quartz", "iridium", 0xD8DEC8, false);
+        registerOrePair(map, ModMineralBlocks.SIDERITE_ORE, ModMineralBlocks.DEEPSLATE_SIDERITE_ORE, "iron", "copper", 0xB88856, false);
+        registerOrePair(map, ModMineralBlocks.MAGNESITE_ORE, ModMineralBlocks.DEEPSLATE_MAGNESITE_ORE, "quartz", "iridium", 0xE2E4E6, false);
+        registerOrePair(map, ModMineralBlocks.SAMARSKITE_ORE, ModMineralBlocks.DEEPSLATE_SAMARSKITE_ORE, "diamond", "uranium", 0x5E5260, true);
+        registerOrePair(map, ModMineralBlocks.XENOTIME_ORE, ModMineralBlocks.DEEPSLATE_XENOTIME_ORE, "gold", "uranium", 0xC6B874, true);
+        registerOrePair(map, ModMineralBlocks.BERYL_ORE, ModMineralBlocks.DEEPSLATE_BERYL_ORE, "emerald", "iridium", 0x5AC88E, true);
+        registerOrePair(map, ModMineralBlocks.BERTRANDITE_ORE, ModMineralBlocks.DEEPSLATE_BERTRANDITE_ORE, "quartz", "iridium", 0xD6E4DA, true);
+        registerOrePair(map, ModMineralBlocks.POLLUCITE_ORE, ModMineralBlocks.DEEPSLATE_POLLUCITE_ORE, "quartz", "iridium", 0xDFD4EC, true);
+        registerOrePair(map, ModMineralBlocks.PETALITE_ORE, ModMineralBlocks.DEEPSLATE_PETALITE_ORE, "quartz", "iridium", 0xE8D2DC, true);
+        registerOrePair(map, ModMineralBlocks.LEPIDOLITE_ORE, ModMineralBlocks.DEEPSLATE_LEPIDOLITE_ORE, "lapis", "iridium", 0xC888CE, true);
+        registerOrePair(map, ModMineralBlocks.BADDELEYITE_ORE, ModMineralBlocks.DEEPSLATE_BADDELEYITE_ORE, "iron", "iron", 0x6E7884, false);
+        registerOrePair(map, ModMineralBlocks.COLEMANITE_ORE, ModMineralBlocks.DEEPSLATE_COLEMANITE_ORE, "quartz", "iridium", 0xE6E0D4, true);
+        registerOrePair(map, ModMineralBlocks.ULEXITE_ORE, ModMineralBlocks.DEEPSLATE_ULEXITE_ORE, "quartz", "iridium", 0xEEF2F6, true);
+        registerOrePair(map, ModMineralBlocks.BARITE_ORE, ModMineralBlocks.DEEPSLATE_BARITE_ORE, "quartz", "iridium", 0xD4D8C4, true);
+        registerOrePair(map, ModMineralBlocks.ANHYDRITE_ORE, ModMineralBlocks.DEEPSLATE_ANHYDRITE_ORE, "quartz", "iridium", 0xDCD4DC, false);
+        registerOrePair(map, ModMineralBlocks.CELESTITE_ORE, ModMineralBlocks.DEEPSLATE_CELESTITE_ORE, "lapis", "iridium", 0x98C8E8, true);
+        registerOrePair(map, ModMineralBlocks.CARNALLITE_ORE, ModMineralBlocks.DEEPSLATE_CARNALLITE_ORE, "redstone", "iridium", 0xE29E96, false);
+        registerOrePair(map, ModMineralBlocks.SYLVITE_ORE, ModMineralBlocks.DEEPSLATE_SYLVITE_ORE, "redstone", "iridium", 0xECAE96, false);
+        registerOrePair(map, ModMineralBlocks.LAUTARITE_ORE, ModMineralBlocks.DEEPSLATE_LAUTARITE_ORE, "gold", "iridium", 0xD4BE62, true);
+        registerOrePair(map, ModMineralBlocks.DIETZEITE_ORE, ModMineralBlocks.DEEPSLATE_DIETZEITE_ORE, "gold", "iridium", 0xDC8A38, true);
+        registerOrePair(map, ModMineralBlocks.ZABUYITE_ORE, ModMineralBlocks.DEEPSLATE_ZABUYITE_ORE, "quartz", "iridium", 0xEAE6E2, false);
+        registerOrePair(map, ModMineralBlocks.TRONA_ORE, ModMineralBlocks.DEEPSLATE_TRONA_ORE, "quartz", "iridium", 0xE6DFCC, false);
+        registerOrePair(map, ModMineralBlocks.GADOLINITE_ORE, ModMineralBlocks.DEEPSLATE_GADOLINITE_ORE, "diamond", "uranium", 0x3D5446, true);
         return Map.copyOf(map);
     }
 

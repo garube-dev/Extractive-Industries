@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:acanthite_ore",
-    "extractiveindustries:deepslate_acanthite_ore"
+    "extractiveindustries:deepslate_acanthite_ore",
+    "extractiveindustries:argentite_ore",
+    "extractiveindustries:deepslate_argentite_ore"
   ]
 }

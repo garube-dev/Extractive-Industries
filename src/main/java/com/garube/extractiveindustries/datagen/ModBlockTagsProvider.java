@@ -71,8 +71,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         addStorageElementBlockTags(ModBlocks.SALT_SAND.get(), "sodium", "chloride");
         addStorageElementBlockTags(ModBlocks.LITHIUM_SALT_SAND.get(), "lithium", "chloride");
         addStorageElementBlockTags(ModBlocks.LIMESTONE.get(), "calcium", "carbonate");
-        addStorageElementBlockTags(ModBlocks.GYPSUM.get(), "calcium", "sulfate");
-        addStorageElementBlockTags(ModBlocks.HALITE.get(), "sodium", "chloride");
+        addStorageElementBlockTags(ModBlocks.GYPSUM.get(), "calcium", "sulfate", "sulfur");
+        addStorageElementBlockTags(ModBlocks.HALITE.get(), "sodium", "chloride", "chlorine", "bromine");
 
         for (ModMetals metal : ModMetals.values()) {
             if (!metal.isVanillaBlock()) {

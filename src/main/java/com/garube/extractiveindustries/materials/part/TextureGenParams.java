@@ -32,4 +32,6 @@ public sealed interface TextureGenParams {
     }
 
     record NormalizedTintedBlock(String templateTextureId) implements TextureGenParams {}
+
+    record AtomicSymbol() implements TextureGenParams {}
 }

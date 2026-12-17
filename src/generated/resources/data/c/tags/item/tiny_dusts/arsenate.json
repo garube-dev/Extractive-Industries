@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_arsenate_tiny_dust",
     "extractiveindustries:arsenic_arsenate_tiny_dust",
+    "extractiveindustries:calcium_arsenate_tiny_dust",
     "extractiveindustries:chromium_arsenate_tiny_dust",
     "extractiveindustries:cobalt_arsenate_tiny_dust",
     "extractiveindustries:copper_arsenate_tiny_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_arsenate_tiny_dust",
     "extractiveindustries:lanthanum_arsenate_tiny_dust",
     "extractiveindustries:lead_arsenate_tiny_dust",
+    "extractiveindustries:magnesium_arsenate_tiny_dust",
     "extractiveindustries:neodynium_arsenate_tiny_dust",
     "extractiveindustries:nickel_arsenate_tiny_dust",
     "extractiveindustries:silver_arsenate_tiny_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_arsenate_tiny_dust",
     "extractiveindustries:uranium_arsenate_tiny_dust",
     "extractiveindustries:zinc_arsenate_tiny_dust",
+    "extractiveindustries:lithium_arsenate_tiny_dust",
     "extractiveindustries:sodium_arsenate_tiny_dust",
     "extractiveindustries:potassium_arsenate_tiny_dust",
-    "extractiveindustries:calcium_arsenate_tiny_dust",
-    "extractiveindustries:lithium_arsenate_tiny_dust",
-    "extractiveindustries:magnesium_arsenate_tiny_dust",
+    "extractiveindustries:rubidium_arsenate_tiny_dust",
+    "extractiveindustries:cesium_arsenate_tiny_dust",
+    "extractiveindustries:francium_arsenate_tiny_dust",
     "extractiveindustries:ammonium_arsenate_tiny_dust"
   ]
 }

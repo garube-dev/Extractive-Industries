@@ -1,5 +1,9 @@
 package com.garube.extractiveindustries.fluid;
 
+import com.garube.extractiveindustries.chemistry.ChemicalSaltItem;
+import com.garube.extractiveindustries.chemistry.PotentialSalt;
+import com.garube.extractiveindustries.chemistry.SaltCatalog;
+import com.garube.extractiveindustries.chemistry.SaltItemData;
 import com.garube.extractiveindustries.materials.Material;
 import com.garube.extractiveindustries.materials.MaterialRegistry;
 import com.garube.extractiveindustries.materials.part.EiParts;
@@ -30,6 +34,14 @@ public final class SolutionHelper {
 
     public static Optional<SaltSolute> getSaltSolute(ItemStack stack) {
         if (stack.isEmpty()) {
+            return Optional.empty();
+        }
+        if (stack.getItem() instanceof ChemicalSaltItem saltItem) {
+            SaltItemData data = ChemicalSaltItem.getSaltData(stack);
+            if (!data.isEmpty()) {
+                int millimolar = saltItem.isTiny() ? SolutionData.TINY_DUST_MILLIMOLAR : SolutionData.DUST_MILLIMOLAR;
+                return Optional.of(new SaltSolute(data.saltId(), millimolar));
+            }
             return Optional.empty();
         }
         return Optional.ofNullable(getSaltItemMap().get(stack.getItem()));
@@ -94,10 +106,44 @@ public final class SolutionHelper {
         return stack;
     }
 
+    /**
+     * Resolves a physical salt {@link ItemStack} for any salt ID: returns the dedicated registered
+     * {@link MaterialRegistry} dust/tiny_dust item if one exists, or a {@link ChemicalSaltItem}
+     * carrying {@link ModDataComponents#CHEMICAL_SALT} otherwise.
+     */
+    public static ItemStack createSaltStack(String saltId, boolean tiny, int count) {
+        if (saltId == null || saltId.isBlank() || count <= 0) {
+            return ItemStack.EMPTY;
+        }
+        PotentialSalt resolved = SaltCatalog.resolve(saltId);
+        String canonicalId = resolved != null ? resolved.id() : saltId.trim().toLowerCase(Locale.ROOT);
+        Material material = MaterialRegistry.getNullableMaterial(canonicalId);
+        if (material != null && Boolean.TRUE.equals(material.get(MaterialProperty.IS_SALT))) {
+            var part = material.getNullablePart(tiny ? EiParts.TINY_DUST : EiParts.DUST);
+            if (part != null) {
+                return new ItemStack(part.asItem(), count);
+            }
+        }
+        ItemStack stack = new ItemStack(
+                tiny ? ModItems.TINY_CHEMICAL_SALT.get() : ModItems.CHEMICAL_SALT.get(),
+                count
+        );
+        stack.set(ModDataComponents.CHEMICAL_SALT.get(), new SaltItemData(canonicalId));
+        return stack;
+    }
+
+    public static ItemStack createSaltStack(PotentialSalt salt, boolean tiny, int count) {
+        return salt == null ? ItemStack.EMPTY : createSaltStack(salt.id(), tiny, count);
+    }
+
     public static String formatSaltName(String saltId) {
         Material material = MaterialRegistry.getNullableMaterial(saltId);
         if (material != null) {
             return material.englishName;
+        }
+        PotentialSalt potential = SaltCatalog.resolve(saltId);
+        if (potential != null) {
+            return potential.englishName();
         }
         String[] parts = saltId.split("_");
         StringBuilder sb = new StringBuilder();
@@ -118,7 +164,11 @@ public final class SolutionHelper {
 
     public static @Nullable String getChemicalFormula(String saltId) {
         Material material = MaterialRegistry.getNullableMaterial(saltId);
-        return material != null ? material.get(MaterialProperty.CHEMICAL_FORMULA) : null;
+        if (material != null) {
+            return material.get(MaterialProperty.CHEMICAL_FORMULA);
+        }
+        PotentialSalt potential = SaltCatalog.resolve(saltId);
+        return potential != null ? potential.formula() : null;
     }
 
     public static int getSaltRgb(String saltId) {
@@ -133,7 +183,8 @@ public final class SolutionHelper {
                 return meanRgb & 0xFFFFFF;
             }
         }
-        return 0xFFFFFF;
+        PotentialSalt potential = SaltCatalog.resolve(saltId);
+        return potential != null ? potential.rgb() : 0xFFFFFF;
     }
 
     public static int defaultBucketVolume() {

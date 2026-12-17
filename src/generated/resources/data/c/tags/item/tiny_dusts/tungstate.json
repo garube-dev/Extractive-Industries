@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_tungstate_tiny_dust",
     "extractiveindustries:arsenic_tungstate_tiny_dust",
+    "extractiveindustries:calcium_tungstate_tiny_dust",
     "extractiveindustries:chromium_tungstate_tiny_dust",
     "extractiveindustries:cobalt_tungstate_tiny_dust",
     "extractiveindustries:copper_tungstate_tiny_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_tungstate_tiny_dust",
     "extractiveindustries:lanthanum_tungstate_tiny_dust",
     "extractiveindustries:lead_tungstate_tiny_dust",
+    "extractiveindustries:magnesium_tungstate_tiny_dust",
     "extractiveindustries:neodynium_tungstate_tiny_dust",
     "extractiveindustries:nickel_tungstate_tiny_dust",
     "extractiveindustries:silver_tungstate_tiny_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_tungstate_tiny_dust",
     "extractiveindustries:uranium_tungstate_tiny_dust",
     "extractiveindustries:zinc_tungstate_tiny_dust",
+    "extractiveindustries:lithium_tungstate_tiny_dust",
     "extractiveindustries:sodium_tungstate_tiny_dust",
     "extractiveindustries:potassium_tungstate_tiny_dust",
-    "extractiveindustries:calcium_tungstate_tiny_dust",
-    "extractiveindustries:lithium_tungstate_tiny_dust",
-    "extractiveindustries:magnesium_tungstate_tiny_dust",
+    "extractiveindustries:rubidium_tungstate_tiny_dust",
+    "extractiveindustries:cesium_tungstate_tiny_dust",
+    "extractiveindustries:francium_tungstate_tiny_dust",
     "extractiveindustries:ammonium_tungstate_tiny_dust"
   ]
 }

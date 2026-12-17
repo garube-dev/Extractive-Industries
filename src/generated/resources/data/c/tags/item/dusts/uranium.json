@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:pulverized_pitchblende",
+    "extractiveindustries:pulverized_uraninite",
+    "extractiveindustries:pulverized_samarskite",
     "extractiveindustries:uranium_dust",
     "extractiveindustries:uranium_chloride_dust",
     "extractiveindustries:uranium_fluoride_dust",

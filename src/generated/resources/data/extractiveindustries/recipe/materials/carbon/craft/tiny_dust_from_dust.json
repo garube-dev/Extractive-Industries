@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:carbon_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:carbon_tiny_dust"
+  }
+}

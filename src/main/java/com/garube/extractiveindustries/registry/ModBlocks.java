@@ -127,6 +127,23 @@ public final class ModBlocks {
     public static final DeferredBlock<LiquidBlock> PHOSGENE_BLOCK = registerCorrosiveFluidBlock(
             "phosgene", ModFluids.PHOSGENE, MapColor.NONE, true
     );
+    public static final DeferredBlock<LiquidBlock> OXYGEN_BLOCK =
+            registerFluidBlock("oxygen", ModFluids.OXYGEN, MapColor.NONE, true, null);
+    public static final DeferredBlock<LiquidBlock> NEON_BLOCK =
+            registerFluidBlock("neon", ModFluids.NEON, MapColor.NONE, true, null);
+    public static final DeferredBlock<LiquidBlock> ARGON_BLOCK =
+            registerFluidBlock("argon", ModFluids.ARGON, MapColor.NONE, true, null);
+    public static final DeferredBlock<LiquidBlock> BROMINE_BLOCK = registerCorrosiveFluidBlock(
+            "bromine", ModFluids.BROMINE, MapColor.COLOR_RED, false
+    );
+    public static final DeferredBlock<LiquidBlock> KRYPTON_BLOCK =
+            registerFluidBlock("krypton", ModFluids.KRYPTON, MapColor.NONE, true, null);
+    public static final DeferredBlock<LiquidBlock> XENON_BLOCK =
+            registerFluidBlock("xenon", ModFluids.XENON, MapColor.NONE, true, null);
+    public static final DeferredBlock<LiquidBlock> MERCURY_BLOCK =
+            registerFluidBlock("mercury", ModFluids.MERCURY, MapColor.METAL, false, null);
+    public static final DeferredBlock<LiquidBlock> RADON_BLOCK =
+            registerFluidBlock("radon", ModFluids.RADON, MapColor.NONE, true, null);
 
     private static final Map<ModMineralBlocks, DeferredBlock<Block>> MINERAL_BLOCKS = registerMineralBlocks();
 

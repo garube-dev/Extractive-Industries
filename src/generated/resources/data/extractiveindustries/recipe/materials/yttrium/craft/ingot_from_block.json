@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:yttrium_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:yttrium_ingot"
+  }
+}

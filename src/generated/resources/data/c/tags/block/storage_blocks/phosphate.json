@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_phosphate_block",
     "extractiveindustries:arsenic_phosphate_block",
+    "extractiveindustries:calcium_phosphate_block",
     "extractiveindustries:chromium_phosphate_block",
     "extractiveindustries:cobalt_phosphate_block",
     "extractiveindustries:copper_phosphate_block",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_phosphate_block",
     "extractiveindustries:lanthanum_phosphate_block",
     "extractiveindustries:lead_phosphate_block",
+    "extractiveindustries:magnesium_phosphate_block",
     "extractiveindustries:neodynium_phosphate_block",
     "extractiveindustries:nickel_phosphate_block",
     "extractiveindustries:silver_phosphate_block",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_phosphate_block",
     "extractiveindustries:uranium_phosphate_block",
     "extractiveindustries:zinc_phosphate_block",
+    "extractiveindustries:lithium_phosphate_block",
     "extractiveindustries:sodium_phosphate_block",
     "extractiveindustries:potassium_phosphate_block",
-    "extractiveindustries:calcium_phosphate_block",
-    "extractiveindustries:lithium_phosphate_block",
-    "extractiveindustries:magnesium_phosphate_block",
+    "extractiveindustries:rubidium_phosphate_block",
+    "extractiveindustries:cesium_phosphate_block",
+    "extractiveindustries:francium_phosphate_block",
     "extractiveindustries:ammonium_phosphate_block"
   ]
 }

@@ -1,9 +1,13 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.client.model.GasBucketModel;
 import com.garube.extractiveindustries.registry.ModFluids;
 import com.garube.extractiveindustries.registry.ModItems;
+import com.google.gson.JsonObject;
 import net.minecraft.data.PackOutput;
+import net.neoforged.neoforge.client.model.generators.CustomLoaderBuilder;
+import net.neoforged.neoforge.client.model.generators.ItemModelBuilder;
 import net.neoforged.neoforge.client.model.generators.ItemModelProvider;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.client.model.generators.loaders.DynamicFluidContainerModelBuilder;
@@ -19,12 +23,28 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         for (ModFluids.FluidEntry entry : ModFluids.entries()) {
-            withExistingParent(entry.name() + "_bucket", BUCKET_PARENT.getLocation())
-                    .customLoader(DynamicFluidContainerModelBuilder::begin)
-                    .fluid(entry.source().get())
-                    .coverIsMask(true)
-                    .flipGas(entry.gas())
-                    .applyTint(true);
+            if (entry.gas()) {
+                withExistingParent(entry.name() + "_bucket", BUCKET_PARENT.getLocation())
+                        .customLoader((parent, efh) -> new CustomLoaderBuilder<ItemModelBuilder>(
+                                GasBucketModel.LOADER_ID, parent, efh, false
+                        ) {
+                            @Override
+                            public JsonObject toJson(JsonObject json) {
+                                json = super.toJson(json);
+                                json.addProperty("fluid", entry.source().getId().toString());
+                                json.addProperty("cover_is_mask", true);
+                                json.addProperty("apply_tint", true);
+                                return json;
+                            }
+                        });
+            } else {
+                withExistingParent(entry.name() + "_bucket", BUCKET_PARENT.getLocation())
+                        .customLoader(DynamicFluidContainerModelBuilder::begin)
+                        .fluid(entry.source().get())
+                        .coverIsMask(true)
+                        .flipGas(false)
+                        .applyTint(true);
+            }
         }
         withExistingParent("solution_bucket", BUCKET_PARENT.getLocation())
                 .customLoader(DynamicFluidContainerModelBuilder::begin)
@@ -41,6 +61,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         ModItems.TINY_DUSTS.forEach(item -> basicItem(item.get()));
         ModItems.EXPLOSIVE_MINECARTS.forEach(item -> basicItem(item.get()));
         basicItem(ModItems.GUIDEBOOK.get());
+        basicItem(ModItems.CHEMICAL_SALT.get());
+        basicItem(ModItems.TINY_CHEMICAL_SALT.get());
         ModItems.HAMMERS.forEach(item -> handheldItem(item.get()));
 
         withExistingParent("rubber_sapling", mcLoc("item/generated"))

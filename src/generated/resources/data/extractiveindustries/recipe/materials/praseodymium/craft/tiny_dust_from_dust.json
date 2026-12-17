@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:praseodymium_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:praseodymium_tiny_dust"
+  }
+}

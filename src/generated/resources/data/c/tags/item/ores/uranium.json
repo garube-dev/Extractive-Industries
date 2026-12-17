@@ -1,6 +1,10 @@
 {
   "values": [
     "extractiveindustries:pitchblende_ore",
-    "extractiveindustries:deepslate_pitchblende_ore"
+    "extractiveindustries:deepslate_pitchblende_ore",
+    "extractiveindustries:uraninite_ore",
+    "extractiveindustries:deepslate_uraninite_ore",
+    "extractiveindustries:samarskite_ore",
+    "extractiveindustries:deepslate_samarskite_ore"
   ]
 }

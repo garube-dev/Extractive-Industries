@@ -3,6 +3,7 @@
     "extractiveindustries:gypsum",
     "extractiveindustries:aluminum_sulfate_block",
     "extractiveindustries:arsenic_sulfate_block",
+    "extractiveindustries:calcium_sulfate_block",
     "extractiveindustries:chromium_sulfate_block",
     "extractiveindustries:cobalt_sulfate_block",
     "extractiveindustries:copper_sulfate_block",
@@ -10,6 +11,7 @@
     "extractiveindustries:iron_sulfate_block",
     "extractiveindustries:lanthanum_sulfate_block",
     "extractiveindustries:lead_sulfate_block",
+    "extractiveindustries:magnesium_sulfate_block",
     "extractiveindustries:neodynium_sulfate_block",
     "extractiveindustries:nickel_sulfate_block",
     "extractiveindustries:silver_sulfate_block",
@@ -18,11 +20,12 @@
     "extractiveindustries:tungsten_sulfate_block",
     "extractiveindustries:uranium_sulfate_block",
     "extractiveindustries:zinc_sulfate_block",
+    "extractiveindustries:lithium_sulfate_block",
     "extractiveindustries:sodium_sulfate_block",
     "extractiveindustries:potassium_sulfate_block",
-    "extractiveindustries:calcium_sulfate_block",
-    "extractiveindustries:lithium_sulfate_block",
-    "extractiveindustries:magnesium_sulfate_block",
+    "extractiveindustries:rubidium_sulfate_block",
+    "extractiveindustries:cesium_sulfate_block",
+    "extractiveindustries:francium_sulfate_block",
     "extractiveindustries:ammonium_sulfate_block"
   ]
 }

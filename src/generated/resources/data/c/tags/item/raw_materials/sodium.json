@@ -1,5 +1,9 @@
 {
   "values": [
-    "extractiveindustries:raw_cryolite"
+    "extractiveindustries:raw_cryolite",
+    "extractiveindustries:raw_loparite",
+    "extractiveindustries:raw_pollucite",
+    "extractiveindustries:raw_ulexite",
+    "extractiveindustries:raw_trona"
   ]
 }

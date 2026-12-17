@@ -1,6 +1,9 @@
 {
   "values": [
     "extractiveindustries:pulverized_spodumene",
+    "extractiveindustries:pulverized_petalite",
+    "extractiveindustries:pulverized_lepidolite",
+    "extractiveindustries:pulverized_zabuyite",
     "extractiveindustries:lithium_chloride_dust",
     "extractiveindustries:lithium_fluoride_dust",
     "extractiveindustries:lithium_carbonate_dust",

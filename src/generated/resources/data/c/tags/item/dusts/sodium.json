@@ -1,6 +1,10 @@
 {
   "values": [
     "extractiveindustries:pulverized_cryolite",
+    "extractiveindustries:pulverized_loparite",
+    "extractiveindustries:pulverized_pollucite",
+    "extractiveindustries:pulverized_ulexite",
+    "extractiveindustries:pulverized_trona",
     "extractiveindustries:salt_dust",
     "extractiveindustries:sodium_chloride_dust",
     "extractiveindustries:sodium_fluoride_dust",

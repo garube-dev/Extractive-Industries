@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_nitrate_block",
     "extractiveindustries:arsenic_nitrate_block",
+    "extractiveindustries:calcium_nitrate_block",
     "extractiveindustries:chromium_nitrate_block",
     "extractiveindustries:cobalt_nitrate_block",
     "extractiveindustries:copper_nitrate_block",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_nitrate_block",
     "extractiveindustries:lanthanum_nitrate_block",
     "extractiveindustries:lead_nitrate_block",
+    "extractiveindustries:magnesium_nitrate_block",
     "extractiveindustries:neodynium_nitrate_block",
     "extractiveindustries:nickel_nitrate_block",
     "extractiveindustries:silver_nitrate_block",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_nitrate_block",
     "extractiveindustries:uranium_nitrate_block",
     "extractiveindustries:zinc_nitrate_block",
+    "extractiveindustries:lithium_nitrate_block",
     "extractiveindustries:sodium_nitrate_block",
     "extractiveindustries:potassium_nitrate_block",
-    "extractiveindustries:calcium_nitrate_block",
-    "extractiveindustries:lithium_nitrate_block",
-    "extractiveindustries:magnesium_nitrate_block",
+    "extractiveindustries:rubidium_nitrate_block",
+    "extractiveindustries:cesium_nitrate_block",
+    "extractiveindustries:francium_nitrate_block",
     "extractiveindustries:ammonium_nitrate_block"
   ]
 }

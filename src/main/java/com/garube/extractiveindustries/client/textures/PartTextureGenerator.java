@@ -14,6 +14,7 @@ import com.garube.extractiveindustries.materials.set.MaterialOreSet;
 import com.garube.extractiveindustries.materials.set.MaterialRawSet;
 import com.mojang.blaze3d.platform.NativeImage;
 import java.io.IOException;
+import java.util.Map;
 import java.util.Objects;
 import net.minecraft.resources.ResourceLocation;
 
@@ -80,6 +81,9 @@ final class PartTextureGenerator {
         } else if (params instanceof TextureGenParams.NormalizedTintedBlock normalized) {
             String output = ExtractiveIndustries.MODID + ":textures/block/" + itemPath + ".png";
             EiTextures.generateNormalizedTintedBlock(tm, normalized.templateTextureId(), output, coloramp.getMeanRGB());
+        } else if (params instanceof TextureGenParams.AtomicSymbol) {
+            String output = ExtractiveIndustries.MODID + ":textures/item/" + itemPath + ".png";
+            processAtomicSymbol(output);
         }
     }
 
@@ -168,6 +172,84 @@ final class PartTextureGenerator {
         }
         try (NativeImage image = tm.getAssetAsTexture(template)) {
             TextureHelper.colorize(image, coloramp);
+            tm.addTexture(outputTextureId, image);
+        }
+    }
+
+    private static final Map<Character, String[]> SYMBOL_GLYPHS = Map.ofEntries(
+            Map.entry('B', new String[] { "1110", "1001", "1110", "1001", "1001", "1110" }),
+            Map.entry('C', new String[] { "0111", "1000", "1000", "1000", "1000", "0111" }),
+            Map.entry('D', new String[] { "1110", "1001", "1001", "1001", "1001", "1110" }),
+            Map.entry('F', new String[] { "1111", "1000", "1110", "1000", "1000", "1000" }),
+            Map.entry('H', new String[] { "1001", "1001", "1111", "1001", "1001", "1001" }),
+            Map.entry('L', new String[] { "1000", "1000", "1000", "1000", "1000", "1111" }),
+            Map.entry('M', new String[] { "1001", "1111", "1111", "1001", "1001", "1001" }),
+            Map.entry('N', new String[] { "1001", "1101", "1011", "1001", "1001", "1001" }),
+            Map.entry('O', new String[] { "0110", "1001", "1001", "1001", "1001", "0110" }),
+            Map.entry('R', new String[] { "1110", "1001", "1110", "1010", "1001", "1001" }),
+            Map.entry('S', new String[] { "0111", "1000", "0110", "0001", "0001", "1110" }),
+            Map.entry('T', new String[] { "1111", "0100", "0100", "0100", "0100", "0100" }),
+            Map.entry('b', new String[] { "1000", "1000", "1110", "1001", "1001", "1110" }),
+            Map.entry('c', new String[] { "0000", "0000", "0111", "1000", "1000", "0111" }),
+            Map.entry('f', new String[] { "0011", "0100", "1110", "0100", "0100", "0100" }),
+            Map.entry('g', new String[] { "0000", "0111", "1001", "0111", "0001", "1110" }),
+            Map.entry('h', new String[] { "1000", "1000", "1110", "1001", "1001", "1001" }),
+            Map.entry('l', new String[] { "0100", "0100", "0100", "0100", "0100", "0011" }),
+            Map.entry('n', new String[] { "0000", "0000", "1110", "1001", "1001", "1001" }),
+            Map.entry('s', new String[] { "0000", "0111", "1000", "0110", "0001", "1110" }),
+            Map.entry('t', new String[] { "0100", "1110", "0100", "0100", "0100", "0011" }),
+            Map.entry('v', new String[] { "0000", "0000", "1001", "1001", "0110", "0110" })
+    );
+
+    private void processAtomicSymbol(String outputTextureId) throws IOException {
+        String symbol = Objects.requireNonNullElse(material.get(MaterialProperty.CHEMICAL_FORMULA), material.englishName);
+        int baseRgb = coloramp.getMeanRGB();
+        int r = TextureHelper.getRrgb(baseRgb);
+        int g = TextureHelper.getGrgb(baseRgb);
+        int b = TextureHelper.getBrgb(baseRgb);
+        int borderAbgr = TextureHelper.fromArgb(255, r / 4, g / 4, b / 4);
+        int fillAbgr = TextureHelper.fromArgb(255, Math.max(24, (r * 3) / 5), Math.max(24, (g * 3) / 5), Math.max(24, (b * 3) / 5));
+        int highlightAbgr = TextureHelper.fromArgb(255, Math.min(255, (r + 255) / 2), Math.min(255, (g + 255) / 2), Math.min(255, (b + 255) / 2));
+        int shadowAbgr = TextureHelper.fromArgb(255, 16, 16, 20);
+        int textAbgr = TextureHelper.fromArgb(255, 248, 250, 255);
+
+        try (NativeImage image = new NativeImage(16, 16, true)) {
+            for (int y = 1; y <= 14; y++) {
+                for (int x = 1; x <= 14; x++) {
+                    boolean corner = (x == 1 || x == 14) && (y == 1 || y == 14);
+                    if (corner) {
+                        continue;
+                    }
+                    boolean border = x == 1 || x == 14 || y == 1 || y == 14
+                            || ((x == 2 || x == 13) && (y == 2 || y == 13));
+                    int px = border ? borderAbgr : ((x == 2 || y == 2) ? highlightAbgr : fillAbgr);
+                    image.setPixelRGBA(x, y, px);
+                }
+            }
+
+            int totalWidth = symbol.length() * 4 + Math.max(0, symbol.length() - 1);
+            int startX = (16 - totalWidth) / 2;
+            int startY = 5;
+            for (int cIdx = 0; cIdx < symbol.length(); cIdx++) {
+                String[] rows = SYMBOL_GLYPHS.get(symbol.charAt(cIdx));
+                if (rows == null) {
+                    continue;
+                }
+                int gx = startX + cIdx * 5;
+                for (int row = 0; row < rows.length; row++) {
+                    String line = rows[row];
+                    for (int col = 0; col < line.length(); col++) {
+                        if (line.charAt(col) == '1') {
+                            int px = gx + col;
+                            int py = startY + row;
+                            if (px + 1 < 15 && py + 1 < 15) {
+                                image.setPixelRGBA(px + 1, py + 1, shadowAbgr);
+                            }
+                            image.setPixelRGBA(px, py, textAbgr);
+                        }
+                    }
+                }
+            }
             tm.addTexture(outputTextureId, image);
         }
     }

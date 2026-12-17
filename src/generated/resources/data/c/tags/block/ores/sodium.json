@@ -1,6 +1,14 @@
 {
   "values": [
     "extractiveindustries:cryolite_ore",
-    "extractiveindustries:deepslate_cryolite_ore"
+    "extractiveindustries:deepslate_cryolite_ore",
+    "extractiveindustries:loparite_ore",
+    "extractiveindustries:deepslate_loparite_ore",
+    "extractiveindustries:pollucite_ore",
+    "extractiveindustries:deepslate_pollucite_ore",
+    "extractiveindustries:ulexite_ore",
+    "extractiveindustries:deepslate_ulexite_ore",
+    "extractiveindustries:trona_ore",
+    "extractiveindustries:deepslate_trona_ore"
   ]
 }

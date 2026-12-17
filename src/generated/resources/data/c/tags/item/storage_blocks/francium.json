@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:francium_chloride_block",
+    "extractiveindustries:francium_fluoride_block",
+    "extractiveindustries:francium_carbonate_block",
+    "extractiveindustries:francium_sulfate_block",
+    "extractiveindustries:francium_phosphate_block",
+    "extractiveindustries:francium_nitrate_block",
+    "extractiveindustries:francium_hydroxide_block",
+    "extractiveindustries:francium_oxide_block",
+    "extractiveindustries:francium_sulfide_block",
+    "extractiveindustries:francium_borate_block",
+    "extractiveindustries:francium_acetate_block",
+    "extractiveindustries:francium_tungstate_block",
+    "extractiveindustries:francium_cyanide_block",
+    "extractiveindustries:francium_arsenate_block"
+  ]
+}

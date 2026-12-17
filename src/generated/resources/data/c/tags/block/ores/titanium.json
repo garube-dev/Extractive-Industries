@@ -3,6 +3,10 @@
     "extractiveindustries:rutile_ore",
     "extractiveindustries:deepslate_rutile_ore",
     "extractiveindustries:ilmenite_ore",
-    "extractiveindustries:deepslate_ilmenite_ore"
+    "extractiveindustries:deepslate_ilmenite_ore",
+    "extractiveindustries:loparite_ore",
+    "extractiveindustries:deepslate_loparite_ore",
+    "extractiveindustries:samarskite_ore",
+    "extractiveindustries:deepslate_samarskite_ore"
   ]
 }

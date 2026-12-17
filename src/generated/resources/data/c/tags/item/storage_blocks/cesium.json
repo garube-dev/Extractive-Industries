@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:cesium_chloride_block",
+    "extractiveindustries:cesium_fluoride_block",
+    "extractiveindustries:cesium_carbonate_block",
+    "extractiveindustries:cesium_sulfate_block",
+    "extractiveindustries:cesium_phosphate_block",
+    "extractiveindustries:cesium_nitrate_block",
+    "extractiveindustries:cesium_hydroxide_block",
+    "extractiveindustries:cesium_oxide_block",
+    "extractiveindustries:cesium_sulfide_block",
+    "extractiveindustries:cesium_borate_block",
+    "extractiveindustries:cesium_acetate_block",
+    "extractiveindustries:cesium_tungstate_block",
+    "extractiveindustries:cesium_cyanide_block",
+    "extractiveindustries:cesium_arsenate_block"
+  ]
+}

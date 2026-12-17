@@ -1,5 +1,7 @@
 {
   "values": [
-    "extractiveindustries:raw_pitchblende"
+    "extractiveindustries:raw_pitchblende",
+    "extractiveindustries:raw_uraninite",
+    "extractiveindustries:raw_samarskite"
   ]
 }

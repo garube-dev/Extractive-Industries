@@ -21,6 +21,18 @@
     "extractiveindustries:chlorine",
     "extractiveindustries:flowing_chlorine",
     "extractiveindustries:phosgene",
-    "extractiveindustries:flowing_phosgene"
+    "extractiveindustries:flowing_phosgene",
+    "extractiveindustries:oxygen",
+    "extractiveindustries:flowing_oxygen",
+    "extractiveindustries:neon",
+    "extractiveindustries:flowing_neon",
+    "extractiveindustries:argon",
+    "extractiveindustries:flowing_argon",
+    "extractiveindustries:krypton",
+    "extractiveindustries:flowing_krypton",
+    "extractiveindustries:xenon",
+    "extractiveindustries:flowing_xenon",
+    "extractiveindustries:radon",
+    "extractiveindustries:flowing_radon"
   ]
 }

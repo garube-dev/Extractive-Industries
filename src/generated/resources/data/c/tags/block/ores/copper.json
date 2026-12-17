@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:chalcopyrite_ore",
-    "extractiveindustries:deepslate_chalcopyrite_ore"
+    "extractiveindustries:deepslate_chalcopyrite_ore",
+    "extractiveindustries:germanite_ore",
+    "extractiveindustries:deepslate_germanite_ore"
   ]
 }

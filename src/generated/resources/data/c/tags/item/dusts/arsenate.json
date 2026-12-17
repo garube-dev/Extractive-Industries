@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_arsenate_dust",
     "extractiveindustries:arsenic_arsenate_dust",
+    "extractiveindustries:calcium_arsenate_dust",
     "extractiveindustries:chromium_arsenate_dust",
     "extractiveindustries:cobalt_arsenate_dust",
     "extractiveindustries:copper_arsenate_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_arsenate_dust",
     "extractiveindustries:lanthanum_arsenate_dust",
     "extractiveindustries:lead_arsenate_dust",
+    "extractiveindustries:magnesium_arsenate_dust",
     "extractiveindustries:neodynium_arsenate_dust",
     "extractiveindustries:nickel_arsenate_dust",
     "extractiveindustries:silver_arsenate_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_arsenate_dust",
     "extractiveindustries:uranium_arsenate_dust",
     "extractiveindustries:zinc_arsenate_dust",
+    "extractiveindustries:lithium_arsenate_dust",
     "extractiveindustries:sodium_arsenate_dust",
     "extractiveindustries:potassium_arsenate_dust",
-    "extractiveindustries:calcium_arsenate_dust",
-    "extractiveindustries:lithium_arsenate_dust",
-    "extractiveindustries:magnesium_arsenate_dust",
+    "extractiveindustries:rubidium_arsenate_dust",
+    "extractiveindustries:cesium_arsenate_dust",
+    "extractiveindustries:francium_arsenate_dust",
     "extractiveindustries:ammonium_arsenate_dust"
   ]
 }

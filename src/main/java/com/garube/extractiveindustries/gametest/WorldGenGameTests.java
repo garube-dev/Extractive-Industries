@@ -1354,7 +1354,7 @@ public final class WorldGenGameTests {
                 );
             }
         }
-        int expectedSalts = (6 + 17) * com.garube.extractiveindustries.materials.SaltAnion.values().length;
+        int expectedSalts = (7 + 19) * com.garube.extractiveindustries.materials.SaltAnion.values().length;
         helper.assertTrue(
                 saltCount == expectedSalts,
                 "Expected " + expectedSalts + " salts in MaterialRegistry, found " + saltCount
@@ -1364,6 +1364,129 @@ public final class WorldGenGameTests {
                 Boolean.TRUE.equals(calciumOxide.get(com.garube.extractiveindustries.materials.property.MaterialProperty.IS_SALT)),
                 "Expected calcium_oxide to be registered as an EiSalts material"
         );
+
+        // Verify alkali metals only exist as salts (no standalone elemental material)
+        for (String alkali : java.util.List.of("lithium", "sodium", "potassium", "rubidium", "cesium", "francium")) {
+            helper.assertTrue(
+                    com.garube.extractiveindustries.materials.MaterialRegistry.getNullableMaterial(alkali) == null
+                            && com.garube.extractiveindustries.materials.MaterialRegistry.getNullableMaterial(alkali + "_chloride") != null,
+                    alkali + " must only exist as salts"
+            );
+        }
+
+        // Verify mercury and bromine exist as liquids and not solid materials
+        helper.assertTrue(
+                com.garube.extractiveindustries.materials.MaterialRegistry.getNullableMaterial("mercury") == null
+                        && com.garube.extractiveindustries.materials.MaterialRegistry.getNullableMaterial("bromine") == null
+                        && !com.garube.extractiveindustries.registry.ModFluids.MERCURY.get().getFluidType().isLighterThanAir()
+                        && !com.garube.extractiveindustries.registry.ModFluids.BROMINE.get().getFluidType().isLighterThanAir()
+                        && com.garube.extractiveindustries.registry.ModFluids.NEON.get().getFluidType().isLighterThanAir()
+                        && !com.garube.extractiveindustries.registry.ModFluids.OXYGEN.get().getFluidType().isLighterThanAir(),
+                "Expected mercury/bromine as liquids and neon rising vs oxygen sinking gases"
+        );
+
+        // Verify Carbon, Sulfur, Phosphorus, Iodine (block, dust, tiny_dust only)
+        for (String solidNonMetal : java.util.List.of("carbon", "sulfur", "phosphorus", "iodine")) {
+            var mat = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(solidNonMetal);
+            helper.assertTrue(
+                    mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.DUST) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.INGOT) == null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.NUGGET) == null,
+                    solidNonMetal + " must have block, dust, and tiny_dust only"
+            );
+        }
+
+        // Verify Calcium, Magnesium, remaining metals, metalloids, and Selenium have block, ingot, nugget, dust, tiny_dust
+        for (String solidElement : java.util.List.of(
+                "calcium", "magnesium", "beryllium", "boron", "silicon", "germanium",
+                "selenium", "antimony", "tellurium", "polonium", "platinum", "bismuth"
+        )) {
+            var mat = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(solidElement);
+            helper.assertTrue(
+                    mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.INGOT) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.NUGGET) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.DUST) != null
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.TINY_DUST) != null,
+                    solidElement + " missing block, ingot, nugget, dust, or tiny_dust"
+            );
+        }
+
+        // Verify superheavies exist purely as their atomic symbol part, with full name and "Superheavy Element" tooltip
+        for (String id : java.util.List.of(
+                "rutherfordium", "dubnium", "seaborgium", "bohrium", "hassium",
+                "meitnerium", "darmstadtium", "roentgenium", "copernicium", "nihonium",
+                "flerovium", "moscovium", "livermorium", "tennessine", "oganesson"
+        )) {
+            var mat = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterial(id);
+            helper.assertTrue(
+                    mat.getParts().size() == 1
+                            && mat.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.ATOMIC_SYMBOL) != null
+                            && "Superheavy Element".equals(mat.get(com.garube.extractiveindustries.materials.property.MaterialProperty.CHEMICAL_NAME)),
+                    "Expected superheavy " + id + " to exist solely as atomic symbol with 'Superheavy Element' tooltip"
+            );
+        }
+
+        // Verify updated existing ore tags & mineral tooltips plus new periodic-table ores
+        var bauxiteGalliumTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/gallium")
+        );
+        var pitchblendePoloniumTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/polonium")
+        );
+        var bastnasiteCeriumTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/cerium")
+        );
+        var monaziteThoriumTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "ores/thorium")
+        );
+        var haliteBromineTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/bromine")
+        );
+        var gypsumSulfurTag = net.minecraft.tags.ItemTags.create(
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", "storage_blocks/sulfur")
+        );
+        helper.assertTrue(
+                ModItems.BAUXITE_ORE.get().getDefaultInstance().is(bauxiteGalliumTag)
+                        && ModItems.PITCHBLENDE_ORE.get().getDefaultInstance().is(pitchblendePoloniumTag)
+                        && ModItems.BASTNASITE_ORE.get().getDefaultInstance().is(bastnasiteCeriumTag)
+                        && ModItems.MONAZITE_ORE.get().getDefaultInstance().is(monaziteThoriumTag)
+                        && ModItems.HALITE.get().getDefaultInstance().is(haliteBromineTag)
+                        && ModItems.GYPSUM.get().getDefaultInstance().is(gypsumSulfurTag),
+                "Expected accompanying element tags on existing ores and mineral blocks"
+        );
+        for (var ore : com.garube.extractiveindustries.registry.ModMineralOres.values()) {
+            var stoneOre = ModItems.mineralItem(ore.oreBlock()).get();
+            var deepslateOre = ModItems.mineralItem(ore.deepslateOreBlock()).get();
+            helper.assertTrue(
+                    stoneOre != net.minecraft.world.item.Items.AIR
+                            && deepslateOre != net.minecraft.world.item.Items.AIR,
+                    "Missing ore blocks for " + ore.name()
+            );
+            var stoneInfo = com.garube.extractiveindustries.block.ChemicalTooltips.getChemicalInfo(stoneOre);
+            var deepslateInfo = com.garube.extractiveindustries.block.ChemicalTooltips.getChemicalInfo(deepslateOre);
+            helper.assertTrue(
+                    stoneInfo != null && stoneInfo.formula() != null && stoneInfo.molarMass() == null
+                            && deepslateInfo != null && deepslateInfo.formula() != null && deepslateInfo.molarMass() == null,
+                    "Expected formula without molar mass on ore blocks for " + ore.name()
+            );
+            if (ore.rawItem() != null) {
+                var rawInfo = com.garube.extractiveindustries.block.ChemicalTooltips.getChemicalInfo(ore.rawItem());
+                helper.assertTrue(
+                        rawInfo != null && rawInfo.formula() != null && rawInfo.molarMass() == null,
+                        "Expected formula without molar mass on raw item for " + ore.name()
+                );
+            }
+            if (ore.pulverizedItem() != null) {
+                var pulvInfo = com.garube.extractiveindustries.block.ChemicalTooltips.getChemicalInfo(ore.pulverizedItem());
+                helper.assertTrue(
+                        pulvInfo != null && pulvInfo.formula() != null && pulvInfo.molarMass() == null,
+                        "Expected formula without molar mass on pulverized item for " + ore.name()
+                );
+            }
+        }
 
         for (String metalId : java.util.List.of(
                 "aluminum", "arsenic", "chromium", "cobalt", "copper", "gold", "iron",
@@ -2300,6 +2423,7 @@ public final class WorldGenGameTests {
         );
 
         // Vanilla ores/minerals: keep existing always-visible mineral name, reveal details on Shift
+        // Pure quartz retains molar mass; ores omit molar mass
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.QUARTZ),
@@ -2308,15 +2432,21 @@ public final class WorldGenGameTests {
         );
         assertShiftTooltips(
                 helper,
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.NETHER_QUARTZ_ORE),
+                java.util.List.of("Silicon Dioxide"),
+                java.util.List.of("Silicon Dioxide", "Formula: SiO₂")
+        );
+        assertShiftTooltips(
+                helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_IRON),
                 java.util.List.of("Iron Oxide"),
-                java.util.List.of("Iron Oxide", "Formula: Fe₂O₃", "Molar Mass: 159.70 g/mol")
+                java.util.List.of("Iron Oxide", "Formula: Fe₂O₃")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.RAW_COPPER),
                 java.util.List.of("Copper Sulfide"),
-                java.util.List.of("Copper Sulfide", "Formula: Cu₂S", "Molar Mass: 159.16 g/mol")
+                java.util.List.of("Copper Sulfide", "Formula: Cu₂S")
         );
 
         // Legacy ModMineralBlocks & ModMineralOres
@@ -2330,19 +2460,25 @@ public final class WorldGenGameTests {
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.GALENA_ORE).get()),
                 java.util.List.of("Lead Sulfide"),
-                java.util.List.of("Lead Sulfide", "Formula: PbS", "Molar Mass: 239.26 g/mol")
+                java.util.List.of("Lead Sulfide", "Formula: PbS")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(com.garube.extractiveindustries.registry.ModMineralOres.GALENA.rawItem()),
                 java.util.List.of("Lead Sulfide"),
-                java.util.List.of("Lead Sulfide", "Formula: PbS", "Molar Mass: 239.26 g/mol")
+                java.util.List.of("Lead Sulfide", "Formula: PbS")
         );
         assertShiftTooltips(
                 helper,
                 new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.CRYOLITE_ORE).get()),
                 java.util.List.of("Sodium Hexafluoroaluminate"),
-                java.util.List.of("Sodium Hexafluoroaluminate", "Formula: Na₃AlF₆", "Molar Mass: 209.95 g/mol")
+                java.util.List.of("Sodium Hexafluoroaluminate", "Formula: Na₃AlF₆")
+        );
+        assertShiftTooltips(
+                helper,
+                new net.minecraft.world.item.ItemStack(ModItems.mineralItem(com.garube.extractiveindustries.registry.ModMineralBlocks.RUBY_ORE).get()),
+                java.util.List.of(),
+                java.util.List.of("Formula: Al₂O₃")
         );
         assertShiftTooltips(
                 helper,

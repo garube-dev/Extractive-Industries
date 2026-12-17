@@ -1,0 +1,20 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_pollucite",
+    "extractiveindustries:pulverized_lepidolite",
+    "extractiveindustries:rubidium_chloride_dust",
+    "extractiveindustries:rubidium_fluoride_dust",
+    "extractiveindustries:rubidium_carbonate_dust",
+    "extractiveindustries:rubidium_sulfate_dust",
+    "extractiveindustries:rubidium_phosphate_dust",
+    "extractiveindustries:rubidium_nitrate_dust",
+    "extractiveindustries:rubidium_hydroxide_dust",
+    "extractiveindustries:rubidium_oxide_dust",
+    "extractiveindustries:rubidium_sulfide_dust",
+    "extractiveindustries:rubidium_borate_dust",
+    "extractiveindustries:rubidium_acetate_dust",
+    "extractiveindustries:rubidium_tungstate_dust",
+    "extractiveindustries:rubidium_cyanide_dust",
+    "extractiveindustries:rubidium_arsenate_dust"
+  ]
+}

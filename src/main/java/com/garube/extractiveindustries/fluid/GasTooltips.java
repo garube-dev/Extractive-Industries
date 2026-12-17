@@ -41,12 +41,12 @@ public final class GasTooltips {
             if (combustion.isExplosive()) {
                 tooltip.add(
                         Component.translatable("tooltip.extractiveindustries.explosive")
-                                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD)
+                                .withStyle(ChatFormatting.RED, ChatFormatting.BOLD, ChatFormatting.ITALIC)
                 );
             } else if (combustion.isFlammable()) {
                 tooltip.add(
                         Component.translatable("tooltip.extractiveindustries.flammable")
-                                .withStyle(style -> style.withColor(FLAMMABLE_ORANGE_RGB).withBold(true))
+                                .withStyle(style -> style.withColor(FLAMMABLE_ORANGE_RGB).withBold(true).withItalic(true))
                 );
             }
         }

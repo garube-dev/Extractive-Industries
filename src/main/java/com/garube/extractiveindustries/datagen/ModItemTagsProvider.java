@@ -109,6 +109,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(ItemTags.create(ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"))).add(ModItems.PULVERIZED_GOLD.get());
         addDustElementTags(ModItems.SALT_DUST.get(), "sodium", "chloride");
         addDustElementTags(ModItems.POTASSIUM_SALT_DUST.get(), "potassium", "chloride");
+        tag(ModTags.Items.CHEMICAL).add(ModItems.CHEMICAL_SALT.get(), ModItems.TINY_CHEMICAL_SALT.get());
+        tag(ModTags.Items.SALT_ONLY).add(ModItems.CHEMICAL_SALT.get(), ModItems.TINY_CHEMICAL_SALT.get());
 
         for (ModChemicalCompounds compound : ModChemicalCompounds.values()) {
             if (compound.isChemical()) {
@@ -197,8 +199,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         addStorageElementItemTags(ModItems.SALT_SAND.get(), "sodium", "chloride");
         addStorageElementItemTags(ModItems.LITHIUM_SALT_SAND.get(), "lithium", "chloride");
         addStorageElementItemTags(ModItems.LIMESTONE.get(), "calcium", "carbonate");
-        addStorageElementItemTags(ModItems.GYPSUM.get(), "calcium", "sulfate");
-        addStorageElementItemTags(ModItems.HALITE.get(), "sodium", "chloride");
+        addStorageElementItemTags(ModItems.GYPSUM.get(), "calcium", "sulfate", "sulfur");
+        addStorageElementItemTags(ModItems.HALITE.get(), "sodium", "chloride", "chlorine", "bromine");
 
         for (var entry : com.garube.extractiveindustries.materials.MaterialRegistry.getRegisteredItems()) {
             Item item = entry.item().get();

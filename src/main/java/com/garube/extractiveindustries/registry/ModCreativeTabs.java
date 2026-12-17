@@ -1,6 +1,7 @@
 package com.garube.extractiveindustries.registry;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.chemistry.ChemicalSaltItem;
 import com.garube.extractiveindustries.item.HammerItem;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -113,7 +114,7 @@ public final class ModCreativeTabs {
     }
 
     public static TabCategory classify(ItemStack stack) {
-        if (isOreOrRawOrGem(stack) || isIngotOrNugget(stack)) {
+        if (isOreOrRawOrGem(stack) || isIngotOrNugget(stack) || isAtomicSymbolItem(stack)) {
             return TabCategory.ORES;
         }
         if (isFluidItem(stack)) {
@@ -158,6 +159,9 @@ public final class ModCreativeTabs {
                 }
                 if (stack.is(ModTags.Items.TINY_DUSTS) || hasCommonTagPrefix(stack, "tiny_dusts/")) {
                     yield 7;
+                }
+                if (isAtomicSymbolItem(stack)) {
+                    yield 8;
                 }
                 yield path.startsWith("pulverized_") ? 6 : 5;
             }
@@ -228,6 +232,12 @@ public final class ModCreativeTabs {
                 || hasCommonTagPrefix(stack, "nuggets/");
     }
 
+    private static boolean isAtomicSymbolItem(ItemStack stack) {
+        var material = com.garube.extractiveindustries.materials.MaterialRegistry.getMaterialForItem(stack.getItem());
+        return material != null
+                && material.getNullablePart(com.garube.extractiveindustries.materials.part.EiParts.ATOMIC_SYMBOL) != null;
+    }
+
     private static boolean isFluidItem(ItemStack stack) {
         return stack.getItem() instanceof BucketItem
                 || stack.is(Tags.Items.BUCKETS)
@@ -243,6 +253,9 @@ public final class ModCreativeTabs {
 
     private static boolean isSaltCompoundItem(ItemStack stack) {
         Item item = stack.getItem();
+        if (item instanceof ChemicalSaltItem) {
+            return true;
+        }
         if (com.garube.extractiveindustries.materials.MaterialRegistry.isSaltItem(item)) {
             return true;
         }

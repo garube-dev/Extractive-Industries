@@ -1,0 +1,12 @@
+{
+  "values": [
+    "extractiveindustries:platinum_ore",
+    "extractiveindustries:deepslate_platinum_ore",
+    "extractiveindustries:braggite_ore",
+    "extractiveindustries:deepslate_braggite_ore",
+    "extractiveindustries:sperrylite_ore",
+    "extractiveindustries:deepslate_sperrylite_ore",
+    "extractiveindustries:bowieite_ore",
+    "extractiveindustries:deepslate_bowieite_ore"
+  ]
+}

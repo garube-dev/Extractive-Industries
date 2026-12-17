@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "extractiveindustries:platinum_dust"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "extractiveindustries:platinum_tiny_dust"
+  }
+}

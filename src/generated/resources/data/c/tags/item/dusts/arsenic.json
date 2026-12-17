@@ -1,6 +1,10 @@
 {
   "values": [
     "extractiveindustries:pulverized_erythrite",
+    "extractiveindustries:pulverized_arsenopyrite",
+    "extractiveindustries:pulverized_cobaltite",
+    "extractiveindustries:pulverized_sperrylite",
+    "extractiveindustries:pulverized_lorandite",
     "extractiveindustries:arsenic_dust",
     "extractiveindustries:arsenic_chloride_dust",
     "extractiveindustries:arsenic_fluoride_dust",

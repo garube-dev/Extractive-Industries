@@ -31,7 +31,15 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("steam", "Steam"),
             Map.entry("fluorine", "Fluorine"),
             Map.entry("chlorine", "Chlorine"),
-            Map.entry("phosgene", "Phosgene")
+            Map.entry("phosgene", "Phosgene"),
+            Map.entry("oxygen", "Oxygen"),
+            Map.entry("neon", "Neon"),
+            Map.entry("argon", "Argon"),
+            Map.entry("bromine", "Bromine"),
+            Map.entry("krypton", "Krypton"),
+            Map.entry("xenon", "Xenon"),
+            Map.entry("mercury", "Mercury"),
+            Map.entry("radon", "Radon")
     );
 
     private static final Map<String, String> JEI_DESCRIPTIONS = Map.ofEntries(
@@ -54,7 +62,15 @@ public class ModLanguageProvider extends LanguageProvider {
             Map.entry("steam", "A hot, lighter-than-air water vapor gas that rises rapidly upwards."),
             Map.entry("fluorine", "A reactive, heavier-than-air halogen gas that sinks downward, damaging and poisoning entities."),
             Map.entry("chlorine", "A dense, yellow-green toxic gas that sinks downward, damaging and poisoning entities."),
-            Map.entry("phosgene", "A heavy, highly toxic industrial gas that sinks downward, damaging and poisoning entities.")
+            Map.entry("phosgene", "A heavy, highly toxic industrial gas that sinks downward, damaging and poisoning entities."),
+            Map.entry("oxygen", "A dense, pale-blue oxidizing gas essential for combustion and respiration."),
+            Map.entry("neon", "An inert, lighter-than-air noble gas that rises upwards."),
+            Map.entry("argon", "An inert, heavier-than-air noble gas that sinks downward."),
+            Map.entry("bromine", "A dense, dark reddish-brown corrosive liquid halogen at standard conditions."),
+            Map.entry("krypton", "A dense, inert noble gas that sinks downward."),
+            Map.entry("xenon", "A heavy, inert noble gas that sinks downward."),
+            Map.entry("mercury", "A heavy, silvery liquid transition metal at standard temperature and pressure."),
+            Map.entry("radon", "A very dense, radioactive noble gas that sinks downward.")
     );
 
     public ModLanguageProvider(PackOutput output) {
@@ -97,6 +113,56 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RAW_APATITE, "Raw Apatite");
         addItem(ModItems.RAW_SPODUMENE, "Raw Spodumene");
         addItem(ModItems.RAW_CRYOLITE, "Raw Cryolite");
+        addItem(ModItems.RAW_PLATINUM, "Raw Platinum");
+        addItem(ModItems.RAW_ARGENTITE, "Raw Argentite");
+        addItem(ModItems.RAW_STIBNITE, "Raw Stibnite");
+        addItem(ModItems.RAW_ARSENOPYRITE, "Raw Arsenopyrite");
+        addItem(ModItems.RAW_BISMUTHINITE, "Raw Bismuthinite");
+        addItem(ModItems.RAW_GREENOCKITE, "Raw Greenockite");
+        addItem(ModItems.RAW_COBALTITE, "Raw Cobaltite");
+        addItem(ModItems.RAW_GERMANITE, "Raw Germanite");
+        addItem(ModItems.RAW_INDITE, "Raw Indite");
+        addItem(ModItems.RAW_OSMIRIDIUM, "Raw Osmiridium");
+        addItem(ModItems.RAW_CINNABAR, "Raw Cinnabar");
+        addItem(ModItems.RAW_MOLYBDENITE, "Raw Molybdenite");
+        addItem(ModItems.RAW_BRAGGITE, "Raw Braggite");
+        addItem(ModItems.RAW_SPERRYLITE, "Raw Sperrylite");
+        addItem(ModItems.RAW_RHENIITE, "Raw Rheniite");
+        addItem(ModItems.RAW_BOWIEITE, "Raw Bowieite");
+        addItem(ModItems.RAW_LAURITE, "Raw Laurite");
+        addItem(ModItems.RAW_CLAUSTHALITE, "Raw Clausthalite");
+        addItem(ModItems.RAW_CALAVERITE, "Raw Calaverite");
+        addItem(ModItems.RAW_LORANDITE, "Raw Lorandite");
+        addItem(ModItems.RAW_LOPARITE, "Raw Loparite");
+        addItem(ModItems.RAW_ZIRCON, "Raw Zircon");
+        addItem(ModItems.RAW_PYROLUSITE, "Raw Pyrolusite");
+        addItem(ModItems.RAW_COLUMBITE, "Raw Columbite");
+        addItem(ModItems.RAW_TANTALITE, "Raw Tantalite");
+        addItem(ModItems.RAW_URANINITE, "Raw Uraninite");
+        addItem(ModItems.RAW_VANADINITE, "Raw Vanadinite");
+        addItem(ModItems.RAW_WITHERITE, "Raw Witherite");
+        addItem(ModItems.RAW_SIDERITE, "Raw Siderite");
+        addItem(ModItems.RAW_MAGNESITE, "Raw Magnesite");
+        addItem(ModItems.RAW_SAMARSKITE, "Raw Samarskite");
+        addItem(ModItems.RAW_XENOTIME, "Raw Xenotime");
+        addItem(ModItems.RAW_BERYL, "Raw Beryl");
+        addItem(ModItems.RAW_BERTRANDITE, "Raw Bertrandite");
+        addItem(ModItems.RAW_POLLUCITE, "Raw Pollucite");
+        addItem(ModItems.RAW_PETALITE, "Raw Petalite");
+        addItem(ModItems.RAW_LEPIDOLITE, "Raw Lepidolite");
+        addItem(ModItems.RAW_BADDELEYITE, "Raw Baddeleyite");
+        addItem(ModItems.RAW_COLEMANITE, "Raw Colemanite");
+        addItem(ModItems.RAW_ULEXITE, "Raw Ulexite");
+        addItem(ModItems.RAW_BARITE, "Raw Barite");
+        addItem(ModItems.RAW_ANHYDRITE, "Raw Anhydrite");
+        addItem(ModItems.RAW_CELESTITE, "Raw Celestite");
+        addItem(ModItems.RAW_CARNALLITE, "Raw Carnallite");
+        addItem(ModItems.RAW_SYLVITE, "Raw Sylvite");
+        addItem(ModItems.RAW_LAUTARITE, "Raw Lautarite");
+        addItem(ModItems.RAW_DIETZEITE, "Raw Dietzeite");
+        addItem(ModItems.RAW_ZABUYITE, "Raw Zabuyite");
+        addItem(ModItems.RAW_TRONA, "Raw Trona");
+        addItem(ModItems.RAW_GADOLINITE, "Raw Gadolinite");
 
         addItem(ModItems.PULVERIZED_BASTNASITE, "Pulverized Bastnäsite");
         addItem(ModItems.PULVERIZED_BAUXITE, "Pulverized Bauxite");
@@ -120,6 +186,56 @@ public class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.PULVERIZED_SPODUMENE, "Pulverized Spodumene");
         addItem(ModItems.PULVERIZED_CRYOLITE, "Pulverized Cryolite");
         addItem(ModItems.PULVERIZED_FLUORITE, "Pulverized Fluorite");
+        addItem(ModItems.PULVERIZED_PLATINUM, "Pulverized Platinum");
+        addItem(ModItems.PULVERIZED_ARGENTITE, "Pulverized Argentite");
+        addItem(ModItems.PULVERIZED_STIBNITE, "Pulverized Stibnite");
+        addItem(ModItems.PULVERIZED_ARSENOPYRITE, "Pulverized Arsenopyrite");
+        addItem(ModItems.PULVERIZED_BISMUTHINITE, "Pulverized Bismuthinite");
+        addItem(ModItems.PULVERIZED_GREENOCKITE, "Pulverized Greenockite");
+        addItem(ModItems.PULVERIZED_COBALTITE, "Pulverized Cobaltite");
+        addItem(ModItems.PULVERIZED_GERMANITE, "Pulverized Germanite");
+        addItem(ModItems.PULVERIZED_INDITE, "Pulverized Indite");
+        addItem(ModItems.PULVERIZED_OSMIRIDIUM, "Pulverized Osmiridium");
+        addItem(ModItems.PULVERIZED_CINNABAR, "Pulverized Cinnabar");
+        addItem(ModItems.PULVERIZED_MOLYBDENITE, "Pulverized Molybdenite");
+        addItem(ModItems.PULVERIZED_BRAGGITE, "Pulverized Braggite");
+        addItem(ModItems.PULVERIZED_SPERRYLITE, "Pulverized Sperrylite");
+        addItem(ModItems.PULVERIZED_RHENIITE, "Pulverized Rheniite");
+        addItem(ModItems.PULVERIZED_BOWIEITE, "Pulverized Bowieite");
+        addItem(ModItems.PULVERIZED_LAURITE, "Pulverized Laurite");
+        addItem(ModItems.PULVERIZED_CLAUSTHALITE, "Pulverized Clausthalite");
+        addItem(ModItems.PULVERIZED_CALAVERITE, "Pulverized Calaverite");
+        addItem(ModItems.PULVERIZED_LORANDITE, "Pulverized Lorandite");
+        addItem(ModItems.PULVERIZED_LOPARITE, "Pulverized Loparite");
+        addItem(ModItems.PULVERIZED_ZIRCON, "Pulverized Zircon");
+        addItem(ModItems.PULVERIZED_PYROLUSITE, "Pulverized Pyrolusite");
+        addItem(ModItems.PULVERIZED_COLUMBITE, "Pulverized Columbite");
+        addItem(ModItems.PULVERIZED_TANTALITE, "Pulverized Tantalite");
+        addItem(ModItems.PULVERIZED_URANINITE, "Pulverized Uraninite");
+        addItem(ModItems.PULVERIZED_VANADINITE, "Pulverized Vanadinite");
+        addItem(ModItems.PULVERIZED_WITHERITE, "Pulverized Witherite");
+        addItem(ModItems.PULVERIZED_SIDERITE, "Pulverized Siderite");
+        addItem(ModItems.PULVERIZED_MAGNESITE, "Pulverized Magnesite");
+        addItem(ModItems.PULVERIZED_SAMARSKITE, "Pulverized Samarskite");
+        addItem(ModItems.PULVERIZED_XENOTIME, "Pulverized Xenotime");
+        addItem(ModItems.PULVERIZED_BERYL, "Pulverized Beryl");
+        addItem(ModItems.PULVERIZED_BERTRANDITE, "Pulverized Bertrandite");
+        addItem(ModItems.PULVERIZED_POLLUCITE, "Pulverized Pollucite");
+        addItem(ModItems.PULVERIZED_PETALITE, "Pulverized Petalite");
+        addItem(ModItems.PULVERIZED_LEPIDOLITE, "Pulverized Lepidolite");
+        addItem(ModItems.PULVERIZED_BADDELEYITE, "Pulverized Baddeleyite");
+        addItem(ModItems.PULVERIZED_COLEMANITE, "Pulverized Colemanite");
+        addItem(ModItems.PULVERIZED_ULEXITE, "Pulverized Ulexite");
+        addItem(ModItems.PULVERIZED_BARITE, "Pulverized Barite");
+        addItem(ModItems.PULVERIZED_ANHYDRITE, "Pulverized Anhydrite");
+        addItem(ModItems.PULVERIZED_CELESTITE, "Pulverized Celestite");
+        addItem(ModItems.PULVERIZED_CARNALLITE, "Pulverized Carnallite");
+        addItem(ModItems.PULVERIZED_SYLVITE, "Pulverized Sylvite");
+        addItem(ModItems.PULVERIZED_LAUTARITE, "Pulverized Lautarite");
+        addItem(ModItems.PULVERIZED_DIETZEITE, "Pulverized Dietzeite");
+        addItem(ModItems.PULVERIZED_ZABUYITE, "Pulverized Zabuyite");
+        addItem(ModItems.PULVERIZED_TRONA, "Pulverized Trona");
+        addItem(ModItems.PULVERIZED_GADOLINITE, "Pulverized Gadolinite");
         addItem(ModItems.SALT_DUST, "Salt Dust");
         addItem(ModItems.ALKALI_SALT_SAND_DUST, "Alkali Salt Sand Dust");
         addItem(ModItems.POTASSIUM_SALT_DUST, "Potassium Salt Dust");
@@ -252,6 +368,8 @@ public class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.SOLUTION_BLOCK, "Salt Solution");
         addItem(ModItems.SOLUTION_BUCKET, "Salt Solution Bucket");
         add("item." + ExtractiveIndustries.MODID + ".mixed_solution_bucket", "Mixed Salt Solution Bucket");
+        addItem(ModItems.CHEMICAL_SALT, "Chemical Salt");
+        addItem(ModItems.TINY_CHEMICAL_SALT, "Tiny Chemical Salt");
 
         add("extractiveindustries.configuration.title", "Extractive Industries Configs");
         add("extractiveindustries.configuration.section.extractiveindustries.common.toml", "Extractive Industries Configs");
@@ -266,7 +384,7 @@ public class ModLanguageProvider extends LanguageProvider {
         add("extractiveindustries.configuration.tunnelBorerLength", "Tunnel Borer Bore Length");
         add("extractiveindustries.configuration.tunnelBorerFrameTicksPerBlock", "Tunnel Borer Frame Ticks Per Block");
         add("extractiveindustries.configuration.tunnelBorerMineTicksPerBlock", "Tunnel Borer Mine Ticks Per Block");
-        add("tooltip.extractiveindustries.lighter_than_air", "Lighter than air");
+        add("tooltip.extractiveindustries.lighter_than_air", "Lightweight");
         add("tooltip.extractiveindustries.flammable", "Flammable");
         add("tooltip.extractiveindustries.explosive", "Explosive!");
 

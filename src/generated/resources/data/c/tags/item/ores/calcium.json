@@ -3,6 +3,18 @@
     "extractiveindustries:apatite_ore",
     "extractiveindustries:deepslate_apatite_ore",
     "extractiveindustries:fluorite_ore",
-    "extractiveindustries:deepslate_fluorite_ore"
+    "extractiveindustries:deepslate_fluorite_ore",
+    "extractiveindustries:loparite_ore",
+    "extractiveindustries:deepslate_loparite_ore",
+    "extractiveindustries:colemanite_ore",
+    "extractiveindustries:deepslate_colemanite_ore",
+    "extractiveindustries:ulexite_ore",
+    "extractiveindustries:deepslate_ulexite_ore",
+    "extractiveindustries:anhydrite_ore",
+    "extractiveindustries:deepslate_anhydrite_ore",
+    "extractiveindustries:lautarite_ore",
+    "extractiveindustries:deepslate_lautarite_ore",
+    "extractiveindustries:dietzeite_ore",
+    "extractiveindustries:deepslate_dietzeite_ore"
   ]
 }

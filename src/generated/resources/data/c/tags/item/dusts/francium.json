@@ -1,0 +1,18 @@
+{
+  "values": [
+    "extractiveindustries:francium_chloride_dust",
+    "extractiveindustries:francium_fluoride_dust",
+    "extractiveindustries:francium_carbonate_dust",
+    "extractiveindustries:francium_sulfate_dust",
+    "extractiveindustries:francium_phosphate_dust",
+    "extractiveindustries:francium_nitrate_dust",
+    "extractiveindustries:francium_hydroxide_dust",
+    "extractiveindustries:francium_oxide_dust",
+    "extractiveindustries:francium_sulfide_dust",
+    "extractiveindustries:francium_borate_dust",
+    "extractiveindustries:francium_acetate_dust",
+    "extractiveindustries:francium_tungstate_dust",
+    "extractiveindustries:francium_cyanide_dust",
+    "extractiveindustries:francium_arsenate_dust"
+  ]
+}

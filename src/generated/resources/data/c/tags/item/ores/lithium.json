@@ -1,6 +1,12 @@
 {
   "values": [
     "extractiveindustries:spodumene_ore",
-    "extractiveindustries:deepslate_spodumene_ore"
+    "extractiveindustries:deepslate_spodumene_ore",
+    "extractiveindustries:petalite_ore",
+    "extractiveindustries:deepslate_petalite_ore",
+    "extractiveindustries:lepidolite_ore",
+    "extractiveindustries:deepslate_lepidolite_ore",
+    "extractiveindustries:zabuyite_ore",
+    "extractiveindustries:deepslate_zabuyite_ore"
   ]
 }

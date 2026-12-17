@@ -1,6 +1,10 @@
 {
   "values": [
     "extractiveindustries:galena_ore",
-    "extractiveindustries:deepslate_galena_ore"
+    "extractiveindustries:deepslate_galena_ore",
+    "extractiveindustries:clausthalite_ore",
+    "extractiveindustries:deepslate_clausthalite_ore",
+    "extractiveindustries:vanadinite_ore",
+    "extractiveindustries:deepslate_vanadinite_ore"
   ]
 }

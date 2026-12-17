@@ -1,0 +1,19 @@
+{
+  "values": [
+    "extractiveindustries:pulverized_pollucite",
+    "extractiveindustries:cesium_chloride_dust",
+    "extractiveindustries:cesium_fluoride_dust",
+    "extractiveindustries:cesium_carbonate_dust",
+    "extractiveindustries:cesium_sulfate_dust",
+    "extractiveindustries:cesium_phosphate_dust",
+    "extractiveindustries:cesium_nitrate_dust",
+    "extractiveindustries:cesium_hydroxide_dust",
+    "extractiveindustries:cesium_oxide_dust",
+    "extractiveindustries:cesium_sulfide_dust",
+    "extractiveindustries:cesium_borate_dust",
+    "extractiveindustries:cesium_acetate_dust",
+    "extractiveindustries:cesium_tungstate_dust",
+    "extractiveindustries:cesium_cyanide_dust",
+    "extractiveindustries:cesium_arsenate_dust"
+  ]
+}

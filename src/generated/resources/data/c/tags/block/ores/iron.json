@@ -9,6 +9,22 @@
     "extractiveindustries:chromite_ore",
     "extractiveindustries:deepslate_chromite_ore",
     "extractiveindustries:pentlandite_ore",
-    "extractiveindustries:deepslate_pentlandite_ore"
+    "extractiveindustries:deepslate_pentlandite_ore",
+    "extractiveindustries:arsenopyrite_ore",
+    "extractiveindustries:deepslate_arsenopyrite_ore",
+    "extractiveindustries:germanite_ore",
+    "extractiveindustries:deepslate_germanite_ore",
+    "extractiveindustries:indite_ore",
+    "extractiveindustries:deepslate_indite_ore",
+    "extractiveindustries:columbite_ore",
+    "extractiveindustries:deepslate_columbite_ore",
+    "extractiveindustries:tantalite_ore",
+    "extractiveindustries:deepslate_tantalite_ore",
+    "extractiveindustries:siderite_ore",
+    "extractiveindustries:deepslate_siderite_ore",
+    "extractiveindustries:samarskite_ore",
+    "extractiveindustries:deepslate_samarskite_ore",
+    "extractiveindustries:gadolinite_ore",
+    "extractiveindustries:deepslate_gadolinite_ore"
   ]
 }

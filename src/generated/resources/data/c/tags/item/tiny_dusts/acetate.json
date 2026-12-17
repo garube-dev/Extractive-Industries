@@ -2,6 +2,7 @@
   "values": [
     "extractiveindustries:aluminum_acetate_tiny_dust",
     "extractiveindustries:arsenic_acetate_tiny_dust",
+    "extractiveindustries:calcium_acetate_tiny_dust",
     "extractiveindustries:chromium_acetate_tiny_dust",
     "extractiveindustries:cobalt_acetate_tiny_dust",
     "extractiveindustries:copper_acetate_tiny_dust",
@@ -9,6 +10,7 @@
     "extractiveindustries:iron_acetate_tiny_dust",
     "extractiveindustries:lanthanum_acetate_tiny_dust",
     "extractiveindustries:lead_acetate_tiny_dust",
+    "extractiveindustries:magnesium_acetate_tiny_dust",
     "extractiveindustries:neodynium_acetate_tiny_dust",
     "extractiveindustries:nickel_acetate_tiny_dust",
     "extractiveindustries:silver_acetate_tiny_dust",
@@ -17,11 +19,12 @@
     "extractiveindustries:tungsten_acetate_tiny_dust",
     "extractiveindustries:uranium_acetate_tiny_dust",
     "extractiveindustries:zinc_acetate_tiny_dust",
+    "extractiveindustries:lithium_acetate_tiny_dust",
     "extractiveindustries:sodium_acetate_tiny_dust",
     "extractiveindustries:potassium_acetate_tiny_dust",
-    "extractiveindustries:calcium_acetate_tiny_dust",
-    "extractiveindustries:lithium_acetate_tiny_dust",
-    "extractiveindustries:magnesium_acetate_tiny_dust",
+    "extractiveindustries:rubidium_acetate_tiny_dust",
+    "extractiveindustries:cesium_acetate_tiny_dust",
+    "extractiveindustries:francium_acetate_tiny_dust",
     "extractiveindustries:ammonium_acetate_tiny_dust"
   ]
 }

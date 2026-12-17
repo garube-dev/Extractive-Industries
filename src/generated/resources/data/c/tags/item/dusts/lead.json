@@ -1,6 +1,8 @@
 {
   "values": [
     "extractiveindustries:pulverized_galena",
+    "extractiveindustries:pulverized_clausthalite",
+    "extractiveindustries:pulverized_vanadinite",
     "extractiveindustries:lead_dust",
     "extractiveindustries:lead_chloride_dust",
     "extractiveindustries:lead_fluoride_dust",

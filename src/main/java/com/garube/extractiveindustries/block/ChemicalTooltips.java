@@ -1,5 +1,7 @@
 package com.garube.extractiveindustries.block;
 
+import com.garube.extractiveindustries.chemistry.ChemicalSaltItem;
+import com.garube.extractiveindustries.chemistry.PotentialSalt;
 import com.garube.extractiveindustries.materials.Material;
 import com.garube.extractiveindustries.materials.MaterialRegistry;
 import com.garube.extractiveindustries.materials.property.MaterialProperty;
@@ -84,7 +86,7 @@ public final class ChemicalTooltips {
             built.put(Items.DEEPSLATE_GOLD_ORE, goldKey);
             built.put(Items.RAW_GOLD, goldKey);
             built.put(ModItems.PULVERIZED_GOLD.get(), goldKey);
-            built.put(ModItems.SALT_DUST.get(), ModMineralBlocks.HALITE.tooltipTranslationKey());
+            built.put(ModItems.SALT_DUST.get(), MaterialRegistry.materialTooltipKey("sodium_chloride"));
             built.put(ModItems.ALKALI_SALT_SAND_DUST.get(), ModMineralBlocks.ALKALI_SALT_SAND.tooltipTranslationKey());
             built.put(
                     ModItems.POTASSIUM_SALT_DUST.get(),
@@ -115,52 +117,104 @@ public final class ChemicalTooltips {
             putMineralBlock(built, ModMineralBlocks.LITHIUM_SALT_SAND, new ChemicalInfo("LiCl", 42.39, 0));
             putMineralBlock(built, ModMineralBlocks.LIMESTONE, new ChemicalInfo("CaCO₃", 100.09, 0));
             putMineralBlock(built, ModMineralBlocks.GYPSUM, new ChemicalInfo("CaSO₄", 136.14, 0));
-            putMineralBlock(built, ModMineralBlocks.HALITE, new ChemicalInfo("NaCl", 58.44, 0));
+            putMineralBlock(built, ModMineralBlocks.HALITE, new ChemicalInfo("NaCl / NaBr", 58.44, 0));
 
-            putMineralFamily(built, ModMineralOres.CHROMITE, new ChemicalInfo("FeCr₂O₄", 223.85, 0));
+            putOreFamily(built, ModMineralOres.CHROMITE, "FeCr₂O₄");
             putMineralFamily(built, ModMineralOres.RUBY, new ChemicalInfo("Al₂O₃", 101.96, 0));
             putMineralFamily(built, ModMineralOres.SAPPHIRE, new ChemicalInfo("Al₂O₃", 101.96, 0));
-            putMineralFamily(built, ModMineralOres.BAUXITE, new ChemicalInfo("Al(OH)₃", 78.01, 0));
-            putMineralFamily(built, ModMineralOres.BASTNASITE, new ChemicalInfo("LaCO₃F", 217.92, 0));
-            putMineralFamily(built, ModMineralOres.MONAZITE, new ChemicalInfo("NdPO₄", 239.21, 0));
-            putMineralFamily(built, ModMineralOres.WOLFRAMITE, new ChemicalInfo("FeWO₄", 303.69, 0));
-            putMineralFamily(built, ModMineralOres.GALENA, new ChemicalInfo("PbS", 239.26, 0));
-            putMineralFamily(built, ModMineralOres.SPHALERITE, new ChemicalInfo("ZnS", 97.44, 0));
-            putMineralFamily(built, ModMineralOres.PITCHBLENDE, new ChemicalInfo("UO₂", 270.03, 0));
-            putMineralFamily(built, ModMineralOres.CASSITERITE, new ChemicalInfo("SnO₂", 150.71, 0));
-            putMineralFamily(built, ModMineralOres.CHALCOPYRITE, new ChemicalInfo("CuFeS₂", 183.52, 0));
-            putMineralFamily(built, ModMineralOres.RUTILE, new ChemicalInfo("TiO₂", 79.87, 0));
-            putMineralFamily(built, ModMineralOres.ILMENITE, new ChemicalInfo("FeTiO₃", 151.72, 0));
-            putMineralFamily(built, ModMineralOres.ACANTHITE, new ChemicalInfo("Ag₂S", 247.80, 0));
-            putMineralFamily(built, ModMineralOres.ERYTHRITE, new ChemicalInfo("Co₃(AsO₄)₂", 454.63, 0));
-            putMineralFamily(built, ModMineralOres.PENTLANDITE, new ChemicalInfo("(Fe,Ni)₉S₈", null, 0));
-            putMineralFamily(built, ModMineralOres.APATITE, new ChemicalInfo("Ca₃(PO₄)₂", 310.18, 0));
-            putMineralFamily(built, ModMineralOres.SPODUMENE, new ChemicalInfo("LiAl(SiO₃)₂", 186.10, 0));
-            putMineralFamily(built, ModMineralOres.CRYOLITE, new ChemicalInfo("Na₃AlF₆", 209.95, 0));
+            putOreFamily(built, ModMineralOres.BAUXITE, "Al(OH)₃ / Ga(OH)₃");
+            putOreFamily(built, ModMineralOres.BASTNASITE, "(La,Ce,Pr,Gd)CO₃F");
+            putOreFamily(built, ModMineralOres.MONAZITE, "(Ce,La,Nd,Pr,Sm,Gd,Dy,Er,Yb,Eu,Tb,Ho,Tm,Lu,Pm,Sc,Th)PO₄");
+            putOreFamily(built, ModMineralOres.WOLFRAMITE, "FeWO₄");
+            putOreFamily(built, ModMineralOres.GALENA, "PbS");
+            putOreFamily(built, ModMineralOres.SPHALERITE, "ZnS");
+            putOreFamily(built, ModMineralOres.PITCHBLENDE, "UO₂ / RaO / PoO₂");
+            putOreFamily(built, ModMineralOres.CASSITERITE, "SnO₂");
+            putOreFamily(built, ModMineralOres.CHALCOPYRITE, "CuFeS₂");
+            putOreFamily(built, ModMineralOres.RUTILE, "TiO₂");
+            putOreFamily(built, ModMineralOres.ILMENITE, "FeTiO₃");
+            putOreFamily(built, ModMineralOres.ACANTHITE, "Ag₂S");
+            putOreFamily(built, ModMineralOres.ERYTHRITE, "Co₃(AsO₄)₂");
+            putOreFamily(built, ModMineralOres.PENTLANDITE, "(Fe,Ni)₉S₈");
+            putOreFamily(built, ModMineralOres.APATITE, "Ca₃(PO₄)₂");
+            putOreFamily(built, ModMineralOres.SPODUMENE, "LiAl(SiO₃)₂");
+            putOreFamily(built, ModMineralOres.CRYOLITE, "Na₃AlF₆");
             putMineralFamily(built, ModMineralOres.FLUORITE, new ChemicalInfo("CaF₂", 78.08, 0));
+
+            putOreFamily(built, ModMineralOres.PLATINUM, "Pt");
+            putOreFamily(built, ModMineralOres.ARGENTITE, "Ag₂S");
+            putOreFamily(built, ModMineralOres.STIBNITE, "Sb₂S₃");
+            putOreFamily(built, ModMineralOres.ARSENOPYRITE, "FeAsS");
+            putOreFamily(built, ModMineralOres.BISMUTHINITE, "Bi₂S₃");
+            putOreFamily(built, ModMineralOres.GREENOCKITE, "CdS");
+            putOreFamily(built, ModMineralOres.COBALTITE, "CoAsS");
+            putOreFamily(built, ModMineralOres.GERMANITE, "Cu₁₃Fe₂Ge₂S₁₆");
+            putOreFamily(built, ModMineralOres.INDITE, "FeIn₂S₄");
+            putOreFamily(built, ModMineralOres.OSMIRIDIUM, "OsIr");
+            putOreFamily(built, ModMineralOres.CINNABAR, "HgS");
+            putOreFamily(built, ModMineralOres.MOLYBDENITE, "MoS₂");
+            putOreFamily(built, ModMineralOres.BRAGGITE, "(Pt,Pd,Ni)S");
+            putOreFamily(built, ModMineralOres.SPERRYLITE, "PtAs₂");
+            putOreFamily(built, ModMineralOres.RHENIITE, "ReS₂");
+            putOreFamily(built, ModMineralOres.BOWIEITE, "(Rh,Ir,Pt)₂S₃");
+            putOreFamily(built, ModMineralOres.LAURITE, "RuS₂");
+            putOreFamily(built, ModMineralOres.CLAUSTHALITE, "PbSe");
+            putOreFamily(built, ModMineralOres.CALAVERITE, "AuTe₂");
+            putOreFamily(built, ModMineralOres.LORANDITE, "TlAsS₂");
+            putOreFamily(built, ModMineralOres.LOPARITE, "(Ce,Na,Ca)(Ti,Nb)O₃");
+            putOreFamily(built, ModMineralOres.ZIRCON, "(Zr,Hf)SiO₄");
+            putOreFamily(built, ModMineralOres.PYROLUSITE, "MnO₂");
+            putOreFamily(built, ModMineralOres.COLUMBITE, "(Fe,Mn)Nb₂O₆");
+            putOreFamily(built, ModMineralOres.TANTALITE, "(Fe,Mn)Ta₂O₆");
+            putOreFamily(built, ModMineralOres.URANINITE, "UO₂");
+            putOreFamily(built, ModMineralOres.VANADINITE, "Pb₅(VO₄)₃Cl");
+            putOreFamily(built, ModMineralOres.WITHERITE, "BaCO₃");
+            putOreFamily(built, ModMineralOres.SIDERITE, "FeCO₃");
+            putOreFamily(built, ModMineralOres.MAGNESITE, "MgCO₃");
+            putOreFamily(built, ModMineralOres.SAMARSKITE, "(Y,Ce,U,Fe,Sm)₃(Nb,Ta,Ti)₅O₁₆");
+            putOreFamily(built, ModMineralOres.XENOTIME, "YPO₄");
+            putOreFamily(built, ModMineralOres.BERYL, "Be₃Al₂(SiO₃)₆");
+            putOreFamily(built, ModMineralOres.BERTRANDITE, "Be₄Si₂O₇(OH)₂");
+            putOreFamily(built, ModMineralOres.POLLUCITE, "(Cs,Rb,Na)₂Al₂Si₄O₁₂·2H₂O");
+            putOreFamily(built, ModMineralOres.PETALITE, "LiAlSi₄O₁₀");
+            putOreFamily(built, ModMineralOres.LEPIDOLITE, "K(Li,Al,Rb)₃(Al,Si)₄O₁₀(F,OH)₂");
+            putOreFamily(built, ModMineralOres.BADDELEYITE, "ZrO₂");
+            putOreFamily(built, ModMineralOres.COLEMANITE, "Ca₂B₆O₁₁·5H₂O");
+            putOreFamily(built, ModMineralOres.ULEXITE, "NaCaB₅O₆(OH)₆·5H₂O");
+            putOreFamily(built, ModMineralOres.BARITE, "BaSO₄");
+            putOreFamily(built, ModMineralOres.ANHYDRITE, "CaSO₄");
+            putOreFamily(built, ModMineralOres.CELESTITE, "SrSO₄");
+            putOreFamily(built, ModMineralOres.CARNALLITE, "KMg(Cl,Br)₃·6H₂O");
+            putOreFamily(built, ModMineralOres.SYLVITE, "KCl");
+            putOreFamily(built, ModMineralOres.LAUTARITE, "Ca(IO₃)₂");
+            putOreFamily(built, ModMineralOres.DIETZEITE, "Ca₂(IO₃)₂(CrO₄)·H₂O");
+            putOreFamily(built, ModMineralOres.ZABUYITE, "Li₂CO₃");
+            putOreFamily(built, ModMineralOres.TRONA, "Na₃(CO₃)(HCO₃)·2H₂O");
+            putOreFamily(built, ModMineralOres.GADOLINITE, "Y₂FeBe₂Si₂O₁₀");
 
             built.put(ModItems.SALT_DUST.get(), new ChemicalInfo("NaCl", 58.44, 0));
             built.put(ModItems.POTASSIUM_SALT_DUST.get(), new ChemicalInfo("KCl", 74.55, 0));
 
             ChemicalInfo silica = new ChemicalInfo("SiO₂", 60.08, 0);
+            ChemicalInfo silicaOre = new ChemicalInfo("SiO₂", null, 0);
             built.put(Items.QUARTZ, silica);
-            built.put(Items.NETHER_QUARTZ_ORE, silica);
+            built.put(Items.NETHER_QUARTZ_ORE, silicaOre);
 
-            ChemicalInfo chalcocite = new ChemicalInfo("Cu₂S", 159.16, 0);
-            built.put(Items.COPPER_ORE, chalcocite);
-            built.put(Items.DEEPSLATE_COPPER_ORE, chalcocite);
-            built.put(Items.RAW_COPPER, chalcocite);
-            built.put(Items.RAW_COPPER_BLOCK, chalcocite);
-            built.put(ModItems.PULVERIZED_CHALCOCITE.get(), chalcocite);
+            ChemicalInfo chalcociteOre = new ChemicalInfo("Cu₂S", null, 0);
+            built.put(Items.COPPER_ORE, chalcociteOre);
+            built.put(Items.DEEPSLATE_COPPER_ORE, chalcociteOre);
+            built.put(Items.RAW_COPPER, chalcociteOre);
+            built.put(Items.RAW_COPPER_BLOCK, chalcociteOre);
+            built.put(ModItems.PULVERIZED_CHALCOCITE.get(), chalcociteOre);
 
-            ChemicalInfo hematite = new ChemicalInfo("Fe₂O₃", 159.70, 0);
-            built.put(Items.IRON_ORE, hematite);
-            built.put(Items.DEEPSLATE_IRON_ORE, hematite);
-            built.put(Items.RAW_IRON, hematite);
-            built.put(Items.RAW_IRON_BLOCK, hematite);
-            built.put(ModItems.PULVERIZED_HEMATITE.get(), hematite);
+            ChemicalInfo hematiteOre = new ChemicalInfo("Fe₂O₃", null, 0);
+            built.put(Items.IRON_ORE, hematiteOre);
+            built.put(Items.DEEPSLATE_IRON_ORE, hematiteOre);
+            built.put(Items.RAW_IRON, hematiteOre);
+            built.put(Items.RAW_IRON_BLOCK, hematiteOre);
+            built.put(ModItems.PULVERIZED_HEMATITE.get(), hematiteOre);
 
-            ChemicalInfo goldOre = new ChemicalInfo("Au", 196.97, 0);
+            ChemicalInfo goldOre = new ChemicalInfo("Au", null, 0);
             built.put(Items.GOLD_ORE, goldOre);
             built.put(Items.DEEPSLATE_GOLD_ORE, goldOre);
             built.put(Items.NETHER_GOLD_ORE, goldOre);
@@ -178,18 +232,34 @@ public final class ChemicalTooltips {
         map.put(ModItems.mineralItem(block).get(), info);
     }
 
+    private static void putOreFamily(Map<Item, ChemicalInfo> map, ModMineralOres ore, String formula) {
+        putMineralFamily(map, ore, new ChemicalInfo(formula, null, 0));
+    }
+
     private static void putMineralFamily(Map<Item, ChemicalInfo> map, ModMineralOres ore, ChemicalInfo info) {
-        putMineralBlock(map, ore.oreBlock(), info);
-        putMineralBlock(map, ore.deepslateOreBlock(), info);
+        // Ores and processed ore forms omit molar mass; pure gem drops keep it.
+        ChemicalInfo oreInfo = info.molarMass() == null ? info : new ChemicalInfo(info.formula(), null, info.formalCharge());
+        putMineralBlock(map, ore.oreBlock(), oreInfo);
+        putMineralBlock(map, ore.deepslateOreBlock(), oreInfo);
         if (ore.rawItem() != null) {
-            map.put(ore.rawItem(), info);
+            map.put(ore.rawItem(), oreInfo);
         }
         if (ore.gemItem() != null) {
             map.put(ore.gemItem(), info);
         }
         if (ore.pulverizedItem() != null) {
-            map.put(ore.pulverizedItem(), info);
+            map.put(ore.pulverizedItem(), oreInfo);
         }
+    }
+
+    public static @Nullable ChemicalInfo getChemicalInfo(ItemStack stack) {
+        if (stack.getItem() instanceof ChemicalSaltItem) {
+            PotentialSalt salt = ChemicalSaltItem.getSaltData(stack).resolve();
+            if (salt != null) {
+                return new ChemicalInfo(salt.formula(), salt.molarMass(), 0);
+            }
+        }
+        return getChemicalInfo(stack.getItem());
     }
 
     public static @Nullable ChemicalInfo getChemicalInfo(Item item) {
@@ -220,6 +290,19 @@ public final class ChemicalTooltips {
     }
 
     public static void appendChemicalTooltips(ItemStack stack, List<Component> tooltip, boolean showDetails) {
+        if (stack.getItem() instanceof ChemicalSaltItem) {
+            PotentialSalt salt = ChemicalSaltItem.getSaltData(stack).resolve();
+            if (salt != null) {
+                tooltip.add(
+                        Component.literal(salt.chemicalName())
+                                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC)
+                );
+                if (showDetails) {
+                    appendChemicalDetails(new ChemicalInfo(salt.formula(), salt.molarMass(), 0), tooltip);
+                }
+                return;
+            }
+        }
         String key = getTooltipKeys().get(stack.getItem());
         if (key != null) {
             tooltip.add(

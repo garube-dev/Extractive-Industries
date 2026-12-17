@@ -1,5 +1,11 @@
 {
   "values": [
-    "extractiveindustries:raw_apatite"
+    "extractiveindustries:raw_apatite",
+    "extractiveindustries:raw_loparite",
+    "extractiveindustries:raw_colemanite",
+    "extractiveindustries:raw_ulexite",
+    "extractiveindustries:raw_anhydrite",
+    "extractiveindustries:raw_lautarite",
+    "extractiveindustries:raw_dietzeite"
   ]
 }

@@ -131,6 +131,46 @@ public final class ModFluids {
     public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_PHOSGENE =
             registerGasFlowing("flowing_phosgene", ModFluids::phosgeneProperties);
 
+    public static final DeferredHolder<Fluid, FlowingFluid> OXYGEN =
+            registerLiquidSource("oxygen", ModFluids::oxygenProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_OXYGEN =
+            registerLiquidFlowing("flowing_oxygen", ModFluids::oxygenProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> NEON =
+            registerGasSource("neon", ModFluids::neonProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_NEON =
+            registerGasFlowing("flowing_neon", ModFluids::neonProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> ARGON =
+            registerLiquidSource("argon", ModFluids::argonProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_ARGON =
+            registerLiquidFlowing("flowing_argon", ModFluids::argonProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> BROMINE =
+            registerLiquidSource("bromine", ModFluids::bromineProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_BROMINE =
+            registerLiquidFlowing("flowing_bromine", ModFluids::bromineProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> KRYPTON =
+            registerLiquidSource("krypton", ModFluids::kryptonProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_KRYPTON =
+            registerLiquidFlowing("flowing_krypton", ModFluids::kryptonProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> XENON =
+            registerLiquidSource("xenon", ModFluids::xenonProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_XENON =
+            registerLiquidFlowing("flowing_xenon", ModFluids::xenonProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> MERCURY =
+            registerLiquidSource("mercury", ModFluids::mercuryProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_MERCURY =
+            registerLiquidFlowing("flowing_mercury", ModFluids::mercuryProperties);
+
+    public static final DeferredHolder<Fluid, FlowingFluid> RADON =
+            registerLiquidSource("radon", ModFluids::radonProperties);
+    public static final DeferredHolder<Fluid, FlowingFluid> FLOWING_RADON =
+            registerLiquidFlowing("flowing_radon", ModFluids::radonProperties);
+
     public record FluidEntry(
             String name,
             DeferredHolder<Fluid, FlowingFluid> source,
@@ -183,7 +223,23 @@ public final class ModFluids {
                 new FluidEntry("chlorine", CHLORINE, FLOWING_CHLORINE,
                         ModFluidTypes.CHLORINE, ModBlocks.CHLORINE_BLOCK, ModItems.CHLORINE_BUCKET, true),
                 new FluidEntry("phosgene", PHOSGENE, FLOWING_PHOSGENE,
-                        ModFluidTypes.PHOSGENE, ModBlocks.PHOSGENE_BLOCK, ModItems.PHOSGENE_BUCKET, true)
+                        ModFluidTypes.PHOSGENE, ModBlocks.PHOSGENE_BLOCK, ModItems.PHOSGENE_BUCKET, true),
+                new FluidEntry("oxygen", OXYGEN, FLOWING_OXYGEN,
+                        ModFluidTypes.OXYGEN, ModBlocks.OXYGEN_BLOCK, ModItems.OXYGEN_BUCKET, true),
+                new FluidEntry("neon", NEON, FLOWING_NEON,
+                        ModFluidTypes.NEON, ModBlocks.NEON_BLOCK, ModItems.NEON_BUCKET, true),
+                new FluidEntry("argon", ARGON, FLOWING_ARGON,
+                        ModFluidTypes.ARGON, ModBlocks.ARGON_BLOCK, ModItems.ARGON_BUCKET, true),
+                new FluidEntry("bromine", BROMINE, FLOWING_BROMINE,
+                        ModFluidTypes.BROMINE, ModBlocks.BROMINE_BLOCK, ModItems.BROMINE_BUCKET, false),
+                new FluidEntry("krypton", KRYPTON, FLOWING_KRYPTON,
+                        ModFluidTypes.KRYPTON, ModBlocks.KRYPTON_BLOCK, ModItems.KRYPTON_BUCKET, true),
+                new FluidEntry("xenon", XENON, FLOWING_XENON,
+                        ModFluidTypes.XENON, ModBlocks.XENON_BLOCK, ModItems.XENON_BUCKET, true),
+                new FluidEntry("mercury", MERCURY, FLOWING_MERCURY,
+                        ModFluidTypes.MERCURY, ModBlocks.MERCURY_BLOCK, ModItems.MERCURY_BUCKET, false),
+                new FluidEntry("radon", RADON, FLOWING_RADON,
+                        ModFluidTypes.RADON, ModBlocks.RADON_BLOCK, ModItems.RADON_BUCKET, true)
         );
     }
 
@@ -339,6 +395,46 @@ public final class ModFluids {
     private static BaseFlowingFluid.Properties phosgeneProperties() {
         return fluidProperties(ModFluidTypes.PHOSGENE, PHOSGENE, FLOWING_PHOSGENE,
                 ModBlocks.PHOSGENE_BLOCK, ModItems.PHOSGENE_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties oxygenProperties() {
+        return fluidProperties(ModFluidTypes.OXYGEN, OXYGEN, FLOWING_OXYGEN,
+                ModBlocks.OXYGEN_BLOCK, ModItems.OXYGEN_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties neonProperties() {
+        return fluidProperties(ModFluidTypes.NEON, NEON, FLOWING_NEON,
+                ModBlocks.NEON_BLOCK, ModItems.NEON_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties argonProperties() {
+        return fluidProperties(ModFluidTypes.ARGON, ARGON, FLOWING_ARGON,
+                ModBlocks.ARGON_BLOCK, ModItems.ARGON_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties bromineProperties() {
+        return fluidProperties(ModFluidTypes.BROMINE, BROMINE, FLOWING_BROMINE,
+                ModBlocks.BROMINE_BLOCK, ModItems.BROMINE_BUCKET, 3, 2, 12, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties kryptonProperties() {
+        return fluidProperties(ModFluidTypes.KRYPTON, KRYPTON, FLOWING_KRYPTON,
+                ModBlocks.KRYPTON_BLOCK, ModItems.KRYPTON_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties xenonProperties() {
+        return fluidProperties(ModFluidTypes.XENON, XENON, FLOWING_XENON,
+                ModBlocks.XENON_BLOCK, ModItems.XENON_BUCKET, 2, 2, 10, 0.0F);
+    }
+
+    private static BaseFlowingFluid.Properties mercuryProperties() {
+        return fluidProperties(ModFluidTypes.MERCURY, MERCURY, FLOWING_MERCURY,
+                ModBlocks.MERCURY_BLOCK, ModItems.MERCURY_BUCKET, 2, 2, 15, 100.0F);
+    }
+
+    private static BaseFlowingFluid.Properties radonProperties() {
+        return fluidProperties(ModFluidTypes.RADON, RADON, FLOWING_RADON,
+                ModBlocks.RADON_BLOCK, ModItems.RADON_BUCKET, 2, 2, 10, 0.0F);
     }
 
     private ModFluids() {

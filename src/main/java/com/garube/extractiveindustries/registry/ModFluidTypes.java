@@ -126,6 +126,32 @@ public final class ModFluidTypes {
     public static final DeferredHolder<FluidType, CustomFluidType> PHOSGENE = registerGas(
             "phosgene", 300, 180, 0x99CED6C4
     );
+    public static final DeferredHolder<FluidType, CustomFluidType> OXYGEN = registerGas(
+            "oxygen", 100, 160, 0x99BEE6FF
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> NEON = registerGas(
+            "neon", -300, 130, 0x99FFB899
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> ARGON = registerGas(
+            "argon", 150, 170, 0x99B8D8F0
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> KRYPTON = registerGas(
+            "krypton", 250, 180, 0x999EC8E8
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> XENON = registerGas(
+            "xenon", 350, 190, 0x998EAEDB
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> RADON = registerGas(
+            "radon", 500, 200, 0x998EB89E
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> BROMINE = registerLiquid(
+            "bromine", 3120, 1500, 295, 0xEE7A1B12,
+            WATER_STILL, WATER_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
+    public static final DeferredHolder<FluidType, CustomFluidType> MERCURY = registerLiquid(
+            "mercury", 13534, 1550, 295, 0xFFC4C8D4,
+            OIL_STILL, OIL_FLOW, SoundEvents.BUCKET_FILL, SoundEvents.BUCKET_EMPTY
+    );
 
     public static final List<DeferredHolder<FluidType, CustomFluidType>> ALL = List.of(
             LIGHT_CRUDE_OIL,
@@ -148,7 +174,15 @@ public final class ModFluidTypes {
             STEAM,
             FLUORINE,
             CHLORINE,
-            PHOSGENE
+            PHOSGENE,
+            OXYGEN,
+            NEON,
+            ARGON,
+            BROMINE,
+            KRYPTON,
+            XENON,
+            MERCURY,
+            RADON
     );
 
     private static DeferredHolder<FluidType, CustomFluidType> registerOil(

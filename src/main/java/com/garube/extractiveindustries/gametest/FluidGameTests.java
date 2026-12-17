@@ -8,7 +8,12 @@ import com.garube.extractiveindustries.ExtractiveIndustries;
 import com.garube.extractiveindustries.block.BorosilicateTankBlock;
 import com.garube.extractiveindustries.block.BorosilicateTankBlockEntity;
 import com.garube.extractiveindustries.block.BorosilicateTankCtm;
+import com.garube.extractiveindustries.block.ChemicalTooltips;
 import com.garube.extractiveindustries.block.CombustibleLiquidBlock;
+import com.garube.extractiveindustries.chemistry.ChemicalElement;
+import com.garube.extractiveindustries.chemistry.ChemicalIons;
+import com.garube.extractiveindustries.chemistry.PotentialSalt;
+import com.garube.extractiveindustries.chemistry.SaltCatalog;
 import com.garube.extractiveindustries.block.FluidPumpBlockEntity;
 import com.garube.extractiveindustries.block.MultiblockMachineType;
 import com.garube.extractiveindustries.fluid.GasTooltips;
@@ -655,15 +660,15 @@ public final class FluidGameTests {
         });
     }
 
-    @GameTest(template = "empty_13x8x13", timeoutTicks = 240)
+    @GameTest(template = "empty_25x28x25", timeoutTicks = 240)
     public static void allGasesDoNotReplenishAndDrainLikeLava(GameTestHelper helper) {
         // Test 2x2 infinite-source prevention across every gas (both sinking and ceiling-trapped rising gases)
         var gases = ModFluids.entries().stream().filter(ModFluids.FluidEntry::gas).toList();
         BlockPos[] gapCheckPositions = new BlockPos[gases.size()];
         for (int i = 0; i < gases.size(); i++) {
             ModFluids.FluidEntry entry = gases.get(i);
-            int baseX = (i % 4) * 3;
-            int baseZ = (i / 4) * 4;
+            int baseX = (i % 5) * 4 + 1;
+            int baseZ = (i / 5) * 4 + 1;
             int y = 2;
             boolean lighter = entry.fluidType().get().isLighterThanAir();
             for (int dx = 0; dx < 2; dx++) {
@@ -679,9 +684,7 @@ public final class FluidGameTests {
                 for (int dz = -1; dz <= 2; dz++) {
                     if (dx == -1 || dx == 2 || dz == -1 || dz == 2) {
                         BlockPos wallPos = new BlockPos(baseX + dx, y, baseZ + dz);
-                        if (wallPos.getX() >= 0 && wallPos.getX() <= 12 && wallPos.getZ() >= 0 && wallPos.getZ() <= 12) {
-                            helper.setBlock(wallPos, Blocks.STONE);
-                        }
+                        helper.setBlock(wallPos, Blocks.STONE);
                     }
                 }
             }
@@ -693,12 +696,12 @@ public final class FluidGameTests {
             gapCheckPositions[i] = new BlockPos(baseX + 1, y, baseZ + 1);
         }
 
-        // Also place a 2x2 source column of rising natural gas in an enclosed chamber (z=9..12, x=9..12)
-        for (int x = 8; x <= 12; x++) {
-            for (int z = 8; z <= 12; z++) {
+        // Also place a 2x2 source column of rising natural gas in an enclosed chamber (x=18..22, z=18..22)
+        for (int x = 18; x <= 22; x++) {
+            for (int z = 18; z <= 22; z++) {
                 helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
                 helper.setBlock(new BlockPos(x, 6, z), Blocks.STONE);
-                if (x == 8 || x == 12 || z == 8 || z == 12) {
+                if (x == 18 || x == 22 || z == 18 || z == 22) {
                     for (int y = 2; y <= 5; y++) {
                         helper.setBlock(new BlockPos(x, y, z), Blocks.STONE);
                     }
@@ -706,10 +709,10 @@ public final class FluidGameTests {
             }
         }
         BlockPos[] plumeSources = {
-                new BlockPos(10, 2, 10),
-                new BlockPos(11, 2, 10),
-                new BlockPos(10, 2, 11),
-                new BlockPos(11, 2, 11)
+                new BlockPos(20, 2, 20),
+                new BlockPos(21, 2, 20),
+                new BlockPos(20, 2, 21),
+                new BlockPos(21, 2, 21)
         };
         for (BlockPos pos : plumeSources) {
             helper.setBlock(pos, ModBlocks.NATURAL_GAS_BLOCK.get());
@@ -725,8 +728,8 @@ public final class FluidGameTests {
                 );
             }
             helper.assertTrue(
-                    helper.getBlockState(new BlockPos(10, 5, 10)).is(ModBlocks.NATURAL_GAS_BLOCK.get())
-                            && !helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(10, 5, 10))).isSource(),
+                    helper.getBlockState(new BlockPos(20, 5, 20)).is(ModBlocks.NATURAL_GAS_BLOCK.get())
+                            && !helper.getLevel().getFluidState(helper.absolutePos(new BlockPos(20, 5, 20))).isSource(),
                     "Expected rising natural gas plume at y=5 to be flowing gas, not a replenished source"
             );
             for (BlockPos pos : plumeSources) {
@@ -736,9 +739,9 @@ public final class FluidGameTests {
 
         // Phase 2: after removing all source blocks, confirm flowing plume drains away without self-sustaining
         helper.runAfterDelay(200, () -> {
-            for (int x = 9; x <= 11; x++) {
+            for (int x = 19; x <= 21; x++) {
                 for (int y = 2; y <= 5; y++) {
-                    for (int z = 9; z <= 11; z++) {
+                    for (int z = 19; z <= 21; z++) {
                         helper.assertTrue(
                                 helper.getBlockState(new BlockPos(x, y, z)).isAir(),
                                 "Expected rising gas plume to drain completely at " + x + "," + y + "," + z
@@ -878,6 +881,10 @@ public final class FluidGameTests {
     public static void gasTooltipsIncludeFlammableAndExplosiveTags(GameTestHelper helper) {
         Language lang = Language.getInstance();
         helper.assertTrue(
+                "Lightweight".equals(lang.getOrDefault("tooltip.extractiveindustries.lighter_than_air")),
+                "Expected lightweight tooltip translation"
+        );
+        helper.assertTrue(
                 "Flammable".equals(lang.getOrDefault("tooltip.extractiveindustries.flammable")),
                 "Expected flammable tooltip translation"
         );
@@ -907,18 +914,20 @@ public final class FluidGameTests {
                 helper.assertTrue(
                         explosiveLine != null
                                 && explosiveLine.getStyle().isBold()
+                                && explosiveLine.getStyle().isItalic()
                                 && ChatFormatting.RED.getColor().equals(explosiveLine.getStyle().getColor() != null
                                         ? explosiveLine.getStyle().getColor().getValue() : null),
-                        "Expected bold red Explosive! tooltip on " + entry.name()
+                        "Expected bold italic red Explosive! tooltip on " + entry.name()
                 );
                 helper.assertTrue(flammableLine == null, "Expected Explosive! rather than Flammable on " + entry.name());
             } else if (flammableOnly) {
                 helper.assertTrue(
                         flammableLine != null
                                 && flammableLine.getStyle().isBold()
+                                && flammableLine.getStyle().isItalic()
                                 && flammableLine.getStyle().getColor() != null
                                 && flammableLine.getStyle().getColor().getValue() == GasTooltips.FLAMMABLE_ORANGE_RGB,
-                        "Expected bold orange Flammable tooltip on " + entry.name()
+                        "Expected bold italic orange Flammable tooltip on " + entry.name()
                 );
                 helper.assertTrue(explosiveLine == null, "Unexpected Explosive! tooltip on non-explosive " + entry.name());
             } else {
@@ -1644,6 +1653,108 @@ public final class FluidGameTests {
         helper.assertTrue(
                 BorosilicateTankCtm.computeTileIndex(level, absLavaPos, lavaState, Direction.SOUTH) == 0,
                 "Expected incompatible Lava tank next to Water wall to remain disconnected (tile 0)"
+        );
+
+        helper.succeed();
+    }
+
+    @GameTest(template = "empty_5x7x5", timeoutTicks = 40)
+    public static void electronConfigPotentialSaltsAndGenericSaltItems(GameTestHelper helper) {
+        // 1. Every element's parsed electron configuration matches its atomic number
+        for (ChemicalElement element : ChemicalElement.values()) {
+            helper.assertTrue(
+                    element.electronConfiguration().totalElectrons() == element.atomicNumber(),
+                    "Electron count mismatch for " + element.symbol()
+            );
+        }
+        helper.assertTrue(
+                ChemicalElement.ARGON.candidateCationCharges().isEmpty()
+                        && ChemicalElement.ARGON.monatomicAnionCharge() == null,
+                "Expected noble gas Argon to yield no ions"
+        );
+        helper.assertTrue(
+                Integer.valueOf(-1).equals(ChemicalElement.CHLORINE.monatomicAnionCharge())
+                        && Integer.valueOf(-2).equals(ChemicalElement.SULFUR.monatomicAnionCharge()),
+                "Expected halogen/chalcogen anion charges from electron configurations"
+        );
+
+        // 2. Oxoanions & polyatomic ions derived/validated from electron configurations
+        var sulfate = ChemicalIons.getAnion("sulfate");
+        var carbonate = ChemicalIons.getAnion("carbonate");
+        var permanganate = ChemicalIons.getAnion("permanganate");
+        var ammonium = ChemicalIons.getCation("ammonium");
+        helper.assertTrue(
+                sulfate != null && sulfate.charge() == -2 && "SO₄".equals(sulfate.formula())
+                        && carbonate != null && carbonate.charge() == -2 && "CO₃".equals(carbonate.formula())
+                        && permanganate != null && permanganate.charge() == -1 && "MnO₄".equals(permanganate.formula())
+                        && ammonium != null && ammonium.charge() == 1 && "NH₄".equals(ammonium.formula()),
+                "Expected derived oxoanions and polyatomic ammonium ion"
+        );
+
+        // 3. SaltCatalog resolves both curated registered salts and generated un-registered salts
+        PotentialSalt potash = SaltCatalog.resolve("potassium_carbonate");
+        PotentialSalt kMnO4 = SaltCatalog.resolve("potassium_permanganate");
+        PotentialSalt fe2Sulfate = SaltCatalog.resolve("iron_ii_sulfate");
+        helper.assertTrue(
+                potash != null && "Potash".equals(potash.englishName()) && "K₂CO₃".equals(potash.formula())
+                        && kMnO4 != null && "Potassium Permanganate".equals(kMnO4.englishName()) && "KMnO₄".equals(kMnO4.formula())
+                        && fe2Sulfate != null && "Iron(II) Sulfate".equals(fe2Sulfate.englishName()) && "FeSO₄".equals(fe2Sulfate.formula()),
+                "Expected SaltCatalog to resolve curated and generated salts: potash=" + potash
+                        + ", kMnO4=" + kMnO4 + ", fe2Sulfate=" + fe2Sulfate
+        );
+
+        // 4. Two-tier physical stack creation: registered item for common salts, DataComponent item for generated salts
+        ItemStack naclStack = SolutionHelper.createSaltStack("sodium_chloride", false, 1);
+        helper.assertTrue(
+                naclStack.is(MaterialRegistry.getMaterial("sodium_chloride").getPart(EiParts.DUST).asItem()),
+                "Expected registered dust item for sodium_chloride"
+        );
+
+        ItemStack kmno4Stack = SolutionHelper.createSaltStack("potassium_permanganate", false, 1);
+        ItemStack tinyFeSo4Stack = SolutionHelper.createSaltStack("iron_ii_sulfate", true, 1);
+        helper.assertTrue(
+                kmno4Stack.is(ModItems.CHEMICAL_SALT.get()) && tinyFeSo4Stack.is(ModItems.TINY_CHEMICAL_SALT.get()),
+                "Expected generic DataComponent salt items for non-registered generated salts"
+        );
+        helper.assertTrue(
+                "Potassium Permanganate Dust".equals(kmno4Stack.getHoverName().getString())
+                        && "Tiny Iron(II) Sulfate Dust".equals(tinyFeSo4Stack.getHoverName().getString()),
+                "Expected dynamic hover names on generic salt items, got "
+                        + kmno4Stack.getHoverName().getString() + " / " + tinyFeSo4Stack.getHoverName().getString()
+        );
+
+        List<Component> shiftTooltip = new ArrayList<>();
+        ChemicalTooltips.appendChemicalTooltips(kmno4Stack, shiftTooltip, true);
+        helper.assertTrue(
+                shiftTooltip.size() == 3
+                        && "Potassium Permanganate".equals(shiftTooltip.get(0).getString())
+                        && shiftTooltip.get(1).getString().contains("KMnO₄"),
+                "Expected ChemicalTooltips to render name, formula, and molar mass for generic salt, got " + shiftTooltip
+        );
+
+        // 5. Generic DataComponent salts dissolve into SolutionBuckets via SolutionMixingRecipe
+        var recipes = helper.getLevel().getRecipeManager();
+        CraftingInput mixInput = CraftingInput.of(3, 1, List.of(
+                new ItemStack(Items.WATER_BUCKET),
+                kmno4Stack.copy(),
+                tinyFeSo4Stack.copy()
+        ));
+        var mixRecipe = recipes.getRecipeFor(RecipeType.CRAFTING, mixInput, helper.getLevel())
+                .orElseThrow(() -> new AssertionError("Expected generic DataComponent salts to match SolutionMixingRecipe"));
+        ItemStack solutionBucket = mixRecipe.value().assemble(mixInput, helper.getLevel().registryAccess());
+        SolutionData solution = SolutionHelper.getSolution(solutionBucket);
+        helper.assertTrue(
+                solution.millimolar("potassium_permanganate") == SolutionData.DUST_MILLIMOLAR
+                        && solution.millimolar("iron_ii_sulfate") == SolutionData.TINY_DUST_MILLIMOLAR,
+                "Expected dissolved concentrations from generic salt items, got " + solution
+        );
+
+        List<Component> solutionTooltip = new ArrayList<>();
+        solution.appendTooltips(FluidUtil.getFluidContained(solutionBucket).orElse(FluidStack.EMPTY), solutionTooltip);
+        helper.assertTrue(
+                solutionTooltip.stream().anyMatch(c -> "Potassium Permanganate (KMnO₄): 900 mM".equals(c.getString()))
+                        && solutionTooltip.stream().anyMatch(c -> "Iron(II) Sulfate (FeSO₄): 100 mM".equals(c.getString())),
+                "Expected SolutionData tooltips to format generated salts from SaltCatalog, got " + solutionTooltip
         );
 
         helper.succeed();
