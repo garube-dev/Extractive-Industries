@@ -1,0 +1,69 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 3,
+    "max_blocks": 10,
+    "min_blocks": 6,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_cinnabar_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:cinnabar_ore"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_stibnite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:stibnite_ore"
+        },
+        "weight": 2
+      }
+    ],
+    "primary_weight": 60,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_lorandite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:lorandite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_stibnite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:stibnite_ore"
+        }
+      }
+    ],
+    "secondary_weight": 30,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_argentite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:argentite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_fluorite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:fluorite_ore"
+        }
+      }
+    ],
+    "trace_weight": 10,
+    "vertical_radius": 2
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#extractiveindustries:has_evaporite_deposits",
+  "features": "extractiveindustries:evaporite_salt_bed",
+  "step": "underground_ores"
+}

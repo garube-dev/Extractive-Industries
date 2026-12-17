@@ -1,0 +1,49 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 5,
+    "host_mode": "subsoil_laterite",
+    "max_blocks": 24,
+    "min_blocks": 16,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_bauxite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:bauxite_ore"
+        }
+      }
+    ],
+    "primary_weight": 85,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "minecraft:deepslate_iron_ore"
+        },
+        "stone_state": {
+          "Name": "minecraft:iron_ore"
+        },
+        "weight": 8
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_ruby_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:ruby_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_sapphire_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:sapphire_ore"
+        }
+      }
+    ],
+    "trace_weight": 15,
+    "vertical_radius": 2
+  }
+}

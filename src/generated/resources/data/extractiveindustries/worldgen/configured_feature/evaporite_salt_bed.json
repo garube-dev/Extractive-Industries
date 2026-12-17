@@ -1,0 +1,184 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "gangue_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_fluorite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:fluorite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_barite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:barite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_celestite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:celestite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_witherite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:witherite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_vanadinite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:vanadinite_ore"
+        }
+      }
+    ],
+    "gangue_weight": 6,
+    "horizontal_radius": 6,
+    "host_mode": "sedimentary",
+    "max_blocks": 30,
+    "min_blocks": 20,
+    "primary_ores": [
+      {
+        "stone_state": {
+          "Name": "extractiveindustries:halite"
+        },
+        "weight": 3
+      },
+      {
+        "stone_state": {
+          "Name": "extractiveindustries:gypsum"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_sylvite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:sylvite_ore"
+        },
+        "weight": 2
+      }
+    ],
+    "primary_weight": 55,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_carnallite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:carnallite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_magnesite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:magnesite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "stone_state": {
+          "Name": "extractiveindustries:limestone"
+        },
+        "weight": 3
+      },
+      {
+        "stone_state": {
+          "Name": "extractiveindustries:potassium_carbonate_block"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_anhydrite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:anhydrite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_trona_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:trona_ore"
+        }
+      }
+    ],
+    "secondary_weight": 28,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_colemanite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:colemanite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_ulexite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:ulexite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_lautarite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:lautarite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_dietzeite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:dietzeite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_celestite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:celestite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_zabuyite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:zabuyite_ore"
+        }
+      }
+    ],
+    "trace_weight": 11,
+    "vertical_radius": 2
+  }
+}

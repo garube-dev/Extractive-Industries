@@ -1,9 +1,9 @@
 {
-  "feature": "extractiveindustries:ruby_ore",
+  "feature": "extractiveindustries:pegmatite_vein",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 6
+      "type": "minecraft:count",
+      "count": 5
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:trapezoid",
         "max_inclusive": {
-          "absolute": 16
+          "absolute": 64
         },
         "min_inclusive": {
-          "absolute": -64
+          "absolute": -16
         }
       }
     },

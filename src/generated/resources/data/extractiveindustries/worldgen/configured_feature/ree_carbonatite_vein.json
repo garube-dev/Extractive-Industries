@@ -1,0 +1,144 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "gangue_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_fluorite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:fluorite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_barite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:barite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_celestite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:celestite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_witherite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:witherite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_vanadinite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:vanadinite_ore"
+        }
+      }
+    ],
+    "gangue_weight": 6,
+    "horizontal_radius": 4,
+    "max_blocks": 18,
+    "min_blocks": 12,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_bastnasite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:bastnasite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_monazite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:monazite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_apatite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:apatite_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "primary_weight": 55,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_xenotime_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:xenotime_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_fluorite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:fluorite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_barite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:barite_ore"
+        },
+        "weight": 2
+      }
+    ],
+    "secondary_weight": 25,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_loparite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:loparite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_samarskite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:samarskite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_gadolinite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:gadolinite_ore"
+        },
+        "weight": 2
+      }
+    ],
+    "trace_weight": 14,
+    "vertical_radius": 3
+  }
+}

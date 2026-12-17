@@ -1,0 +1,132 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 3,
+    "max_blocks": 16,
+    "min_blocks": 10,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_cassiterite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:cassiterite_ore"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_wolframite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:wolframite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_spodumene_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:spodumene_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "primary_weight": 55,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_columbite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:columbite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_tantalite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:tantalite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_beryl_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:beryl_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_bertrandite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:bertrandite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_cryolite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:cryolite_ore"
+        }
+      }
+    ],
+    "secondary_weight": 30,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_pollucite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:pollucite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_lepidolite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:lepidolite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_petalite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:petalite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_ruby_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:ruby_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_sapphire_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:sapphire_ore"
+        }
+      }
+    ],
+    "trace_weight": 15,
+    "vertical_radius": 3
+  }
+}

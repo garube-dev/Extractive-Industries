@@ -1,12 +1,17 @@
 package com.garube.extractiveindustries.datagen;
 
 import com.garube.extractiveindustries.ExtractiveIndustries;
+import com.garube.extractiveindustries.materials.MaterialRegistry;
+import com.garube.extractiveindustries.materials.part.EiParts;
 import com.garube.extractiveindustries.registry.ModBiomes;
 import com.garube.extractiveindustries.registry.ModBlocks;
 import com.garube.extractiveindustries.registry.ModFeatures;
+import com.garube.extractiveindustries.registry.ModMineralBlocks;
+import com.garube.extractiveindustries.registry.ModMineralOres;
 import com.garube.extractiveindustries.worldgen.FluidPocketConfiguration;
-import com.garube.extractiveindustries.worldgen.PairedOreVeinConfiguration;
-import com.garube.extractiveindustries.worldgen.ProximityOreVeinConfiguration;
+import com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration;
+import com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration.HostMode;
+import com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration.OreEntry;
 import com.garube.extractiveindustries.worldgen.SaltPatchConfiguration;
 import java.util.List;
 import java.util.Optional;
@@ -19,11 +24,13 @@ import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.worldgen.BootstrapContext;
+import net.minecraft.data.worldgen.placement.OrePlacements;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -40,6 +47,9 @@ import net.minecraft.world.level.levelgen.feature.featuresize.TwoLayersFeatureSi
 import net.minecraft.world.level.levelgen.feature.foliageplacers.BlobFoliagePlacer;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 import net.minecraft.world.level.levelgen.feature.trunkplacers.StraightTrunkPlacer;
+import net.minecraft.world.level.levelgen.heightproviders.HeightProvider;
+import net.minecraft.world.level.levelgen.heightproviders.TrapezoidHeight;
+import net.minecraft.world.level.levelgen.heightproviders.WeightedListHeight;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
 import net.minecraft.world.level.levelgen.placement.HeightRangePlacement;
@@ -47,7 +57,6 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
-import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTest;
 import net.minecraft.world.level.levelgen.structure.templatesystem.TagMatchTest;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
@@ -66,21 +75,15 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<ConfiguredFeature<?, ?>> LITHIUM_SALT_POCKET_CF = configuredKey("lithium_salt_pocket");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BRINE_LAKE_CF = configuredKey("brine_lake");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TAR_SAND_ORE_CF = configuredKey("tar_sand_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SPODUMENE_ORE_CF = configuredKey("spodumene_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> APATITE_ORE_CF = configuredKey("apatite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> LIMESTONE_ORE_CF = configuredKey("limestone_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GYPSUM_ORE_CF = configuredKey("gypsum_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> FLUORITE_ORE_CF = configuredKey("fluorite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BAUXITE_ORE_CF = configuredKey("bauxite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CHROMITE_ORE_CF = configuredKey("chromite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> GALENA_SPHALERITE_ORE_CF = configuredKey("galena_sphalerite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> PITCHBLENDE_ORE_CF = configuredKey("pitchblende_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> WOLFRAMITE_ORE_CF = configuredKey("wolframite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> MONAZITE_ORE_CF = configuredKey("monazite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> BASTNASITE_ORE_CF = configuredKey("bastnasite_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> POTASH_ORE_CF = configuredKey("potash_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> RUBY_ORE_CF = configuredKey("ruby_ore");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> SAPPHIRE_ORE_CF = configuredKey("sapphire_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> POLYMETALLIC_SULFIDE_VEIN_CF = configuredKey("polymetallic_sulfide_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> EPITHERMAL_SULFIDE_VEIN_CF = configuredKey("epithermal_sulfide_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ULTRAMAFIC_PGM_VEIN_CF = configuredKey("ultramafic_pgm_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> REE_CARBONATITE_VEIN_CF = configuredKey("ree_carbonatite_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> PEGMATITE_VEIN_CF = configuredKey("pegmatite_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> IRON_TITANIUM_ZIRCONIUM_BED_CF = configuredKey("iron_titanium_zirconium_bed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> URANIUM_RADIOACTIVE_VEIN_CF = configuredKey("uranium_radioactive_vein");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> EVAPORITE_SALT_BED_CF = configuredKey("evaporite_salt_bed");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TROPICAL_LATERITE_BED_CF = configuredKey("tropical_laterite_bed");
     public static final ResourceKey<ConfiguredFeature<?, ?>> LIGHT_OIL_SPRING_CF = configuredKey("light_crude_oil_spring");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SOUR_OIL_SPRING_CF = configuredKey("sour_crude_oil_spring");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HEAVY_OIL_SPRING_CF = configuredKey("heavy_crude_oil_spring");
@@ -112,21 +115,16 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<PlacedFeature> LITHIUM_SALT_POCKET_PF = placedKey("lithium_salt_pocket");
     public static final ResourceKey<PlacedFeature> BRINE_LAKE_PF = placedKey("brine_lake");
     public static final ResourceKey<PlacedFeature> TAR_SAND_OVERWORLD_PF = placedKey("tar_sand_overworld");
-    public static final ResourceKey<PlacedFeature> SPODUMENE_OVERWORLD_PF = placedKey("spodumene_overworld");
-    public static final ResourceKey<PlacedFeature> APATITE_OVERWORLD_PF = placedKey("apatite_overworld");
-    public static final ResourceKey<PlacedFeature> GYPSUM_OVERWORLD_PF = placedKey("gypsum_overworld");
-    public static final ResourceKey<PlacedFeature> LIMESTONE_OVERWORLD_PF = placedKey("limestone_overworld");
-    public static final ResourceKey<PlacedFeature> FLUORITE_OVERWORLD_PF = placedKey("fluorite_overworld");
-    public static final ResourceKey<PlacedFeature> BAUXITE_OVERWORLD_PF = placedKey("bauxite_overworld");
-    public static final ResourceKey<PlacedFeature> CHROMITE_OVERWORLD_PF = placedKey("chromite_overworld");
-    public static final ResourceKey<PlacedFeature> GALENA_SPHALERITE_OVERWORLD_PF = placedKey("galena_sphalerite_overworld");
-    public static final ResourceKey<PlacedFeature> PITCHBLENDE_OVERWORLD_PF = placedKey("pitchblende_overworld");
-    public static final ResourceKey<PlacedFeature> WOLFRAMITE_OVERWORLD_PF = placedKey("wolframite_overworld");
-    public static final ResourceKey<PlacedFeature> MONAZITE_OVERWORLD_PF = placedKey("monazite_overworld");
-    public static final ResourceKey<PlacedFeature> BASTNASITE_OVERWORLD_PF = placedKey("bastnasite_overworld");
-    public static final ResourceKey<PlacedFeature> POTASH_OVERWORLD_PF = placedKey("potash_overworld");
-    public static final ResourceKey<PlacedFeature> RUBY_OVERWORLD_PF = placedKey("ruby_overworld");
-    public static final ResourceKey<PlacedFeature> SAPPHIRE_OVERWORLD_PF = placedKey("sapphire_overworld");
+    public static final ResourceKey<PlacedFeature> POLYMETALLIC_SULFIDE_VEIN_PF = placedKey("polymetallic_sulfide_vein");
+    public static final ResourceKey<PlacedFeature> POLYMETALLIC_SULFIDE_BOOST_PF = placedKey("polymetallic_sulfide_boost");
+    public static final ResourceKey<PlacedFeature> EPITHERMAL_SULFIDE_VEIN_PF = placedKey("epithermal_sulfide_vein");
+    public static final ResourceKey<PlacedFeature> ULTRAMAFIC_PGM_VEIN_PF = placedKey("ultramafic_pgm_vein");
+    public static final ResourceKey<PlacedFeature> REE_CARBONATITE_VEIN_PF = placedKey("ree_carbonatite_vein");
+    public static final ResourceKey<PlacedFeature> PEGMATITE_VEIN_PF = placedKey("pegmatite_vein");
+    public static final ResourceKey<PlacedFeature> IRON_TITANIUM_ZIRCONIUM_BED_PF = placedKey("iron_titanium_zirconium_bed");
+    public static final ResourceKey<PlacedFeature> URANIUM_RADIOACTIVE_VEIN_PF = placedKey("uranium_radioactive_vein");
+    public static final ResourceKey<PlacedFeature> EVAPORITE_SALT_BED_PF = placedKey("evaporite_salt_bed");
+    public static final ResourceKey<PlacedFeature> TROPICAL_LATERITE_BED_PF = placedKey("tropical_laterite_bed");
     public static final ResourceKey<PlacedFeature> LIGHT_OIL_SPRING_PF = placedKey("light_crude_oil_spring");
     public static final ResourceKey<PlacedFeature> SOUR_OIL_SPRING_PF = placedKey("sour_crude_oil_spring");
     public static final ResourceKey<PlacedFeature> HEAVY_OIL_SPRING_PF = placedKey("heavy_crude_oil_spring");
@@ -149,7 +147,13 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
     public static final ResourceKey<BiomeModifier> ADD_HYDROCARBONS_OVERWORLD = biomeModifierKey("add_hydrocarbons_overworld");
     public static final ResourceKey<BiomeModifier> ADD_HYDROCARBONS_PREFERRED = biomeModifierKey("add_hydrocarbons_preferred");
     public static final ResourceKey<BiomeModifier> ADD_CARBON_MONOXIDE_CAVES_AND_MINESHAFTS = biomeModifierKey("add_carbon_monoxide");
+    public static final ResourceKey<BiomeModifier> REMOVE_VANILLA_OVERWORLD_ORES = biomeModifierKey("remove_vanilla_overworld_ores");
     public static final ResourceKey<BiomeModifier> ADD_MINERAL_ORES_OVERWORLD = biomeModifierKey("add_mineral_ores_overworld");
+    public static final ResourceKey<BiomeModifier> ADD_POLYMETALLIC_BOOST_ORES = biomeModifierKey("add_polymetallic_boost_ores");
+    public static final ResourceKey<BiomeModifier> ADD_REE_CARBONATITE_ORES = biomeModifierKey("add_ree_carbonatite_ores");
+    public static final ResourceKey<BiomeModifier> ADD_PEGMATITE_ORES = biomeModifierKey("add_pegmatite_ores");
+    public static final ResourceKey<BiomeModifier> ADD_EVAPORITE_BEDS = biomeModifierKey("add_evaporite_beds");
+    public static final ResourceKey<BiomeModifier> ADD_TROPICAL_LATERITE_ORES = biomeModifierKey("add_tropical_laterite_ores");
     public static final ResourceKey<BiomeModifier> ADD_SURFACE_HYDROCARBONS_OVERWORLD = biomeModifierKey("add_surface_hydrocarbons_overworld");
     public static final ResourceKey<BiomeModifier> ADD_HYDROGEN_SULFIDE_NETHER = biomeModifierKey("add_hydrogen_sulfide_nether");
     public static final ResourceKey<BiomeModifier> ADD_RUBBER_TREES_JUNGLE = biomeModifierKey("add_rubber_trees_jungle");
@@ -242,58 +246,288 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                 )
         );
 
-        registerStoneDeepslateOre(context, SPODUMENE_ORE_CF, ModBlocks.SPODUMENE_ORE.get(), ModBlocks.DEEPSLATE_SPODUMENE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, APATITE_ORE_CF, ModBlocks.APATITE_ORE.get(), ModBlocks.DEEPSLATE_APATITE_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, GYPSUM_ORE_CF, ModBlocks.GYPSUM.get(), 64, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, LIMESTONE_ORE_CF, ModBlocks.LIMESTONE.get(), 64, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, FLUORITE_ORE_CF, ModBlocks.FLUORITE_ORE.get(), ModBlocks.DEEPSLATE_FLUORITE_ORE.get(), 26, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, BAUXITE_ORE_CF, ModBlocks.BAUXITE_ORE.get(), ModBlocks.DEEPSLATE_BAUXITE_ORE.get(), 28, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, PITCHBLENDE_ORE_CF, ModBlocks.PITCHBLENDE_ORE.get(), ModBlocks.DEEPSLATE_PITCHBLENDE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, WOLFRAMITE_ORE_CF, ModBlocks.WOLFRAMITE_ORE.get(), ModBlocks.DEEPSLATE_WOLFRAMITE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, MONAZITE_ORE_CF, ModBlocks.MONAZITE_ORE.get(), ModBlocks.DEEPSLATE_MONAZITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, BASTNASITE_ORE_CF, ModBlocks.BASTNASITE_ORE.get(), ModBlocks.DEEPSLATE_BASTNASITE_ORE.get(), 5, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, RUBY_ORE_CF, ModBlocks.RUBY_ORE.get(), ModBlocks.DEEPSLATE_RUBY_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
-        registerStoneDeepslateOre(context, SAPPHIRE_ORE_CF, ModBlocks.SAPPHIRE_ORE.get(), ModBlocks.DEEPSLATE_SAPPHIRE_ORE.get(), 24, stoneReplaceables, deepslateReplaceables);
+        // Deposit 1: Polymetallic Sulfide Vein (Hydrothermal Copper-Lead-Zinc)
+        context.register(
+                POLYMETALLIC_SULFIDE_VEIN_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                14, 22, 4, 4, HostMode.STONE_OR_DEEPSLATE,
+                                55,
+                                List.of(
+                                        ore(ModMineralOres.CHALCOPYRITE, 4),
+                                        ore(ModMineralOres.GALENA, 3),
+                                        ore(ModMineralOres.SPHALERITE, 3)
+                                ),
+                                30,
+                                List.of(
+                                        ore(ModMineralOres.ARGENTITE, 3),
+                                        ore(ModMineralOres.ACANTHITE, 1),
+                                        vanillaOre(Blocks.GOLD_ORE, Blocks.DEEPSLATE_GOLD_ORE, 3),
+                                        singleBlockOre(Blocks.NETHER_QUARTZ_ORE, 2),
+                                        ore(ModMineralOres.ARSENOPYRITE, 2),
+                                        ore(ModMineralOres.STIBNITE, 2),
+                                        ore(ModMineralOres.BISMUTHINITE, 2),
+                                        ore(ModMineralOres.COBALTITE, 2),
+                                        ore(ModMineralOres.ERYTHRITE, 1)
+                                ),
+                                9,
+                                List.of(
+                                        ore(ModMineralOres.GREENOCKITE, 2),
+                                        ore(ModMineralOres.GERMANITE, 2),
+                                        ore(ModMineralOres.INDITE, 2),
+                                        ore(ModMineralOres.MOLYBDENITE, 2),
+                                        ore(ModMineralOres.RHENIITE, 1),
+                                        ore(ModMineralOres.CLAUSTHALITE, 2),
+                                        ore(ModMineralOres.CALAVERITE, 2)
+                                ),
+                                6,
+                                bridgeGangueOres(2, 2, 1, 1, 1)
+                        )
+                )
+        );
 
+        // Deposit 1 Epithermal Sub-Vein (Shallow Cinnabar-Lorandite-Stibnite)
         context.register(
-                GALENA_SPHALERITE_ORE_CF,
+                EPITHERMAL_SULFIDE_VEIN_CF,
                 new ConfiguredFeature<>(
-                        ModFeatures.PAIRED_ORE_VEIN.get(),
-                        new PairedOreVeinConfiguration(
-                                ModBlocks.GALENA_ORE.get().defaultBlockState(),
-                                ModBlocks.SPHALERITE_ORE.get().defaultBlockState(),
-                                Optional.of(ModBlocks.DEEPSLATE_GALENA_ORE.get().defaultBlockState()),
-                                Optional.of(ModBlocks.DEEPSLATE_SPHALERITE_ORE.get().defaultBlockState()),
-                                24, 36, 5
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                6, 10, 3, 2, HostMode.STONE_OR_DEEPSLATE,
+                                60,
+                                List.of(
+                                        ore(ModMineralOres.CINNABAR, 3),
+                                        ore(ModMineralOres.STIBNITE, 2)
+                                ),
+                                30,
+                                List.of(
+                                        ore(ModMineralOres.LORANDITE, 2),
+                                        ore(ModMineralOres.STIBNITE, 1)
+                                ),
+                                10,
+                                List.of(
+                                        ore(ModMineralOres.ARGENTITE, 1),
+                                        ore(ModMineralOres.FLUORITE, 1)
+                                ),
+                                0,
+                                List.of()
                         )
                 )
         );
+
+        // Deposit 2: Ultramafic & Platinum-Group (PGM) Vein
         context.register(
-                CHROMITE_ORE_CF,
+                ULTRAMAFIC_PGM_VEIN_CF,
                 new ConfiguredFeature<>(
-                        ModFeatures.PROXIMITY_ORE_VEIN.get(),
-                        new ProximityOreVeinConfiguration(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                9, 14, 3, 3, HostMode.STONE_OR_DEEPSLATE,
+                                60,
+                                List.of(
+                                        ore(ModMineralOres.CHROMITE, 1),
+                                        ore(ModMineralOres.PENTLANDITE, 1)
+                                ),
+                                25,
+                                List.of(
+                                        ore(ModMineralOres.PLATINUM, 1),
+                                        ore(ModMineralOres.SPERRYLITE, 1)
+                                ),
+                                15,
+                                List.of(
+                                        ore(ModMineralOres.OSMIRIDIUM, 1),
+                                        ore(ModMineralOres.BRAGGITE, 1),
+                                        ore(ModMineralOres.BOWIEITE, 1),
+                                        ore(ModMineralOres.LAURITE, 1)
+                                ),
+                                0,
+                                List.of()
+                        )
+                )
+        );
+
+        // Deposit 3: Rare Earth Element (REE), Carbonatite & Phosphate Vein
+        context.register(
+                REE_CARBONATITE_VEIN_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                12, 18, 4, 3, HostMode.STONE_OR_DEEPSLATE,
+                                55,
+                                List.of(
+                                        ore(ModMineralOres.BASTNASITE, 2),
+                                        ore(ModMineralOres.MONAZITE, 2),
+                                        ore(ModMineralOres.APATITE, 3)
+                                ),
+                                25,
+                                List.of(
+                                        ore(ModMineralOres.XENOTIME, 2),
+                                        ore(ModMineralOres.FLUORITE, 2),
+                                        ore(ModMineralOres.BARITE, 2)
+                                ),
+                                14,
+                                List.of(
+                                        ore(ModMineralOres.LOPARITE, 2),
+                                        ore(ModMineralOres.SAMARSKITE, 2),
+                                        ore(ModMineralOres.GADOLINITE, 2)
+                                ),
+                                6,
+                                bridgeGangueOres(2, 2, 1, 1, 1)
+                        )
+                )
+        );
+
+        // Deposit 4: Pegmatite Vein (Tin-Tungsten-Niobium-Tantalum-Lithium)
+        context.register(
+                PEGMATITE_VEIN_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                10, 16, 3, 3, HostMode.STONE_OR_DEEPSLATE,
+                                55,
+                                List.of(
+                                        ore(ModMineralOres.CASSITERITE, 3),
+                                        ore(ModMineralOres.WOLFRAMITE, 2),
+                                        ore(ModMineralOres.SPODUMENE, 3)
+                                ),
+                                30,
+                                List.of(
+                                        ore(ModMineralOres.COLUMBITE, 2),
+                                        ore(ModMineralOres.TANTALITE, 2),
+                                        ore(ModMineralOres.BERYL, 2),
+                                        ore(ModMineralOres.BERTRANDITE, 2),
+                                        ore(ModMineralOres.CRYOLITE, 1)
+                                ),
+                                15,
+                                List.of(
+                                        ore(ModMineralOres.POLLUCITE, 2),
+                                        ore(ModMineralOres.LEPIDOLITE, 2),
+                                        ore(ModMineralOres.PETALITE, 2),
+                                        ore(ModMineralOres.RUBY, 1),
+                                        ore(ModMineralOres.SAPPHIRE, 1)
+                                ),
+                                0,
+                                List.of()
+                        )
+                )
+        );
+
+        // Deposit 5: Iron-Titanium-Zirconium & Manganese Oxide Beds
+        context.register(
+                IRON_TITANIUM_ZIRCONIUM_BED_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                14, 22, 4, 3, HostMode.STONE_OR_DEEPSLATE,
+                                60,
+                                List.of(
+                                        vanillaOre(Blocks.IRON_ORE, Blocks.DEEPSLATE_IRON_ORE, 4),
+                                        ore(ModMineralOres.SIDERITE, 3),
+                                        ore(ModMineralOres.ILMENITE, 3)
+                                ),
+                                25,
+                                List.of(
+                                        ore(ModMineralOres.RUTILE, 2),
+                                        ore(ModMineralOres.PYROLUSITE, 3)
+                                ),
+                                15,
+                                List.of(
+                                        ore(ModMineralOres.ZIRCON, 2),
+                                        ore(ModMineralOres.BADDELEYITE, 1)
+                                ),
+                                0,
+                                List.of()
+                        )
+                )
+        );
+
+        // Deposit 6: Uranium & Radioactive Vein (Polonium & Radium hosted within Pitchblende)
+        context.register(
+                URANIUM_RADIOACTIVE_VEIN_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                8, 12, 3, 2, HostMode.STONE_OR_DEEPSLATE,
+                                80,
+                                List.of(
+                                        ore(ModMineralOres.URANINITE, 2),
+                                        ore(ModMineralOres.PITCHBLENDE, 3)
+                                ),
+                                15,
+                                List.of(
+                                        ore(ModMineralOres.GALENA, 2),
+                                        ore(ModMineralOres.ARGENTITE, 1)
+                                ),
+                                5,
+                                List.of(
+                                        ore(ModMineralOres.PITCHBLENDE, 1)
+                                ),
+                                0,
+                                List.of()
+                        )
+                )
+        );
+
+        // Deposit 7: Evaporite, Salt & Borate Beds (wide, flat-lying sedimentary sheets)
+        Block potashBlock = MaterialRegistry.getMaterial("potassium_carbonate")
+                .getPart(EiParts.BLOCK)
+                .asBlock();
+        context.register(
+                EVAPORITE_SALT_BED_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                20, 30, 6, 2, HostMode.SEDIMENTARY,
+                                55,
+                                List.of(
+                                        blockOre(ModMineralBlocks.HALITE, 3),
+                                        blockOre(ModMineralBlocks.GYPSUM, 3),
+                                        ore(ModMineralOres.SYLVITE, 2)
+                                ),
+                                28,
+                                List.of(
+                                        ore(ModMineralOres.CARNALLITE, 2),
+                                        ore(ModMineralOres.MAGNESITE, 2),
+                                        blockOre(ModMineralBlocks.LIMESTONE, 3),
+                                        singleBlockOre(potashBlock, 2),
+                                        ore(ModMineralOres.ANHYDRITE, 1),
+                                        ore(ModMineralOres.TRONA, 1)
+                                ),
+                                11,
+                                List.of(
+                                        ore(ModMineralOres.COLEMANITE, 2),
+                                        ore(ModMineralOres.ULEXITE, 2),
+                                        ore(ModMineralOres.LAUTARITE, 2),
+                                        ore(ModMineralOres.DIETZEITE, 2),
+                                        ore(ModMineralOres.CELESTITE, 2),
+                                        ore(ModMineralOres.ZABUYITE, 1)
+                                ),
+                                6,
+                                bridgeGangueOres(1, 2, 2, 1, 1)
+                        )
+                )
+        );
+
+        // Deposit 8: Tropical Laterite Surface Deposits (Aluminum & Gallium in Bauxite + Hematite)
+        context.register(
+                TROPICAL_LATERITE_BED_CF,
+                new ConfiguredFeature<>(
+                        ModFeatures.GEOLOGICAL_VEIN.get(),
+                        new GeologicalVeinConfiguration(
+                                16, 24, 5, 2, HostMode.SUBSOIL_LATERITE,
+                                85,
+                                List.of(
+                                        ore(ModMineralOres.BAUXITE, 1)
+                                ),
+                                0,
                                 List.of(),
-                                Optional.of(BlockTags.IRON_ORES),
-                                ModBlocks.CHROMITE_ORE.get().defaultBlockState(),
-                                Optional.of(ModBlocks.DEEPSLATE_CHROMITE_ORE.get().defaultBlockState()),
-                                18, 30, 6, false, false
-                        )
-                )
-        );
-        context.register(
-                POTASH_ORE_CF,
-                new ConfiguredFeature<>(
-                        ModFeatures.PROXIMITY_ORE_VEIN.get(),
-                        new ProximityOreVeinConfiguration(
-                                List.of(ModBlocks.APATITE_ORE.get(), ModBlocks.DEEPSLATE_APATITE_ORE.get()),
-                                Optional.empty(),
-                                com.garube.extractiveindustries.materials.MaterialRegistry
-                                        .getMaterial("potassium_carbonate")
-                                        .getPart(com.garube.extractiveindustries.materials.part.EiParts.BLOCK)
-                                        .asBlock()
-                                        .defaultBlockState(),
-                                20, 34, 7, true, false
+                                15,
+                                List.of(
+                                        vanillaOre(Blocks.IRON_ORE, Blocks.DEEPSLATE_IRON_ORE, 8),
+                                        ore(ModMineralOres.RUBY, 1),
+                                        ore(ModMineralOres.SAPPHIRE, 1)
+                                ),
+                                0,
+                                List.of()
                         )
                 )
         );
@@ -466,26 +700,35 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
                         )
                 )
         );
-        // Fairly rare large veins
-        registerOreRarityPlacement(context, configured, SPODUMENE_OVERWORLD_PF, SPODUMENE_ORE_CF, 8, -48, 32, true);
-        registerOreRarityPlacement(context, configured, PITCHBLENDE_OVERWORLD_PF, PITCHBLENDE_ORE_CF, 10, -64, 16, true);
-        registerOreRarityPlacement(context, configured, WOLFRAMITE_OVERWORLD_PF, WOLFRAMITE_ORE_CF, 8, -64, 24, true);
-        registerOreRarityPlacement(context, configured, RUBY_OVERWORLD_PF, RUBY_ORE_CF, 6, -64, 16, true);
-        registerOreRarityPlacement(context, configured, SAPPHIRE_OVERWORLD_PF, SAPPHIRE_ORE_CF, 6, -64, 16, true);
-        // Exceedingly rare small veins
-        registerOreRarityPlacement(context, configured, MONAZITE_OVERWORLD_PF, MONAZITE_ORE_CF, 36, -64, 16, false);
-        registerOreRarityPlacement(context, configured, BASTNASITE_OVERWORLD_PF, BASTNASITE_ORE_CF, 36, -64, 16, false);
-        // Very common marble/granite-like deposits
-        registerOreCountPlacement(context, configured, LIMESTONE_OVERWORLD_PF, LIMESTONE_ORE_CF, 3, -16, 96);
-        registerOreCountPlacement(context, configured, GYPSUM_OVERWORLD_PF, GYPSUM_ORE_CF, 3, -16, 96);
-        // Somewhat common large veins
-        registerOreCountPlacement(context, configured, APATITE_OVERWORLD_PF, APATITE_ORE_CF, 3, -16, 56);
-        registerOreCountPlacement(context, configured, FLUORITE_OVERWORLD_PF, FLUORITE_ORE_CF, 3, -48, 48);
-        registerOreCountPlacement(context, configured, BAUXITE_OVERWORLD_PF, BAUXITE_ORE_CF, 3, -16, 72);
-        // Paired & proximity-constrained ores
-        registerOreCountPlacement(context, configured, GALENA_SPHALERITE_OVERWORLD_PF, GALENA_SPHALERITE_ORE_CF, 2, -32, 48);
-        registerOreCountPlacement(context, configured, CHROMITE_OVERWORLD_PF, CHROMITE_ORE_CF, 10, -48, 64);
-        registerOreCountPlacement(context, configured, POTASH_OVERWORLD_PF, POTASH_ORE_CF, 10, -16, 56);
+        // Geological Vein / Deposit Systems (8 interconnected deposits + epithermal sub-vein)
+        registerOreHeightPlacement(
+                context, configured, POLYMETALLIC_SULFIDE_VEIN_PF, POLYMETALLIC_SULFIDE_VEIN_CF,
+                10, peakedHeightRange(-32, 16, 80)
+        );
+        registerOreHeightPlacement(
+                context, configured, POLYMETALLIC_SULFIDE_BOOST_PF, POLYMETALLIC_SULFIDE_VEIN_CF,
+                4, peakedHeightRange(-32, 16, 80)
+        );
+        registerOreHeightPlacement(
+                context, configured, EPITHERMAL_SULFIDE_VEIN_PF, EPITHERMAL_SULFIDE_VEIN_CF,
+                2, TrapezoidHeight.of(VerticalAnchor.absolute(20), VerticalAnchor.absolute(90))
+        );
+        registerOreCountPlacement(context, configured, ULTRAMAFIC_PGM_VEIN_PF, ULTRAMAFIC_PGM_VEIN_CF, 2, -64, -16);
+        registerOreHeightPlacement(
+                context, configured, REE_CARBONATITE_VEIN_PF, REE_CARBONATITE_VEIN_CF,
+                3, TrapezoidHeight.of(VerticalAnchor.absolute(-48), VerticalAnchor.absolute(32))
+        );
+        registerOreHeightPlacement(
+                context, configured, PEGMATITE_VEIN_PF, PEGMATITE_VEIN_CF,
+                5, TrapezoidHeight.of(VerticalAnchor.absolute(-16), VerticalAnchor.absolute(64))
+        );
+        registerOreHeightPlacement(
+                context, configured, IRON_TITANIUM_ZIRCONIUM_BED_PF, IRON_TITANIUM_ZIRCONIUM_BED_CF,
+                8, peakedHeightRange(-16, 32, 96)
+        );
+        registerOreCountPlacement(context, configured, URANIUM_RADIOACTIVE_VEIN_PF, URANIUM_RADIOACTIVE_VEIN_CF, 2, -64, 0);
+        registerOreCountPlacement(context, configured, EVAPORITE_SALT_BED_PF, EVAPORITE_SALT_BED_CF, 6, 32, 84);
+        registerOreCountPlacement(context, configured, TROPICAL_LATERITE_BED_PF, TROPICAL_LATERITE_BED_CF, 5, 56, 100);
 
         context.register(
                 RUBBER_TREE_JUNGLE_PF,
@@ -609,39 +852,48 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         );
     }
 
-    private static void registerStoneDeepslateOre(
-            BootstrapContext<ConfiguredFeature<?, ?>> context,
-            ResourceKey<ConfiguredFeature<?, ?>> key,
-            Block oreBlock,
-            int veinSize,
-            RuleTest stoneReplaceables,
-            RuleTest deepslateReplaceables
-    ) {
-        registerStoneDeepslateOre(context, key, oreBlock, oreBlock, veinSize, stoneReplaceables, deepslateReplaceables);
+    private static OreEntry ore(ModMineralOres mineral, int weight) {
+        return new OreEntry(
+                ModBlocks.mineralBlock(mineral.oreBlock()).get().defaultBlockState(),
+                ModBlocks.mineralBlock(mineral.deepslateOreBlock()).get().defaultBlockState(),
+                weight
+        );
     }
 
-    private static void registerStoneDeepslateOre(
-            BootstrapContext<ConfiguredFeature<?, ?>> context,
-            ResourceKey<ConfiguredFeature<?, ?>> key,
-            Block stoneOre,
-            Block deepslateOre,
-            int veinSize,
-            RuleTest stoneReplaceables,
-            RuleTest deepslateReplaceables
+    private static OreEntry blockOre(ModMineralBlocks block, int weight) {
+        return new OreEntry(ModBlocks.mineralBlock(block).get().defaultBlockState(), weight);
+    }
+
+    private static OreEntry vanillaOre(Block stoneBlock, Block deepslateBlock, int weight) {
+        return new OreEntry(stoneBlock.defaultBlockState(), deepslateBlock.defaultBlockState(), weight);
+    }
+
+    private static OreEntry singleBlockOre(Block block, int weight) {
+        return new OreEntry(block.defaultBlockState(), weight);
+    }
+
+    private static List<OreEntry> bridgeGangueOres(
+            int fluoriteWeight,
+            int bariteWeight,
+            int celestiteWeight,
+            int witheriteWeight,
+            int vanadiniteWeight
     ) {
-        context.register(
-                key,
-                new ConfiguredFeature<>(
-                        Feature.ORE,
-                        new OreConfiguration(
-                                List.of(
-                                        OreConfiguration.target(stoneReplaceables, stoneOre.defaultBlockState()),
-                                        OreConfiguration.target(deepslateReplaceables, deepslateOre.defaultBlockState())
-                                ),
-                                veinSize
-                        )
-                )
+        return List.of(
+                ore(ModMineralOres.FLUORITE, fluoriteWeight),
+                ore(ModMineralOres.BARITE, bariteWeight),
+                ore(ModMineralOres.CELESTITE, celestiteWeight),
+                ore(ModMineralOres.WITHERITE, witheriteWeight),
+                ore(ModMineralOres.VANADINITE, vanadiniteWeight)
         );
+    }
+
+    private static HeightProvider peakedHeightRange(int minY, int peakY, int maxY) {
+        int upperSymmetric = 2 * peakY - minY;
+        SimpleWeightedRandomList.Builder<HeightProvider> builder = SimpleWeightedRandomList.builder();
+        builder.add(TrapezoidHeight.of(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(upperSymmetric)), 3);
+        builder.add(TrapezoidHeight.of(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY)), 1);
+        return new WeightedListHeight(builder.build());
     }
 
     private static void registerOreCountPlacement(
@@ -667,27 +919,22 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         );
     }
 
-    private static void registerOreRarityPlacement(
+    private static void registerOreHeightPlacement(
             BootstrapContext<PlacedFeature> context,
             HolderGetter<ConfiguredFeature<?, ?>> configured,
             ResourceKey<PlacedFeature> placedKey,
             ResourceKey<ConfiguredFeature<?, ?>> configuredKey,
-            int averageOnceEveryChunks,
-            int minY,
-            int maxY,
-            boolean triangle
+            int countPerChunk,
+            HeightProvider heightProvider
     ) {
-        PlacementModifier height = triangle
-                ? HeightRangePlacement.triangle(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY))
-                : HeightRangePlacement.uniform(VerticalAnchor.absolute(minY), VerticalAnchor.absolute(maxY));
         context.register(
                 placedKey,
                 new PlacedFeature(
                         configured.getOrThrow(configuredKey),
                         List.of(
-                                RarityFilter.onAverageOnceEvery(averageOnceEveryChunks),
+                                CountPlacement.of(countPerChunk),
                                 InSquarePlacement.spread(),
-                                height,
+                                HeightRangePlacement.of(heightProvider),
                                 BiomeFilter.biome()
                         )
                 )
@@ -779,26 +1026,79 @@ public class ModWorldGenProvider extends DatapackBuiltinEntriesProvider {
         );
 
         context.register(
+                REMOVE_VANILLA_OVERWORLD_ORES,
+                new BiomeModifiers.RemoveFeaturesBiomeModifier(
+                        biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
+                        HolderSet.direct(
+                                placed.getOrThrow(OrePlacements.ORE_COPPER),
+                                placed.getOrThrow(OrePlacements.ORE_COPPER_LARGE),
+                                placed.getOrThrow(OrePlacements.ORE_IRON_UPPER),
+                                placed.getOrThrow(OrePlacements.ORE_IRON_MIDDLE),
+                                placed.getOrThrow(OrePlacements.ORE_IRON_SMALL),
+                                placed.getOrThrow(OrePlacements.ORE_GOLD_EXTRA),
+                                placed.getOrThrow(OrePlacements.ORE_GOLD),
+                                placed.getOrThrow(OrePlacements.ORE_GOLD_LOWER)
+                        ),
+                        Set.of(GenerationStep.Decoration.UNDERGROUND_ORES)
+                )
+        );
+
+        context.register(
                 ADD_MINERAL_ORES_OVERWORLD,
                 new BiomeModifiers.AddFeaturesBiomeModifier(
                         biomes.getOrThrow(BiomeTags.IS_OVERWORLD),
                         HolderSet.direct(
-                                placed.getOrThrow(LIMESTONE_OVERWORLD_PF),
-                                placed.getOrThrow(GYPSUM_OVERWORLD_PF),
-                                placed.getOrThrow(APATITE_OVERWORLD_PF),
-                                placed.getOrThrow(FLUORITE_OVERWORLD_PF),
-                                placed.getOrThrow(BAUXITE_OVERWORLD_PF),
-                                placed.getOrThrow(SPODUMENE_OVERWORLD_PF),
-                                placed.getOrThrow(PITCHBLENDE_OVERWORLD_PF),
-                                placed.getOrThrow(WOLFRAMITE_OVERWORLD_PF),
-                                placed.getOrThrow(RUBY_OVERWORLD_PF),
-                                placed.getOrThrow(SAPPHIRE_OVERWORLD_PF),
-                                placed.getOrThrow(MONAZITE_OVERWORLD_PF),
-                                placed.getOrThrow(BASTNASITE_OVERWORLD_PF),
-                                placed.getOrThrow(GALENA_SPHALERITE_OVERWORLD_PF),
-                                placed.getOrThrow(CHROMITE_OVERWORLD_PF),
-                                placed.getOrThrow(POTASH_OVERWORLD_PF)
+                                placed.getOrThrow(POLYMETALLIC_SULFIDE_VEIN_PF),
+                                placed.getOrThrow(EPITHERMAL_SULFIDE_VEIN_PF),
+                                placed.getOrThrow(ULTRAMAFIC_PGM_VEIN_PF),
+                                placed.getOrThrow(IRON_TITANIUM_ZIRCONIUM_BED_PF),
+                                placed.getOrThrow(URANIUM_RADIOACTIVE_VEIN_PF)
                         ),
+                        GenerationStep.Decoration.UNDERGROUND_ORES
+                )
+        );
+
+        context.register(
+                ADD_POLYMETALLIC_BOOST_ORES,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(ModBiomeTagsProvider.POLYMETALLIC_BOOST_BIOMES),
+                        HolderSet.direct(placed.getOrThrow(POLYMETALLIC_SULFIDE_BOOST_PF)),
+                        GenerationStep.Decoration.UNDERGROUND_ORES
+                )
+        );
+
+        context.register(
+                ADD_REE_CARBONATITE_ORES,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(ModBiomeTagsProvider.REE_DEPOSIT_BIOMES),
+                        HolderSet.direct(placed.getOrThrow(REE_CARBONATITE_VEIN_PF)),
+                        GenerationStep.Decoration.UNDERGROUND_ORES
+                )
+        );
+
+        context.register(
+                ADD_PEGMATITE_ORES,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(ModBiomeTagsProvider.PEGMATITE_DEPOSIT_BIOMES),
+                        HolderSet.direct(placed.getOrThrow(PEGMATITE_VEIN_PF)),
+                        GenerationStep.Decoration.UNDERGROUND_ORES
+                )
+        );
+
+        context.register(
+                ADD_EVAPORITE_BEDS,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(ModBiomeTagsProvider.EVAPORITE_DEPOSIT_BIOMES),
+                        HolderSet.direct(placed.getOrThrow(EVAPORITE_SALT_BED_PF)),
+                        GenerationStep.Decoration.UNDERGROUND_ORES
+                )
+        );
+
+        context.register(
+                ADD_TROPICAL_LATERITE_ORES,
+                new BiomeModifiers.AddFeaturesBiomeModifier(
+                        biomes.getOrThrow(ModBiomeTagsProvider.LATERITE_DEPOSIT_BIOMES),
+                        HolderSet.direct(placed.getOrThrow(TROPICAL_LATERITE_BED_PF)),
                         GenerationStep.Decoration.UNDERGROUND_ORES
                 )
         );

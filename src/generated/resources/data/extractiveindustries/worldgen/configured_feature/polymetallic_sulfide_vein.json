@@ -1,0 +1,228 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "gangue_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_fluorite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:fluorite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_barite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:barite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_celestite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:celestite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_witherite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:witherite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_vanadinite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:vanadinite_ore"
+        }
+      }
+    ],
+    "gangue_weight": 6,
+    "horizontal_radius": 4,
+    "max_blocks": 22,
+    "min_blocks": 14,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_chalcopyrite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:chalcopyrite_ore"
+        },
+        "weight": 4
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_galena_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:galena_ore"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_sphalerite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:sphalerite_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "primary_weight": 55,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_argentite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:argentite_ore"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_acanthite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:acanthite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "minecraft:deepslate_gold_ore"
+        },
+        "stone_state": {
+          "Name": "minecraft:gold_ore"
+        },
+        "weight": 3
+      },
+      {
+        "stone_state": {
+          "Name": "minecraft:nether_quartz_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_arsenopyrite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:arsenopyrite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_stibnite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:stibnite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_bismuthinite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:bismuthinite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_cobaltite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:cobaltite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_erythrite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:erythrite_ore"
+        }
+      }
+    ],
+    "secondary_weight": 30,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_greenockite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:greenockite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_germanite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:germanite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_indite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:indite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_molybdenite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:molybdenite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_rheniite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:rheniite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_clausthalite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:clausthalite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_calaverite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:calaverite_ore"
+        },
+        "weight": 2
+      }
+    ],
+    "trace_weight": 9,
+    "vertical_radius": 4
+  }
+}

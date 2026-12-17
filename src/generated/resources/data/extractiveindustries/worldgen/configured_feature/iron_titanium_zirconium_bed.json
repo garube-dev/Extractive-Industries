@@ -1,0 +1,80 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 4,
+    "max_blocks": 22,
+    "min_blocks": 14,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "minecraft:deepslate_iron_ore"
+        },
+        "stone_state": {
+          "Name": "minecraft:iron_ore"
+        },
+        "weight": 4
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_siderite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:siderite_ore"
+        },
+        "weight": 3
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_ilmenite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:ilmenite_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "primary_weight": 60,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_rutile_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:rutile_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_pyrolusite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:pyrolusite_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "secondary_weight": 25,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_zircon_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:zircon_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_baddeleyite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:baddeleyite_ore"
+        }
+      }
+    ],
+    "trace_weight": 15,
+    "vertical_radius": 3
+  }
+}

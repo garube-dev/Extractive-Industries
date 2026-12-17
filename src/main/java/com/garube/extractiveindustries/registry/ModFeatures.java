@@ -9,6 +9,8 @@ import com.garube.extractiveindustries.worldgen.ChlorineVentFeature;
 import com.garube.extractiveindustries.worldgen.FluidPocketConfiguration;
 import com.garube.extractiveindustries.worldgen.FluidPocketFeature;
 import com.garube.extractiveindustries.worldgen.GasCraterFeature;
+import com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration;
+import com.garube.extractiveindustries.worldgen.GeologicalVeinFeature;
 import com.garube.extractiveindustries.worldgen.NetherBrinePoolFeature;
 import com.garube.extractiveindustries.worldgen.OilSpringFeature;
 import com.garube.extractiveindustries.worldgen.PairedOreVeinConfiguration;
@@ -98,6 +100,11 @@ public final class ModFeatures {
     public static final DeferredHolder<Feature<?>, ProximityOreVeinFeature> PROXIMITY_ORE_VEIN = FEATURES.register(
             "proximity_ore_vein",
             () -> new ProximityOreVeinFeature(ProximityOreVeinConfiguration.CODEC)
+    );
+
+    public static final DeferredHolder<Feature<?>, GeologicalVeinFeature> GEOLOGICAL_VEIN = FEATURES.register(
+            "geological_vein",
+            () -> new GeologicalVeinFeature(GeologicalVeinConfiguration.CODEC)
     );
 
     private ModFeatures() {

@@ -1,5 +1,5 @@
 {
-  "feature": "extractiveindustries:galena_sphalerite_ore",
+  "feature": "extractiveindustries:uranium_radioactive_vein",
   "placement": [
     {
       "type": "minecraft:count",
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 48
+          "absolute": 0
         },
         "min_inclusive": {
-          "absolute": -32
+          "absolute": -64
         }
       }
     },

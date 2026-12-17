@@ -1,9 +1,9 @@
 {
-  "feature": "extractiveindustries:limestone_ore",
+  "feature": "extractiveindustries:evaporite_salt_bed",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 3
+      "count": 6
     },
     {
       "type": "minecraft:in_square"
@@ -13,10 +13,10 @@
       "height": {
         "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 96
+          "absolute": 84
         },
         "min_inclusive": {
-          "absolute": -16
+          "absolute": 32
         }
       }
     },

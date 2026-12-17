@@ -2,21 +2,11 @@
   "type": "neoforge:add_features",
   "biomes": "#minecraft:is_overworld",
   "features": [
-    "extractiveindustries:limestone_overworld",
-    "extractiveindustries:gypsum_overworld",
-    "extractiveindustries:apatite_overworld",
-    "extractiveindustries:fluorite_overworld",
-    "extractiveindustries:bauxite_overworld",
-    "extractiveindustries:spodumene_overworld",
-    "extractiveindustries:pitchblende_overworld",
-    "extractiveindustries:wolframite_overworld",
-    "extractiveindustries:ruby_overworld",
-    "extractiveindustries:sapphire_overworld",
-    "extractiveindustries:monazite_overworld",
-    "extractiveindustries:bastnasite_overworld",
-    "extractiveindustries:galena_sphalerite_overworld",
-    "extractiveindustries:chromite_overworld",
-    "extractiveindustries:potash_overworld"
+    "extractiveindustries:polymetallic_sulfide_vein",
+    "extractiveindustries:epithermal_sulfide_vein",
+    "extractiveindustries:ultramafic_pgm_vein",
+    "extractiveindustries:iron_titanium_zirconium_bed",
+    "extractiveindustries:uranium_radioactive_vein"
   ],
   "step": "underground_ores"
 }

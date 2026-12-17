@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#extractiveindustries:has_laterite_deposits",
+  "features": "extractiveindustries:tropical_laterite_bed",
+  "step": "underground_ores"
+}

@@ -1,9 +1,9 @@
 {
-  "feature": "extractiveindustries:bauxite_ore",
+  "feature": "extractiveindustries:epithermal_sulfide_vein",
   "placement": [
     {
       "type": "minecraft:count",
-      "count": 3
+      "count": 2
     },
     {
       "type": "minecraft:in_square"
@@ -11,12 +11,12 @@
     {
       "type": "minecraft:height_range",
       "height": {
-        "type": "minecraft:uniform",
+        "type": "minecraft:trapezoid",
         "max_inclusive": {
-          "absolute": 72
+          "absolute": 90
         },
         "min_inclusive": {
-          "absolute": -16
+          "absolute": 20
         }
       }
     },

@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#extractiveindustries:has_ree_deposits",
+  "features": "extractiveindustries:ree_carbonatite_vein",
+  "step": "underground_ores"
+}

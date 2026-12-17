@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#extractiveindustries:has_polymetallic_boost",
+  "features": "extractiveindustries:polymetallic_sulfide_boost",
+  "step": "underground_ores"
+}

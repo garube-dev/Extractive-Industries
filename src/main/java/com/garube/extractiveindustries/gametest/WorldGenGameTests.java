@@ -69,15 +69,72 @@ public final class WorldGenGameTests {
         helper.assertTrue(placed.containsKey(ModWorldGenProvider.GAS_CRATER_PF), "Missing gas crater placed feature");
         helper.assertTrue(placed.containsKey(ModWorldGenProvider.HYDROGEN_SULFIDE_NETHER_PF), "Missing Nether H2S placed feature");
         helper.assertTrue(placed.containsKey(ModWorldGenProvider.DEEP_LIGHT_OIL_GAS_OVERWORLD_PF), "Missing deep oil+gas placed feature");
+        for (var depositKey : java.util.List.of(
+                ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_CF,
+                ModWorldGenProvider.EPITHERMAL_SULFIDE_VEIN_CF,
+                ModWorldGenProvider.ULTRAMAFIC_PGM_VEIN_CF,
+                ModWorldGenProvider.REE_CARBONATITE_VEIN_CF,
+                ModWorldGenProvider.PEGMATITE_VEIN_CF,
+                ModWorldGenProvider.IRON_TITANIUM_ZIRCONIUM_BED_CF,
+                ModWorldGenProvider.URANIUM_RADIOACTIVE_VEIN_CF,
+                ModWorldGenProvider.EVAPORITE_SALT_BED_CF,
+                ModWorldGenProvider.TROPICAL_LATERITE_BED_CF
+        )) {
+            helper.assertTrue(configured.containsKey(depositKey), "Missing geological vein configured feature: " + depositKey.location());
+        }
+        for (var placedDepositKey : java.util.List.of(
+                ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_PF,
+                ModWorldGenProvider.POLYMETALLIC_SULFIDE_BOOST_PF,
+                ModWorldGenProvider.EPITHERMAL_SULFIDE_VEIN_PF,
+                ModWorldGenProvider.ULTRAMAFIC_PGM_VEIN_PF,
+                ModWorldGenProvider.REE_CARBONATITE_VEIN_PF,
+                ModWorldGenProvider.PEGMATITE_VEIN_PF,
+                ModWorldGenProvider.IRON_TITANIUM_ZIRCONIUM_BED_PF,
+                ModWorldGenProvider.URANIUM_RADIOACTIVE_VEIN_PF,
+                ModWorldGenProvider.EVAPORITE_SALT_BED_PF,
+                ModWorldGenProvider.TROPICAL_LATERITE_BED_PF
+        )) {
+            helper.assertTrue(placed.containsKey(placedDepositKey), "Missing geological vein placed feature: " + placedDepositKey.location());
+        }
 
         var biomeModifiers = access.registryOrThrow(NeoForgeRegistries.Keys.BIOME_MODIFIERS);
         helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROCARBONS_OVERWORLD), "Missing overworld biome modifier");
         helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROCARBONS_PREFERRED), "Missing preferred desert/tundra biome modifier");
         helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_CARBON_MONOXIDE_CAVES_AND_MINESHAFTS), "Missing CO cave/mineshaft biome modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.REMOVE_VANILLA_OVERWORLD_ORES), "Missing vanilla copper/iron/gold removal modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_MINERAL_ORES_OVERWORLD), "Missing mineral ores overworld modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_POLYMETALLIC_BOOST_ORES), "Missing polymetallic boost modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_REE_CARBONATITE_ORES), "Missing REE/carbonatite modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_PEGMATITE_ORES), "Missing pegmatite modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_EVAPORITE_BEDS), "Missing evaporite beds modifier");
+        helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_TROPICAL_LATERITE_ORES), "Missing tropical laterite modifier");
         helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_SURFACE_HYDROCARBONS_OVERWORLD), "Missing surface oil spring / gas crater biome modifier");
         helper.assertTrue(biomeModifiers.containsKey(ModWorldGenProvider.ADD_HYDROGEN_SULFIDE_NETHER), "Missing Nether H2S biome modifier");
 
         Registry<Biome> biomes = access.registryOrThrow(Registries.BIOME);
+        var plainsHolder = biomes.getHolderOrThrow(Biomes.PLAINS);
+        boolean plainsHasVanillaCopperOrIronOrGold = plainsHolder.value().getGenerationSettings().features().stream()
+                .flatMap(net.minecraft.core.HolderSet::stream)
+                .anyMatch(holder -> holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_COPPER)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_COPPER_LARGE)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_IRON_UPPER)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_IRON_MIDDLE)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_IRON_SMALL)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GOLD)
+                        || holder.is(net.minecraft.data.worldgen.placement.OrePlacements.ORE_GOLD_LOWER));
+        helper.assertFalse(plainsHasVanillaCopperOrIronOrGold, "Expected vanilla Overworld copper/iron/gold ores to be removed");
+        boolean plainsHasPolymetallicAndIronTiZr = plainsHolder.value().getGenerationSettings().features().stream()
+                .flatMap(net.minecraft.core.HolderSet::stream)
+                .anyMatch(holder -> holder.is(ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_PF));
+        helper.assertTrue(plainsHasPolymetallicAndIronTiZr, "Expected Polymetallic Sulfide vein in Overworld biomes");
+        helper.assertTrue(
+                biomes.getHolderOrThrow(Biomes.DESERT).is(ModBiomeTagsProvider.EVAPORITE_DEPOSIT_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.JUNGLE).is(ModBiomeTagsProvider.LATERITE_DEPOSIT_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.SAVANNA).is(ModBiomeTagsProvider.LATERITE_DEPOSIT_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.BADLANDS).is(ModBiomeTagsProvider.REE_DEPOSIT_BIOMES)
+                        && biomes.getHolderOrThrow(Biomes.STONY_PEAKS).is(ModBiomeTagsProvider.PEGMATITE_DEPOSIT_BIOMES),
+                "Expected geological deposit biome tags to match target biomes"
+        );
         var preferredTag = biomes.getTag(ModBiomeTagsProvider.PREFERRED_HYDROCARBON_BIOMES).orElse(null);
         helper.assertTrue(preferredTag != null, "Missing preferred_hydrocarbon_biomes tag");
         helper.assertTrue(
@@ -536,81 +593,111 @@ public final class WorldGenGameTests {
     }
 
     @GameTest(template = "empty_13x8x13", timeoutTicks = 40)
-    public static void oreSpawnsRespectPairingRarityAndProximityRules(GameTestHelper helper) {
+    public static void geologicalVeinsPlaceMultiOreClustersAndMatchHosts(GameTestHelper helper) {
         ServerLevel level = helper.getLevel();
         var access = level.registryAccess();
         var configured = access.registryOrThrow(Registries.CONFIGURED_FEATURE);
-        var placed = access.registryOrThrow(Registries.PLACED_FEATURE);
 
-        // Verify rare & small vs marble/granite & large vein parameters
-        var monaziteCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
-                configured.getOrThrow(ModWorldGenProvider.MONAZITE_ORE_CF).config();
-        var bastnasiteCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
-                configured.getOrThrow(ModWorldGenProvider.BASTNASITE_ORE_CF).config();
-        var limestoneCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
-                configured.getOrThrow(ModWorldGenProvider.LIMESTONE_ORE_CF).config();
-        var gypsumCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
-                configured.getOrThrow(ModWorldGenProvider.GYPSUM_ORE_CF).config();
-        var spodumeneCfg = (net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration)
-                configured.getOrThrow(ModWorldGenProvider.SPODUMENE_ORE_CF).config();
-        helper.assertTrue(monaziteCfg.size <= 6 && bastnasiteCfg.size <= 6, "Expected Monazite/Bastnasite small veins");
-        helper.assertTrue(limestoneCfg.size == 64 && gypsumCfg.size == 64, "Expected Limestone/Gypsum marble-scale veins");
-        helper.assertTrue(spodumeneCfg.size >= 20, "Expected Spodumene large veins");
-
-        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.MONAZITE_OVERWORLD_PF)) >= 32,
-                "Expected Monazite to be exceedingly rare");
-        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.BASTNASITE_OVERWORLD_PF)) >= 32,
-                "Expected Bastnasite to be exceedingly rare");
-        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.PITCHBLENDE_OVERWORLD_PF)) >= 8,
-                "Expected Pitchblende to be fairly rare");
-        helper.assertTrue(extractRarityChance(placed.getOrThrow(ModWorldGenProvider.WOLFRAMITE_OVERWORLD_PF)) >= 6,
-                "Expected Wolframite to be fairly rare");
-
-        // Prepare an underground stone block volume inside the chunk (y = 20..30 well below y=45 surface)
-        fillStoneMonolith(helper, 45);
-        BlockPos absOrigin = helper.absolutePos(new BlockPos(6, 25, 6));
-
-        // 1. Galena & Sphalerite only spawn together in the same vein
-        boolean pairedPlaced = configured.getOrThrow(ModWorldGenProvider.GALENA_SPHALERITE_ORE_CF)
-                .place(level, level.getChunkSource().getGenerator(), level.random, absOrigin);
-        helper.assertTrue(pairedPlaced, "Expected Galena + Sphalerite paired vein to place");
-        int galenaCount = 0;
-        int sphaleriteCount = 0;
-        for (BlockPos p : BlockPos.betweenClosed(absOrigin.offset(-5, -5, -5), absOrigin.offset(5, 5, 5))) {
-            var state = level.getBlockState(p);
-            if (state.is(ModBlocks.GALENA_ORE.get())) galenaCount++;
-            if (state.is(ModBlocks.SPHALERITE_ORE.get())) sphaleriteCount++;
+        // 1. Validate tier weight proportions across all 8 deposits + epithermal sub-vein
+        for (var key : java.util.List.of(
+                ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_CF,
+                ModWorldGenProvider.EPITHERMAL_SULFIDE_VEIN_CF,
+                ModWorldGenProvider.ULTRAMAFIC_PGM_VEIN_CF,
+                ModWorldGenProvider.REE_CARBONATITE_VEIN_CF,
+                ModWorldGenProvider.PEGMATITE_VEIN_CF,
+                ModWorldGenProvider.IRON_TITANIUM_ZIRCONIUM_BED_CF,
+                ModWorldGenProvider.URANIUM_RADIOACTIVE_VEIN_CF,
+                ModWorldGenProvider.EVAPORITE_SALT_BED_CF,
+                ModWorldGenProvider.TROPICAL_LATERITE_BED_CF
+        )) {
+            var cfg = (com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration)
+                    configured.getOrThrow(key).config();
+            int total = cfg.primaryWeight() + cfg.secondaryWeight() + cfg.traceWeight() + cfg.gangueWeight();
+            helper.assertTrue(total == 100 && !cfg.primaryOres().isEmpty(),
+                    "Expected 100-weight geological vein config for " + key.location());
         }
-        helper.assertTrue(galenaCount > 0 && sphaleriteCount > 0,
-                "Expected both Galena (" + galenaCount + ") and Sphalerite (" + sphaleriteCount + ") together");
 
-        // 2. Chromite requires nearby Iron Ore
-        BlockPos chromiteOrigin = helper.absolutePos(new BlockPos(2, 20, 2));
-        helper.assertFalse(
-                configured.getOrThrow(ModWorldGenProvider.CHROMITE_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, chromiteOrigin),
-                "Chromite must not spawn without nearby Iron Ore"
-        );
-        level.setBlock(chromiteOrigin.above(), Blocks.IRON_ORE.defaultBlockState(), 2);
-        helper.assertTrue(
-                configured.getOrThrow(ModWorldGenProvider.CHROMITE_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, chromiteOrigin),
-                "Expected Chromite to spawn near Iron Ore"
-        );
+        // 2. Place Polymetallic Sulfide veins in stone & verify weighted primary + secondary + trace/gangue co-occurrence
+        fillStoneMonolith(helper, 45);
+        BlockPos stoneOrigin = helper.absolutePos(new BlockPos(6, 25, 6));
+        int primaryCount = 0;
+        int companionCount = 0;
+        for (int attempt = 0; attempt < 3; attempt++) {
+            BlockPos origin = stoneOrigin.offset((attempt - 1) * 3, 0, 0);
+            configured.getOrThrow(ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_CF)
+                    .place(level, level.getChunkSource().getGenerator(), level.random, origin);
+        }
+        var polyCfg = (com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.POLYMETALLIC_SULFIDE_VEIN_CF).config();
+        var polyPrimaryBlocks = polyCfg.primaryOres().stream().map(e -> e.stoneState().getBlock()).collect(java.util.stream.Collectors.toSet());
+        var polyCompanionBlocks = java.util.stream.Stream.of(polyCfg.secondaryOres(), polyCfg.traceOres(), polyCfg.gangueOres())
+                .flatMap(java.util.List::stream)
+                .map(e -> e.stoneState().getBlock())
+                .collect(java.util.stream.Collectors.toSet());
+        for (BlockPos p : BlockPos.betweenClosed(stoneOrigin.offset(-6, -4, -5), stoneOrigin.offset(6, 4, 5))) {
+            var block = level.getBlockState(p).getBlock();
+            if (polyPrimaryBlocks.contains(block)) {
+                primaryCount++;
+            } else if (polyCompanionBlocks.contains(block)) {
+                companionCount++;
+            }
+        }
+        helper.assertTrue(primaryCount > 0 && companionCount > 0,
+                "Expected Polymetallic Sulfide cluster with primary (" + primaryCount + ") and companion (" + companionCount + ") ores");
 
-        // 3. Potash requires nearby Apatite underground
-        BlockPos potashOrigin = helper.absolutePos(new BlockPos(10, 20, 2));
-        helper.assertFalse(
-                configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
-                "Potash must not spawn without nearby Apatite"
-        );
-        level.setBlock(potashOrigin.above(), ModBlocks.APATITE_ORE.get().defaultBlockState(), 2);
-        helper.assertTrue(
-                configured.getOrThrow(ModWorldGenProvider.POTASH_ORE_CF)
-                        .place(level, level.getChunkSource().getGenerator(), level.random, potashOrigin),
-                "Expected Potash to spawn underground near Apatite"
-        );
+        // 3. Place Ultramafic PGM vein in deepslate & verify deepslate variants are chosen
+        for (int x = 0; x <= 12; x++) {
+            for (int y = 0; y <= 14; y++) {
+                for (int z = 0; z <= 12; z++) {
+                    helper.setBlock(new BlockPos(x, y, z), Blocks.DEEPSLATE);
+                }
+            }
+        }
+        BlockPos deepslateOrigin = helper.absolutePos(new BlockPos(6, 7, 6));
+        boolean pgmPlaced = configured.getOrThrow(ModWorldGenProvider.ULTRAMAFIC_PGM_VEIN_CF)
+                .place(level, level.getChunkSource().getGenerator(), level.random, deepslateOrigin);
+        helper.assertTrue(pgmPlaced, "Expected Ultramafic PGM vein to place inside deepslate");
+        var pgmCfg = (com.garube.extractiveindustries.worldgen.GeologicalVeinConfiguration)
+                configured.getOrThrow(ModWorldGenProvider.ULTRAMAFIC_PGM_VEIN_CF).config();
+        var pgmDeepslateBlocks = java.util.stream.Stream.of(pgmCfg.primaryOres(), pgmCfg.secondaryOres(), pgmCfg.traceOres())
+                .flatMap(java.util.List::stream)
+                .map(e -> e.stateFor(true).getBlock())
+                .collect(java.util.stream.Collectors.toSet());
+        int deepslateOreCount = 0;
+        for (BlockPos p : BlockPos.betweenClosed(deepslateOrigin.offset(-4, -4, -4), deepslateOrigin.offset(4, 4, 4))) {
+            if (pgmDeepslateBlocks.contains(level.getBlockState(p).getBlock())) {
+                deepslateOreCount++;
+            }
+        }
+        helper.assertTrue(deepslateOreCount >= 6, "Expected deepslate ore variants inside deepslate host, found " + deepslateOreCount);
+
+        // 4. Tropical Laterite subsoil placement beneath grass/dirt without breaking surface grass
+        int grassRelY = 44;
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                helper.setBlock(new BlockPos(x, grassRelY - 2, z), Blocks.DIRT);
+                helper.setBlock(new BlockPos(x, grassRelY - 1, z), Blocks.MUD);
+                helper.setBlock(new BlockPos(x, grassRelY, z), Blocks.GRASS_BLOCK);
+                helper.setBlock(new BlockPos(x, grassRelY + 1, z), Blocks.AIR);
+            }
+        }
+        BlockPos lateriteOrigin = helper.absolutePos(new BlockPos(6, grassRelY, 6));
+        boolean lateritePlaced = configured.getOrThrow(ModWorldGenProvider.TROPICAL_LATERITE_BED_CF)
+                .place(level, level.getChunkSource().getGenerator(), level.random, lateriteOrigin);
+        helper.assertTrue(lateritePlaced, "Expected Tropical Laterite to seek subsurface soil directly beneath grass/mud/dirt");
+        int bauxiteCount = 0;
+        for (int x = 0; x <= 12; x++) {
+            for (int z = 0; z <= 12; z++) {
+                helper.assertTrue(helper.getBlockState(new BlockPos(x, grassRelY, z)).is(Blocks.GRASS_BLOCK),
+                        "Expected Tropical Laterite not to overwrite surface grass block");
+                for (int y = grassRelY - 3; y <= grassRelY - 1; y++) {
+                    if (helper.getBlockState(new BlockPos(x, y, z)).is(ModBlocks.BAUXITE_ORE.get())) {
+                        bauxiteCount++;
+                    }
+                }
+            }
+        }
+        helper.assertTrue(bauxiteCount > 0, "Expected Bauxite Ore in subsurface tropical laterite layers");
 
         helper.succeed();
     }

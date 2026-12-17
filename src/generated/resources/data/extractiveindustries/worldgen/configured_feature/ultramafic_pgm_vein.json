@@ -1,0 +1,82 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 3,
+    "max_blocks": 14,
+    "min_blocks": 9,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_chromite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:chromite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_pentlandite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:pentlandite_ore"
+        }
+      }
+    ],
+    "primary_weight": 60,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_platinum_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:platinum_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_sperrylite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:sperrylite_ore"
+        }
+      }
+    ],
+    "secondary_weight": 25,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_osmiridium_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:osmiridium_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_braggite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:braggite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_bowieite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:bowieite_ore"
+        }
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_laurite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:laurite_ore"
+        }
+      }
+    ],
+    "trace_weight": 15,
+    "vertical_radius": 3
+  }
+}

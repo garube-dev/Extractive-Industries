@@ -1,0 +1,61 @@
+{
+  "type": "extractiveindustries:geological_vein",
+  "config": {
+    "horizontal_radius": 3,
+    "max_blocks": 12,
+    "min_blocks": 8,
+    "primary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_uraninite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:uraninite_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_pitchblende_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:pitchblende_ore"
+        },
+        "weight": 3
+      }
+    ],
+    "primary_weight": 80,
+    "secondary_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_galena_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:galena_ore"
+        },
+        "weight": 2
+      },
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_argentite_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:argentite_ore"
+        }
+      }
+    ],
+    "secondary_weight": 15,
+    "trace_ores": [
+      {
+        "deepslate_state": {
+          "Name": "extractiveindustries:deepslate_pitchblende_ore"
+        },
+        "stone_state": {
+          "Name": "extractiveindustries:pitchblende_ore"
+        }
+      }
+    ],
+    "trace_weight": 5,
+    "vertical_radius": 2
+  }
+}

@@ -1,9 +1,9 @@
 {
-  "feature": "extractiveindustries:pitchblende_ore",
+  "feature": "extractiveindustries:ultramafic_pgm_vein",
   "placement": [
     {
-      "type": "minecraft:rarity_filter",
-      "chance": 10
+      "type": "minecraft:count",
+      "count": 2
     },
     {
       "type": "minecraft:in_square"
@@ -11,9 +11,9 @@
     {
       "type": "minecraft:height_range",
       "height": {
-        "type": "minecraft:trapezoid",
+        "type": "minecraft:uniform",
         "max_inclusive": {
-          "absolute": 16
+          "absolute": -16
         },
         "min_inclusive": {
           "absolute": -64
